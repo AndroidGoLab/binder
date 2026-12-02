@@ -45,7 +45,7 @@ var _ INonStandardCertCallback = (*NonStandardCertCallbackProxy)(nil)
 
 // GetBlob invokes getBlob on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NonStandardCertCallbackProxy) GetBlob(
 	ctx context.Context,
 	alias string,
@@ -125,7 +125,7 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 
 // ListAliases invokes listAliases on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NonStandardCertCallbackProxy) ListAliases(
 	ctx context.Context,
 	prefix string,

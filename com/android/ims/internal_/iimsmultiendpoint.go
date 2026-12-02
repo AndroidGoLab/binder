@@ -45,7 +45,7 @@ var _ IImsMultiEndpoint = (*ImsMultiEndpointProxy)(nil)
 
 // SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMultiEndpointProxy) SetListener(
 	ctx context.Context,
 	listener IImsExternalCallStateListener,
@@ -132,7 +132,7 @@ func (p *ImsMultiEndpointProxy) SetListener(
 
 // RequestImsExternalCallStateInfo invokes requestImsExternalCallStateInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMultiEndpointProxy) RequestImsExternalCallStateInfo(
 	ctx context.Context,
 ) (_err error) {

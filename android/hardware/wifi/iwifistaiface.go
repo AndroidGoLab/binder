@@ -144,7 +144,7 @@ var _ IWifiStaIface = (*WifiStaIfaceProxy)(nil)
 
 // GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -220,7 +220,7 @@ func (p *WifiStaIfaceProxy) GetName(
 
 // ConfigureRoaming invokes configureRoaming on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) ConfigureRoaming(
 	ctx context.Context,
 	config StaRoamingConfig,
@@ -301,7 +301,7 @@ func (p *WifiStaIfaceProxy) ConfigureRoaming(
 
 // DisableLinkLayerStatsCollection invokes disableLinkLayerStatsCollection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) DisableLinkLayerStatsCollection(
 	ctx context.Context,
 ) (_err error) {
@@ -372,7 +372,7 @@ func (p *WifiStaIfaceProxy) DisableLinkLayerStatsCollection(
 
 // EnableLinkLayerStatsCollection invokes enableLinkLayerStatsCollection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 	ctx context.Context,
 	debug bool,
@@ -447,7 +447,7 @@ func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 
 // EnableNdOffload invokes enableNdOffload on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) EnableNdOffload(
 	ctx context.Context,
 	enable bool,
@@ -522,7 +522,7 @@ func (p *WifiStaIfaceProxy) EnableNdOffload(
 
 // GetApfPacketFilterCapabilities invokes getApfPacketFilterCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 	ctx context.Context,
 ) (_result StaApfPacketFilterCapabilities, _err error) {
@@ -603,7 +603,7 @@ func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 
 // GetBackgroundScanCapabilities invokes getBackgroundScanCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 	ctx context.Context,
 ) (_result StaBackgroundScanCapabilities, _err error) {
@@ -684,7 +684,7 @@ func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 
 // GetFeatureSet invokes getFeatureSet on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetFeatureSet(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -760,7 +760,7 @@ func (p *WifiStaIfaceProxy) GetFeatureSet(
 
 // GetDebugRxPacketFates invokes getDebugRxPacketFates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 	ctx context.Context,
 ) (_result []WifiDebugRxPacketFateReport, _err error) {
@@ -854,7 +854,7 @@ func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 
 // GetDebugTxPacketFates invokes getDebugTxPacketFates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 	ctx context.Context,
 ) (_result []WifiDebugTxPacketFateReport, _err error) {
@@ -948,7 +948,7 @@ func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 
 // GetFactoryMacAddress invokes getFactoryMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1024,7 +1024,7 @@ func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 
 // GetLinkLayerStats invokes getLinkLayerStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 	ctx context.Context,
 ) (_result StaLinkLayerStats, _err error) {
@@ -1105,7 +1105,7 @@ func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 
 // GetRoamingCapabilities invokes getRoamingCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 	ctx context.Context,
 ) (_result StaRoamingCapabilities, _err error) {
@@ -1186,7 +1186,7 @@ func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 
 // InstallApfPacketFilter invokes installApfPacketFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 	ctx context.Context,
 	program []byte,
@@ -1269,7 +1269,7 @@ func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 
 // ReadApfPacketFilterData invokes readApfPacketFilterData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) ReadApfPacketFilterData(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1345,7 +1345,7 @@ func (p *WifiStaIfaceProxy) ReadApfPacketFilterData(
 
 // RegisterEventCallback invokes registerEventCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiStaIfaceEventCallback,
@@ -1432,7 +1432,7 @@ func (p *WifiStaIfaceProxy) RegisterEventCallback(
 
 // SetMacAddress invokes setMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) SetMacAddress(
 	ctx context.Context,
 	mac []byte,
@@ -1515,7 +1515,7 @@ func (p *WifiStaIfaceProxy) SetMacAddress(
 
 // SetRoamingState invokes setRoamingState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) SetRoamingState(
 	ctx context.Context,
 	state StaRoamingState,
@@ -1590,7 +1590,7 @@ func (p *WifiStaIfaceProxy) SetRoamingState(
 
 // SetScanMode invokes setScanMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) SetScanMode(
 	ctx context.Context,
 	enable bool,
@@ -1665,7 +1665,7 @@ func (p *WifiStaIfaceProxy) SetScanMode(
 
 // StartBackgroundScan invokes startBackgroundScan on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) StartBackgroundScan(
 	ctx context.Context,
 	cmdId int32,
@@ -1750,7 +1750,7 @@ func (p *WifiStaIfaceProxy) StartBackgroundScan(
 
 // StartDebugPacketFateMonitoring invokes startDebugPacketFateMonitoring on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) StartDebugPacketFateMonitoring(
 	ctx context.Context,
 ) (_err error) {
@@ -1821,7 +1821,7 @@ func (p *WifiStaIfaceProxy) StartDebugPacketFateMonitoring(
 
 // StartRssiMonitoring invokes startRssiMonitoring on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 	ctx context.Context,
 	cmdId int32,
@@ -1904,7 +1904,7 @@ func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 
 // StartSendingKeepAlivePackets invokes startSendingKeepAlivePackets on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 	ctx context.Context,
 	cmdId int32,
@@ -2023,7 +2023,7 @@ func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 
 // StopBackgroundScan invokes stopBackgroundScan on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) StopBackgroundScan(
 	ctx context.Context,
 	cmdId int32,
@@ -2098,7 +2098,7 @@ func (p *WifiStaIfaceProxy) StopBackgroundScan(
 
 // StopRssiMonitoring invokes stopRssiMonitoring on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 	ctx context.Context,
 	cmdId int32,
@@ -2173,7 +2173,7 @@ func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 
 // StopSendingKeepAlivePackets invokes stopSendingKeepAlivePackets on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 	ctx context.Context,
 	cmdId int32,
@@ -2248,7 +2248,7 @@ func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 
 // SetDtimMultiplier invokes setDtimMultiplier on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 	ctx context.Context,
 	multiplier int32,
@@ -2323,7 +2323,7 @@ func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 
 // GetCachedScanData invokes getCachedScanData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) GetCachedScanData(
 	ctx context.Context,
 ) (_result CachedScanData, _err error) {
@@ -2404,7 +2404,7 @@ func (p *WifiStaIfaceProxy) GetCachedScanData(
 
 // TwtGetCapabilities invokes twtGetCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 	ctx context.Context,
 ) (_result TwtCapabilities, _err error) {
@@ -2485,7 +2485,7 @@ func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 
 // TwtSessionSetup invokes twtSessionSetup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) TwtSessionSetup(
 	ctx context.Context,
 	cmdId int32,
@@ -2570,7 +2570,7 @@ func (p *WifiStaIfaceProxy) TwtSessionSetup(
 
 // TwtSessionUpdate invokes twtSessionUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 	ctx context.Context,
 	cmdId int32,
@@ -2659,7 +2659,7 @@ func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 
 // TwtSessionSuspend invokes twtSessionSuspend on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 	ctx context.Context,
 	cmdId int32,
@@ -2738,7 +2738,7 @@ func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 
 // TwtSessionResume invokes twtSessionResume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) TwtSessionResume(
 	ctx context.Context,
 	cmdId int32,
@@ -2817,7 +2817,7 @@ func (p *WifiStaIfaceProxy) TwtSessionResume(
 
 // TwtSessionTeardown invokes twtSessionTeardown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 	ctx context.Context,
 	cmdId int32,
@@ -2896,7 +2896,7 @@ func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 
 // TwtSessionGetStats invokes twtSessionGetStats on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiStaIfaceProxy) TwtSessionGetStats(
 	ctx context.Context,
 	cmdId int32,

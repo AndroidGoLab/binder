@@ -73,7 +73,7 @@ var _ IVrManager = (*VrManagerProxy)(nil)
 
 // RegisterListener invokes registerListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) RegisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
@@ -160,7 +160,7 @@ func (p *VrManagerProxy) RegisterListener(
 
 // UnregisterListener invokes unregisterListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) UnregisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
@@ -247,7 +247,7 @@ func (p *VrManagerProxy) UnregisterListener(
 
 // RegisterPersistentVrStateListener invokes registerPersistentVrStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
@@ -334,7 +334,7 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 
 // UnregisterPersistentVrStateListener invokes unregisterPersistentVrStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
@@ -421,7 +421,7 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 
 // GetVrModeState invokes getVrModeState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) GetVrModeState(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -497,7 +497,7 @@ func (p *VrManagerProxy) GetVrModeState(
 
 // GetPersistentVrModeEnabled invokes getPersistentVrModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -573,7 +573,7 @@ func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 
 // SetPersistentVrModeEnabled invokes setPersistentVrModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -648,7 +648,7 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 
 // SetVr2dDisplayProperties invokes setVr2dDisplayProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) SetVr2dDisplayProperties(
 	ctx context.Context,
 	vr2dDisplayProperties app.Vr2dDisplayProperties,
@@ -729,7 +729,7 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 
 // GetVr2dDisplayId invokes getVr2dDisplayId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) GetVr2dDisplayId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -805,7 +805,7 @@ func (p *VrManagerProxy) GetVr2dDisplayId(
 
 // SetAndBindCompositor invokes setAndBindCompositor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) SetAndBindCompositor(
 	ctx context.Context,
 	componentName string,
@@ -880,7 +880,7 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 
 // SetStandbyEnabled invokes setStandbyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VrManagerProxy) SetStandbyEnabled(
 	ctx context.Context,
 	standby bool,

@@ -75,7 +75,7 @@ var _ ISurfaceComposerClient = (*SurfaceComposerClientProxy)(nil)
 
 // CreateSurface invokes createSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerClientProxy) CreateSurface(
 	ctx context.Context,
 	name string,
@@ -190,7 +190,7 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 
 // ClearLayerFrameStats invokes clearLayerFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 	ctx context.Context,
 	handle binder.IBinder,
@@ -277,7 +277,7 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 
 // GetLayerFrameStats invokes getLayerFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 	ctx context.Context,
 	handle binder.IBinder,
@@ -374,7 +374,7 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 
 // MirrorSurface invokes mirrorSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerClientProxy) MirrorSurface(
 	ctx context.Context,
 	mirrorFromHandle binder.IBinder,
@@ -471,7 +471,7 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 
 // MirrorDisplay invokes mirrorDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerClientProxy) MirrorDisplay(
 	ctx context.Context,
 	displayId int64,
@@ -564,7 +564,7 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 
 // GetSchedulingPolicy invokes getSchedulingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 	ctx context.Context,
 ) (_result SchedulingPolicy, _err error) {

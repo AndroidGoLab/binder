@@ -89,7 +89,7 @@ var _ IBluetoothHearingAid = (*BluetoothHearingAidProxy)(nil)
 
 // Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -193,7 +193,7 @@ func (p *BluetoothHearingAidProxy) Connect(
 
 // Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -297,7 +297,7 @@ func (p *BluetoothHearingAidProxy) Disconnect(
 
 // GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -409,7 +409,7 @@ func (p *BluetoothHearingAidProxy) GetConnectedDevices(
 
 // GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -539,7 +539,7 @@ func (p *BluetoothHearingAidProxy) GetDevicesMatchingConnectionStates(
 
 // GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -643,7 +643,7 @@ func (p *BluetoothHearingAidProxy) GetConnectionState(
 
 // SetActiveDevice invokes setActiveDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) SetActiveDevice(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -747,7 +747,7 @@ func (p *BluetoothHearingAidProxy) SetActiveDevice(
 
 // GetActiveDevices invokes getActiveDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) GetActiveDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -859,7 +859,7 @@ func (p *BluetoothHearingAidProxy) GetActiveDevices(
 
 // SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -967,7 +967,7 @@ func (p *BluetoothHearingAidProxy) SetConnectionPolicy(
 
 // GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1071,7 +1071,7 @@ func (p *BluetoothHearingAidProxy) GetConnectionPolicy(
 
 // SetVolume invokes setVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) SetVolume(
 	ctx context.Context,
 	volume int32,
@@ -1164,7 +1164,7 @@ func (p *BluetoothHearingAidProxy) SetVolume(
 
 // GetHiSyncId invokes getHiSyncId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) GetHiSyncId(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1268,7 +1268,7 @@ func (p *BluetoothHearingAidProxy) GetHiSyncId(
 
 // GetDeviceSide invokes getDeviceSide on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) GetDeviceSide(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1372,7 +1372,7 @@ func (p *BluetoothHearingAidProxy) GetDeviceSide(
 
 // GetDeviceMode invokes getDeviceMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) GetDeviceMode(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1476,7 +1476,7 @@ func (p *BluetoothHearingAidProxy) GetDeviceMode(
 
 // GetAdvertisementServiceData invokes getAdvertisementServiceData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHearingAidProxy) GetAdvertisementServiceData(
 	ctx context.Context,
 	device BluetoothDevice,

@@ -67,7 +67,7 @@ var _ IImsConfig = (*ImsConfigProxy)(nil)
 
 // GetProvisionedValue invokes getProvisionedValue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) GetProvisionedValue(
 	ctx context.Context,
 	item int32,
@@ -147,7 +147,7 @@ func (p *ImsConfigProxy) GetProvisionedValue(
 
 // GetProvisionedStringValue invokes getProvisionedStringValue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) GetProvisionedStringValue(
 	ctx context.Context,
 	item int32,
@@ -227,7 +227,7 @@ func (p *ImsConfigProxy) GetProvisionedStringValue(
 
 // SetProvisionedValue invokes setProvisionedValue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) SetProvisionedValue(
 	ctx context.Context,
 	item int32,
@@ -311,7 +311,7 @@ func (p *ImsConfigProxy) SetProvisionedValue(
 
 // SetProvisionedStringValue invokes setProvisionedStringValue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) SetProvisionedStringValue(
 	ctx context.Context,
 	item int32,
@@ -551,7 +551,7 @@ func (p *ImsConfigProxy) SetFeatureValue(
 
 // GetVolteProvisioned invokes getVolteProvisioned on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) GetVolteProvisioned(
 	ctx context.Context,
 ) (_result bool, _err error) {

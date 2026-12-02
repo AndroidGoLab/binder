@@ -241,7 +241,7 @@ var _ ISupplicantStaIface = (*SupplicantStaIfaceProxy)(nil)
 
 // AddDppPeerUri invokes addDppPeerUri on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) AddDppPeerUri(
 	ctx context.Context,
 	uri string,
@@ -321,7 +321,7 @@ func (p *SupplicantStaIfaceProxy) AddDppPeerUri(
 
 // AddExtRadioWork invokes addExtRadioWork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) AddExtRadioWork(
 	ctx context.Context,
 	name string,
@@ -409,7 +409,7 @@ func (p *SupplicantStaIfaceProxy) AddExtRadioWork(
 
 // AddNetwork invokes addNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) AddNetwork(
 	ctx context.Context,
 ) (_result ISupplicantStaNetwork, _err error) {
@@ -496,7 +496,7 @@ func (p *SupplicantStaIfaceProxy) AddNetwork(
 
 // AddRxFilter invokes addRxFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) AddRxFilter(
 	ctx context.Context,
 	type_ RxFilterType,
@@ -571,7 +571,7 @@ func (p *SupplicantStaIfaceProxy) AddRxFilter(
 
 // CancelWps invokes cancelWps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) CancelWps(
 	ctx context.Context,
 ) (_err error) {
@@ -642,7 +642,7 @@ func (p *SupplicantStaIfaceProxy) CancelWps(
 
 // Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -713,7 +713,7 @@ func (p *SupplicantStaIfaceProxy) Disconnect(
 
 // EnableAutoReconnect invokes enableAutoReconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) EnableAutoReconnect(
 	ctx context.Context,
 	enable bool,
@@ -788,7 +788,7 @@ func (p *SupplicantStaIfaceProxy) EnableAutoReconnect(
 
 // FilsHlpAddRequest invokes filsHlpAddRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) FilsHlpAddRequest(
 	ctx context.Context,
 	dst_mac []byte,
@@ -883,7 +883,7 @@ func (p *SupplicantStaIfaceProxy) FilsHlpAddRequest(
 
 // FilsHlpFlushRequest invokes filsHlpFlushRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) FilsHlpFlushRequest(
 	ctx context.Context,
 ) (_err error) {
@@ -954,7 +954,7 @@ func (p *SupplicantStaIfaceProxy) FilsHlpFlushRequest(
 
 // GenerateDppBootstrapInfoForResponder invokes generateDppBootstrapInfoForResponder on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GenerateDppBootstrapInfoForResponder(
 	ctx context.Context,
 	macAddress []byte,
@@ -1055,7 +1055,7 @@ func (p *SupplicantStaIfaceProxy) GenerateDppBootstrapInfoForResponder(
 
 // GenerateSelfDppConfiguration invokes generateSelfDppConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GenerateSelfDppConfiguration(
 	ctx context.Context,
 	ssid string,
@@ -1142,7 +1142,7 @@ func (p *SupplicantStaIfaceProxy) GenerateSelfDppConfiguration(
 
 // GetConnectionCapabilities invokes getConnectionCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GetConnectionCapabilities(
 	ctx context.Context,
 ) (_result ConnectionCapabilities, _err error) {
@@ -1223,7 +1223,7 @@ func (p *SupplicantStaIfaceProxy) GetConnectionCapabilities(
 
 // GetConnectionMloLinksInfo invokes getConnectionMloLinksInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GetConnectionMloLinksInfo(
 	ctx context.Context,
 ) (_result MloLinksInfo, _err error) {
@@ -1304,7 +1304,7 @@ func (p *SupplicantStaIfaceProxy) GetConnectionMloLinksInfo(
 
 // GetKeyMgmtCapabilities invokes getKeyMgmtCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GetKeyMgmtCapabilities(
 	ctx context.Context,
 ) (_result KeyMgmtMask, _err error) {
@@ -1381,7 +1381,7 @@ func (p *SupplicantStaIfaceProxy) GetKeyMgmtCapabilities(
 
 // GetMacAddress invokes getMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GetMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1457,7 +1457,7 @@ func (p *SupplicantStaIfaceProxy) GetMacAddress(
 
 // GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1533,7 +1533,7 @@ func (p *SupplicantStaIfaceProxy) GetName(
 
 // GetNetwork invokes getNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GetNetwork(
 	ctx context.Context,
 	id int32,
@@ -1624,7 +1624,7 @@ func (p *SupplicantStaIfaceProxy) GetNetwork(
 
 // GetType invokes getType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GetType(
 	ctx context.Context,
 ) (_result IfaceType, _err error) {
@@ -1701,7 +1701,7 @@ func (p *SupplicantStaIfaceProxy) GetType(
 
 // GetWpaDriverCapabilities invokes getWpaDriverCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GetWpaDriverCapabilities(
 	ctx context.Context,
 ) (_result WpaDriverCapabilitiesMask, _err error) {
@@ -1778,7 +1778,7 @@ func (p *SupplicantStaIfaceProxy) GetWpaDriverCapabilities(
 
 // InitiateAnqpQuery invokes initiateAnqpQuery on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) InitiateAnqpQuery(
 	ctx context.Context,
 	macAddress []byte,
@@ -1889,7 +1889,7 @@ func (p *SupplicantStaIfaceProxy) InitiateAnqpQuery(
 
 // InitiateHs20IconQuery invokes initiateHs20IconQuery on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) InitiateHs20IconQuery(
 	ctx context.Context,
 	macAddress []byte,
@@ -1976,7 +1976,7 @@ func (p *SupplicantStaIfaceProxy) InitiateHs20IconQuery(
 
 // InitiateTdlsDiscover invokes initiateTdlsDiscover on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) InitiateTdlsDiscover(
 	ctx context.Context,
 	macAddress []byte,
@@ -2059,7 +2059,7 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsDiscover(
 
 // InitiateTdlsSetup invokes initiateTdlsSetup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) InitiateTdlsSetup(
 	ctx context.Context,
 	macAddress []byte,
@@ -2142,7 +2142,7 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsSetup(
 
 // InitiateTdlsTeardown invokes initiateTdlsTeardown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) InitiateTdlsTeardown(
 	ctx context.Context,
 	macAddress []byte,
@@ -2225,7 +2225,7 @@ func (p *SupplicantStaIfaceProxy) InitiateTdlsTeardown(
 
 // InitiateVenueUrlAnqpQuery invokes initiateVenueUrlAnqpQuery on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) InitiateVenueUrlAnqpQuery(
 	ctx context.Context,
 	macAddress []byte,
@@ -2308,7 +2308,7 @@ func (p *SupplicantStaIfaceProxy) InitiateVenueUrlAnqpQuery(
 
 // ListNetworks invokes listNetworks on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) ListNetworks(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -2397,7 +2397,7 @@ func (p *SupplicantStaIfaceProxy) ListNetworks(
 
 // Reassociate invokes reassociate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) Reassociate(
 	ctx context.Context,
 ) (_err error) {
@@ -2468,7 +2468,7 @@ func (p *SupplicantStaIfaceProxy) Reassociate(
 
 // Reconnect invokes reconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) Reconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -2539,7 +2539,7 @@ func (p *SupplicantStaIfaceProxy) Reconnect(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISupplicantStaIfaceCallback,
@@ -2626,7 +2626,7 @@ func (p *SupplicantStaIfaceProxy) RegisterCallback(
 
 // SetQosPolicyFeatureEnabled invokes setQosPolicyFeatureEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetQosPolicyFeatureEnabled(
 	ctx context.Context,
 	enable bool,
@@ -2701,7 +2701,7 @@ func (p *SupplicantStaIfaceProxy) SetQosPolicyFeatureEnabled(
 
 // SendQosPolicyResponse invokes sendQosPolicyResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SendQosPolicyResponse(
 	ctx context.Context,
 	qosPolicyRequestId int32,
@@ -2800,7 +2800,7 @@ func (p *SupplicantStaIfaceProxy) SendQosPolicyResponse(
 
 // RemoveAllQosPolicies invokes removeAllQosPolicies on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) RemoveAllQosPolicies(
 	ctx context.Context,
 ) (_err error) {
@@ -2871,7 +2871,7 @@ func (p *SupplicantStaIfaceProxy) RemoveAllQosPolicies(
 
 // RemoveDppUri invokes removeDppUri on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) RemoveDppUri(
 	ctx context.Context,
 	id int32,
@@ -2946,7 +2946,7 @@ func (p *SupplicantStaIfaceProxy) RemoveDppUri(
 
 // RemoveExtRadioWork invokes removeExtRadioWork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) RemoveExtRadioWork(
 	ctx context.Context,
 	id int32,
@@ -3021,7 +3021,7 @@ func (p *SupplicantStaIfaceProxy) RemoveExtRadioWork(
 
 // RemoveNetwork invokes removeNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) RemoveNetwork(
 	ctx context.Context,
 	id int32,
@@ -3096,7 +3096,7 @@ func (p *SupplicantStaIfaceProxy) RemoveNetwork(
 
 // RemoveRxFilter invokes removeRxFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) RemoveRxFilter(
 	ctx context.Context,
 	type_ RxFilterType,
@@ -3171,7 +3171,7 @@ func (p *SupplicantStaIfaceProxy) RemoveRxFilter(
 
 // SetBtCoexistenceMode invokes setBtCoexistenceMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetBtCoexistenceMode(
 	ctx context.Context,
 	mode BtCoexistenceMode,
@@ -3246,7 +3246,7 @@ func (p *SupplicantStaIfaceProxy) SetBtCoexistenceMode(
 
 // SetBtCoexistenceScanModeEnabled invokes setBtCoexistenceScanModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetBtCoexistenceScanModeEnabled(
 	ctx context.Context,
 	enable bool,
@@ -3321,7 +3321,7 @@ func (p *SupplicantStaIfaceProxy) SetBtCoexistenceScanModeEnabled(
 
 // SetCountryCode invokes setCountryCode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetCountryCode(
 	ctx context.Context,
 	code []byte,
@@ -3404,7 +3404,7 @@ func (p *SupplicantStaIfaceProxy) SetCountryCode(
 
 // SetExternalSim invokes setExternalSim on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetExternalSim(
 	ctx context.Context,
 	useExternalSim bool,
@@ -3479,7 +3479,7 @@ func (p *SupplicantStaIfaceProxy) SetExternalSim(
 
 // SetMboCellularDataStatus invokes setMboCellularDataStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetMboCellularDataStatus(
 	ctx context.Context,
 	available bool,
@@ -3554,7 +3554,7 @@ func (p *SupplicantStaIfaceProxy) SetMboCellularDataStatus(
 
 // SetPowerSave invokes setPowerSave on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetPowerSave(
 	ctx context.Context,
 	enable bool,
@@ -3629,7 +3629,7 @@ func (p *SupplicantStaIfaceProxy) SetPowerSave(
 
 // SetSuspendModeEnabled invokes setSuspendModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetSuspendModeEnabled(
 	ctx context.Context,
 	enable bool,
@@ -3704,7 +3704,7 @@ func (p *SupplicantStaIfaceProxy) SetSuspendModeEnabled(
 
 // SetWpsConfigMethods invokes setWpsConfigMethods on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetWpsConfigMethods(
 	ctx context.Context,
 	configMethods WpsConfigMethods,
@@ -3779,7 +3779,7 @@ func (p *SupplicantStaIfaceProxy) SetWpsConfigMethods(
 
 // SetWpsDeviceName invokes setWpsDeviceName on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetWpsDeviceName(
 	ctx context.Context,
 	name string,
@@ -3854,7 +3854,7 @@ func (p *SupplicantStaIfaceProxy) SetWpsDeviceName(
 
 // SetWpsDeviceType invokes setWpsDeviceType on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetWpsDeviceType(
 	ctx context.Context,
 	type_ []byte,
@@ -3937,7 +3937,7 @@ func (p *SupplicantStaIfaceProxy) SetWpsDeviceType(
 
 // SetWpsManufacturer invokes setWpsManufacturer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetWpsManufacturer(
 	ctx context.Context,
 	manufacturer string,
@@ -4012,7 +4012,7 @@ func (p *SupplicantStaIfaceProxy) SetWpsManufacturer(
 
 // SetWpsModelName invokes setWpsModelName on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetWpsModelName(
 	ctx context.Context,
 	modelName string,
@@ -4087,7 +4087,7 @@ func (p *SupplicantStaIfaceProxy) SetWpsModelName(
 
 // SetWpsModelNumber invokes setWpsModelNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetWpsModelNumber(
 	ctx context.Context,
 	modelNumber string,
@@ -4162,7 +4162,7 @@ func (p *SupplicantStaIfaceProxy) SetWpsModelNumber(
 
 // SetWpsSerialNumber invokes setWpsSerialNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) SetWpsSerialNumber(
 	ctx context.Context,
 	serialNumber string,
@@ -4237,7 +4237,7 @@ func (p *SupplicantStaIfaceProxy) SetWpsSerialNumber(
 
 // StartDppConfiguratorInitiator invokes startDppConfiguratorInitiator on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StartDppConfiguratorInitiator(
 	ctx context.Context,
 	peerBootstrapId int32,
@@ -4353,7 +4353,7 @@ func (p *SupplicantStaIfaceProxy) StartDppConfiguratorInitiator(
 
 // StartDppEnrolleeInitiator invokes startDppEnrolleeInitiator on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StartDppEnrolleeInitiator(
 	ctx context.Context,
 	peerBootstrapId int32,
@@ -4432,7 +4432,7 @@ func (p *SupplicantStaIfaceProxy) StartDppEnrolleeInitiator(
 
 // StartDppEnrolleeResponder invokes startDppEnrolleeResponder on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StartDppEnrolleeResponder(
 	ctx context.Context,
 	listenChannel int32,
@@ -4507,7 +4507,7 @@ func (p *SupplicantStaIfaceProxy) StartDppEnrolleeResponder(
 
 // StartRxFilter invokes startRxFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StartRxFilter(
 	ctx context.Context,
 ) (_err error) {
@@ -4578,7 +4578,7 @@ func (p *SupplicantStaIfaceProxy) StartRxFilter(
 
 // StartWpsPbc invokes startWpsPbc on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StartWpsPbc(
 	ctx context.Context,
 	bssid []byte,
@@ -4661,7 +4661,7 @@ func (p *SupplicantStaIfaceProxy) StartWpsPbc(
 
 // StartWpsPinDisplay invokes startWpsPinDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StartWpsPinDisplay(
 	ctx context.Context,
 	bssid []byte,
@@ -4749,7 +4749,7 @@ func (p *SupplicantStaIfaceProxy) StartWpsPinDisplay(
 
 // StartWpsPinKeypad invokes startWpsPinKeypad on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StartWpsPinKeypad(
 	ctx context.Context,
 	pin string,
@@ -4824,7 +4824,7 @@ func (p *SupplicantStaIfaceProxy) StartWpsPinKeypad(
 
 // StartWpsRegistrar invokes startWpsRegistrar on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StartWpsRegistrar(
 	ctx context.Context,
 	bssid []byte,
@@ -4911,7 +4911,7 @@ func (p *SupplicantStaIfaceProxy) StartWpsRegistrar(
 
 // StopDppInitiator invokes stopDppInitiator on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StopDppInitiator(
 	ctx context.Context,
 ) (_err error) {
@@ -4982,7 +4982,7 @@ func (p *SupplicantStaIfaceProxy) StopDppInitiator(
 
 // StopDppResponder invokes stopDppResponder on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StopDppResponder(
 	ctx context.Context,
 	ownBootstrapId int32,
@@ -5057,7 +5057,7 @@ func (p *SupplicantStaIfaceProxy) StopDppResponder(
 
 // StopRxFilter invokes stopRxFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) StopRxFilter(
 	ctx context.Context,
 ) (_err error) {
@@ -5128,7 +5128,7 @@ func (p *SupplicantStaIfaceProxy) StopRxFilter(
 
 // GetSignalPollResults invokes getSignalPollResults on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) GetSignalPollResults(
 	ctx context.Context,
 ) (_result []SignalPollResult, _err error) {
@@ -5222,7 +5222,7 @@ func (p *SupplicantStaIfaceProxy) GetSignalPollResults(
 
 // AddQosPolicyRequestForScs invokes addQosPolicyRequestForScs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) AddQosPolicyRequestForScs(
 	ctx context.Context,
 	qosPolicyData []QosPolicyScsData,
@@ -5336,7 +5336,7 @@ func (p *SupplicantStaIfaceProxy) AddQosPolicyRequestForScs(
 
 // RemoveQosPolicyForScs invokes removeQosPolicyForScs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) RemoveQosPolicyForScs(
 	ctx context.Context,
 	scsPolicyIds []byte,
@@ -5442,7 +5442,7 @@ func (p *SupplicantStaIfaceProxy) RemoveQosPolicyForScs(
 
 // ConfigureMscs invokes configureMscs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) ConfigureMscs(
 	ctx context.Context,
 	params MscsParams,
@@ -5523,7 +5523,7 @@ func (p *SupplicantStaIfaceProxy) ConfigureMscs(
 
 // DisableMscs invokes disableMscs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaIfaceProxy) DisableMscs(
 	ctx context.Context,
 ) (_err error) {

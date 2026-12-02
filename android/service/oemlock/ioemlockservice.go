@@ -60,7 +60,7 @@ var _ IOemLockService = (*OemLockServiceProxy)(nil)
 
 // GetLockName invokes getLockName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockServiceProxy) GetLockName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -136,7 +136,7 @@ func (p *OemLockServiceProxy) GetLockName(
 
 // SetOemUnlockAllowedByCarrier invokes setOemUnlockAllowedByCarrier on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockServiceProxy) SetOemUnlockAllowedByCarrier(
 	ctx context.Context,
 	allowed bool,
@@ -215,7 +215,7 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByCarrier(
 
 // IsOemUnlockAllowedByCarrier invokes isOemUnlockAllowedByCarrier on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockServiceProxy) IsOemUnlockAllowedByCarrier(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -291,7 +291,7 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByCarrier(
 
 // SetOemUnlockAllowedByUser invokes setOemUnlockAllowedByUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockServiceProxy) SetOemUnlockAllowedByUser(
 	ctx context.Context,
 	allowed bool,
@@ -366,7 +366,7 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByUser(
 
 // IsOemUnlockAllowedByUser invokes isOemUnlockAllowedByUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockServiceProxy) IsOemUnlockAllowedByUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -442,7 +442,7 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByUser(
 
 // IsOemUnlockAllowed invokes isOemUnlockAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockServiceProxy) IsOemUnlockAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -518,7 +518,7 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowed(
 
 // IsDeviceOemUnlocked invokes isDeviceOemUnlocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockServiceProxy) IsDeviceOemUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {

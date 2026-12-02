@@ -45,7 +45,7 @@ var _ IPooledGraphicBufferAllocator = (*PooledGraphicBufferAllocatorProxy)(nil)
 
 // Allocate invokes allocate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 	ctx context.Context,
 	desc IPooledGraphicBufferAllocatorDescription,
@@ -136,7 +136,7 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 
 // Deallocate invokes deallocate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PooledGraphicBufferAllocatorProxy) Deallocate(
 	ctx context.Context,
 	id int32,

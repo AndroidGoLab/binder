@@ -56,7 +56,7 @@ var _ ICameraService = (*CameraServiceProxy)(nil)
 
 // AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) AddListener(
 	ctx context.Context,
 	listener ICameraServiceListener,
@@ -166,7 +166,7 @@ func (p *CameraServiceProxy) AddListener(
 
 // ConnectDevice invokes connectDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) ConnectDevice(
 	ctx context.Context,
 	callback device.ICameraDeviceCallback,
@@ -265,7 +265,7 @@ func (p *CameraServiceProxy) ConnectDevice(
 
 // GetCameraCharacteristics invokes getCameraCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetCameraCharacteristics(
 	ctx context.Context,
 	cameraId string,
@@ -350,7 +350,7 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 
 // GetCameraVendorTagSections invokes getCameraVendorTagSections on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetCameraVendorTagSections(
 	ctx context.Context,
 ) (_result []common.ProviderIdAndVendorTagSections, _err error) {
@@ -444,7 +444,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagSections(
 
 // RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener ICameraServiceListener,

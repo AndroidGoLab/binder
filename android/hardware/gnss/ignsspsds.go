@@ -45,7 +45,7 @@ var _ IGnssPsds = (*GnssPsdsProxy)(nil)
 
 // InjectPsdsData invokes injectPsdsData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssPsdsProxy) InjectPsdsData(
 	ctx context.Context,
 	psdsType PsdsType,
@@ -132,7 +132,7 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssPsdsProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssPsdsCallback,

@@ -57,7 +57,7 @@ var _ ISoundTriggerService = (*SoundTriggerServiceProxy)(nil)
 
 // AttachAsOriginator invokes attachAsOriginator on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerServiceProxy) AttachAsOriginator(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -172,7 +172,7 @@ func (p *SoundTriggerServiceProxy) AttachAsOriginator(
 
 // AttachAsMiddleman invokes attachAsMiddleman on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerServiceProxy) AttachAsMiddleman(
 	ctx context.Context,
 	middlemanIdentity permission.Identity,
@@ -297,7 +297,7 @@ func (p *SoundTriggerServiceProxy) AttachAsMiddleman(
 
 // ListModuleProperties invokes listModuleProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerServiceProxy) ListModuleProperties(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -401,7 +401,7 @@ func (p *SoundTriggerServiceProxy) ListModuleProperties(
 
 // AttachInjection invokes attachInjection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerServiceProxy) AttachInjection(
 	ctx context.Context,
 	injection soundtrigger_middleware.ISoundTriggerInjection,
@@ -488,7 +488,7 @@ func (p *SoundTriggerServiceProxy) AttachInjection(
 
 // SetInPhoneCallState invokes setInPhoneCallState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerServiceProxy) SetInPhoneCallState(
 	ctx context.Context,
 	isInPhoneCall bool,

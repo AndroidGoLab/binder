@@ -75,7 +75,7 @@ var _ ICas = (*CasProxy)(nil)
 
 // CloseSession invokes closeSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) CloseSession(
 	ctx context.Context,
 	sessionId []byte,
@@ -158,7 +158,7 @@ func (p *CasProxy) CloseSession(
 
 // OpenSessionDefault invokes openSessionDefault on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) OpenSessionDefault(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -234,7 +234,7 @@ func (p *CasProxy) OpenSessionDefault(
 
 // OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) OpenSession(
 	ctx context.Context,
 	intent SessionIntent,
@@ -318,7 +318,7 @@ func (p *CasProxy) OpenSession(
 
 // ProcessEcm invokes processEcm on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) ProcessEcm(
 	ctx context.Context,
 	sessionId []byte,
@@ -413,7 +413,7 @@ func (p *CasProxy) ProcessEcm(
 
 // ProcessEmm invokes processEmm on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) ProcessEmm(
 	ctx context.Context,
 	emm []byte,
@@ -496,7 +496,7 @@ func (p *CasProxy) ProcessEmm(
 
 // Provision invokes provision on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) Provision(
 	ctx context.Context,
 	provisionString string,
@@ -571,7 +571,7 @@ func (p *CasProxy) Provision(
 
 // RefreshEntitlements invokes refreshEntitlements on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) RefreshEntitlements(
 	ctx context.Context,
 	refreshType int32,
@@ -658,7 +658,7 @@ func (p *CasProxy) RefreshEntitlements(
 
 // Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -729,7 +729,7 @@ func (p *CasProxy) Release(
 
 // SendEvent invokes sendEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) SendEvent(
 	ctx context.Context,
 	event int32,
@@ -820,7 +820,7 @@ func (p *CasProxy) SendEvent(
 
 // SendSessionEvent invokes sendSessionEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) SendSessionEvent(
 	ctx context.Context,
 	sessionId []byte,
@@ -923,7 +923,7 @@ func (p *CasProxy) SendSessionEvent(
 
 // SetPrivateData invokes setPrivateData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) SetPrivateData(
 	ctx context.Context,
 	pvtData []byte,
@@ -1006,7 +1006,7 @@ func (p *CasProxy) SetPrivateData(
 
 // SetSessionPrivateData invokes setSessionPrivateData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasProxy) SetSessionPrivateData(
 	ctx context.Context,
 	sessionId []byte,

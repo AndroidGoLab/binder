@@ -74,7 +74,7 @@ var _ IQSService = (*QSServiceProxy)(nil)
 
 // GetTile invokes getTile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) GetTile(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -171,7 +171,7 @@ func (p *QSServiceProxy) GetTile(
 
 // UpdateQsTile invokes updateQsTile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) UpdateQsTile(
 	ctx context.Context,
 	tile Tile,
@@ -268,7 +268,7 @@ func (p *QSServiceProxy) UpdateQsTile(
 
 // UpdateStatusIcon invokes updateStatusIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) UpdateStatusIcon(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -369,7 +369,7 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 
 // OnShowDialog invokes onShowDialog on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) OnShowDialog(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -456,7 +456,7 @@ func (p *QSServiceProxy) OnShowDialog(
 
 // OnStartActivity invokes onStartActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) OnStartActivity(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -543,7 +543,7 @@ func (p *QSServiceProxy) OnStartActivity(
 
 // StartActivity invokes startActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) StartActivity(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -640,7 +640,7 @@ func (p *QSServiceProxy) StartActivity(
 
 // IsLocked invokes isLocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) IsLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -716,7 +716,7 @@ func (p *QSServiceProxy) IsLocked(
 
 // IsSecure invokes isSecure on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) IsSecure(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -792,7 +792,7 @@ func (p *QSServiceProxy) IsSecure(
 
 // StartUnlockAndRun invokes startUnlockAndRun on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) StartUnlockAndRun(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -879,7 +879,7 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 
 // OnDialogHidden invokes onDialogHidden on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) OnDialogHidden(
 	ctx context.Context,
 	tile binder.IBinder,
@@ -966,7 +966,7 @@ func (p *QSServiceProxy) OnDialogHidden(
 
 // OnStartSuccessful invokes onStartSuccessful on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *QSServiceProxy) OnStartSuccessful(
 	ctx context.Context,
 	tile binder.IBinder,

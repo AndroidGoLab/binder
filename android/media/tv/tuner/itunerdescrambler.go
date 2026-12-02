@@ -55,7 +55,7 @@ var _ ITunerDescrambler = (*TunerDescramblerProxy)(nil)
 
 // SetDemuxSource invokes setDemuxSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDescramblerProxy) SetDemuxSource(
 	ctx context.Context,
 	tunerDemux ITunerDemux,
@@ -142,7 +142,7 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 
 // SetKeyToken invokes setKeyToken on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDescramblerProxy) SetKeyToken(
 	ctx context.Context,
 	keyToken []byte,
@@ -225,7 +225,7 @@ func (p *TunerDescramblerProxy) SetKeyToken(
 
 // AddPid invokes addPid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDescramblerProxy) AddPid(
 	ctx context.Context,
 	pid tvTuner.DemuxPid,
@@ -322,7 +322,7 @@ func (p *TunerDescramblerProxy) AddPid(
 
 // RemovePid invokes removePid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDescramblerProxy) RemovePid(
 	ctx context.Context,
 	pid tvTuner.DemuxPid,
@@ -419,7 +419,7 @@ func (p *TunerDescramblerProxy) RemovePid(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDescramblerProxy) Close(
 	ctx context.Context,
 ) (_err error) {

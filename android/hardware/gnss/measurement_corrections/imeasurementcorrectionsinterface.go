@@ -45,7 +45,7 @@ var _ IMeasurementCorrectionsInterface = (*MeasurementCorrectionsInterfaceProxy)
 
 // SetCorrections invokes setCorrections on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 	ctx context.Context,
 	corrections MeasurementCorrections,
@@ -126,7 +126,7 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MeasurementCorrectionsInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IMeasurementCorrectionsCallback,

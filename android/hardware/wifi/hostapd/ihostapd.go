@@ -57,7 +57,7 @@ var _ IHostapd = (*HostapdProxy)(nil)
 
 // AddAccessPoint invokes addAccessPoint on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HostapdProxy) AddAccessPoint(
 	ctx context.Context,
 	ifaceParams IfaceParams,
@@ -148,7 +148,7 @@ func (p *HostapdProxy) AddAccessPoint(
 
 // ForceClientDisconnect invokes forceClientDisconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HostapdProxy) ForceClientDisconnect(
 	ctx context.Context,
 	ifaceName string,
@@ -239,7 +239,7 @@ func (p *HostapdProxy) ForceClientDisconnect(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HostapdProxy) RegisterCallback(
 	ctx context.Context,
 	callback IHostapdCallback,
@@ -326,7 +326,7 @@ func (p *HostapdProxy) RegisterCallback(
 
 // RemoveAccessPoint invokes removeAccessPoint on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HostapdProxy) RemoveAccessPoint(
 	ctx context.Context,
 	ifaceName string,
@@ -401,7 +401,7 @@ func (p *HostapdProxy) RemoveAccessPoint(
 
 // SetDebugParams invokes setDebugParams on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HostapdProxy) SetDebugParams(
 	ctx context.Context,
 	level DebugLevel,

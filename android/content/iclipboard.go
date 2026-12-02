@@ -75,7 +75,7 @@ var _ IClipboard = (*ClipboardProxy)(nil)
 
 // SetPrimaryClip invokes setPrimaryClip on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) SetPrimaryClip(
 	ctx context.Context,
 	clip ClipData,
@@ -178,7 +178,7 @@ func (p *ClipboardProxy) SetPrimaryClip(
 
 // SetPrimaryClipAsPackage invokes setPrimaryClipAsPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	ctx context.Context,
 	clip ClipData,
@@ -285,7 +285,7 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 
 // ClearPrimaryClip invokes clearPrimaryClip on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) ClearPrimaryClip(
 	ctx context.Context,
 	deviceId int32,
@@ -370,7 +370,7 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 
 // GetPrimaryClip invokes getPrimaryClip on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) GetPrimaryClip(
 	ctx context.Context,
 	pkg string,
@@ -474,7 +474,7 @@ func (p *ClipboardProxy) GetPrimaryClip(
 
 // GetPrimaryClipDescription invokes getPrimaryClipDescription on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) GetPrimaryClipDescription(
 	ctx context.Context,
 	deviceId int32,
@@ -577,7 +577,7 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 
 // HasPrimaryClip invokes hasPrimaryClip on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) HasPrimaryClip(
 	ctx context.Context,
 	deviceId int32,
@@ -667,7 +667,7 @@ func (p *ClipboardProxy) HasPrimaryClip(
 
 // AddPrimaryClipChangedListener invokes addPrimaryClipChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 	ctx context.Context,
 	listener IOnPrimaryClipChangedListener,
@@ -768,7 +768,7 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 
 // RemovePrimaryClipChangedListener invokes removePrimaryClipChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 	ctx context.Context,
 	listener IOnPrimaryClipChangedListener,
@@ -869,7 +869,7 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 
 // HasClipboardText invokes hasClipboardText on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) HasClipboardText(
 	ctx context.Context,
 	deviceId int32,
@@ -959,7 +959,7 @@ func (p *ClipboardProxy) HasClipboardText(
 
 // GetPrimaryClipSource invokes getPrimaryClipSource on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) GetPrimaryClipSource(
 	ctx context.Context,
 	deviceId int32,
@@ -1049,7 +1049,7 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 
 // AreClipboardAccessNotificationsEnabledForUser invokes areClipboardAccessNotificationsEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1129,7 +1129,7 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 
 // SetClipboardAccessNotificationsEnabledForUser invokes setClipboardAccessNotificationsEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 	ctx context.Context,
 	enable bool,

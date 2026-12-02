@@ -70,7 +70,7 @@ var _ IAlarmManager = (*AlarmManagerProxy)(nil)
 
 // Set invokes set on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) Set(
 	ctx context.Context,
 	type_ int32,
@@ -215,7 +215,7 @@ func (p *AlarmManagerProxy) Set(
 
 // SetTime invokes setTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) SetTime(
 	ctx context.Context,
 	millis int64,
@@ -295,7 +295,7 @@ func (p *AlarmManagerProxy) SetTime(
 
 // SetTimeZone invokes setTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) SetTimeZone(
 	ctx context.Context,
 	zone string,
@@ -370,7 +370,7 @@ func (p *AlarmManagerProxy) SetTimeZone(
 
 // Remove invokes remove on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) Remove(
 	ctx context.Context,
 	operation PendingIntent,
@@ -467,7 +467,7 @@ func (p *AlarmManagerProxy) Remove(
 
 // RemoveAll invokes removeAll on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) RemoveAll(
 	ctx context.Context,
 	packageName string,
@@ -542,7 +542,7 @@ func (p *AlarmManagerProxy) RemoveAll(
 
 // GetNextWakeFromIdleTime invokes getNextWakeFromIdleTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -618,7 +618,7 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 
 // GetNextAlarmClock invokes getNextAlarmClock on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) GetNextAlarmClock(
 	ctx context.Context,
 ) (_result AlarmManagerAlarmClockInfo, _err error) {
@@ -703,7 +703,7 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 
 // CanScheduleExactAlarms invokes canScheduleExactAlarms on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	ctx context.Context,
 	packageName string,
@@ -783,7 +783,7 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 
 // HasScheduleExactAlarm invokes hasScheduleExactAlarm on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	ctx context.Context,
 	packageName string,
@@ -867,7 +867,7 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 
 // GetConfigVersion invokes getConfigVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AlarmManagerProxy) GetConfigVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {

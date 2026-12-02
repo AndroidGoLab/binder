@@ -46,7 +46,7 @@ var _ IConfig = (*ConfigProxy)(nil)
 
 // GetSurroundSoundConfig invokes getSurroundSoundConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigProxy) GetSurroundSoundConfig(
 	ctx context.Context,
 ) (_result SurroundSoundConfig, _err error) {
@@ -127,7 +127,7 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 
 // GetEngineConfig invokes getEngineConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigProxy) GetEngineConfig(
 	ctx context.Context,
 ) (_result common.AudioHalEngineConfig, _err error) {

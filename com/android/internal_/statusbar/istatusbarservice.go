@@ -268,7 +268,7 @@ var _ IStatusBarService = (*StatusBarServiceProxy)(nil)
 
 // ExpandNotificationsPanel invokes expandNotificationsPanel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) ExpandNotificationsPanel(
 	ctx context.Context,
 ) (_err error) {
@@ -339,7 +339,7 @@ func (p *StatusBarServiceProxy) ExpandNotificationsPanel(
 
 // CollapsePanels invokes collapsePanels on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) CollapsePanels(
 	ctx context.Context,
 ) (_err error) {
@@ -410,7 +410,7 @@ func (p *StatusBarServiceProxy) CollapsePanels(
 
 // TogglePanel invokes togglePanel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) TogglePanel(
 	ctx context.Context,
 ) (_err error) {
@@ -481,7 +481,7 @@ func (p *StatusBarServiceProxy) TogglePanel(
 
 // Disable invokes disable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) Disable(
 	ctx context.Context,
 	what int32,
@@ -576,7 +576,7 @@ func (p *StatusBarServiceProxy) Disable(
 
 // DisableForUser invokes disableForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) DisableForUser(
 	ctx context.Context,
 	what int32,
@@ -675,7 +675,7 @@ func (p *StatusBarServiceProxy) DisableForUser(
 
 // Disable2 invokes disable2 on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) Disable2(
 	ctx context.Context,
 	what int32,
@@ -770,7 +770,7 @@ func (p *StatusBarServiceProxy) Disable2(
 
 // Disable2ForUser invokes disable2ForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) Disable2ForUser(
 	ctx context.Context,
 	what int32,
@@ -869,7 +869,7 @@ func (p *StatusBarServiceProxy) Disable2ForUser(
 
 // GetDisableFlags invokes getDisableFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) GetDisableFlags(
 	ctx context.Context,
 	token binder.IBinder,
@@ -978,7 +978,7 @@ func (p *StatusBarServiceProxy) GetDisableFlags(
 
 // SetIcon invokes setIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) SetIcon(
 	ctx context.Context,
 	slot string,
@@ -1069,7 +1069,7 @@ func (p *StatusBarServiceProxy) SetIcon(
 
 // SetIconVisibility invokes setIconVisibility on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) SetIconVisibility(
 	ctx context.Context,
 	slot string,
@@ -1148,7 +1148,7 @@ func (p *StatusBarServiceProxy) SetIconVisibility(
 
 // RemoveIcon invokes removeIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) RemoveIcon(
 	ctx context.Context,
 	slot string,
@@ -1223,7 +1223,7 @@ func (p *StatusBarServiceProxy) RemoveIcon(
 
 // SetImeWindowStatus invokes setImeWindowStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) SetImeWindowStatus(
 	ctx context.Context,
 	displayId int32,
@@ -1326,7 +1326,7 @@ func (p *StatusBarServiceProxy) SetImeWindowStatus(
 
 // ExpandSettingsPanel invokes expandSettingsPanel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) ExpandSettingsPanel(
 	ctx context.Context,
 	subPanel string,
@@ -1401,7 +1401,7 @@ func (p *StatusBarServiceProxy) ExpandSettingsPanel(
 
 // RegisterStatusBar invokes registerStatusBar on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) RegisterStatusBar(
 	ctx context.Context,
 	callbacks IStatusBar,
@@ -1498,7 +1498,7 @@ func (p *StatusBarServiceProxy) RegisterStatusBar(
 
 // OnPanelRevealed invokes onPanelRevealed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnPanelRevealed(
 	ctx context.Context,
 	clearNotificationEffects bool,
@@ -1577,7 +1577,7 @@ func (p *StatusBarServiceProxy) OnPanelRevealed(
 
 // OnPanelHidden invokes onPanelHidden on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnPanelHidden(
 	ctx context.Context,
 ) (_err error) {
@@ -1708,7 +1708,7 @@ func (p *StatusBarServiceProxy) ClearNotificationEffects(
 
 // OnNotificationClick invokes onNotificationClick on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationClick(
 	ctx context.Context,
 	key string,
@@ -1793,7 +1793,7 @@ func (p *StatusBarServiceProxy) OnNotificationClick(
 
 // OnNotificationActionClick invokes onNotificationActionClick on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationActionClick(
 	ctx context.Context,
 	key string,
@@ -1896,7 +1896,7 @@ func (p *StatusBarServiceProxy) OnNotificationActionClick(
 
 // OnNotificationError invokes onNotificationError on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationError(
 	ctx context.Context,
 	pkg string,
@@ -1995,7 +1995,7 @@ func (p *StatusBarServiceProxy) OnNotificationError(
 
 // OnClearAllNotifications invokes onClearAllNotifications on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnClearAllNotifications(
 	ctx context.Context,
 ) (_err error) {
@@ -2070,7 +2070,7 @@ func (p *StatusBarServiceProxy) OnClearAllNotifications(
 
 // OnNotificationClear invokes onNotificationClear on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationClear(
 	ctx context.Context,
 	pkg string,
@@ -2171,7 +2171,7 @@ func (p *StatusBarServiceProxy) OnNotificationClear(
 
 // OnNotificationVisibilityChanged invokes onNotificationVisibilityChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 	ctx context.Context,
 	newlyVisibleKeys []NotificationVisibility,
@@ -2290,7 +2290,7 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 
 // OnNotificationExpansionChanged invokes onNotificationExpansionChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationExpansionChanged(
 	ctx context.Context,
 	key string,
@@ -2377,7 +2377,7 @@ func (p *StatusBarServiceProxy) OnNotificationExpansionChanged(
 
 // OnNotificationDirectReplied invokes onNotificationDirectReplied on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationDirectReplied(
 	ctx context.Context,
 	key string,
@@ -2452,7 +2452,7 @@ func (p *StatusBarServiceProxy) OnNotificationDirectReplied(
 
 // OnNotificationSmartSuggestionsAdded invokes onNotificationSmartSuggestionsAdded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationSmartSuggestionsAdded(
 	ctx context.Context,
 	key string,
@@ -2543,7 +2543,7 @@ func (p *StatusBarServiceProxy) OnNotificationSmartSuggestionsAdded(
 
 // OnNotificationSmartReplySent invokes onNotificationSmartReplySent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationSmartReplySent(
 	ctx context.Context,
 	key string,
@@ -2642,7 +2642,7 @@ func (p *StatusBarServiceProxy) OnNotificationSmartReplySent(
 
 // OnNotificationSettingsViewed invokes onNotificationSettingsViewed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationSettingsViewed(
 	ctx context.Context,
 	key string,
@@ -2717,7 +2717,7 @@ func (p *StatusBarServiceProxy) OnNotificationSettingsViewed(
 
 // OnNotificationBubbleChanged invokes onNotificationBubbleChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationBubbleChanged(
 	ctx context.Context,
 	key string,
@@ -2800,7 +2800,7 @@ func (p *StatusBarServiceProxy) OnNotificationBubbleChanged(
 
 // OnBubbleMetadataFlagChanged invokes onBubbleMetadataFlagChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnBubbleMetadataFlagChanged(
 	ctx context.Context,
 	key string,
@@ -2879,7 +2879,7 @@ func (p *StatusBarServiceProxy) OnBubbleMetadataFlagChanged(
 
 // HideCurrentInputMethodForBubbles invokes hideCurrentInputMethodForBubbles on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) HideCurrentInputMethodForBubbles(
 	ctx context.Context,
 	displayId int32,
@@ -2954,7 +2954,7 @@ func (p *StatusBarServiceProxy) HideCurrentInputMethodForBubbles(
 
 // GrantInlineReplyUriPermission invokes grantInlineReplyUriPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) GrantInlineReplyUriPermission(
 	ctx context.Context,
 	key string,
@@ -3125,7 +3125,7 @@ func (p *StatusBarServiceProxy) ClearInlineReplyUriPermissions(
 
 // OnNotificationFeedbackReceived invokes onNotificationFeedbackReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnNotificationFeedbackReceived(
 	ctx context.Context,
 	key string,
@@ -3218,7 +3218,7 @@ func (p *StatusBarServiceProxy) OnNotificationFeedbackReceived(
 
 // OnGlobalActionsShown invokes onGlobalActionsShown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnGlobalActionsShown(
 	ctx context.Context,
 ) (_err error) {
@@ -3289,7 +3289,7 @@ func (p *StatusBarServiceProxy) OnGlobalActionsShown(
 
 // OnGlobalActionsHidden invokes onGlobalActionsHidden on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnGlobalActionsHidden(
 	ctx context.Context,
 ) (_err error) {
@@ -3360,7 +3360,7 @@ func (p *StatusBarServiceProxy) OnGlobalActionsHidden(
 
 // Shutdown invokes shutdown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
@@ -3431,7 +3431,7 @@ func (p *StatusBarServiceProxy) Shutdown(
 
 // Reboot invokes reboot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) Reboot(
 	ctx context.Context,
 	safeMode bool,
@@ -3506,7 +3506,7 @@ func (p *StatusBarServiceProxy) Reboot(
 
 // Restart invokes restart on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) Restart(
 	ctx context.Context,
 ) (_err error) {
@@ -3577,7 +3577,7 @@ func (p *StatusBarServiceProxy) Restart(
 
 // AddTile invokes addTile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) AddTile(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -3658,7 +3658,7 @@ func (p *StatusBarServiceProxy) AddTile(
 
 // RemTile invokes remTile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) RemTile(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -3739,7 +3739,7 @@ func (p *StatusBarServiceProxy) RemTile(
 
 // ClickTile invokes clickTile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) ClickTile(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -3820,7 +3820,7 @@ func (p *StatusBarServiceProxy) ClickTile(
 
 // HandleSystemKey invokes handleSystemKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) HandleSystemKey(
 	ctx context.Context,
 	key view.KeyEvent,
@@ -3901,7 +3901,7 @@ func (p *StatusBarServiceProxy) HandleSystemKey(
 
 // GetLastSystemKey invokes getLastSystemKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) GetLastSystemKey(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3977,7 +3977,7 @@ func (p *StatusBarServiceProxy) GetLastSystemKey(
 
 // ShowPinningEnterExitToast invokes showPinningEnterExitToast on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) ShowPinningEnterExitToast(
 	ctx context.Context,
 	entering bool,
@@ -4052,7 +4052,7 @@ func (p *StatusBarServiceProxy) ShowPinningEnterExitToast(
 
 // ShowPinningEscapeToast invokes showPinningEscapeToast on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) ShowPinningEscapeToast(
 	ctx context.Context,
 ) (_err error) {
@@ -4123,7 +4123,7 @@ func (p *StatusBarServiceProxy) ShowPinningEscapeToast(
 
 // ShowAuthenticationDialog invokes showAuthenticationDialog on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 	ctx context.Context,
 	promptInfo biometrics.PromptInfo,
@@ -4261,7 +4261,7 @@ func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 
 // OnBiometricAuthenticated invokes onBiometricAuthenticated on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnBiometricAuthenticated(
 	ctx context.Context,
 	modality int32,
@@ -4336,7 +4336,7 @@ func (p *StatusBarServiceProxy) OnBiometricAuthenticated(
 
 // OnBiometricHelp invokes onBiometricHelp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnBiometricHelp(
 	ctx context.Context,
 	modality int32,
@@ -4415,7 +4415,7 @@ func (p *StatusBarServiceProxy) OnBiometricHelp(
 
 // OnBiometricError invokes onBiometricError on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnBiometricError(
 	ctx context.Context,
 	modality int32,
@@ -4498,7 +4498,7 @@ func (p *StatusBarServiceProxy) OnBiometricError(
 
 // HideAuthenticationDialog invokes hideAuthenticationDialog on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) HideAuthenticationDialog(
 	ctx context.Context,
 	requestId int64,
@@ -4573,7 +4573,7 @@ func (p *StatusBarServiceProxy) HideAuthenticationDialog(
 
 // SetBiometicContextListener invokes setBiometicContextListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) SetBiometicContextListener(
 	ctx context.Context,
 	listener biometrics.IBiometricContextListener,
@@ -4660,7 +4660,7 @@ func (p *StatusBarServiceProxy) SetBiometicContextListener(
 
 // SetUdfpsRefreshRateCallback invokes setUdfpsRefreshRateCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) SetUdfpsRefreshRateCallback(
 	ctx context.Context,
 	callback fingerprint.IUdfpsRefreshRateRequestCallback,
@@ -4747,7 +4747,7 @@ func (p *StatusBarServiceProxy) SetUdfpsRefreshRateCallback(
 
 // ShowInattentiveSleepWarning invokes showInattentiveSleepWarning on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) ShowInattentiveSleepWarning(
 	ctx context.Context,
 ) (_err error) {
@@ -4818,7 +4818,7 @@ func (p *StatusBarServiceProxy) ShowInattentiveSleepWarning(
 
 // DismissInattentiveSleepWarning invokes dismissInattentiveSleepWarning on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) DismissInattentiveSleepWarning(
 	ctx context.Context,
 	animated bool,
@@ -4893,7 +4893,7 @@ func (p *StatusBarServiceProxy) DismissInattentiveSleepWarning(
 
 // StartTracing invokes startTracing on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) StartTracing(
 	ctx context.Context,
 ) (_err error) {
@@ -4964,7 +4964,7 @@ func (p *StatusBarServiceProxy) StartTracing(
 
 // StopTracing invokes stopTracing on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) StopTracing(
 	ctx context.Context,
 ) (_err error) {
@@ -5035,7 +5035,7 @@ func (p *StatusBarServiceProxy) StopTracing(
 
 // IsTracing invokes isTracing on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) IsTracing(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5111,7 +5111,7 @@ func (p *StatusBarServiceProxy) IsTracing(
 
 // SuppressAmbientDisplay invokes suppressAmbientDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) SuppressAmbientDisplay(
 	ctx context.Context,
 	suppress bool,
@@ -5186,7 +5186,7 @@ func (p *StatusBarServiceProxy) SuppressAmbientDisplay(
 
 // RequestTileServiceListeningState invokes requestTileServiceListeningState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -5271,7 +5271,7 @@ func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 
 // RequestAddTile invokes requestAddTile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) RequestAddTile(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -5386,7 +5386,7 @@ func (p *StatusBarServiceProxy) RequestAddTile(
 
 // CancelRequestAddTile invokes cancelRequestAddTile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) CancelRequestAddTile(
 	ctx context.Context,
 	packageName string,
@@ -5461,7 +5461,7 @@ func (p *StatusBarServiceProxy) CancelRequestAddTile(
 
 // SetNavBarMode invokes setNavBarMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) SetNavBarMode(
 	ctx context.Context,
 	navBarMode int32,
@@ -5536,7 +5536,7 @@ func (p *StatusBarServiceProxy) SetNavBarMode(
 
 // GetNavBarMode invokes getNavBarMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) GetNavBarMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5612,7 +5612,7 @@ func (p *StatusBarServiceProxy) GetNavBarMode(
 
 // RegisterSessionListener invokes registerSessionListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) RegisterSessionListener(
 	ctx context.Context,
 	sessionFlags int32,
@@ -5703,7 +5703,7 @@ func (p *StatusBarServiceProxy) RegisterSessionListener(
 
 // UnregisterSessionListener invokes unregisterSessionListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) UnregisterSessionListener(
 	ctx context.Context,
 	sessionFlags int32,
@@ -5794,7 +5794,7 @@ func (p *StatusBarServiceProxy) UnregisterSessionListener(
 
 // OnSessionStarted invokes onSessionStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnSessionStarted(
 	ctx context.Context,
 	sessionType int32,
@@ -5879,7 +5879,7 @@ func (p *StatusBarServiceProxy) OnSessionStarted(
 
 // OnSessionEnded invokes onSessionEnded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) OnSessionEnded(
 	ctx context.Context,
 	sessionType int32,
@@ -5964,7 +5964,7 @@ func (p *StatusBarServiceProxy) OnSessionEnded(
 
 // UpdateMediaTapToTransferSenderDisplay invokes updateMediaTapToTransferSenderDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) UpdateMediaTapToTransferSenderDisplay(
 	ctx context.Context,
 	displayState int32,
@@ -6065,7 +6065,7 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferSenderDisplay(
 
 // UpdateMediaTapToTransferReceiverDisplay invokes updateMediaTapToTransferReceiverDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) UpdateMediaTapToTransferReceiverDisplay(
 	ctx context.Context,
 	displayState int32,
@@ -6172,7 +6172,7 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferReceiverDisplay(
 
 // RegisterNearbyMediaDevicesProvider invokes registerNearbyMediaDevicesProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) RegisterNearbyMediaDevicesProvider(
 	ctx context.Context,
 	provider media.INearbyMediaDevicesProvider,
@@ -6259,7 +6259,7 @@ func (p *StatusBarServiceProxy) RegisterNearbyMediaDevicesProvider(
 
 // UnregisterNearbyMediaDevicesProvider invokes unregisterNearbyMediaDevicesProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) UnregisterNearbyMediaDevicesProvider(
 	ctx context.Context,
 	provider media.INearbyMediaDevicesProvider,
@@ -6346,7 +6346,7 @@ func (p *StatusBarServiceProxy) UnregisterNearbyMediaDevicesProvider(
 
 // ShowRearDisplayDialog invokes showRearDisplayDialog on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StatusBarServiceProxy) ShowRearDisplayDialog(
 	ctx context.Context,
 	currentBaseState int32,

@@ -57,7 +57,7 @@ var _ ICryptoPlugin = (*CryptoPluginProxy)(nil)
 
 // Decrypt invokes decrypt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CryptoPluginProxy) Decrypt(
 	ctx context.Context,
 	args DecryptArgs,
@@ -143,7 +143,7 @@ func (p *CryptoPluginProxy) Decrypt(
 
 // GetLogMessages invokes getLogMessages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CryptoPluginProxy) GetLogMessages(
 	ctx context.Context,
 ) (_result []LogMessage, _err error) {
@@ -237,7 +237,7 @@ func (p *CryptoPluginProxy) GetLogMessages(
 
 // NotifyResolution invokes notifyResolution on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CryptoPluginProxy) NotifyResolution(
 	ctx context.Context,
 	width int32,
@@ -316,7 +316,7 @@ func (p *CryptoPluginProxy) NotifyResolution(
 
 // RequiresSecureDecoderComponent invokes requiresSecureDecoderComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	ctx context.Context,
 	mime string,
@@ -396,7 +396,7 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 
 // SetMediaDrmSession invokes setMediaDrmSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CryptoPluginProxy) SetMediaDrmSession(
 	ctx context.Context,
 	sessionId []byte,
@@ -479,7 +479,7 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 
 // SetSharedBufferBase invokes setSharedBufferBase on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CryptoPluginProxy) SetSharedBufferBase(
 	ctx context.Context,
 	base SharedBuffer,

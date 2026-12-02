@@ -49,7 +49,7 @@ var _ IInputFlinger = (*InputFlingerProxy)(nil)
 
 // CreateInputChannel invokes createInputChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputFlingerProxy) CreateInputChannel(
 	ctx context.Context,
 	name string,
@@ -142,7 +142,7 @@ func (p *InputFlingerProxy) CreateInputChannel(
 
 // RemoveInputChannel invokes removeInputChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputFlingerProxy) RemoveInputChannel(
 	ctx context.Context,
 	connectionToken binder.IBinder,

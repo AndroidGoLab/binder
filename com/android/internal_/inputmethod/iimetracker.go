@@ -61,7 +61,7 @@ var _ IImeTracker = (*ImeTrackerProxy)(nil)
 
 // OnStart invokes onStart on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImeTrackerProxy) OnStart(
 	ctx context.Context,
 	tag string,
@@ -526,7 +526,7 @@ func (p *ImeTrackerProxy) OnHidden(
 
 // HasPendingImeVisibilityRequests invokes hasPendingImeVisibilityRequests on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 	ctx context.Context,
 ) (_result bool, _err error) {

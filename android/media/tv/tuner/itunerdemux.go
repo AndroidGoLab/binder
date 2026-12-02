@@ -70,7 +70,7 @@ var _ ITunerDemux = (*TunerDemuxProxy)(nil)
 
 // SetFrontendDataSource invokes setFrontendDataSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) SetFrontendDataSource(
 	ctx context.Context,
 	frontend ITunerFrontend,
@@ -157,7 +157,7 @@ func (p *TunerDemuxProxy) SetFrontendDataSource(
 
 // SetFrontendDataSourceById invokes setFrontendDataSourceById on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) SetFrontendDataSourceById(
 	ctx context.Context,
 	frontendId int32,
@@ -232,7 +232,7 @@ func (p *TunerDemuxProxy) SetFrontendDataSourceById(
 
 // OpenFilter invokes openFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) OpenFilter(
 	ctx context.Context,
 	type_ tvTuner.DemuxFilterType,
@@ -341,7 +341,7 @@ func (p *TunerDemuxProxy) OpenFilter(
 
 // OpenTimeFilter invokes openTimeFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) OpenTimeFilter(
 	ctx context.Context,
 ) (_result ITunerTimeFilter, _err error) {
@@ -428,7 +428,7 @@ func (p *TunerDemuxProxy) OpenTimeFilter(
 
 // GetAvSyncHwId invokes getAvSyncHwId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) GetAvSyncHwId(
 	ctx context.Context,
 	tunerFilter ITunerFilter,
@@ -520,7 +520,7 @@ func (p *TunerDemuxProxy) GetAvSyncHwId(
 
 // GetAvSyncTime invokes getAvSyncTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) GetAvSyncTime(
 	ctx context.Context,
 	avSyncHwId int32,
@@ -600,7 +600,7 @@ func (p *TunerDemuxProxy) GetAvSyncTime(
 
 // OpenDvr invokes openDvr on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) OpenDvr(
 	ctx context.Context,
 	dvbType tvTuner.DvrType,
@@ -703,7 +703,7 @@ func (p *TunerDemuxProxy) OpenDvr(
 
 // ConnectCiCam invokes connectCiCam on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) ConnectCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -778,7 +778,7 @@ func (p *TunerDemuxProxy) ConnectCiCam(
 
 // DisconnectCiCam invokes disconnectCiCam on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) DisconnectCiCam(
 	ctx context.Context,
 ) (_err error) {
@@ -849,7 +849,7 @@ func (p *TunerDemuxProxy) DisconnectCiCam(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDemuxProxy) Close(
 	ctx context.Context,
 ) (_err error) {

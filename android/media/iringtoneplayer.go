@@ -346,7 +346,7 @@ func (p *RingtonePlayerProxy) Stop(
 
 // IsPlaying invokes isPlaying on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RingtonePlayerProxy) IsPlaying(
 	ctx context.Context,
 	token binder.IBinder,
@@ -676,7 +676,7 @@ func (p *RingtonePlayerProxy) StopAsync(
 
 // GetTitle invokes getTitle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RingtonePlayerProxy) GetTitle(
 	ctx context.Context,
 	uri net.Uri,
@@ -775,6 +775,9 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 	ctx context.Context,
 	uri net.Uri,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone)
 	if _err != nil {
@@ -854,8 +857,7 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 

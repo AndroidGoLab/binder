@@ -42,7 +42,7 @@ var _ IAppClipsScreenshotHelperService = (*AppClipsScreenshotHelperServiceProxy)
 
 // TakeScreenshot invokes takeScreenshot on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 	ctx context.Context,
 	displayId int32,

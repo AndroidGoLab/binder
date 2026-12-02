@@ -65,7 +65,7 @@ var _ IVoiceInteractor = (*VoiceInteractorProxy)(nil)
 
 // StartConfirmation invokes startConfirmation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractorProxy) StartConfirmation(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -184,7 +184,7 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 
 // StartPickOption invokes startPickOption on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractorProxy) StartPickOption(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -327,7 +327,7 @@ func (p *VoiceInteractorProxy) StartPickOption(
 
 // StartCompleteVoice invokes startCompleteVoice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractorProxy) StartCompleteVoice(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -446,7 +446,7 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 
 // StartAbortVoice invokes startAbortVoice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractorProxy) StartAbortVoice(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -565,7 +565,7 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 
 // StartCommand invokes startCommand on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractorProxy) StartCommand(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -678,7 +678,7 @@ func (p *VoiceInteractorProxy) StartCommand(
 
 // SupportsCommands invokes supportsCommands on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractorProxy) SupportsCommands(
 	ctx context.Context,
 	commands []string,
@@ -789,7 +789,7 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 
 // NotifyDirectActionsChanged invokes notifyDirectActionsChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 	ctx context.Context,
 	taskId int32,
@@ -880,7 +880,7 @@ func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 
 // SetKillCallback invokes setKillCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractorProxy) SetKillCallback(
 	ctx context.Context,
 	callback os.ICancellationSignal,

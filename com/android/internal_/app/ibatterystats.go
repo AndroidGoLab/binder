@@ -338,7 +338,7 @@ var _ IBatteryStats = (*BatteryStatsProxy)(nil)
 
 // NoteStartSensor invokes noteStartSensor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStartSensor(
 	ctx context.Context,
 	uid int32,
@@ -417,7 +417,7 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 
 // NoteStopSensor invokes noteStopSensor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStopSensor(
 	ctx context.Context,
 	uid int32,
@@ -496,7 +496,7 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 
 // NoteStartVideo invokes noteStartVideo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStartVideo(
 	ctx context.Context,
 	uid int32,
@@ -571,7 +571,7 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 
 // NoteStopVideo invokes noteStopVideo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStopVideo(
 	ctx context.Context,
 	uid int32,
@@ -774,7 +774,7 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 
 // NoteResetVideo invokes noteResetVideo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteResetVideo(
 	ctx context.Context,
 ) (_err error) {
@@ -905,7 +905,7 @@ func (p *BatteryStatsProxy) NoteResetAudio(
 
 // NoteFlashlightOn invokes noteFlashlightOn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteFlashlightOn(
 	ctx context.Context,
 	uid int32,
@@ -980,7 +980,7 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 
 // NoteFlashlightOff invokes noteFlashlightOff on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteFlashlightOff(
 	ctx context.Context,
 	uid int32,
@@ -1055,7 +1055,7 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 
 // NoteStartCamera invokes noteStartCamera on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStartCamera(
 	ctx context.Context,
 	uid int32,
@@ -1130,7 +1130,7 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 
 // NoteStopCamera invokes noteStopCamera on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStopCamera(
 	ctx context.Context,
 	uid int32,
@@ -1205,7 +1205,7 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 
 // NoteResetCamera invokes noteResetCamera on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteResetCamera(
 	ctx context.Context,
 ) (_err error) {
@@ -1276,7 +1276,7 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 
 // NoteResetFlashlight invokes noteResetFlashlight on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteResetFlashlight(
 	ctx context.Context,
 ) (_err error) {
@@ -1347,7 +1347,7 @@ func (p *BatteryStatsProxy) NoteResetFlashlight(
 
 // NoteWakeupSensorEvent invokes noteWakeupSensorEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 	ctx context.Context,
 	elapsedNanos int64,
@@ -1430,7 +1430,7 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 
 // GetBatteryUsageStats invokes getBatteryUsageStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	ctx context.Context,
 	queries []os.BatteryUsageStatsQuery,
@@ -1548,7 +1548,7 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 
 // IsCharging invokes isCharging on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) IsCharging(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1624,7 +1624,7 @@ func (p *BatteryStatsProxy) IsCharging(
 
 // ComputeBatteryTimeRemaining invokes computeBatteryTimeRemaining on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1700,7 +1700,7 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 
 // ComputeChargeTimeRemaining invokes computeChargeTimeRemaining on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1776,7 +1776,7 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 
 // ComputeBatteryScreenOffRealtimeMs invokes computeBatteryScreenOffRealtimeMs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1852,7 +1852,7 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 
 // GetScreenOffDischargeMah invokes getScreenOffDischargeMah on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1928,7 +1928,7 @@ func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 
 // NoteEvent invokes noteEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteEvent(
 	ctx context.Context,
 	code int32,
@@ -2011,7 +2011,7 @@ func (p *BatteryStatsProxy) NoteEvent(
 
 // NoteSyncStart invokes noteSyncStart on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteSyncStart(
 	ctx context.Context,
 	name string,
@@ -2090,7 +2090,7 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 
 // NoteSyncFinish invokes noteSyncFinish on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteSyncFinish(
 	ctx context.Context,
 	name string,
@@ -2169,7 +2169,7 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 
 // NoteJobStart invokes noteJobStart on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteJobStart(
 	ctx context.Context,
 	name string,
@@ -2248,7 +2248,7 @@ func (p *BatteryStatsProxy) NoteJobStart(
 
 // NoteJobFinish invokes noteJobFinish on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteJobFinish(
 	ctx context.Context,
 	name string,
@@ -2331,7 +2331,7 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 
 // NoteStartWakelock invokes noteStartWakelock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStartWakelock(
 	ctx context.Context,
 	uid int32,
@@ -2426,7 +2426,7 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 
 // NoteStopWakelock invokes noteStopWakelock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStopWakelock(
 	ctx context.Context,
 	uid int32,
@@ -2517,7 +2517,7 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 
 // NoteStartWakelockFromSource invokes noteStartWakelockFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -2618,7 +2618,7 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 
 // NoteChangeWakelockFromSource invokes noteChangeWakelockFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -2745,7 +2745,7 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 
 // NoteStopWakelockFromSource invokes noteStopWakelockFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -2842,7 +2842,7 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 
 // NoteLongPartialWakelockStart invokes noteLongPartialWakelockStart on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 	ctx context.Context,
 	name string,
@@ -2925,7 +2925,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 
 // NoteLongPartialWakelockStartFromSource invokes noteLongPartialWakelockStartFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 	ctx context.Context,
 	name string,
@@ -3014,7 +3014,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 
 // NoteLongPartialWakelockFinish invokes noteLongPartialWakelockFinish on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 	ctx context.Context,
 	name string,
@@ -3097,7 +3097,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 
 // NoteLongPartialWakelockFinishFromSource invokes noteLongPartialWakelockFinishFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 	ctx context.Context,
 	name string,
@@ -3186,7 +3186,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 
 // NoteVibratorOn invokes noteVibratorOn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteVibratorOn(
 	ctx context.Context,
 	uid int32,
@@ -3265,7 +3265,7 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 
 // NoteVibratorOff invokes noteVibratorOff on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteVibratorOff(
 	ctx context.Context,
 	uid int32,
@@ -3340,7 +3340,7 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 
 // NoteGpsChanged invokes noteGpsChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteGpsChanged(
 	ctx context.Context,
 	oldSource os.WorkSource,
@@ -3431,7 +3431,7 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 
 // NoteGpsSignalQuality invokes noteGpsSignalQuality on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 	ctx context.Context,
 	signalLevel int32,
@@ -3506,7 +3506,7 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 
 // NoteScreenState invokes noteScreenState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteScreenState(
 	ctx context.Context,
 	state int32,
@@ -3581,7 +3581,7 @@ func (p *BatteryStatsProxy) NoteScreenState(
 
 // NoteScreenBrightness invokes noteScreenBrightness on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteScreenBrightness(
 	ctx context.Context,
 	brightness int32,
@@ -3656,7 +3656,7 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 
 // NoteUserActivity invokes noteUserActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteUserActivity(
 	ctx context.Context,
 	uid int32,
@@ -3735,7 +3735,7 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 
 // NoteWakeUp invokes noteWakeUp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWakeUp(
 	ctx context.Context,
 	reason string,
@@ -3814,7 +3814,7 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 
 // NoteInteractive invokes noteInteractive on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteInteractive(
 	ctx context.Context,
 	interactive bool,
@@ -3889,7 +3889,7 @@ func (p *BatteryStatsProxy) NoteInteractive(
 
 // NoteConnectivityChanged invokes noteConnectivityChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteConnectivityChanged(
 	ctx context.Context,
 	type_ int32,
@@ -3968,7 +3968,7 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 
 // NoteMobileRadioPowerState invokes noteMobileRadioPowerState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 	ctx context.Context,
 	powerState int32,
@@ -4051,7 +4051,7 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 
 // NotePhoneOn invokes notePhoneOn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NotePhoneOn(
 	ctx context.Context,
 ) (_err error) {
@@ -4122,7 +4122,7 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 
 // NotePhoneOff invokes notePhoneOff on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NotePhoneOff(
 	ctx context.Context,
 ) (_err error) {
@@ -4193,7 +4193,7 @@ func (p *BatteryStatsProxy) NotePhoneOff(
 
 // NotePhoneSignalStrength invokes notePhoneSignalStrength on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	ctx context.Context,
 	signalStrength telephony.SignalStrength,
@@ -4274,7 +4274,7 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 
 // NotePhoneDataConnectionState invokes notePhoneDataConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 	ctx context.Context,
 	dataType int32,
@@ -4365,7 +4365,7 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 
 // NotePhoneState invokes notePhoneState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NotePhoneState(
 	ctx context.Context,
 	phoneState int32,
@@ -4440,7 +4440,7 @@ func (p *BatteryStatsProxy) NotePhoneState(
 
 // NoteWifiOn invokes noteWifiOn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiOn(
 	ctx context.Context,
 ) (_err error) {
@@ -4511,7 +4511,7 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 
 // NoteWifiOff invokes noteWifiOff on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiOff(
 	ctx context.Context,
 ) (_err error) {
@@ -4582,7 +4582,7 @@ func (p *BatteryStatsProxy) NoteWifiOff(
 
 // NoteWifiRunning invokes noteWifiRunning on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiRunning(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -4663,7 +4663,7 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 
 // NoteWifiRunningChanged invokes noteWifiRunningChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 	ctx context.Context,
 	oldWs os.WorkSource,
@@ -4754,7 +4754,7 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 
 // NoteWifiStopped invokes noteWifiStopped on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiStopped(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -4835,7 +4835,7 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 
 // NoteWifiState invokes noteWifiState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiState(
 	ctx context.Context,
 	wifiState int32,
@@ -4914,7 +4914,7 @@ func (p *BatteryStatsProxy) NoteWifiState(
 
 // NoteWifiSupplicantStateChanged invokes noteWifiSupplicantStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 	ctx context.Context,
 	supplState int32,
@@ -4993,7 +4993,7 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 
 // NoteWifiRssiChanged invokes noteWifiRssiChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 	ctx context.Context,
 	newRssi int32,
@@ -5068,7 +5068,7 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 
 // NoteFullWifiLockAcquired invokes noteFullWifiLockAcquired on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 	ctx context.Context,
 	uid int32,
@@ -5143,7 +5143,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 
 // NoteFullWifiLockReleased invokes noteFullWifiLockReleased on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 	ctx context.Context,
 	uid int32,
@@ -5218,7 +5218,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 
 // NoteWifiScanStarted invokes noteWifiScanStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiScanStarted(
 	ctx context.Context,
 	uid int32,
@@ -5293,7 +5293,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 
 // NoteWifiScanStopped invokes noteWifiScanStopped on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiScanStopped(
 	ctx context.Context,
 	uid int32,
@@ -5368,7 +5368,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 
 // NoteWifiMulticastEnabled invokes noteWifiMulticastEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 	ctx context.Context,
 	uid int32,
@@ -5443,7 +5443,7 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 
 // NoteWifiMulticastDisabled invokes noteWifiMulticastDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 	ctx context.Context,
 	uid int32,
@@ -5518,7 +5518,7 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 
 // NoteFullWifiLockAcquiredFromSource invokes noteFullWifiLockAcquiredFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5599,7 +5599,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 
 // NoteFullWifiLockReleasedFromSource invokes noteFullWifiLockReleasedFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5680,7 +5680,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 
 // NoteWifiScanStartedFromSource invokes noteWifiScanStartedFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5761,7 +5761,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 
 // NoteWifiScanStoppedFromSource invokes noteWifiScanStoppedFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5842,7 +5842,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 
 // NoteWifiBatchedScanStartedFromSource invokes noteWifiBatchedScanStartedFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -5927,7 +5927,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 
 // NoteWifiBatchedScanStoppedFromSource invokes noteWifiBatchedScanStoppedFromSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -6008,7 +6008,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 
 // NoteWifiRadioPowerState invokes noteWifiRadioPowerState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 	ctx context.Context,
 	powerState int32,
@@ -6091,7 +6091,7 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 
 // NoteNetworkInterfaceForTransports invokes noteNetworkInterfaceForTransports on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	ctx context.Context,
 	iface string,
@@ -6184,7 +6184,7 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 
 // NoteNetworkStatsEnabled invokes noteNetworkStatsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 	ctx context.Context,
 ) (_err error) {
@@ -6255,7 +6255,7 @@ func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 
 // NoteDeviceIdleMode invokes noteDeviceIdleMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 	ctx context.Context,
 	mode int32,
@@ -6338,7 +6338,7 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 
 // SetBatteryState invokes setBatteryState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) SetBatteryState(
 	ctx context.Context,
 	status int32,
@@ -6445,7 +6445,7 @@ func (p *BatteryStatsProxy) SetBatteryState(
 
 // GetAwakeTimeBattery invokes getAwakeTimeBattery on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -6521,7 +6521,7 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 
 // GetAwakeTimePlugged invokes getAwakeTimePlugged on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -6597,7 +6597,7 @@ func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 
 // NoteBleScanStarted invokes noteBleScanStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteBleScanStarted(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -6682,7 +6682,7 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 
 // NoteBleScanStopped invokes noteBleScanStopped on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteBleScanStopped(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -6767,7 +6767,7 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 
 // NoteBleScanReset invokes noteBleScanReset on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteBleScanReset(
 	ctx context.Context,
 ) (_err error) {
@@ -6838,7 +6838,7 @@ func (p *BatteryStatsProxy) NoteBleScanReset(
 
 // NoteBleScanResults invokes noteBleScanResults on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) NoteBleScanResults(
 	ctx context.Context,
 	ws os.WorkSource,
@@ -6923,7 +6923,7 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 
 // GetCellularBatteryStats invokes getCellularBatteryStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) GetCellularBatteryStats(
 	ctx context.Context,
 ) (_result connectivity.CellularBatteryStats, _err error) {
@@ -7004,7 +7004,7 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 
 // GetWifiBatteryStats invokes getWifiBatteryStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) GetWifiBatteryStats(
 	ctx context.Context,
 ) (_result connectivity.WifiBatteryStats, _err error) {
@@ -7085,7 +7085,7 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 
 // GetGpsBatteryStats invokes getGpsBatteryStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) GetGpsBatteryStats(
 	ctx context.Context,
 ) (_result connectivity.GpsBatteryStats, _err error) {
@@ -7166,7 +7166,7 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 
 // GetWakeLockStats invokes getWakeLockStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) GetWakeLockStats(
 	ctx context.Context,
 ) (_result os.WakeLockStats, _err error) {
@@ -7247,7 +7247,7 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 
 // GetBluetoothBatteryStats invokes getBluetoothBatteryStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 	ctx context.Context,
 ) (_result os.BluetoothBatteryStats, _err error) {
@@ -7328,7 +7328,7 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 
 // TakeUidSnapshot invokes takeUidSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) TakeUidSnapshot(
 	ctx context.Context,
 	uid int32,
@@ -7413,7 +7413,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 
 // TakeUidSnapshots invokes takeUidSnapshots on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) TakeUidSnapshots(
 	ctx context.Context,
 	uid []int32,
@@ -7735,7 +7735,7 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 
 // SetChargingStateUpdateDelayMillis invokes setChargingStateUpdateDelayMillis on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	ctx context.Context,
 	delay int32,
@@ -7815,7 +7815,7 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 
 // SetChargerAcOnline invokes setChargerAcOnline on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) SetChargerAcOnline(
 	ctx context.Context,
 	online bool,
@@ -7894,7 +7894,7 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 
 // SetBatteryLevel invokes setBatteryLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) SetBatteryLevel(
 	ctx context.Context,
 	level int32,
@@ -7973,7 +7973,7 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 
 // UnplugBattery invokes unplugBattery on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) UnplugBattery(
 	ctx context.Context,
 	forceUpdate bool,
@@ -8048,7 +8048,7 @@ func (p *BatteryStatsProxy) UnplugBattery(
 
 // ResetBattery invokes resetBattery on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) ResetBattery(
 	ctx context.Context,
 	forceUpdate bool,
@@ -8123,7 +8123,7 @@ func (p *BatteryStatsProxy) ResetBattery(
 
 // SuspendBatteryInput invokes suspendBatteryInput on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BatteryStatsProxy) SuspendBatteryInput(
 	ctx context.Context,
 ) (_err error) {

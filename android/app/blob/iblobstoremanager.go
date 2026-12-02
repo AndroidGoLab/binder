@@ -79,7 +79,7 @@ var _ IBlobStoreManager = (*BlobStoreManagerProxy)(nil)
 
 // CreateSession invokes createSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) CreateSession(
 	ctx context.Context,
 	handle BlobHandle,
@@ -169,7 +169,7 @@ func (p *BlobStoreManagerProxy) CreateSession(
 
 // OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) OpenSession(
 	ctx context.Context,
 	sessionId int64,
@@ -270,6 +270,9 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 	handle BlobHandle,
 	packageName string,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
@@ -344,8 +347,7 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -354,7 +356,7 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 
 // AbandonSession invokes abandonSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) AbandonSession(
 	ctx context.Context,
 	sessionId int64,
@@ -433,7 +435,7 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 
 // AcquireLease invokes acquireLease on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) AcquireLease(
 	ctx context.Context,
 	handle BlobHandle,
@@ -538,7 +540,7 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 
 // ReleaseLease invokes releaseLease on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) ReleaseLease(
 	ctx context.Context,
 	handle BlobHandle,
@@ -623,7 +625,7 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 
 // ReleaseAllLeases invokes releaseAllLeases on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 	ctx context.Context,
 	packageName string,
@@ -698,7 +700,7 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 
 // GetRemainingLeaseQuotaBytes invokes getRemainingLeaseQuotaBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 	ctx context.Context,
 	packageName string,
@@ -778,7 +780,7 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 
 // WaitForIdle invokes waitForIdle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) WaitForIdle(
 	ctx context.Context,
 	callback os.RemoteCallback,
@@ -867,7 +869,7 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 
 // QueryBlobsForUser invokes queryBlobsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 	ctx context.Context,
 ) (_result []BlobInfo, _err error) {
@@ -965,7 +967,7 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 
 // DeleteBlob invokes deleteBlob on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) DeleteBlob(
 	ctx context.Context,
 	blobId int64,
@@ -1040,7 +1042,7 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 
 // GetLeasedBlobs invokes getLeasedBlobs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 	ctx context.Context,
 	packageName string,
@@ -1138,7 +1140,7 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 
 // GetLeaseInfo invokes getLeaseInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreManagerProxy) GetLeaseInfo(
 	ctx context.Context,
 	blobHandle BlobHandle,

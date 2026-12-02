@@ -54,7 +54,7 @@ var _ IRestoreSession = (*RestoreSessionProxy)(nil)
 
 // GetAvailableRestoreSets invokes getAvailableRestoreSets on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 	ctx context.Context,
 	observer IRestoreObserver,
@@ -154,7 +154,7 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 
 // RestoreAll invokes restoreAll on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RestoreSessionProxy) RestoreAll(
 	ctx context.Context,
 	token int64,
@@ -258,7 +258,7 @@ func (p *RestoreSessionProxy) RestoreAll(
 
 // RestorePackages invokes restorePackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RestoreSessionProxy) RestorePackages(
 	ctx context.Context,
 	token int64,
@@ -380,7 +380,7 @@ func (p *RestoreSessionProxy) RestorePackages(
 
 // RestorePackage invokes restorePackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RestoreSessionProxy) RestorePackage(
 	ctx context.Context,
 	packageName string,
@@ -484,7 +484,7 @@ func (p *RestoreSessionProxy) RestorePackage(
 
 // EndRestoreSession invokes endRestoreSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RestoreSessionProxy) EndRestoreSession(
 	ctx context.Context,
 ) (_err error) {

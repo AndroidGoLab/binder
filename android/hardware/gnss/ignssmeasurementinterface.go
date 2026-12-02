@@ -48,7 +48,7 @@ var _ IGnssMeasurementInterface = (*GnssMeasurementInterfaceProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssMeasurementInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssMeasurementCallback,
@@ -143,7 +143,7 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssMeasurementInterfaceProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -214,7 +214,7 @@ func (p *GnssMeasurementInterfaceProxy) Close(
 
 // SetCallbackWithOptions invokes setCallbackWithOptions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 	ctx context.Context,
 	callback IGnssMeasurementCallback,

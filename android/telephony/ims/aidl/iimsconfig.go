@@ -86,7 +86,7 @@ var _ IImsConfig = (*ImsConfigProxy)(nil)
 
 // AddImsConfigCallback invokes addImsConfigCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) AddImsConfigCallback(
 	ctx context.Context,
 	c IImsConfigCallback,
@@ -173,7 +173,7 @@ func (p *ImsConfigProxy) AddImsConfigCallback(
 
 // RemoveImsConfigCallback invokes removeImsConfigCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) RemoveImsConfigCallback(
 	ctx context.Context,
 	c IImsConfigCallback,
@@ -260,7 +260,7 @@ func (p *ImsConfigProxy) RemoveImsConfigCallback(
 
 // GetConfigInt invokes getConfigInt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) GetConfigInt(
 	ctx context.Context,
 	item int32,
@@ -340,7 +340,7 @@ func (p *ImsConfigProxy) GetConfigInt(
 
 // GetConfigString invokes getConfigString on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) GetConfigString(
 	ctx context.Context,
 	item int32,
@@ -420,7 +420,7 @@ func (p *ImsConfigProxy) GetConfigString(
 
 // SetConfigInt invokes setConfigInt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) SetConfigInt(
 	ctx context.Context,
 	item int32,
@@ -504,7 +504,7 @@ func (p *ImsConfigProxy) SetConfigInt(
 
 // SetConfigString invokes setConfigString on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) SetConfigString(
 	ctx context.Context,
 	item int32,
@@ -588,7 +588,7 @@ func (p *ImsConfigProxy) SetConfigString(
 
 // UpdateImsCarrierConfigs invokes updateImsCarrierConfigs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) UpdateImsCarrierConfigs(
 	ctx context.Context,
 	bundle types.PersistableBundle,
@@ -669,7 +669,7 @@ func (p *ImsConfigProxy) UpdateImsCarrierConfigs(
 
 // NotifyRcsAutoConfigurationReceived invokes notifyRcsAutoConfigurationReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) NotifyRcsAutoConfigurationReceived(
 	ctx context.Context,
 	config []byte,
@@ -748,7 +748,7 @@ func (p *ImsConfigProxy) NotifyRcsAutoConfigurationReceived(
 
 // NotifyRcsAutoConfigurationRemoved invokes notifyRcsAutoConfigurationRemoved on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) NotifyRcsAutoConfigurationRemoved(
 	ctx context.Context,
 ) (_err error) {
@@ -819,7 +819,7 @@ func (p *ImsConfigProxy) NotifyRcsAutoConfigurationRemoved(
 
 // AddRcsConfigCallback invokes addRcsConfigCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) AddRcsConfigCallback(
 	ctx context.Context,
 	c IRcsConfigCallback,
@@ -906,7 +906,7 @@ func (p *ImsConfigProxy) AddRcsConfigCallback(
 
 // RemoveRcsConfigCallback invokes removeRcsConfigCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) RemoveRcsConfigCallback(
 	ctx context.Context,
 	c IRcsConfigCallback,
@@ -993,7 +993,7 @@ func (p *ImsConfigProxy) RemoveRcsConfigCallback(
 
 // TriggerRcsReconfiguration invokes triggerRcsReconfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) TriggerRcsReconfiguration(
 	ctx context.Context,
 ) (_err error) {
@@ -1064,7 +1064,7 @@ func (p *ImsConfigProxy) TriggerRcsReconfiguration(
 
 // SetRcsClientConfiguration invokes setRcsClientConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) SetRcsClientConfiguration(
 	ctx context.Context,
 	rcc ims.RcsClientConfiguration,
@@ -1145,7 +1145,7 @@ func (p *ImsConfigProxy) SetRcsClientConfiguration(
 
 // NotifyIntImsConfigChanged invokes notifyIntImsConfigChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) NotifyIntImsConfigChanged(
 	ctx context.Context,
 	item int32,
@@ -1224,7 +1224,7 @@ func (p *ImsConfigProxy) NotifyIntImsConfigChanged(
 
 // NotifyStringImsConfigChanged invokes notifyStringImsConfigChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsConfigProxy) NotifyStringImsConfigChanged(
 	ctx context.Context,
 	item int32,

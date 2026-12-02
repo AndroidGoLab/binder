@@ -71,7 +71,7 @@ var _ IIdentityCredentialStore = (*IdentityCredentialStoreProxy)(nil)
 
 // GetHardwareInformation invokes getHardwareInformation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	ctx context.Context,
 ) (_result HardwareInformation, _err error) {
@@ -152,7 +152,7 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 
 // CreateCredential invokes createCredential on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialStoreProxy) CreateCredential(
 	ctx context.Context,
 	docType string,
@@ -247,7 +247,7 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 
 // GetCredential invokes getCredential on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialStoreProxy) GetCredential(
 	ctx context.Context,
 	cipherSuite CipherSuite,
@@ -350,7 +350,7 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 
 // CreatePresentationSession invokes createPresentationSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	ctx context.Context,
 	cipherSuite CipherSuite,
@@ -441,7 +441,7 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 
 // GetRemotelyProvisionedComponent invokes getRemotelyProvisionedComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	ctx context.Context,
 ) (_result keymint.IRemotelyProvisionedComponent, _err error) {

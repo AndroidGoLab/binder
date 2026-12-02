@@ -700,7 +700,7 @@ var _ IPackageManager = (*PackageManagerProxy)(nil)
 
 // CheckPackageStartable invokes checkPackageStartable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CheckPackageStartable(
 	ctx context.Context,
 	packageName string,
@@ -779,7 +779,7 @@ func (p *PackageManagerProxy) CheckPackageStartable(
 
 // IsPackageAvailable invokes isPackageAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsPackageAvailable(
 	ctx context.Context,
 	packageName string,
@@ -863,7 +863,7 @@ func (p *PackageManagerProxy) IsPackageAvailable(
 
 // GetPackageInfo invokes getPackageInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPackageInfo(
 	ctx context.Context,
 	packageName string,
@@ -956,7 +956,7 @@ func (p *PackageManagerProxy) GetPackageInfo(
 
 // GetPackageInfoVersioned invokes getPackageInfoVersioned on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPackageInfoVersioned(
 	ctx context.Context,
 	versionedPackage VersionedPackage,
@@ -1055,7 +1055,7 @@ func (p *PackageManagerProxy) GetPackageInfoVersioned(
 
 // GetPackageUid invokes getPackageUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPackageUid(
 	ctx context.Context,
 	packageName string,
@@ -1143,7 +1143,7 @@ func (p *PackageManagerProxy) GetPackageUid(
 
 // GetPackageGids invokes getPackageGids on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPackageGids(
 	ctx context.Context,
 	packageName string,
@@ -1244,7 +1244,7 @@ func (p *PackageManagerProxy) GetPackageGids(
 
 // CurrentToCanonicalPackageNames invokes currentToCanonicalPackageNames on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CurrentToCanonicalPackageNames(
 	ctx context.Context,
 	names []string,
@@ -1351,7 +1351,7 @@ func (p *PackageManagerProxy) CurrentToCanonicalPackageNames(
 
 // CanonicalToCurrentPackageNames invokes canonicalToCurrentPackageNames on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CanonicalToCurrentPackageNames(
 	ctx context.Context,
 	names []string,
@@ -1458,7 +1458,7 @@ func (p *PackageManagerProxy) CanonicalToCurrentPackageNames(
 
 // GetApplicationInfo invokes getApplicationInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetApplicationInfo(
 	ctx context.Context,
 	packageName string,
@@ -1551,7 +1551,7 @@ func (p *PackageManagerProxy) GetApplicationInfo(
 
 // GetTargetSdkVersion invokes getTargetSdkVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetTargetSdkVersion(
 	ctx context.Context,
 	packageName string,
@@ -1631,7 +1631,7 @@ func (p *PackageManagerProxy) GetTargetSdkVersion(
 
 // GetActivityInfo invokes getActivityInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetActivityInfo(
 	ctx context.Context,
 	className content.ComponentName,
@@ -1730,7 +1730,7 @@ func (p *PackageManagerProxy) GetActivityInfo(
 
 // ActivitySupportsIntentAsUser invokes activitySupportsIntentAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ActivitySupportsIntentAsUser(
 	ctx context.Context,
 	className content.ComponentName,
@@ -1842,7 +1842,7 @@ func (p *PackageManagerProxy) ActivitySupportsIntentAsUser(
 
 // GetReceiverInfo invokes getReceiverInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetReceiverInfo(
 	ctx context.Context,
 	className content.ComponentName,
@@ -1941,7 +1941,7 @@ func (p *PackageManagerProxy) GetReceiverInfo(
 
 // GetServiceInfo invokes getServiceInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetServiceInfo(
 	ctx context.Context,
 	className content.ComponentName,
@@ -2040,7 +2040,7 @@ func (p *PackageManagerProxy) GetServiceInfo(
 
 // GetProviderInfo invokes getProviderInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetProviderInfo(
 	ctx context.Context,
 	className content.ComponentName,
@@ -2139,7 +2139,7 @@ func (p *PackageManagerProxy) GetProviderInfo(
 
 // IsProtectedBroadcast invokes isProtectedBroadcast on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsProtectedBroadcast(
 	ctx context.Context,
 	actionName string,
@@ -2219,7 +2219,7 @@ func (p *PackageManagerProxy) IsProtectedBroadcast(
 
 // CheckSignatures invokes checkSignatures on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CheckSignatures(
 	ctx context.Context,
 	pkg1 string,
@@ -2307,7 +2307,7 @@ func (p *PackageManagerProxy) CheckSignatures(
 
 // CheckUidSignatures invokes checkUidSignatures on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CheckUidSignatures(
 	ctx context.Context,
 	uid1 int32,
@@ -2391,7 +2391,7 @@ func (p *PackageManagerProxy) CheckUidSignatures(
 
 // GetAllPackages invokes getAllPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetAllPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2480,7 +2480,7 @@ func (p *PackageManagerProxy) GetAllPackages(
 
 // GetPackagesForUid invokes getPackagesForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPackagesForUid(
 	ctx context.Context,
 	uid int32,
@@ -2573,7 +2573,7 @@ func (p *PackageManagerProxy) GetPackagesForUid(
 
 // GetNameForUid invokes getNameForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetNameForUid(
 	ctx context.Context,
 	uid int32,
@@ -2653,7 +2653,7 @@ func (p *PackageManagerProxy) GetNameForUid(
 
 // GetNamesForUids invokes getNamesForUids on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetNamesForUids(
 	ctx context.Context,
 	uids []int32,
@@ -2760,7 +2760,7 @@ func (p *PackageManagerProxy) GetNamesForUids(
 
 // GetUidForSharedUser invokes getUidForSharedUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetUidForSharedUser(
 	ctx context.Context,
 	sharedUserName string,
@@ -2840,7 +2840,7 @@ func (p *PackageManagerProxy) GetUidForSharedUser(
 
 // GetFlagsForUid invokes getFlagsForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetFlagsForUid(
 	ctx context.Context,
 	uid int32,
@@ -2920,7 +2920,7 @@ func (p *PackageManagerProxy) GetFlagsForUid(
 
 // GetPrivateFlagsForUid invokes getPrivateFlagsForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPrivateFlagsForUid(
 	ctx context.Context,
 	uid int32,
@@ -3000,7 +3000,7 @@ func (p *PackageManagerProxy) GetPrivateFlagsForUid(
 
 // IsUidPrivileged invokes isUidPrivileged on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsUidPrivileged(
 	ctx context.Context,
 	uid int32,
@@ -3080,7 +3080,7 @@ func (p *PackageManagerProxy) IsUidPrivileged(
 
 // ResolveIntent invokes resolveIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ResolveIntent(
 	ctx context.Context,
 	intent content.Intent,
@@ -3191,7 +3191,7 @@ func (p *PackageManagerProxy) ResolveIntent(
 
 // FindPersistentPreferredActivity invokes findPersistentPreferredActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) FindPersistentPreferredActivity(
 	ctx context.Context,
 	intent content.Intent,
@@ -3294,7 +3294,7 @@ func (p *PackageManagerProxy) FindPersistentPreferredActivity(
 
 // CanForwardTo invokes canForwardTo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CanForwardTo(
 	ctx context.Context,
 	intent content.Intent,
@@ -3400,7 +3400,7 @@ func (p *PackageManagerProxy) CanForwardTo(
 
 // QueryIntentActivities invokes queryIntentActivities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) QueryIntentActivities(
 	ctx context.Context,
 	intent content.Intent,
@@ -3511,7 +3511,7 @@ func (p *PackageManagerProxy) QueryIntentActivities(
 
 // QueryIntentActivityOptions invokes queryIntentActivityOptions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) QueryIntentActivityOptions(
 	ctx context.Context,
 	caller content.ComponentName,
@@ -3674,7 +3674,7 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 
 // QueryIntentReceivers invokes queryIntentReceivers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) QueryIntentReceivers(
 	ctx context.Context,
 	intent content.Intent,
@@ -3785,7 +3785,7 @@ func (p *PackageManagerProxy) QueryIntentReceivers(
 
 // ResolveService invokes resolveService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ResolveService(
 	ctx context.Context,
 	intent content.Intent,
@@ -3896,7 +3896,7 @@ func (p *PackageManagerProxy) ResolveService(
 
 // QueryIntentServices invokes queryIntentServices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) QueryIntentServices(
 	ctx context.Context,
 	intent content.Intent,
@@ -4007,7 +4007,7 @@ func (p *PackageManagerProxy) QueryIntentServices(
 
 // QueryIntentContentProviders invokes queryIntentContentProviders on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) QueryIntentContentProviders(
 	ctx context.Context,
 	intent content.Intent,
@@ -4118,7 +4118,7 @@ func (p *PackageManagerProxy) QueryIntentContentProviders(
 
 // GetInstalledPackages invokes getInstalledPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstalledPackages(
 	ctx context.Context,
 	flags int64,
@@ -4212,6 +4212,9 @@ func (p *PackageManagerProxy) GetAppMetadataFd(
 	ctx context.Context,
 	packageName string,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageManager, MethodIPackageManagerGetAppMetadataFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageManager+"."+MethodIPackageManagerGetAppMetadataFd, _err)
@@ -4281,8 +4284,7 @@ func (p *PackageManagerProxy) GetAppMetadataFd(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -4291,7 +4293,7 @@ func (p *PackageManagerProxy) GetAppMetadataFd(
 
 // GetPackagesHoldingPermissions invokes getPackagesHoldingPermissions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPackagesHoldingPermissions(
 	ctx context.Context,
 	permissions []string,
@@ -4398,7 +4400,7 @@ func (p *PackageManagerProxy) GetPackagesHoldingPermissions(
 
 // GetInstalledApplications invokes getInstalledApplications on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstalledApplications(
 	ctx context.Context,
 	flags int64,
@@ -4487,7 +4489,7 @@ func (p *PackageManagerProxy) GetInstalledApplications(
 
 // GetPersistentApplications invokes getPersistentApplications on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPersistentApplications(
 	ctx context.Context,
 	flags int32,
@@ -4572,7 +4574,7 @@ func (p *PackageManagerProxy) GetPersistentApplications(
 
 // ResolveContentProvider invokes resolveContentProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ResolveContentProvider(
 	ctx context.Context,
 	name string,
@@ -4665,7 +4667,7 @@ func (p *PackageManagerProxy) ResolveContentProvider(
 
 // QuerySyncProviders invokes querySyncProviders on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) QuerySyncProviders(
 	ctx context.Context,
 	outNames []string,
@@ -4865,7 +4867,7 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 
 // QueryContentProviders invokes queryContentProviders on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) QueryContentProviders(
 	ctx context.Context,
 	processName string,
@@ -4962,7 +4964,7 @@ func (p *PackageManagerProxy) QueryContentProviders(
 
 // GetInstrumentationInfoAsUser invokes getInstrumentationInfoAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstrumentationInfoAsUser(
 	ctx context.Context,
 	className content.ComponentName,
@@ -5061,7 +5063,7 @@ func (p *PackageManagerProxy) GetInstrumentationInfoAsUser(
 
 // QueryInstrumentationAsUser invokes queryInstrumentationAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) QueryInstrumentationAsUser(
 	ctx context.Context,
 	targetPackage string,
@@ -5154,7 +5156,7 @@ func (p *PackageManagerProxy) QueryInstrumentationAsUser(
 
 // FinishPackageInstall invokes finishPackageInstall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) FinishPackageInstall(
 	ctx context.Context,
 	token int32,
@@ -5233,7 +5235,7 @@ func (p *PackageManagerProxy) FinishPackageInstall(
 
 // SetInstallerPackageName invokes setInstallerPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetInstallerPackageName(
 	ctx context.Context,
 	targetPackage string,
@@ -5312,7 +5314,7 @@ func (p *PackageManagerProxy) SetInstallerPackageName(
 
 // RelinquishUpdateOwnership invokes relinquishUpdateOwnership on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RelinquishUpdateOwnership(
 	ctx context.Context,
 	targetPackage string,
@@ -5387,7 +5389,7 @@ func (p *PackageManagerProxy) RelinquishUpdateOwnership(
 
 // SetApplicationCategoryHint invokes setApplicationCategoryHint on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetApplicationCategoryHint(
 	ctx context.Context,
 	packageName string,
@@ -5470,7 +5472,7 @@ func (p *PackageManagerProxy) SetApplicationCategoryHint(
 
 // DeletePackageAsUser invokes deletePackageAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) DeletePackageAsUser(
 	ctx context.Context,
 	packageName string,
@@ -5573,7 +5575,7 @@ func (p *PackageManagerProxy) DeletePackageAsUser(
 
 // DeletePackageVersioned invokes deletePackageVersioned on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) DeletePackageVersioned(
 	ctx context.Context,
 	versionedPackage VersionedPackage,
@@ -5678,7 +5680,7 @@ func (p *PackageManagerProxy) DeletePackageVersioned(
 
 // DeleteExistingPackageAsUser invokes deleteExistingPackageAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) DeleteExistingPackageAsUser(
 	ctx context.Context,
 	versionedPackage VersionedPackage,
@@ -5779,7 +5781,7 @@ func (p *PackageManagerProxy) DeleteExistingPackageAsUser(
 
 // GetInstallerPackageName invokes getInstallerPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstallerPackageName(
 	ctx context.Context,
 	packageName string,
@@ -5859,7 +5861,7 @@ func (p *PackageManagerProxy) GetInstallerPackageName(
 
 // GetInstallSourceInfo invokes getInstallSourceInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstallSourceInfo(
 	ctx context.Context,
 	packageName string,
@@ -5948,7 +5950,7 @@ func (p *PackageManagerProxy) GetInstallSourceInfo(
 
 // ResetApplicationPreferences invokes resetApplicationPreferences on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ResetApplicationPreferences(
 	ctx context.Context,
 ) (_err error) {
@@ -6023,7 +6025,7 @@ func (p *PackageManagerProxy) ResetApplicationPreferences(
 
 // GetLastChosenActivity invokes getLastChosenActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetLastChosenActivity(
 	ctx context.Context,
 	intent content.Intent,
@@ -6130,7 +6132,7 @@ func (p *PackageManagerProxy) GetLastChosenActivity(
 
 // SetLastChosenActivity invokes setLastChosenActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetLastChosenActivity(
 	ctx context.Context,
 	intent content.Intent,
@@ -6251,7 +6253,7 @@ func (p *PackageManagerProxy) SetLastChosenActivity(
 
 // AddPreferredActivity invokes addPreferredActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) AddPreferredActivity(
 	ctx context.Context,
 	filter content.IntentFilter,
@@ -6378,7 +6380,7 @@ func (p *PackageManagerProxy) AddPreferredActivity(
 
 // ReplacePreferredActivity invokes replacePreferredActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ReplacePreferredActivity(
 	ctx context.Context,
 	filter content.IntentFilter,
@@ -6501,7 +6503,7 @@ func (p *PackageManagerProxy) ReplacePreferredActivity(
 
 // ClearPackagePreferredActivities invokes clearPackagePreferredActivities on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ClearPackagePreferredActivities(
 	ctx context.Context,
 	packageName string,
@@ -6576,7 +6578,7 @@ func (p *PackageManagerProxy) ClearPackagePreferredActivities(
 
 // GetPreferredActivities invokes getPreferredActivities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPreferredActivities(
 	ctx context.Context,
 	packageName string,
@@ -6747,7 +6749,7 @@ func (p *PackageManagerProxy) GetPreferredActivities(
 
 // AddPersistentPreferredActivity invokes addPersistentPreferredActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) AddPersistentPreferredActivity(
 	ctx context.Context,
 	filter content.IntentFilter,
@@ -6842,7 +6844,7 @@ func (p *PackageManagerProxy) AddPersistentPreferredActivity(
 
 // ClearPackagePersistentPreferredActivities invokes clearPackagePersistentPreferredActivities on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ClearPackagePersistentPreferredActivities(
 	ctx context.Context,
 	packageName string,
@@ -6921,7 +6923,7 @@ func (p *PackageManagerProxy) ClearPackagePersistentPreferredActivities(
 
 // ClearPersistentPreferredActivity invokes clearPersistentPreferredActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ClearPersistentPreferredActivity(
 	ctx context.Context,
 	filter content.IntentFilter,
@@ -7006,7 +7008,7 @@ func (p *PackageManagerProxy) ClearPersistentPreferredActivity(
 
 // AddCrossProfileIntentFilter invokes addCrossProfileIntentFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) AddCrossProfileIntentFilter(
 	ctx context.Context,
 	intentFilter content.IntentFilter,
@@ -7103,7 +7105,7 @@ func (p *PackageManagerProxy) AddCrossProfileIntentFilter(
 
 // RemoveCrossProfileIntentFilter invokes removeCrossProfileIntentFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RemoveCrossProfileIntentFilter(
 	ctx context.Context,
 	intentFilter content.IntentFilter,
@@ -7205,7 +7207,7 @@ func (p *PackageManagerProxy) RemoveCrossProfileIntentFilter(
 
 // ClearCrossProfileIntentFilters invokes clearCrossProfileIntentFilters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ClearCrossProfileIntentFilters(
 	ctx context.Context,
 	sourceUserId int32,
@@ -7284,7 +7286,7 @@ func (p *PackageManagerProxy) ClearCrossProfileIntentFilters(
 
 // SetDistractingPackageRestrictionsAsUser invokes setDistractingPackageRestrictionsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetDistractingPackageRestrictionsAsUser(
 	ctx context.Context,
 	packageNames []string,
@@ -7399,7 +7401,7 @@ func (p *PackageManagerProxy) SetDistractingPackageRestrictionsAsUser(
 
 // SetPackagesSuspendedAsUser invokes setPackagesSuspendedAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetPackagesSuspendedAsUser(
 	ctx context.Context,
 	packageNames []string,
@@ -7556,7 +7558,7 @@ func (p *PackageManagerProxy) SetPackagesSuspendedAsUser(
 
 // GetUnsuspendablePackagesForUser invokes getUnsuspendablePackagesForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetUnsuspendablePackagesForUser(
 	ctx context.Context,
 	packageNames []string,
@@ -7667,7 +7669,7 @@ func (p *PackageManagerProxy) GetUnsuspendablePackagesForUser(
 
 // IsPackageSuspendedForUser invokes isPackageSuspendedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsPackageSuspendedForUser(
 	ctx context.Context,
 	packageName string,
@@ -7751,7 +7753,7 @@ func (p *PackageManagerProxy) IsPackageSuspendedForUser(
 
 // IsPackageQuarantinedForUser invokes isPackageQuarantinedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsPackageQuarantinedForUser(
 	ctx context.Context,
 	packageName string,
@@ -7835,7 +7837,7 @@ func (p *PackageManagerProxy) IsPackageQuarantinedForUser(
 
 // IsPackageStoppedForUser invokes isPackageStoppedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsPackageStoppedForUser(
 	ctx context.Context,
 	packageName string,
@@ -7919,7 +7921,7 @@ func (p *PackageManagerProxy) IsPackageStoppedForUser(
 
 // GetSuspendedPackageAppExtras invokes getSuspendedPackageAppExtras on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSuspendedPackageAppExtras(
 	ctx context.Context,
 	packageName string,
@@ -8016,7 +8018,7 @@ func (p *PackageManagerProxy) GetSuspendedPackageAppExtras(
 
 // GetSuspendingPackage invokes getSuspendingPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSuspendingPackage(
 	ctx context.Context,
 	packageName string,
@@ -8100,7 +8102,7 @@ func (p *PackageManagerProxy) GetSuspendingPackage(
 
 // GetPreferredActivityBackup invokes getPreferredActivityBackup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPreferredActivityBackup(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -8180,7 +8182,7 @@ func (p *PackageManagerProxy) GetPreferredActivityBackup(
 
 // RestorePreferredActivities invokes restorePreferredActivities on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RestorePreferredActivities(
 	ctx context.Context,
 	backup []byte,
@@ -8259,7 +8261,7 @@ func (p *PackageManagerProxy) RestorePreferredActivities(
 
 // GetDefaultAppsBackup invokes getDefaultAppsBackup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetDefaultAppsBackup(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -8339,7 +8341,7 @@ func (p *PackageManagerProxy) GetDefaultAppsBackup(
 
 // RestoreDefaultApps invokes restoreDefaultApps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RestoreDefaultApps(
 	ctx context.Context,
 	backup []byte,
@@ -8418,7 +8420,7 @@ func (p *PackageManagerProxy) RestoreDefaultApps(
 
 // GetDomainVerificationBackup invokes getDomainVerificationBackup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetDomainVerificationBackup(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -8498,7 +8500,7 @@ func (p *PackageManagerProxy) GetDomainVerificationBackup(
 
 // RestoreDomainVerification invokes restoreDomainVerification on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RestoreDomainVerification(
 	ctx context.Context,
 	backup []byte,
@@ -8577,7 +8579,7 @@ func (p *PackageManagerProxy) RestoreDomainVerification(
 
 // GetHomeActivities invokes getHomeActivities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetHomeActivities(
 	ctx context.Context,
 ) (_result content.ComponentName, _outOutHomeCandidates []ResolveInfo, _err error) {
@@ -8715,7 +8717,7 @@ func (p *PackageManagerProxy) GetHomeActivities(
 
 // SetHomeActivity invokes setHomeActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetHomeActivity(
 	ctx context.Context,
 	className content.ComponentName,
@@ -8800,7 +8802,7 @@ func (p *PackageManagerProxy) SetHomeActivity(
 
 // OverrideLabelAndIcon invokes overrideLabelAndIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) OverrideLabelAndIcon(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -8893,7 +8895,7 @@ func (p *PackageManagerProxy) OverrideLabelAndIcon(
 
 // RestoreLabelAndIcon invokes restoreLabelAndIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RestoreLabelAndIcon(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -8978,7 +8980,7 @@ func (p *PackageManagerProxy) RestoreLabelAndIcon(
 
 // SetComponentEnabledSetting invokes setComponentEnabledSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetComponentEnabledSetting(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -9074,7 +9076,7 @@ func (p *PackageManagerProxy) SetComponentEnabledSetting(
 
 // SetComponentEnabledSettings invokes setComponentEnabledSettings on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetComponentEnabledSettings(
 	ctx context.Context,
 	settings []PackageManagerComponentEnabledSetting,
@@ -9176,7 +9178,7 @@ func (p *PackageManagerProxy) SetComponentEnabledSettings(
 
 // GetComponentEnabledSetting invokes getComponentEnabledSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetComponentEnabledSetting(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -9266,7 +9268,7 @@ func (p *PackageManagerProxy) GetComponentEnabledSetting(
 
 // SetApplicationEnabledSetting invokes setApplicationEnabledSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetApplicationEnabledSetting(
 	ctx context.Context,
 	packageName string,
@@ -9356,7 +9358,7 @@ func (p *PackageManagerProxy) SetApplicationEnabledSetting(
 
 // GetApplicationEnabledSetting invokes getApplicationEnabledSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetApplicationEnabledSetting(
 	ctx context.Context,
 	packageName string,
@@ -9440,7 +9442,7 @@ func (p *PackageManagerProxy) GetApplicationEnabledSetting(
 
 // LogAppProcessStartIfNeeded invokes logAppProcessStartIfNeeded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) LogAppProcessStartIfNeeded(
 	ctx context.Context,
 	packageName string,
@@ -9535,7 +9537,7 @@ func (p *PackageManagerProxy) LogAppProcessStartIfNeeded(
 
 // FlushPackageRestrictionsAsUser invokes flushPackageRestrictionsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) FlushPackageRestrictionsAsUser(
 	ctx context.Context,
 ) (_err error) {
@@ -9610,7 +9612,7 @@ func (p *PackageManagerProxy) FlushPackageRestrictionsAsUser(
 
 // SetPackageStoppedState invokes setPackageStoppedState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetPackageStoppedState(
 	ctx context.Context,
 	packageName string,
@@ -9693,7 +9695,7 @@ func (p *PackageManagerProxy) SetPackageStoppedState(
 
 // FreeStorageAndNotify invokes freeStorageAndNotify on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) FreeStorageAndNotify(
 	ctx context.Context,
 	volumeUuid string,
@@ -9792,7 +9794,7 @@ func (p *PackageManagerProxy) FreeStorageAndNotify(
 
 // FreeStorage invokes freeStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) FreeStorage(
 	ctx context.Context,
 	volumeUuid string,
@@ -9893,7 +9895,7 @@ func (p *PackageManagerProxy) FreeStorage(
 
 // DeleteApplicationCacheFiles invokes deleteApplicationCacheFiles on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) DeleteApplicationCacheFiles(
 	ctx context.Context,
 	packageName string,
@@ -9984,7 +9986,7 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFiles(
 
 // DeleteApplicationCacheFilesAsUser invokes deleteApplicationCacheFilesAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) DeleteApplicationCacheFilesAsUser(
 	ctx context.Context,
 	packageName string,
@@ -10079,7 +10081,7 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFilesAsUser(
 
 // ClearApplicationUserData invokes clearApplicationUserData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ClearApplicationUserData(
 	ctx context.Context,
 	packageName string,
@@ -10174,7 +10176,7 @@ func (p *PackageManagerProxy) ClearApplicationUserData(
 
 // ClearApplicationProfileData invokes clearApplicationProfileData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ClearApplicationProfileData(
 	ctx context.Context,
 	packageName string,
@@ -10249,7 +10251,7 @@ func (p *PackageManagerProxy) ClearApplicationProfileData(
 
 // GetPackageSizeInfo invokes getPackageSizeInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPackageSizeInfo(
 	ctx context.Context,
 	packageName string,
@@ -10344,7 +10346,7 @@ func (p *PackageManagerProxy) GetPackageSizeInfo(
 
 // GetSystemSharedLibraryNames invokes getSystemSharedLibraryNames on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSystemSharedLibraryNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -10433,7 +10435,7 @@ func (p *PackageManagerProxy) GetSystemSharedLibraryNames(
 
 // GetSystemSharedLibraryNamesAndPaths invokes getSystemSharedLibraryNamesAndPaths on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSystemSharedLibraryNamesAndPaths(
 	ctx context.Context,
 ) (_result map[string]string, _err error) {
@@ -10525,7 +10527,7 @@ func (p *PackageManagerProxy) GetSystemSharedLibraryNamesAndPaths(
 
 // GetSystemAvailableFeatures invokes getSystemAvailableFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSystemAvailableFeatures(
 	ctx context.Context,
 ) (_result ParceledListSlice, _err error) {
@@ -10606,7 +10608,7 @@ func (p *PackageManagerProxy) GetSystemAvailableFeatures(
 
 // HasSystemFeature invokes hasSystemFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) HasSystemFeature(
 	ctx context.Context,
 	name string,
@@ -10690,7 +10692,7 @@ func (p *PackageManagerProxy) HasSystemFeature(
 
 // GetInitialNonStoppedSystemPackages invokes getInitialNonStoppedSystemPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInitialNonStoppedSystemPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -10779,7 +10781,7 @@ func (p *PackageManagerProxy) GetInitialNonStoppedSystemPackages(
 
 // EnterSafeMode invokes enterSafeMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) EnterSafeMode(
 	ctx context.Context,
 ) (_err error) {
@@ -10850,7 +10852,7 @@ func (p *PackageManagerProxy) EnterSafeMode(
 
 // IsSafeMode invokes isSafeMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsSafeMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -10926,7 +10928,7 @@ func (p *PackageManagerProxy) IsSafeMode(
 
 // HasSystemUidErrors invokes hasSystemUidErrors on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) HasSystemUidErrors(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -11238,7 +11240,7 @@ func (p *PackageManagerProxy) RegisterDexModule(
 
 // PerformDexOptMode invokes performDexOptMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) PerformDexOptMode(
 	ctx context.Context,
 	packageName string,
@@ -11338,7 +11340,7 @@ func (p *PackageManagerProxy) PerformDexOptMode(
 
 // PerformDexOptSecondary invokes performDexOptSecondary on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) PerformDexOptSecondary(
 	ctx context.Context,
 	packageName string,
@@ -11426,7 +11428,7 @@ func (p *PackageManagerProxy) PerformDexOptSecondary(
 
 // GetMoveStatus invokes getMoveStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetMoveStatus(
 	ctx context.Context,
 	moveId int32,
@@ -11506,7 +11508,7 @@ func (p *PackageManagerProxy) GetMoveStatus(
 
 // RegisterMoveCallback invokes registerMoveCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RegisterMoveCallback(
 	ctx context.Context,
 	callback IPackageMoveObserver,
@@ -11593,7 +11595,7 @@ func (p *PackageManagerProxy) RegisterMoveCallback(
 
 // UnregisterMoveCallback invokes unregisterMoveCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) UnregisterMoveCallback(
 	ctx context.Context,
 	callback IPackageMoveObserver,
@@ -11680,7 +11682,7 @@ func (p *PackageManagerProxy) UnregisterMoveCallback(
 
 // MovePackage invokes movePackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) MovePackage(
 	ctx context.Context,
 	packageName string,
@@ -11764,7 +11766,7 @@ func (p *PackageManagerProxy) MovePackage(
 
 // MovePrimaryStorage invokes movePrimaryStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) MovePrimaryStorage(
 	ctx context.Context,
 	volumeUuid string,
@@ -11844,7 +11846,7 @@ func (p *PackageManagerProxy) MovePrimaryStorage(
 
 // SetInstallLocation invokes setInstallLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetInstallLocation(
 	ctx context.Context,
 	loc int32,
@@ -11924,7 +11926,7 @@ func (p *PackageManagerProxy) SetInstallLocation(
 
 // GetInstallLocation invokes getInstallLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstallLocation(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -12000,7 +12002,7 @@ func (p *PackageManagerProxy) GetInstallLocation(
 
 // InstallExistingPackageAsUser invokes installExistingPackageAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) InstallExistingPackageAsUser(
 	ctx context.Context,
 	packageName string,
@@ -12110,7 +12112,7 @@ func (p *PackageManagerProxy) InstallExistingPackageAsUser(
 
 // VerifyPendingInstall invokes verifyPendingInstall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) VerifyPendingInstall(
 	ctx context.Context,
 	id int32,
@@ -12189,7 +12191,7 @@ func (p *PackageManagerProxy) VerifyPendingInstall(
 
 // ExtendVerificationTimeout invokes extendVerificationTimeout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) ExtendVerificationTimeout(
 	ctx context.Context,
 	id int32,
@@ -12272,7 +12274,7 @@ func (p *PackageManagerProxy) ExtendVerificationTimeout(
 
 // VerifyIntentFilter invokes verifyIntentFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) VerifyIntentFilter(
 	ctx context.Context,
 	id int32,
@@ -12369,7 +12371,7 @@ func (p *PackageManagerProxy) VerifyIntentFilter(
 
 // GetIntentVerificationStatus invokes getIntentVerificationStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetIntentVerificationStatus(
 	ctx context.Context,
 	packageName string,
@@ -12453,7 +12455,7 @@ func (p *PackageManagerProxy) GetIntentVerificationStatus(
 
 // UpdateIntentVerificationStatus invokes updateIntentVerificationStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) UpdateIntentVerificationStatus(
 	ctx context.Context,
 	packageName string,
@@ -12541,7 +12543,7 @@ func (p *PackageManagerProxy) UpdateIntentVerificationStatus(
 
 // GetIntentFilterVerifications invokes getIntentFilterVerifications on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetIntentFilterVerifications(
 	ctx context.Context,
 	packageName string,
@@ -12626,7 +12628,7 @@ func (p *PackageManagerProxy) GetIntentFilterVerifications(
 
 // GetAllIntentFilters invokes getAllIntentFilters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetAllIntentFilters(
 	ctx context.Context,
 	packageName string,
@@ -12711,7 +12713,7 @@ func (p *PackageManagerProxy) GetAllIntentFilters(
 
 // GetVerifierDeviceIdentity invokes getVerifierDeviceIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetVerifierDeviceIdentity(
 	ctx context.Context,
 ) (_result VerifierDeviceIdentity, _err error) {
@@ -12792,7 +12794,7 @@ func (p *PackageManagerProxy) GetVerifierDeviceIdentity(
 
 // IsFirstBoot invokes isFirstBoot on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsFirstBoot(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -12868,7 +12870,7 @@ func (p *PackageManagerProxy) IsFirstBoot(
 
 // IsDeviceUpgrading invokes isDeviceUpgrading on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsDeviceUpgrading(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -12944,7 +12946,7 @@ func (p *PackageManagerProxy) IsDeviceUpgrading(
 
 // IsStorageLow invokes isStorageLow on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsStorageLow(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -13020,7 +13022,7 @@ func (p *PackageManagerProxy) IsStorageLow(
 
 // SetApplicationHiddenSettingAsUser invokes setApplicationHiddenSettingAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetApplicationHiddenSettingAsUser(
 	ctx context.Context,
 	packageName string,
@@ -13108,7 +13110,7 @@ func (p *PackageManagerProxy) SetApplicationHiddenSettingAsUser(
 
 // GetApplicationHiddenSettingAsUser invokes getApplicationHiddenSettingAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetApplicationHiddenSettingAsUser(
 	ctx context.Context,
 	packageName string,
@@ -13192,7 +13194,7 @@ func (p *PackageManagerProxy) GetApplicationHiddenSettingAsUser(
 
 // SetSystemAppHiddenUntilInstalled invokes setSystemAppHiddenUntilInstalled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetSystemAppHiddenUntilInstalled(
 	ctx context.Context,
 	packageName string,
@@ -13271,7 +13273,7 @@ func (p *PackageManagerProxy) SetSystemAppHiddenUntilInstalled(
 
 // SetSystemAppInstallState invokes setSystemAppInstallState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetSystemAppInstallState(
 	ctx context.Context,
 	packageName string,
@@ -13359,7 +13361,7 @@ func (p *PackageManagerProxy) SetSystemAppInstallState(
 
 // GetPackageInstaller invokes getPackageInstaller on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPackageInstaller(
 	ctx context.Context,
 ) (_result IPackageInstaller, _err error) {
@@ -13446,7 +13448,7 @@ func (p *PackageManagerProxy) GetPackageInstaller(
 
 // SetBlockUninstallForUser invokes setBlockUninstallForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetBlockUninstallForUser(
 	ctx context.Context,
 	packageName string,
@@ -13534,7 +13536,7 @@ func (p *PackageManagerProxy) SetBlockUninstallForUser(
 
 // GetBlockUninstallForUser invokes getBlockUninstallForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetBlockUninstallForUser(
 	ctx context.Context,
 	packageName string,
@@ -13618,7 +13620,7 @@ func (p *PackageManagerProxy) GetBlockUninstallForUser(
 
 // GetKeySetByAlias invokes getKeySetByAlias on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetKeySetByAlias(
 	ctx context.Context,
 	packageName string,
@@ -13715,7 +13717,7 @@ func (p *PackageManagerProxy) GetKeySetByAlias(
 
 // GetSigningKeySet invokes getSigningKeySet on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSigningKeySet(
 	ctx context.Context,
 	packageName string,
@@ -13808,7 +13810,7 @@ func (p *PackageManagerProxy) GetSigningKeySet(
 
 // IsPackageSignedByKeySet invokes isPackageSignedByKeySet on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsPackageSignedByKeySet(
 	ctx context.Context,
 	packageName string,
@@ -13906,7 +13908,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySet(
 
 // IsPackageSignedByKeySetExactly invokes isPackageSignedByKeySetExactly on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsPackageSignedByKeySetExactly(
 	ctx context.Context,
 	packageName string,
@@ -14004,7 +14006,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySetExactly(
 
 // GetPermissionControllerPackageName invokes getPermissionControllerPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPermissionControllerPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -14080,7 +14082,7 @@ func (p *PackageManagerProxy) GetPermissionControllerPackageName(
 
 // GetSdkSandboxPackageName invokes getSdkSandboxPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSdkSandboxPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -14156,7 +14158,7 @@ func (p *PackageManagerProxy) GetSdkSandboxPackageName(
 
 // GetInstantApps invokes getInstantApps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstantApps(
 	ctx context.Context,
 ) (_result ParceledListSlice, _err error) {
@@ -14241,7 +14243,7 @@ func (p *PackageManagerProxy) GetInstantApps(
 
 // GetInstantAppCookie invokes getInstantAppCookie on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstantAppCookie(
 	ctx context.Context,
 	packageName string,
@@ -14325,7 +14327,7 @@ func (p *PackageManagerProxy) GetInstantAppCookie(
 
 // SetInstantAppCookie invokes setInstantAppCookie on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetInstantAppCookie(
 	ctx context.Context,
 	packageName string,
@@ -14413,7 +14415,7 @@ func (p *PackageManagerProxy) SetInstantAppCookie(
 
 // GetInstantAppIcon invokes getInstantAppIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstantAppIcon(
 	ctx context.Context,
 	packageName string,
@@ -14496,7 +14498,7 @@ func (p *PackageManagerProxy) GetInstantAppIcon(
 
 // IsInstantApp invokes isInstantApp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsInstantApp(
 	ctx context.Context,
 	packageName string,
@@ -14580,7 +14582,7 @@ func (p *PackageManagerProxy) IsInstantApp(
 
 // SetRequiredForSystemUser invokes setRequiredForSystemUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetRequiredForSystemUser(
 	ctx context.Context,
 	packageName string,
@@ -14664,7 +14666,7 @@ func (p *PackageManagerProxy) SetRequiredForSystemUser(
 
 // SetUpdateAvailable invokes setUpdateAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetUpdateAvailable(
 	ctx context.Context,
 	packageName string,
@@ -14743,7 +14745,7 @@ func (p *PackageManagerProxy) SetUpdateAvailable(
 
 // GetServicesSystemSharedLibraryPackageName invokes getServicesSystemSharedLibraryPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetServicesSystemSharedLibraryPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -14819,7 +14821,7 @@ func (p *PackageManagerProxy) GetServicesSystemSharedLibraryPackageName(
 
 // GetSharedSystemSharedLibraryPackageName invokes getSharedSystemSharedLibraryPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSharedSystemSharedLibraryPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -14895,7 +14897,7 @@ func (p *PackageManagerProxy) GetSharedSystemSharedLibraryPackageName(
 
 // GetChangedPackages invokes getChangedPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetChangedPackages(
 	ctx context.Context,
 	sequenceNumber int32,
@@ -14984,7 +14986,7 @@ func (p *PackageManagerProxy) GetChangedPackages(
 
 // IsPackageDeviceAdminOnAnyUser invokes isPackageDeviceAdminOnAnyUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsPackageDeviceAdminOnAnyUser(
 	ctx context.Context,
 	packageName string,
@@ -15064,7 +15066,7 @@ func (p *PackageManagerProxy) IsPackageDeviceAdminOnAnyUser(
 
 // GetInstallReason invokes getInstallReason on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstallReason(
 	ctx context.Context,
 	packageName string,
@@ -15148,7 +15150,7 @@ func (p *PackageManagerProxy) GetInstallReason(
 
 // GetSharedLibraries invokes getSharedLibraries on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSharedLibraries(
 	ctx context.Context,
 	packageName string,
@@ -15241,7 +15243,7 @@ func (p *PackageManagerProxy) GetSharedLibraries(
 
 // GetDeclaredSharedLibraries invokes getDeclaredSharedLibraries on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetDeclaredSharedLibraries(
 	ctx context.Context,
 	packageName string,
@@ -15334,7 +15336,7 @@ func (p *PackageManagerProxy) GetDeclaredSharedLibraries(
 
 // CanRequestPackageInstalls invokes canRequestPackageInstalls on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CanRequestPackageInstalls(
 	ctx context.Context,
 	packageName string,
@@ -15418,7 +15420,7 @@ func (p *PackageManagerProxy) CanRequestPackageInstalls(
 
 // DeletePreloadsFileCache invokes deletePreloadsFileCache on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) DeletePreloadsFileCache(
 	ctx context.Context,
 ) (_err error) {
@@ -15489,7 +15491,7 @@ func (p *PackageManagerProxy) DeletePreloadsFileCache(
 
 // GetInstantAppResolverComponent invokes getInstantAppResolverComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstantAppResolverComponent(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -15570,7 +15572,7 @@ func (p *PackageManagerProxy) GetInstantAppResolverComponent(
 
 // GetInstantAppResolverSettingsComponent invokes getInstantAppResolverSettingsComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstantAppResolverSettingsComponent(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -15651,7 +15653,7 @@ func (p *PackageManagerProxy) GetInstantAppResolverSettingsComponent(
 
 // GetInstantAppInstallerComponent invokes getInstantAppInstallerComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstantAppInstallerComponent(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -15732,7 +15734,7 @@ func (p *PackageManagerProxy) GetInstantAppInstallerComponent(
 
 // GetInstantAppAndroidId invokes getInstantAppAndroidId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstantAppAndroidId(
 	ctx context.Context,
 	packageName string,
@@ -15816,7 +15818,7 @@ func (p *PackageManagerProxy) GetInstantAppAndroidId(
 
 // GetArtManager invokes getArtManager on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetArtManager(
 	ctx context.Context,
 ) (_result dex.IArtManager, _err error) {
@@ -15903,7 +15905,7 @@ func (p *PackageManagerProxy) GetArtManager(
 
 // SetHarmfulAppWarning invokes setHarmfulAppWarning on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetHarmfulAppWarning(
 	ctx context.Context,
 	packageName string,
@@ -15994,7 +15996,7 @@ func (p *PackageManagerProxy) SetHarmfulAppWarning(
 
 // GetHarmfulAppWarning invokes getHarmfulAppWarning on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetHarmfulAppWarning(
 	ctx context.Context,
 	packageName string,
@@ -16086,7 +16088,7 @@ func (p *PackageManagerProxy) GetHarmfulAppWarning(
 
 // HasSigningCertificate invokes hasSigningCertificate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) HasSigningCertificate(
 	ctx context.Context,
 	packageName string,
@@ -16174,7 +16176,7 @@ func (p *PackageManagerProxy) HasSigningCertificate(
 
 // HasUidSigningCertificate invokes hasUidSigningCertificate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) HasUidSigningCertificate(
 	ctx context.Context,
 	uid int32,
@@ -16262,7 +16264,7 @@ func (p *PackageManagerProxy) HasUidSigningCertificate(
 
 // GetDefaultTextClassifierPackageName invokes getDefaultTextClassifierPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetDefaultTextClassifierPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -16338,7 +16340,7 @@ func (p *PackageManagerProxy) GetDefaultTextClassifierPackageName(
 
 // GetSystemTextClassifierPackageName invokes getSystemTextClassifierPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSystemTextClassifierPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -16414,7 +16416,7 @@ func (p *PackageManagerProxy) GetSystemTextClassifierPackageName(
 
 // GetAttentionServicePackageName invokes getAttentionServicePackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetAttentionServicePackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -16490,7 +16492,7 @@ func (p *PackageManagerProxy) GetAttentionServicePackageName(
 
 // GetRotationResolverPackageName invokes getRotationResolverPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetRotationResolverPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -16566,7 +16568,7 @@ func (p *PackageManagerProxy) GetRotationResolverPackageName(
 
 // GetWellbeingPackageName invokes getWellbeingPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetWellbeingPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -16642,7 +16644,7 @@ func (p *PackageManagerProxy) GetWellbeingPackageName(
 
 // GetAppPredictionServicePackageName invokes getAppPredictionServicePackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetAppPredictionServicePackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -16718,7 +16720,7 @@ func (p *PackageManagerProxy) GetAppPredictionServicePackageName(
 
 // GetSystemCaptionsServicePackageName invokes getSystemCaptionsServicePackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSystemCaptionsServicePackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -16794,7 +16796,7 @@ func (p *PackageManagerProxy) GetSystemCaptionsServicePackageName(
 
 // GetSetupWizardPackageName invokes getSetupWizardPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSetupWizardPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -16870,7 +16872,7 @@ func (p *PackageManagerProxy) GetSetupWizardPackageName(
 
 // GetIncidentReportApproverPackageName invokes getIncidentReportApproverPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetIncidentReportApproverPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -16946,7 +16948,7 @@ func (p *PackageManagerProxy) GetIncidentReportApproverPackageName(
 
 // IsPackageStateProtected invokes isPackageStateProtected on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsPackageStateProtected(
 	ctx context.Context,
 	packageName string,
@@ -17030,7 +17032,7 @@ func (p *PackageManagerProxy) IsPackageStateProtected(
 
 // SendDeviceCustomizationReadyBroadcast invokes sendDeviceCustomizationReadyBroadcast on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SendDeviceCustomizationReadyBroadcast(
 	ctx context.Context,
 ) (_err error) {
@@ -17101,7 +17103,7 @@ func (p *PackageManagerProxy) SendDeviceCustomizationReadyBroadcast(
 
 // GetInstalledModules invokes getInstalledModules on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetInstalledModules(
 	ctx context.Context,
 	flags int32,
@@ -17199,7 +17201,7 @@ func (p *PackageManagerProxy) GetInstalledModules(
 
 // GetModuleInfo invokes getModuleInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetModuleInfo(
 	ctx context.Context,
 	packageName string,
@@ -17288,7 +17290,7 @@ func (p *PackageManagerProxy) GetModuleInfo(
 
 // GetRuntimePermissionsVersion invokes getRuntimePermissionsVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetRuntimePermissionsVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -17368,7 +17370,7 @@ func (p *PackageManagerProxy) GetRuntimePermissionsVersion(
 
 // SetRuntimePermissionsVersion invokes setRuntimePermissionsVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetRuntimePermissionsVersion(
 	ctx context.Context,
 	version int32,
@@ -17447,7 +17449,7 @@ func (p *PackageManagerProxy) SetRuntimePermissionsVersion(
 
 // NotifyPackagesReplacedReceived invokes notifyPackagesReplacedReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) NotifyPackagesReplacedReceived(
 	ctx context.Context,
 	packages []string,
@@ -17536,7 +17538,7 @@ func (p *PackageManagerProxy) NotifyPackagesReplacedReceived(
 
 // RequestPackageChecksums invokes requestPackageChecksums on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RequestPackageChecksums(
 	ctx context.Context,
 	packageName string,
@@ -17655,7 +17657,7 @@ func (p *PackageManagerProxy) RequestPackageChecksums(
 
 // GetLaunchIntentSenderForPackage invokes getLaunchIntentSenderForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetLaunchIntentSenderForPackage(
 	ctx context.Context,
 	packageName string,
@@ -17759,7 +17761,7 @@ func (p *PackageManagerProxy) GetLaunchIntentSenderForPackage(
 
 // GetAppOpPermissionPackages invokes getAppOpPermissionPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetAppOpPermissionPackages(
 	ctx context.Context,
 	permissionName string,
@@ -17856,7 +17858,7 @@ func (p *PackageManagerProxy) GetAppOpPermissionPackages(
 
 // GetPermissionGroupInfo invokes getPermissionGroupInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPermissionGroupInfo(
 	ctx context.Context,
 	name string,
@@ -17953,7 +17955,7 @@ func (p *PackageManagerProxy) GetPermissionGroupInfo(
 
 // AddPermission invokes addPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) AddPermission(
 	ctx context.Context,
 	info PermissionInfo,
@@ -18047,7 +18049,7 @@ func (p *PackageManagerProxy) AddPermission(
 
 // AddPermissionAsync invokes addPermissionAsync on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) AddPermissionAsync(
 	ctx context.Context,
 	info PermissionInfo,
@@ -18141,7 +18143,7 @@ func (p *PackageManagerProxy) AddPermissionAsync(
 
 // RemovePermission invokes removePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RemovePermission(
 	ctx context.Context,
 	name string,
@@ -18216,7 +18218,7 @@ func (p *PackageManagerProxy) RemovePermission(
 
 // CheckPermission invokes checkPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CheckPermission(
 	ctx context.Context,
 	permName string,
@@ -18304,7 +18306,7 @@ func (p *PackageManagerProxy) CheckPermission(
 
 // GrantRuntimePermission invokes grantRuntimePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GrantRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -18387,7 +18389,7 @@ func (p *PackageManagerProxy) GrantRuntimePermission(
 
 // CheckUidPermission invokes checkUidPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CheckUidPermission(
 	ctx context.Context,
 	permName string,
@@ -18471,7 +18473,7 @@ func (p *PackageManagerProxy) CheckUidPermission(
 
 // SetMimeGroup invokes setMimeGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetMimeGroup(
 	ctx context.Context,
 	packageName string,
@@ -18568,7 +18570,7 @@ func (p *PackageManagerProxy) SetMimeGroup(
 
 // GetSplashScreenTheme invokes getSplashScreenTheme on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetSplashScreenTheme(
 	ctx context.Context,
 	packageName string,
@@ -18652,7 +18654,7 @@ func (p *PackageManagerProxy) GetSplashScreenTheme(
 
 // SetSplashScreenTheme invokes setSplashScreenTheme on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetSplashScreenTheme(
 	ctx context.Context,
 	packageName string,
@@ -18735,7 +18737,7 @@ func (p *PackageManagerProxy) SetSplashScreenTheme(
 
 // GetUserMinAspectRatio invokes getUserMinAspectRatio on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetUserMinAspectRatio(
 	ctx context.Context,
 	packageName string,
@@ -18819,7 +18821,7 @@ func (p *PackageManagerProxy) GetUserMinAspectRatio(
 
 // SetUserMinAspectRatio invokes setUserMinAspectRatio on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetUserMinAspectRatio(
 	ctx context.Context,
 	packageName string,
@@ -18902,7 +18904,7 @@ func (p *PackageManagerProxy) SetUserMinAspectRatio(
 
 // GetMimeGroup invokes getMimeGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetMimeGroup(
 	ctx context.Context,
 	packageName string,
@@ -18999,7 +19001,7 @@ func (p *PackageManagerProxy) GetMimeGroup(
 
 // IsAutoRevokeWhitelisted invokes isAutoRevokeWhitelisted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsAutoRevokeWhitelisted(
 	ctx context.Context,
 	packageName string,
@@ -19079,7 +19081,7 @@ func (p *PackageManagerProxy) IsAutoRevokeWhitelisted(
 
 // MakeProviderVisible invokes makeProviderVisible on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) MakeProviderVisible(
 	ctx context.Context,
 	recipientAppId int32,
@@ -19158,7 +19160,7 @@ func (p *PackageManagerProxy) MakeProviderVisible(
 
 // MakeUidVisible invokes makeUidVisible on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) MakeUidVisible(
 	ctx context.Context,
 	recipientAppId int32,
@@ -19237,7 +19239,7 @@ func (p *PackageManagerProxy) MakeUidVisible(
 
 // GetHoldLockToken invokes getHoldLockToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetHoldLockToken(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
@@ -19322,7 +19324,7 @@ func (p *PackageManagerProxy) GetHoldLockToken(
 
 // HoldLock invokes holdLock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) HoldLock(
 	ctx context.Context,
 	token binder.IBinder,
@@ -19413,7 +19415,7 @@ func (p *PackageManagerProxy) HoldLock(
 
 // GetPropertyAsUser invokes getPropertyAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetPropertyAsUser(
 	ctx context.Context,
 	propertyName string,
@@ -19510,7 +19512,7 @@ func (p *PackageManagerProxy) GetPropertyAsUser(
 
 // QueryProperty invokes queryProperty on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) QueryProperty(
 	ctx context.Context,
 	propertyName string,
@@ -19599,7 +19601,7 @@ func (p *PackageManagerProxy) QueryProperty(
 
 // SetKeepUninstalledPackages invokes setKeepUninstalledPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) SetKeepUninstalledPackages(
 	ctx context.Context,
 	packageList []string,
@@ -19688,7 +19690,7 @@ func (p *PackageManagerProxy) SetKeepUninstalledPackages(
 
 // CanPackageQuery invokes canPackageQuery on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) CanPackageQuery(
 	ctx context.Context,
 	sourcePackageName string,
@@ -19803,7 +19805,7 @@ func (p *PackageManagerProxy) CanPackageQuery(
 
 // WaitForHandler invokes waitForHandler on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) WaitForHandler(
 	ctx context.Context,
 	timeoutMillis int64,
@@ -19887,7 +19889,7 @@ func (p *PackageManagerProxy) WaitForHandler(
 
 // RegisterPackageMonitorCallback invokes registerPackageMonitorCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) RegisterPackageMonitorCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -19978,7 +19980,7 @@ func (p *PackageManagerProxy) RegisterPackageMonitorCallback(
 
 // UnregisterPackageMonitorCallback invokes unregisterPackageMonitorCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) UnregisterPackageMonitorCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -20065,7 +20067,7 @@ func (p *PackageManagerProxy) UnregisterPackageMonitorCallback(
 
 // GetArchivedPackage invokes getArchivedPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetArchivedPackage(
 	ctx context.Context,
 	packageName string,
@@ -20154,7 +20156,7 @@ func (p *PackageManagerProxy) GetArchivedPackage(
 
 // GetArchivedAppIcon invokes getArchivedAppIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetArchivedAppIcon(
 	ctx context.Context,
 	packageName string,
@@ -20247,7 +20249,7 @@ func (p *PackageManagerProxy) GetArchivedAppIcon(
 
 // IsAppArchivable invokes isAppArchivable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) IsAppArchivable(
 	ctx context.Context,
 	packageName string,
@@ -20337,7 +20339,7 @@ func (p *PackageManagerProxy) IsAppArchivable(
 
 // GetAppMetadataSource invokes getAppMetadataSource on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetAppMetadataSource(
 	ctx context.Context,
 	packageName string,
@@ -20421,7 +20423,7 @@ func (p *PackageManagerProxy) GetAppMetadataSource(
 
 // GetDomainVerificationAgent invokes getDomainVerificationAgent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageManagerProxy) GetDomainVerificationAgent(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {

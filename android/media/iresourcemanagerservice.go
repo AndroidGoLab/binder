@@ -83,7 +83,7 @@ var _ IResourceManagerService = (*ResourceManagerServiceProxy)(nil)
 
 // Config invokes config on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) Config(
 	ctx context.Context,
 	policies []MediaResourcePolicyParcel,
@@ -174,7 +174,7 @@ func (p *ResourceManagerServiceProxy) Config(
 
 // AddResource invokes addResource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) AddResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -291,7 +291,7 @@ func (p *ResourceManagerServiceProxy) AddResource(
 
 // RemoveResource invokes removeResource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) RemoveResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -392,7 +392,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 
 // RemoveClient invokes removeClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) RemoveClient(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -473,7 +473,7 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 
 // ReclaimResource invokes reclaimResource on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) ReclaimResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -579,7 +579,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 
 // OverridePid invokes overridePid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) OverridePid(
 	ctx context.Context,
 	originalPid int32,
@@ -658,7 +658,7 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 
 // OverrideProcessInfo invokes overrideProcessInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	ctx context.Context,
 	client IResourceManagerClient,
@@ -757,7 +757,7 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 
 // MarkClientForPendingRemoval invokes markClientForPendingRemoval on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -838,7 +838,7 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 
 // ReclaimResourcesFromClientsPendingRemoval invokes reclaimResourcesFromClientsPendingRemoval on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	ctx context.Context,
 	pid int32,
@@ -913,7 +913,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 
 // NotifyClientCreated invokes notifyClientCreated on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -994,7 +994,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 
 // NotifyClientStarted invokes notifyClientStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
@@ -1075,7 +1075,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 
 // NotifyClientStopped invokes notifyClientStopped on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
@@ -1156,7 +1156,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 
 // NotifyClientConfigChanged invokes notifyClientConfigChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,

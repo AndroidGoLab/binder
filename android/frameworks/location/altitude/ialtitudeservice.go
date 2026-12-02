@@ -45,7 +45,7 @@ var _ IAltitudeService = (*AltitudeServiceProxy)(nil)
 
 // AddMslAltitudeToLocation invokes addMslAltitudeToLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	ctx context.Context,
 	request AddMslAltitudeToLocationRequest,
@@ -136,7 +136,7 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 
 // GetGeoidHeight invokes getGeoidHeight on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AltitudeServiceProxy) GetGeoidHeight(
 	ctx context.Context,
 	request GetGeoidHeightRequest,

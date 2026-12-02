@@ -54,7 +54,7 @@ var _ IEvsDisplay = (*EvsDisplayProxy)(nil)
 
 // GetDisplayInfo invokes getDisplayInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsDisplayProxy) GetDisplayInfo(
 	ctx context.Context,
 ) (_result DisplayDesc, _err error) {
@@ -135,7 +135,7 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 
 // GetDisplayState invokes getDisplayState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsDisplayProxy) GetDisplayState(
 	ctx context.Context,
 ) (_result DisplayState, _err error) {
@@ -212,7 +212,7 @@ func (p *EvsDisplayProxy) GetDisplayState(
 
 // GetTargetBuffer invokes getTargetBuffer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsDisplayProxy) GetTargetBuffer(
 	ctx context.Context,
 ) (_result BufferDesc, _err error) {
@@ -293,7 +293,7 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 
 // ReturnTargetBufferForDisplay invokes returnTargetBufferForDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	ctx context.Context,
 	buffer BufferDesc,
@@ -374,7 +374,7 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 
 // SetDisplayState invokes setDisplayState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsDisplayProxy) SetDisplayState(
 	ctx context.Context,
 	state DisplayState,

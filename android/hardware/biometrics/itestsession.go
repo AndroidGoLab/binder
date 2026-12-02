@@ -63,7 +63,7 @@ var _ ITestSession = (*TestSessionProxy)(nil)
 
 // SetTestHalEnabled invokes setTestHalEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestSessionProxy) SetTestHalEnabled(
 	ctx context.Context,
 	enableTestHal bool,
@@ -138,7 +138,7 @@ func (p *TestSessionProxy) SetTestHalEnabled(
 
 // StartEnroll invokes startEnroll on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestSessionProxy) StartEnroll(
 	ctx context.Context,
 ) (_err error) {
@@ -213,7 +213,7 @@ func (p *TestSessionProxy) StartEnroll(
 
 // FinishEnroll invokes finishEnroll on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestSessionProxy) FinishEnroll(
 	ctx context.Context,
 ) (_err error) {
@@ -288,7 +288,7 @@ func (p *TestSessionProxy) FinishEnroll(
 
 // AcceptAuthentication invokes acceptAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestSessionProxy) AcceptAuthentication(
 	ctx context.Context,
 ) (_err error) {
@@ -363,7 +363,7 @@ func (p *TestSessionProxy) AcceptAuthentication(
 
 // RejectAuthentication invokes rejectAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestSessionProxy) RejectAuthentication(
 	ctx context.Context,
 ) (_err error) {
@@ -438,7 +438,7 @@ func (p *TestSessionProxy) RejectAuthentication(
 
 // NotifyAcquired invokes notifyAcquired on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestSessionProxy) NotifyAcquired(
 	ctx context.Context,
 	acquireInfo int32,
@@ -517,7 +517,7 @@ func (p *TestSessionProxy) NotifyAcquired(
 
 // NotifyError invokes notifyError on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestSessionProxy) NotifyError(
 	ctx context.Context,
 	errorCode int32,
@@ -596,7 +596,7 @@ func (p *TestSessionProxy) NotifyError(
 
 // CleanupInternalState invokes cleanupInternalState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestSessionProxy) CleanupInternalState(
 	ctx context.Context,
 ) (_err error) {

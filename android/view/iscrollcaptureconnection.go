@@ -53,7 +53,7 @@ var _ IScrollCaptureConnection = (*ScrollCaptureConnectionProxy)(nil)
 
 // StartCapture invokes startCapture on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ScrollCaptureConnectionProxy) StartCapture(
 	ctx context.Context,
 	surface Surface,
@@ -158,7 +158,7 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 
 // RequestImage invokes requestImage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ScrollCaptureConnectionProxy) RequestImage(
 	ctx context.Context,
 	captureArea graphics.Rect,
@@ -255,7 +255,7 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 
 // EndCapture invokes endCapture on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ScrollCaptureConnectionProxy) EndCapture(
 	ctx context.Context,
 ) (_result types.ICancellationSignal, _err error) {

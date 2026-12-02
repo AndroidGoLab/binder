@@ -54,7 +54,7 @@ var _ IOMXBufferSource = (*OMXBufferSourceProxy)(nil)
 
 // OnOmxExecuting invokes onOmxExecuting on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	ctx context.Context,
 ) (_err error) {
@@ -125,7 +125,7 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 
 // OnOmxIdle invokes onOmxIdle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OMXBufferSourceProxy) OnOmxIdle(
 	ctx context.Context,
 ) (_err error) {
@@ -196,7 +196,7 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 
 // OnOmxLoaded invokes onOmxLoaded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	ctx context.Context,
 ) (_err error) {
@@ -267,7 +267,7 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 
 // OnInputBufferAdded invokes onInputBufferAdded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	ctx context.Context,
 	bufferID int32,
@@ -342,7 +342,7 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 
 // OnInputBufferEmptied invokes onInputBufferEmptied on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 	ctx context.Context,
 	bufferID int32,

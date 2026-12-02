@@ -493,7 +493,7 @@ func (p *IncidentManagerProxy) SystemRunning(
 
 // GetIncidentReportList invokes getIncidentReportList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentManagerProxy) GetIncidentReportList(
 	ctx context.Context,
 	pkg string,
@@ -590,7 +590,7 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 
 // GetIncidentReport invokes getIncidentReport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentManagerProxy) GetIncidentReport(
 	ctx context.Context,
 	pkg string,
@@ -683,7 +683,7 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 
 // DeleteIncidentReports invokes deleteIncidentReports on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentManagerProxy) DeleteIncidentReports(
 	ctx context.Context,
 	pkg string,
@@ -766,7 +766,7 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 
 // DeleteAllIncidentReports invokes deleteAllIncidentReports on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 	ctx context.Context,
 	pkg string,

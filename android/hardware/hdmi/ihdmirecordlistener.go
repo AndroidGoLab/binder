@@ -51,7 +51,7 @@ var _ IHdmiRecordListener = (*HdmiRecordListenerProxy)(nil)
 
 // GetOneTouchRecordSource invokes getOneTouchRecordSource on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 	ctx context.Context,
 	recorderAddress int32,
@@ -131,7 +131,7 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 
 // OnOneTouchRecordResult invokes onOneTouchRecordResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 	ctx context.Context,
 	recorderAddress int32,
@@ -210,7 +210,7 @@ func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 
 // OnTimerRecordingResult invokes onTimerRecordingResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 	ctx context.Context,
 	recorderAddress int32,
@@ -289,7 +289,7 @@ func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 
 // OnClearTimerRecordingResult invokes onClearTimerRecordingResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiRecordListenerProxy) OnClearTimerRecordingResult(
 	ctx context.Context,
 	recorderAddress int32,

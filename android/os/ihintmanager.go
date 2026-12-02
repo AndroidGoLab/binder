@@ -51,7 +51,7 @@ var _ IHintManager = (*HintManagerProxy)(nil)
 
 // CreateHintSession invokes createHintSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HintManagerProxy) CreateHintSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -168,7 +168,7 @@ func (p *HintManagerProxy) CreateHintSession(
 
 // GetHintSessionPreferredRate invokes getHintSessionPreferredRate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -244,7 +244,7 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 
 // SetHintSessionThreads invokes setHintSessionThreads on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HintManagerProxy) SetHintSessionThreads(
 	ctx context.Context,
 	hintSession IHintSession,
@@ -349,7 +349,7 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 
 // GetHintSessionThreadIds invokes getHintSessionThreadIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HintManagerProxy) GetHintSessionThreadIds(
 	ctx context.Context,
 	hintSession IHintSession,

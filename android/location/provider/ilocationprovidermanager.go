@@ -58,7 +58,7 @@ var _ ILocationProviderManager = (*LocationProviderManagerProxy)(nil)
 
 // OnInitialize invokes onInitialize on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationProviderManagerProxy) OnInitialize(
 	ctx context.Context,
 	allowed bool,
@@ -147,7 +147,7 @@ func (p *LocationProviderManagerProxy) OnInitialize(
 
 // OnSetAllowed invokes onSetAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationProviderManagerProxy) OnSetAllowed(
 	ctx context.Context,
 	allowed bool,
@@ -222,7 +222,7 @@ func (p *LocationProviderManagerProxy) OnSetAllowed(
 
 // OnSetProperties invokes onSetProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationProviderManagerProxy) OnSetProperties(
 	ctx context.Context,
 	properties ProviderProperties,
@@ -303,7 +303,7 @@ func (p *LocationProviderManagerProxy) OnSetProperties(
 
 // OnReportLocation invokes onReportLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationProviderManagerProxy) OnReportLocation(
 	ctx context.Context,
 	location types.Location,
@@ -384,7 +384,7 @@ func (p *LocationProviderManagerProxy) OnReportLocation(
 
 // OnReportLocations invokes onReportLocations on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationProviderManagerProxy) OnReportLocations(
 	ctx context.Context,
 	locations []types.Location,
@@ -479,7 +479,7 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 
 // OnFlushComplete invokes onFlushComplete on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationProviderManagerProxy) OnFlushComplete(
 	ctx context.Context,
 ) (_err error) {

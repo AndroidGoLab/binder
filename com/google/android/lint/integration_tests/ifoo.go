@@ -42,7 +42,7 @@ var _ IFoo = (*FooProxy)(nil)
 
 // Method invokes Method on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FooProxy) Method(
 	ctx context.Context,
 ) (_err error) {

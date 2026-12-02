@@ -62,7 +62,7 @@ var _ IDesktopMode = (*DesktopModeProxy)(nil)
 
 // ShowDesktopApps invokes showDesktopApps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DesktopModeProxy) ShowDesktopApps(
 	ctx context.Context,
 	displayId int32,
@@ -147,7 +147,7 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 
 // StashDesktopApps invokes stashDesktopApps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DesktopModeProxy) StashDesktopApps(
 	ctx context.Context,
 	displayId int32,
@@ -222,7 +222,7 @@ func (p *DesktopModeProxy) StashDesktopApps(
 
 // HideStashedDesktopApps invokes hideStashedDesktopApps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DesktopModeProxy) HideStashedDesktopApps(
 	ctx context.Context,
 	displayId int32,
@@ -361,7 +361,7 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 
 // GetVisibleTaskCount invokes getVisibleTaskCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DesktopModeProxy) GetVisibleTaskCount(
 	ctx context.Context,
 	displayId int32,

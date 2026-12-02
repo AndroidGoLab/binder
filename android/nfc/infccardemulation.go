@@ -101,7 +101,7 @@ var _ INfcCardEmulation = (*NfcCardEmulationProxy)(nil)
 
 // IsDefaultServiceForCategory invokes isDefaultServiceForCategory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 	ctx context.Context,
 	service content.ComponentName,
@@ -195,7 +195,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 
 // IsDefaultServiceForAid invokes isDefaultServiceForAid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 	ctx context.Context,
 	service content.ComponentName,
@@ -289,7 +289,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 
 // SetDefaultServiceForCategory invokes setDefaultServiceForCategory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 	ctx context.Context,
 	service content.ComponentName,
@@ -383,7 +383,7 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 
 // SetDefaultForNextTap invokes setDefaultForNextTap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 	ctx context.Context,
 	service content.ComponentName,
@@ -473,7 +473,7 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 
 // SetShouldDefaultToObserveModeForService invokes setShouldDefaultToObserveModeForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -567,7 +567,7 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 
 // RegisterAidGroupForService invokes registerAidGroupForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -667,7 +667,7 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 
 // RegisterPollingLoopFilterForService invokes registerPollingLoopFilterForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -765,7 +765,7 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 
 // SetOffHostForService invokes setOffHostForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) SetOffHostForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -859,7 +859,7 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 
 // UnsetOffHostForService invokes unsetOffHostForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -949,7 +949,7 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 
 // GetAidGroupForService invokes getAidGroupForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) GetAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1048,7 +1048,7 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 
 // RemoveAidGroupForService invokes removeAidGroupForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1142,7 +1142,7 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 
 // GetServices invokes getServices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) GetServices(
 	ctx context.Context,
 	category string,
@@ -1252,7 +1252,7 @@ func (p *NfcCardEmulationProxy) GetServices(
 
 // SetPreferredService invokes setPreferredService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) SetPreferredService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1338,7 +1338,7 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 
 // UnsetPreferredService invokes unsetPreferredService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) UnsetPreferredService(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1414,7 +1414,7 @@ func (p *NfcCardEmulationProxy) UnsetPreferredService(
 
 // SupportsAidPrefixRegistration invokes supportsAidPrefixRegistration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1490,7 +1490,7 @@ func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 
 // GetPreferredPaymentService invokes getPreferredPaymentService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 	ctx context.Context,
 ) (_result cardemulation.ApduServiceInfo, _err error) {
@@ -1583,7 +1583,7 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 
 // SetServiceEnabledForCategoryOther invokes setServiceEnabledForCategoryOther on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 	ctx context.Context,
 	app content.ComponentName,
@@ -1677,7 +1677,7 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 
 // IsDefaultPaymentRegistered invokes isDefaultPaymentRegistered on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) IsDefaultPaymentRegistered(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1753,7 +1753,7 @@ func (p *NfcCardEmulationProxy) IsDefaultPaymentRegistered(
 
 // OverrideRoutingTable invokes overrideRoutingTable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 	ctx context.Context,
 	protocol string,
@@ -1841,7 +1841,7 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 
 // RecoverRoutingTable invokes recoverRoutingTable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcCardEmulationProxy) RecoverRoutingTable(
 	ctx context.Context,
 ) (_result bool, _err error) {

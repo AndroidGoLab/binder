@@ -63,7 +63,7 @@ var _ IEffect = (*EffectProxy)(nil)
 
 // Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) Open(
 	ctx context.Context,
 	common ParameterCommon,
@@ -172,7 +172,7 @@ func (p *EffectProxy) Open(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -243,7 +243,7 @@ func (p *EffectProxy) Close(
 
 // GetDescriptor invokes getDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) GetDescriptor(
 	ctx context.Context,
 ) (_result Descriptor, _err error) {
@@ -324,7 +324,7 @@ func (p *EffectProxy) GetDescriptor(
 
 // Command invokes command on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) Command(
 	ctx context.Context,
 	commandId CommandId,
@@ -399,7 +399,7 @@ func (p *EffectProxy) Command(
 
 // GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) GetState(
 	ctx context.Context,
 ) (_result State, _err error) {
@@ -476,7 +476,7 @@ func (p *EffectProxy) GetState(
 
 // SetParameter invokes setParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) SetParameter(
 	ctx context.Context,
 	param Parameter,
@@ -557,7 +557,7 @@ func (p *EffectProxy) SetParameter(
 
 // GetParameter invokes getParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) GetParameter(
 	ctx context.Context,
 	paramId ParameterId,
@@ -648,7 +648,7 @@ func (p *EffectProxy) GetParameter(
 
 // Reopen invokes reopen on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) Reopen(
 	ctx context.Context,
 ) (_result IEffectOpenEffectReturn, _err error) {

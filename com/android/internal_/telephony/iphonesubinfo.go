@@ -152,7 +152,7 @@ var _ IPhoneSubInfo = (*PhoneSubInfoProxy)(nil)
 
 // GetDeviceId invokes getDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetDeviceId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -232,7 +232,7 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 
 // GetDeviceIdWithFeature invokes getDeviceIdWithFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -315,7 +315,7 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 
 // GetNaiForSubscriber invokes getNaiForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -402,7 +402,7 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 
 // GetDeviceIdForPhone invokes getDeviceIdForPhone on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 	ctx context.Context,
 	phoneId int32,
@@ -489,7 +489,7 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 
 // GetImeiForSubscriber invokes getImeiForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -576,7 +576,7 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 
 // GetDeviceSvn invokes getDeviceSvn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetDeviceSvn(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -659,7 +659,7 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 
 // GetDeviceSvnUsingSubId invokes getDeviceSvnUsingSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 	ctx context.Context,
 	subId int32,
@@ -746,7 +746,7 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 
 // GetSubscriberId invokes getSubscriberId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetSubscriberId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -826,7 +826,7 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 
 // GetSubscriberIdWithFeature invokes getSubscriberIdWithFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 	ctx context.Context,
 	callingComponenId string,
@@ -910,7 +910,7 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 
 // GetSubscriberIdForSubscriber invokes getSubscriberIdForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -997,7 +997,7 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 
 // GetGroupIdLevel1ForSubscriber invokes getGroupIdLevel1ForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1084,7 +1084,7 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 
 // GetIccSerialNumber invokes getIccSerialNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1164,7 +1164,7 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 
 // GetIccSerialNumberWithFeature invokes getIccSerialNumberWithFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1247,7 +1247,7 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 
 // GetIccSerialNumberForSubscriber invokes getIccSerialNumberForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1334,7 +1334,7 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 
 // GetLine1Number invokes getLine1Number on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetLine1Number(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1417,7 +1417,7 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 
 // GetLine1NumberForSubscriber invokes getLine1NumberForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1504,7 +1504,7 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 
 // GetLine1AlphaTag invokes getLine1AlphaTag on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1587,7 +1587,7 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 
 // GetLine1AlphaTagForSubscriber invokes getLine1AlphaTagForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1674,7 +1674,7 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 
 // GetMsisdn invokes getMsisdn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetMsisdn(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1757,7 +1757,7 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 
 // GetMsisdnForSubscriber invokes getMsisdnForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1844,7 +1844,7 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 
 // GetVoiceMailNumber invokes getVoiceMailNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1927,7 +1927,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 
 // GetVoiceMailNumberForSubscriber invokes getVoiceMailNumberForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -2014,7 +2014,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 
 // GetCarrierInfoForImsiEncryption invokes getCarrierInfoForImsiEncryption on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 	ctx context.Context,
 	subId int32,
@@ -2107,7 +2107,7 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 
 // SetCarrierInfoForImsiEncryption invokes setCarrierInfoForImsiEncryption on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 	ctx context.Context,
 	subId int32,
@@ -2196,7 +2196,7 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 
 // ResetCarrierKeysForImsiEncryption invokes resetCarrierKeysForImsiEncryption on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 	ctx context.Context,
 	subId int32,
@@ -2275,7 +2275,7 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 
 // GetVoiceMailAlphaTag invokes getVoiceMailAlphaTag on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2358,7 +2358,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 
 // GetVoiceMailAlphaTagForSubscriber invokes getVoiceMailAlphaTagForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -2445,7 +2445,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 
 // GetIsimImpi invokes getIsimImpi on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetIsimImpi(
 	ctx context.Context,
 	subId int32,
@@ -2525,7 +2525,7 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 
 // GetImsPrivateUserIdentity invokes getImsPrivateUserIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 	ctx context.Context,
 	subId int32,
@@ -2612,7 +2612,7 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 
 // GetIsimDomain invokes getIsimDomain on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetIsimDomain(
 	ctx context.Context,
 	subId int32,
@@ -2692,7 +2692,7 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 
 // GetIsimImpu invokes getIsimImpu on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetIsimImpu(
 	ctx context.Context,
 	subId int32,
@@ -2785,7 +2785,7 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 
 // GetImsPublicUserIdentities invokes getImsPublicUserIdentities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	ctx context.Context,
 	subId int32,
@@ -2898,7 +2898,7 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 
 // GetIsimIst invokes getIsimIst on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetIsimIst(
 	ctx context.Context,
 	subId int32,
@@ -2978,7 +2978,7 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 
 // GetIsimPcscf invokes getIsimPcscf on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetIsimPcscf(
 	ctx context.Context,
 	subId int32,
@@ -3071,7 +3071,7 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 
 // GetIccSimChallengeResponse invokes getIccSimChallengeResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 	ctx context.Context,
 	subId int32,
@@ -3170,7 +3170,7 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 
 // GetSmscIdentity invokes getSmscIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	ctx context.Context,
 	subId int32,
@@ -3267,7 +3267,7 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 
 // GetSimServiceTable invokes getSimServiceTable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PhoneSubInfoProxy) GetSimServiceTable(
 	ctx context.Context,
 	subId int32,

@@ -45,7 +45,7 @@ var _ IFingerprint = (*FingerprintProxy)(nil)
 
 // GetSensorProps invokes getSensorProps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FingerprintProxy) GetSensorProps(
 	ctx context.Context,
 ) (_result []SensorProps, _err error) {
@@ -139,7 +139,7 @@ func (p *FingerprintProxy) GetSensorProps(
 
 // CreateSession invokes createSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FingerprintProxy) CreateSession(
 	ctx context.Context,
 	sensorId int32,

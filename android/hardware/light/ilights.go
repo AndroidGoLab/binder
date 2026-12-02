@@ -45,7 +45,7 @@ var _ ILights = (*LightsProxy)(nil)
 
 // SetLightState invokes setLightState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LightsProxy) SetLightState(
 	ctx context.Context,
 	id int32,
@@ -130,7 +130,7 @@ func (p *LightsProxy) SetLightState(
 
 // GetLights invokes getLights on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LightsProxy) GetLights(
 	ctx context.Context,
 ) (_result []HwLight, _err error) {

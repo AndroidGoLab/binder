@@ -46,7 +46,7 @@ var _ ISaveCallback = (*SaveCallbackProxy)(nil)
 
 // OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SaveCallbackProxy) OnSuccess(
 	ctx context.Context,
 	intentSender content.IntentSender,
@@ -135,7 +135,7 @@ func (p *SaveCallbackProxy) OnSuccess(
 
 // OnFailure invokes onFailure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SaveCallbackProxy) OnFailure(
 	ctx context.Context,
 	message string,

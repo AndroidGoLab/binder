@@ -51,7 +51,7 @@ var _ IDescrambler = (*DescramblerProxy)(nil)
 
 // Descramble invokes descramble on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DescramblerProxy) Descramble(
 	ctx context.Context,
 	scramblingControl ScramblingControl,
@@ -179,7 +179,7 @@ func (p *DescramblerProxy) Descramble(
 
 // Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DescramblerProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -250,7 +250,7 @@ func (p *DescramblerProxy) Release(
 
 // RequiresSecureDecoderComponent invokes requiresSecureDecoderComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 	ctx context.Context,
 	mime string,
@@ -330,7 +330,7 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 
 // SetMediaCasSession invokes setMediaCasSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DescramblerProxy) SetMediaCasSession(
 	ctx context.Context,
 	sessionId []byte,

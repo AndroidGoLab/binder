@@ -53,7 +53,7 @@ var _ IDumpstateDevice = (*DumpstateDeviceProxy)(nil)
 
 // DumpstateBoard invokes dumpstateBoard on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DumpstateDeviceProxy) DumpstateBoard(
 	ctx context.Context,
 	fd []int32,
@@ -146,7 +146,7 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 
 // GetVerboseLoggingEnabled invokes getVerboseLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -222,7 +222,7 @@ func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 
 // SetVerboseLoggingEnabled invokes setVerboseLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 	ctx context.Context,
 	enable bool,

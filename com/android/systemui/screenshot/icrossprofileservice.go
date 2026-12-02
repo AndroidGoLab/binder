@@ -44,7 +44,7 @@ var _ ICrossProfileService = (*CrossProfileServiceProxy)(nil)
 
 // LaunchIntent invokes launchIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileServiceProxy) LaunchIntent(
 	ctx context.Context,
 	intent content.Intent,

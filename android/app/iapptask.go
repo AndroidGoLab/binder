@@ -56,7 +56,7 @@ var _ IAppTask = (*AppTaskProxy)(nil)
 
 // FinishAndRemoveTask invokes finishAndRemoveTask on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppTaskProxy) FinishAndRemoveTask(
 	ctx context.Context,
 ) (_err error) {
@@ -127,7 +127,7 @@ func (p *AppTaskProxy) FinishAndRemoveTask(
 
 // GetTaskInfo invokes getTaskInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppTaskProxy) GetTaskInfo(
 	ctx context.Context,
 ) (_result ActivityManagerRecentTaskInfo, _err error) {
@@ -208,7 +208,7 @@ func (p *AppTaskProxy) GetTaskInfo(
 
 // MoveToFront invokes moveToFront on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppTaskProxy) MoveToFront(
 	ctx context.Context,
 	appThread IApplicationThread,
@@ -299,7 +299,7 @@ func (p *AppTaskProxy) MoveToFront(
 
 // StartActivity invokes startActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppTaskProxy) StartActivity(
 	ctx context.Context,
 	whoThread binder.IBinder,
@@ -422,7 +422,7 @@ func (p *AppTaskProxy) StartActivity(
 
 // SetExcludeFromRecents invokes setExcludeFromRecents on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppTaskProxy) SetExcludeFromRecents(
 	ctx context.Context,
 	exclude bool,

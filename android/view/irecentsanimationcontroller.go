@@ -74,7 +74,7 @@ var _ IRecentsAnimationController = (*RecentsAnimationControllerProxy)(nil)
 
 // ScreenshotTask invokes screenshotTask on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 	ctx context.Context,
 	taskId int32,
@@ -159,7 +159,7 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 
 // SetFinishTaskTransaction invokes setFinishTaskTransaction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 	ctx context.Context,
 	taskId int32,
@@ -254,7 +254,7 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 
 // Finish invokes finish on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) Finish(
 	ctx context.Context,
 	moveHomeToTop bool,
@@ -349,7 +349,7 @@ func (p *RecentsAnimationControllerProxy) Finish(
 
 // SetInputConsumerEnabled invokes setInputConsumerEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -424,7 +424,7 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 
 // SetAnimationTargetsBehindSystemBars invokes setAnimationTargetsBehindSystemBars on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 	ctx context.Context,
 	behindSystemBars bool,
@@ -499,7 +499,7 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 
 // CleanupScreenshot invokes cleanupScreenshot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) CleanupScreenshot(
 	ctx context.Context,
 ) (_err error) {
@@ -570,7 +570,7 @@ func (p *RecentsAnimationControllerProxy) CleanupScreenshot(
 
 // SetDeferCancelUntilNextTransition invokes setDeferCancelUntilNextTransition on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 	ctx context.Context,
 	defer_ bool,
@@ -649,7 +649,7 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 
 // SetWillFinishToHome invokes setWillFinishToHome on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 	ctx context.Context,
 	willFinishToHome bool,
@@ -724,7 +724,7 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 
 // RemoveTask invokes removeTask on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) RemoveTask(
 	ctx context.Context,
 	taskId int32,
@@ -804,7 +804,7 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 
 // DetachNavigationBarFromApp invokes detachNavigationBarFromApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 	ctx context.Context,
 	moveHomeToTop bool,
@@ -879,7 +879,7 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 
 // AnimateNavigationBarToApp invokes animateNavigationBarToApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 	ctx context.Context,
 	duration int64,

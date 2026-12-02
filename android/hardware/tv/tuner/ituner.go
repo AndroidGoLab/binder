@@ -87,7 +87,7 @@ var _ ITuner = (*TunerProxy)(nil)
 
 // GetFrontendIds invokes getFrontendIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetFrontendIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -176,7 +176,7 @@ func (p *TunerProxy) GetFrontendIds(
 
 // OpenFrontendById invokes openFrontendById on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) OpenFrontendById(
 	ctx context.Context,
 	frontendId int32,
@@ -267,7 +267,7 @@ func (p *TunerProxy) OpenFrontendById(
 
 // OpenDemux invokes openDemux on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) OpenDemux(
 	ctx context.Context,
 	demuxIdLen int,
@@ -402,7 +402,7 @@ func (p *TunerProxy) OpenDemux(
 
 // GetDemuxCaps invokes getDemuxCaps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetDemuxCaps(
 	ctx context.Context,
 ) (_result DemuxCapabilities, _err error) {
@@ -483,7 +483,7 @@ func (p *TunerProxy) GetDemuxCaps(
 
 // OpenDescrambler invokes openDescrambler on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) OpenDescrambler(
 	ctx context.Context,
 ) (_result IDescrambler, _err error) {
@@ -570,7 +570,7 @@ func (p *TunerProxy) OpenDescrambler(
 
 // GetFrontendInfo invokes getFrontendInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetFrontendInfo(
 	ctx context.Context,
 	frontendId int32,
@@ -655,7 +655,7 @@ func (p *TunerProxy) GetFrontendInfo(
 
 // GetLnbIds invokes getLnbIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetLnbIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -744,7 +744,7 @@ func (p *TunerProxy) GetLnbIds(
 
 // OpenLnbById invokes openLnbById on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) OpenLnbById(
 	ctx context.Context,
 	lnbId int32,
@@ -835,7 +835,7 @@ func (p *TunerProxy) OpenLnbById(
 
 // OpenLnbByName invokes openLnbByName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) OpenLnbByName(
 	ctx context.Context,
 	lnbName string,
@@ -974,7 +974,7 @@ func (p *TunerProxy) OpenLnbByName(
 
 // SetLna invokes setLna on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) SetLna(
 	ctx context.Context,
 	bEnable bool,
@@ -1049,7 +1049,7 @@ func (p *TunerProxy) SetLna(
 
 // SetMaxNumberOfFrontends invokes setMaxNumberOfFrontends on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) SetMaxNumberOfFrontends(
 	ctx context.Context,
 	frontendType FrontendType,
@@ -1128,7 +1128,7 @@ func (p *TunerProxy) SetMaxNumberOfFrontends(
 
 // GetMaxNumberOfFrontends invokes getMaxNumberOfFrontends on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetMaxNumberOfFrontends(
 	ctx context.Context,
 	frontendType FrontendType,
@@ -1208,7 +1208,7 @@ func (p *TunerProxy) GetMaxNumberOfFrontends(
 
 // IsLnaSupported invokes isLnaSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) IsLnaSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1284,7 +1284,7 @@ func (p *TunerProxy) IsLnaSupported(
 
 // GetDemuxIds invokes getDemuxIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetDemuxIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1373,7 +1373,7 @@ func (p *TunerProxy) GetDemuxIds(
 
 // OpenDemuxById invokes openDemuxById on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) OpenDemuxById(
 	ctx context.Context,
 	demuxId int32,
@@ -1464,7 +1464,7 @@ func (p *TunerProxy) OpenDemuxById(
 
 // GetDemuxInfo invokes getDemuxInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetDemuxInfo(
 	ctx context.Context,
 	demuxId int32,

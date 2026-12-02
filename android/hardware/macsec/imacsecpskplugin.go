@@ -54,7 +54,7 @@ var _ IMacsecPskPlugin = (*MacsecPskPluginProxy)(nil)
 
 // AddTestKey invokes addTestKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MacsecPskPluginProxy) AddTestKey(
 	ctx context.Context,
 	keyId []byte,
@@ -161,7 +161,7 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 
 // CalcIcv invokes calcIcv on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MacsecPskPluginProxy) CalcIcv(
 	ctx context.Context,
 	keyId []byte,
@@ -261,7 +261,7 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 
 // GenerateSak invokes generateSak on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MacsecPskPluginProxy) GenerateSak(
 	ctx context.Context,
 	keyId []byte,
@@ -365,7 +365,7 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 
 // WrapSak invokes wrapSak on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MacsecPskPluginProxy) WrapSak(
 	ctx context.Context,
 	keyId []byte,
@@ -465,7 +465,7 @@ func (p *MacsecPskPluginProxy) WrapSak(
 
 // UnwrapSak invokes unwrapSak on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MacsecPskPluginProxy) UnwrapSak(
 	ctx context.Context,
 	keyId []byte,

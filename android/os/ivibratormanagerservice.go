@@ -66,7 +66,7 @@ var _ IVibratorManagerService = (*VibratorManagerServiceProxy)(nil)
 
 // GetVibratorIds invokes getVibratorIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorManagerServiceProxy) GetVibratorIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -155,7 +155,7 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 
 // GetVibratorInfo invokes getVibratorInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 	ctx context.Context,
 	vibratorId int32,
@@ -240,7 +240,7 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 
 // IsVibrating invokes isVibrating on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorManagerServiceProxy) IsVibrating(
 	ctx context.Context,
 	vibratorId int32,
@@ -320,7 +320,7 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 
 // RegisterVibratorStateListener invokes registerVibratorStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	ctx context.Context,
 	vibratorId int32,
@@ -416,7 +416,7 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 
 // UnregisterVibratorStateListener invokes unregisterVibratorStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	ctx context.Context,
 	vibratorId int32,
@@ -512,7 +512,7 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 
 // SetAlwaysOnEffect invokes setAlwaysOnEffect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 	ctx context.Context,
 	uid int32,
@@ -620,7 +620,7 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 
 // Vibrate invokes vibrate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorManagerServiceProxy) Vibrate(
 	ctx context.Context,
 	uid int32,
@@ -743,7 +743,7 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 
 // CancelVibrate invokes cancelVibrate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorManagerServiceProxy) CancelVibrate(
 	ctx context.Context,
 	usageFilter int32,

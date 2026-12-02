@@ -49,7 +49,7 @@ var _ IStreamingResponseCallback = (*StreamingResponseCallbackProxy)(nil)
 
 // OnNewContent invokes onNewContent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamingResponseCallbackProxy) OnNewContent(
 	ctx context.Context,
 	result Content,
@@ -130,7 +130,7 @@ func (p *StreamingResponseCallbackProxy) OnNewContent(
 
 // OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamingResponseCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result Content,
@@ -211,7 +211,7 @@ func (p *StreamingResponseCallbackProxy) OnSuccess(
 
 // OnFailure invokes onFailure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamingResponseCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorCode int32,

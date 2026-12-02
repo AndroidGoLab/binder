@@ -54,7 +54,7 @@ var _ IAGnss = (*AGnssProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssProxy) SetCallback(
 	ctx context.Context,
 	callback IAGnssCallback,
@@ -141,7 +141,7 @@ func (p *AGnssProxy) SetCallback(
 
 // DataConnClosed invokes dataConnClosed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssProxy) DataConnClosed(
 	ctx context.Context,
 ) (_err error) {
@@ -212,7 +212,7 @@ func (p *AGnssProxy) DataConnClosed(
 
 // DataConnFailed invokes dataConnFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssProxy) DataConnFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -283,7 +283,7 @@ func (p *AGnssProxy) DataConnFailed(
 
 // SetServer invokes setServer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssProxy) SetServer(
 	ctx context.Context,
 	type_ IAGnssCallbackAGnssType,
@@ -366,7 +366,7 @@ func (p *AGnssProxy) SetServer(
 
 // DataConnOpen invokes dataConnOpen on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssProxy) DataConnOpen(
 	ctx context.Context,
 	networkHandle int64,

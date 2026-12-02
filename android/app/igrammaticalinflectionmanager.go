@@ -49,7 +49,7 @@ var _ IGrammaticalInflectionManager = (*GrammaticalInflectionManagerProxy)(nil)
 
 // SetRequestedApplicationGrammaticalGender invokes setRequestedApplicationGrammaticalGender on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGender(
 	ctx context.Context,
 	appPackageName string,
@@ -132,7 +132,7 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 
 // SetSystemWideGrammaticalGender invokes setSystemWideGrammaticalGender on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	ctx context.Context,
 	gender int32,
@@ -211,7 +211,7 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 
 // GetSystemGrammaticalGender invokes getSystemGrammaticalGender on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 	ctx context.Context,
 	attributionSource content.AttributionSource,

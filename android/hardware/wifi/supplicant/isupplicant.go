@@ -85,7 +85,7 @@ var _ ISupplicant = (*SupplicantProxy)(nil)
 
 // AddP2pInterface invokes addP2pInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) AddP2pInterface(
 	ctx context.Context,
 	ifName string,
@@ -176,7 +176,7 @@ func (p *SupplicantProxy) AddP2pInterface(
 
 // AddStaInterface invokes addStaInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) AddStaInterface(
 	ctx context.Context,
 	ifName string,
@@ -267,7 +267,7 @@ func (p *SupplicantProxy) AddStaInterface(
 
 // GetDebugLevel invokes getDebugLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) GetDebugLevel(
 	ctx context.Context,
 ) (_result DebugLevel, _err error) {
@@ -344,7 +344,7 @@ func (p *SupplicantProxy) GetDebugLevel(
 
 // GetP2pInterface invokes getP2pInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) GetP2pInterface(
 	ctx context.Context,
 	ifName string,
@@ -435,7 +435,7 @@ func (p *SupplicantProxy) GetP2pInterface(
 
 // GetStaInterface invokes getStaInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) GetStaInterface(
 	ctx context.Context,
 	ifName string,
@@ -526,7 +526,7 @@ func (p *SupplicantProxy) GetStaInterface(
 
 // IsDebugShowKeysEnabled invokes isDebugShowKeysEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) IsDebugShowKeysEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -602,7 +602,7 @@ func (p *SupplicantProxy) IsDebugShowKeysEnabled(
 
 // IsDebugShowTimestampEnabled invokes isDebugShowTimestampEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) IsDebugShowTimestampEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -678,7 +678,7 @@ func (p *SupplicantProxy) IsDebugShowTimestampEnabled(
 
 // ListInterfaces invokes listInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) ListInterfaces(
 	ctx context.Context,
 ) (_result []IfaceInfo, _err error) {
@@ -772,7 +772,7 @@ func (p *SupplicantProxy) ListInterfaces(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISupplicantCallback,
@@ -859,7 +859,7 @@ func (p *SupplicantProxy) RegisterCallback(
 
 // RemoveInterface invokes removeInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) RemoveInterface(
 	ctx context.Context,
 	ifaceInfo IfaceInfo,
@@ -940,7 +940,7 @@ func (p *SupplicantProxy) RemoveInterface(
 
 // SetConcurrencyPriority invokes setConcurrencyPriority on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) SetConcurrencyPriority(
 	ctx context.Context,
 	type_ IfaceType,
@@ -1015,7 +1015,7 @@ func (p *SupplicantProxy) SetConcurrencyPriority(
 
 // SetDebugParams invokes setDebugParams on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) SetDebugParams(
 	ctx context.Context,
 	level DebugLevel,
@@ -1158,7 +1158,7 @@ func (p *SupplicantProxy) Terminate(
 
 // RegisterNonStandardCertCallback invokes registerNonStandardCertCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantProxy) RegisterNonStandardCertCallback(
 	ctx context.Context,
 	callback INonStandardCertCallback,

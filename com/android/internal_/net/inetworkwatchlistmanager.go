@@ -54,7 +54,7 @@ var _ INetworkWatchlistManager = (*NetworkWatchlistManagerProxy)(nil)
 
 // StartWatchlistLogging invokes startWatchlistLogging on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -130,7 +130,7 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 
 // StopWatchlistLogging invokes stopWatchlistLogging on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -206,7 +206,7 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 
 // ReloadWatchlist invokes reloadWatchlist on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 	ctx context.Context,
 ) (_err error) {
@@ -277,7 +277,7 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 
 // ReportWatchlistIfNecessary invokes reportWatchlistIfNecessary on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 	ctx context.Context,
 ) (_err error) {
@@ -348,7 +348,7 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 
 // GetWatchlistConfigHash invokes getWatchlistConfigHash on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 	ctx context.Context,
 ) (_result []byte, _err error) {

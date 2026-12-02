@@ -93,7 +93,7 @@ var _ IAuthService = (*AuthServiceProxy)(nil)
 
 // CreateTestSession invokes createTestSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) CreateTestSession(
 	ctx context.Context,
 	sensorId int32,
@@ -196,7 +196,7 @@ func (p *AuthServiceProxy) CreateTestSession(
 
 // GetSensorProperties invokes getSensorProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) GetSensorProperties(
 	ctx context.Context,
 ) (_result []SensorPropertiesInternal, _err error) {
@@ -294,7 +294,7 @@ func (p *AuthServiceProxy) GetSensorProperties(
 
 // GetUiPackage invokes getUiPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) GetUiPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -370,7 +370,7 @@ func (p *AuthServiceProxy) GetUiPackage(
 
 // Authenticate invokes authenticate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) Authenticate(
 	ctx context.Context,
 	token binder.IBinder,
@@ -491,7 +491,7 @@ func (p *AuthServiceProxy) Authenticate(
 
 // CancelAuthentication invokes cancelAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) CancelAuthentication(
 	ctx context.Context,
 	token binder.IBinder,
@@ -586,7 +586,7 @@ func (p *AuthServiceProxy) CancelAuthentication(
 
 // CanAuthenticate invokes canAuthenticate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) CanAuthenticate(
 	ctx context.Context,
 	authenticators int32,
@@ -673,7 +673,7 @@ func (p *AuthServiceProxy) CanAuthenticate(
 
 // GetLastAuthenticationTime invokes getLastAuthenticationTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) GetLastAuthenticationTime(
 	ctx context.Context,
 	authenticators int32,
@@ -757,7 +757,7 @@ func (p *AuthServiceProxy) GetLastAuthenticationTime(
 
 // HasEnrolledBiometrics invokes hasEnrolledBiometrics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) HasEnrolledBiometrics(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -840,7 +840,7 @@ func (p *AuthServiceProxy) HasEnrolledBiometrics(
 
 // RegisterEnabledOnKeyguardCallback invokes registerEnabledOnKeyguardCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) RegisterEnabledOnKeyguardCallback(
 	ctx context.Context,
 	callback IBiometricEnabledOnKeyguardCallback,
@@ -927,7 +927,7 @@ func (p *AuthServiceProxy) RegisterEnabledOnKeyguardCallback(
 
 // RegisterAuthenticationStateListener invokes registerAuthenticationStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) RegisterAuthenticationStateListener(
 	ctx context.Context,
 	listener AuthenticationStateListener,
@@ -1014,7 +1014,7 @@ func (p *AuthServiceProxy) RegisterAuthenticationStateListener(
 
 // UnregisterAuthenticationStateListener invokes unregisterAuthenticationStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) UnregisterAuthenticationStateListener(
 	ctx context.Context,
 	listener AuthenticationStateListener,
@@ -1101,7 +1101,7 @@ func (p *AuthServiceProxy) UnregisterAuthenticationStateListener(
 
 // InvalidateAuthenticatorIds invokes invalidateAuthenticatorIds on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 	ctx context.Context,
 	fromSensorId int32,
@@ -1196,7 +1196,7 @@ func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 
 // GetAuthenticatorIds invokes getAuthenticatorIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) GetAuthenticatorIds(
 	ctx context.Context,
 ) (_result []int64, _err error) {
@@ -1289,7 +1289,7 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 
 // ResetLockoutTimeBound invokes resetLockoutTimeBound on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) ResetLockoutTimeBound(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1391,7 +1391,7 @@ func (p *AuthServiceProxy) ResetLockoutTimeBound(
 
 // ResetLockout invokes resetLockout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) ResetLockout(
 	ctx context.Context,
 	hardwareAuthToken []byte,
@@ -1470,7 +1470,7 @@ func (p *AuthServiceProxy) ResetLockout(
 
 // GetButtonLabel invokes getButtonLabel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) GetButtonLabel(
 	ctx context.Context,
 	authenticators int32,
@@ -1565,7 +1565,7 @@ func (p *AuthServiceProxy) GetButtonLabel(
 
 // GetPromptMessage invokes getPromptMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) GetPromptMessage(
 	ctx context.Context,
 	authenticators int32,
@@ -1660,7 +1660,7 @@ func (p *AuthServiceProxy) GetPromptMessage(
 
 // GetSettingName invokes getSettingName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthServiceProxy) GetSettingName(
 	ctx context.Context,
 	authenticators int32,

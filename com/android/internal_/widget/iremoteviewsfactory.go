@@ -74,7 +74,7 @@ var _ IRemoteViewsFactory = (*RemoteViewsFactoryProxy)(nil)
 
 // OnDataSetChanged invokes onDataSetChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -275,7 +275,7 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 
 // GetCount invokes getCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) GetCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -351,7 +351,7 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 
 // GetViewAt invokes getViewAt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) GetViewAt(
 	ctx context.Context,
 	position int32,
@@ -436,7 +436,7 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 
 // GetLoadingView invokes getLoadingView on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	ctx context.Context,
 ) (_result androidWidget.RemoteViews, _err error) {
@@ -517,7 +517,7 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 
 // GetViewTypeCount invokes getViewTypeCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -593,7 +593,7 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 
 // GetItemId invokes getItemId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) GetItemId(
 	ctx context.Context,
 	position int32,
@@ -673,7 +673,7 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 
 // HasStableIds invokes hasStableIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) HasStableIds(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -749,7 +749,7 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 
 // IsCreated invokes isCreated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) IsCreated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -825,7 +825,7 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 
 // GetRemoteCollectionItems invokes getRemoteCollectionItems on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 	ctx context.Context,
 ) (_result androidWidget.RemoteViewsRemoteCollectionItems, _err error) {

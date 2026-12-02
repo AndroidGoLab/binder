@@ -502,7 +502,7 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 
 // GetOutputRs2UpperBound invokes getOutputRs2UpperBound on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -578,7 +578,7 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 
 // GetCsd invokes getCsd on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundDoseProxy) GetCsd(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -654,7 +654,7 @@ func (p *SoundDoseProxy) GetCsd(
 
 // IsSoundDoseHalSupported invokes isSoundDoseHalSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundDoseProxy) IsSoundDoseHalSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {

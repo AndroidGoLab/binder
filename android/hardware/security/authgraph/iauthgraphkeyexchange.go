@@ -51,7 +51,7 @@ var _ IAuthGraphKeyExchange = (*AuthGraphKeyExchangeProxy)(nil)
 
 // Create invokes create on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthGraphKeyExchangeProxy) Create(
 	ctx context.Context,
 ) (_result SessionInitiationInfo, _err error) {
@@ -132,7 +132,7 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 
 // Init invokes init on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthGraphKeyExchangeProxy) Init(
 	ctx context.Context,
 	peerPubKey PubKey,
@@ -249,7 +249,7 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 
 // Finish invokes finish on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthGraphKeyExchangeProxy) Finish(
 	ctx context.Context,
 	peerPubKey PubKey,
@@ -386,7 +386,7 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 
 // AuthenticationComplete invokes authenticationComplete on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	ctx context.Context,
 	peerSignature SessionIdSignature,

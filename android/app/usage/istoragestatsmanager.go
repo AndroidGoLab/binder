@@ -79,7 +79,7 @@ var _ IStorageStatsManager = (*StorageStatsManagerProxy)(nil)
 
 // IsQuotaSupported invokes isQuotaSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) IsQuotaSupported(
 	ctx context.Context,
 	volumeUuid string,
@@ -163,7 +163,7 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 
 // IsReservedSupported invokes isReservedSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) IsReservedSupported(
 	ctx context.Context,
 	volumeUuid string,
@@ -247,7 +247,7 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 
 // GetTotalBytes invokes getTotalBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) GetTotalBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -331,7 +331,7 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 
 // GetFreeBytes invokes getFreeBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) GetFreeBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -415,7 +415,7 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 
 // GetCacheBytes invokes getCacheBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) GetCacheBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -499,7 +499,7 @@ func (p *StorageStatsManagerProxy) GetCacheBytes(
 
 // GetCacheQuotaBytes invokes getCacheQuotaBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -587,7 +587,7 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 
 // QueryStatsForPackage invokes queryStatsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 	ctx context.Context,
 	volumeUuid string,
@@ -683,7 +683,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 
 // QueryStatsForUid invokes queryStatsForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) QueryStatsForUid(
 	ctx context.Context,
 	volumeUuid string,
@@ -776,7 +776,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 
 // QueryStatsForUser invokes queryStatsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) QueryStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
@@ -868,7 +868,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 
 // QueryExternalStatsForUser invokes queryExternalStatsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
@@ -960,7 +960,7 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 
 // QueryCratesForPackage invokes queryCratesForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 	ctx context.Context,
 	volumeUuid string,
@@ -1056,7 +1056,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 
 // QueryCratesForUid invokes queryCratesForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) QueryCratesForUid(
 	ctx context.Context,
 	volumeUuid string,
@@ -1149,7 +1149,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 
 // QueryCratesForUser invokes queryCratesForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageStatsManagerProxy) QueryCratesForUser(
 	ctx context.Context,
 	volumeUuid string,

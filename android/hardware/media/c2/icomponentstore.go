@@ -64,7 +64,7 @@ var _ IComponentStore = (*ComponentStoreProxy)(nil)
 
 // CopyBuffer invokes copyBuffer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentStoreProxy) CopyBuffer(
 	ctx context.Context,
 	src Buffer,
@@ -155,7 +155,7 @@ func (p *ComponentStoreProxy) CopyBuffer(
 
 // CreateComponent invokes createComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentStoreProxy) CreateComponent(
 	ctx context.Context,
 	name string,
@@ -262,7 +262,7 @@ func (p *ComponentStoreProxy) CreateComponent(
 
 // CreateInterface invokes createInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentStoreProxy) CreateInterface(
 	ctx context.Context,
 	name string,
@@ -353,7 +353,7 @@ func (p *ComponentStoreProxy) CreateInterface(
 
 // GetConfigurable invokes getConfigurable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentStoreProxy) GetConfigurable(
 	ctx context.Context,
 ) (_result IConfigurable, _err error) {
@@ -440,7 +440,7 @@ func (p *ComponentStoreProxy) GetConfigurable(
 
 // GetPoolClientManager invokes getPoolClientManager on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentStoreProxy) GetPoolClientManager(
 	ctx context.Context,
 ) (_result bufferpool2.IClientManager, _err error) {
@@ -527,7 +527,7 @@ func (p *ComponentStoreProxy) GetPoolClientManager(
 
 // GetStructDescriptors invokes getStructDescriptors on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentStoreProxy) GetStructDescriptors(
 	ctx context.Context,
 	indices []int32,
@@ -635,7 +635,7 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 
 // ListComponents invokes listComponents on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentStoreProxy) ListComponents(
 	ctx context.Context,
 ) (_result []IComponentStoreComponentTraits, _err error) {
@@ -729,7 +729,7 @@ func (p *ComponentStoreProxy) ListComponents(
 
 // CreateInputSurface invokes createInputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentStoreProxy) CreateInputSurface(
 	ctx context.Context,
 ) (_result IInputSurface, _err error) {

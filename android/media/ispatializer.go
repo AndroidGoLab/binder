@@ -100,7 +100,7 @@ var _ ISpatializer = (*SpatializerProxy)(nil)
 
 // Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -171,7 +171,7 @@ func (p *SpatializerProxy) Release(
 
 // GetSupportedLevels invokes getSupportedLevels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) GetSupportedLevels(
 	ctx context.Context,
 ) (_result []common.SpatializationLevel, _err error) {
@@ -261,7 +261,7 @@ func (p *SpatializerProxy) GetSupportedLevels(
 
 // SetLevel invokes setLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) SetLevel(
 	ctx context.Context,
 	level common.SpatializationLevel,
@@ -336,7 +336,7 @@ func (p *SpatializerProxy) SetLevel(
 
 // GetLevel invokes getLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) GetLevel(
 	ctx context.Context,
 ) (_result common.SpatializationLevel, _err error) {
@@ -413,7 +413,7 @@ func (p *SpatializerProxy) GetLevel(
 
 // IsHeadTrackingSupported invokes isHeadTrackingSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) IsHeadTrackingSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -489,7 +489,7 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 
 // GetSupportedHeadTrackingModes invokes getSupportedHeadTrackingModes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 	ctx context.Context,
 ) (_result []common.HeadTrackingMode, _err error) {
@@ -579,7 +579,7 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 
 // SetDesiredHeadTrackingMode invokes setDesiredHeadTrackingMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	ctx context.Context,
 	mode common.HeadTrackingMode,
@@ -654,7 +654,7 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 
 // GetActualHeadTrackingMode invokes getActualHeadTrackingMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) GetActualHeadTrackingMode(
 	ctx context.Context,
 ) (_result common.HeadTrackingMode, _err error) {
@@ -731,7 +731,7 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 
 // RecenterHeadTracker invokes recenterHeadTracker on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) RecenterHeadTracker(
 	ctx context.Context,
 ) (_err error) {
@@ -802,7 +802,7 @@ func (p *SpatializerProxy) RecenterHeadTracker(
 
 // SetGlobalTransform invokes setGlobalTransform on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) SetGlobalTransform(
 	ctx context.Context,
 	screenToStage []float32,
@@ -887,7 +887,7 @@ func (p *SpatializerProxy) SetGlobalTransform(
 
 // SetHeadSensor invokes setHeadSensor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) SetHeadSensor(
 	ctx context.Context,
 	sensorHandle int32,
@@ -962,7 +962,7 @@ func (p *SpatializerProxy) SetHeadSensor(
 
 // SetScreenSensor invokes setScreenSensor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) SetScreenSensor(
 	ctx context.Context,
 	sensorHandle int32,
@@ -1037,7 +1037,7 @@ func (p *SpatializerProxy) SetScreenSensor(
 
 // SetDisplayOrientation invokes setDisplayOrientation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) SetDisplayOrientation(
 	ctx context.Context,
 	physicalToLogicalAngle float32,
@@ -1112,7 +1112,7 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 
 // SetHingeAngle invokes setHingeAngle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) SetHingeAngle(
 	ctx context.Context,
 	hingeAngle float32,
@@ -1187,7 +1187,7 @@ func (p *SpatializerProxy) SetHingeAngle(
 
 // SetFoldState invokes setFoldState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) SetFoldState(
 	ctx context.Context,
 	folded bool,
@@ -1262,7 +1262,7 @@ func (p *SpatializerProxy) SetFoldState(
 
 // GetSupportedModes invokes getSupportedModes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) GetSupportedModes(
 	ctx context.Context,
 ) (_result []common.SpatializationMode, _err error) {
@@ -1352,7 +1352,7 @@ func (p *SpatializerProxy) GetSupportedModes(
 
 // RegisterHeadTrackingCallback invokes registerHeadTrackingCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	ctx context.Context,
 	callback ISpatializerHeadTrackingCallback,
@@ -1439,7 +1439,7 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 
 // SetParameter invokes setParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) SetParameter(
 	ctx context.Context,
 	key int32,
@@ -1526,7 +1526,7 @@ func (p *SpatializerProxy) SetParameter(
 
 // GetParameter invokes getParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) GetParameter(
 	ctx context.Context,
 	key int32,
@@ -1630,7 +1630,7 @@ func (p *SpatializerProxy) GetParameter(
 
 // GetOutput invokes getOutput on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SpatializerProxy) GetOutput(
 	ctx context.Context,
 ) (_result int32, _err error) {

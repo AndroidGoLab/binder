@@ -48,7 +48,7 @@ var _ ICasListener = (*CasListenerProxy)(nil)
 
 // OnEvent invokes onEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasListenerProxy) OnEvent(
 	ctx context.Context,
 	event int32,
@@ -139,7 +139,7 @@ func (p *CasListenerProxy) OnEvent(
 
 // OnSessionEvent invokes onSessionEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasListenerProxy) OnSessionEvent(
 	ctx context.Context,
 	sessionId []byte,
@@ -242,7 +242,7 @@ func (p *CasListenerProxy) OnSessionEvent(
 
 // OnStatusUpdate invokes onStatusUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CasListenerProxy) OnStatusUpdate(
 	ctx context.Context,
 	event StatusEvent,

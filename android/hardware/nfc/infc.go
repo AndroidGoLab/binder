@@ -69,7 +69,7 @@ var _ INfc = (*NfcProxy)(nil)
 
 // Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) Open(
 	ctx context.Context,
 	clientCallback INfcClientCallback,
@@ -156,7 +156,7 @@ func (p *NfcProxy) Open(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) Close(
 	ctx context.Context,
 	type_ NfcCloseType,
@@ -231,7 +231,7 @@ func (p *NfcProxy) Close(
 
 // CoreInitialized invokes coreInitialized on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) CoreInitialized(
 	ctx context.Context,
 ) (_err error) {
@@ -302,7 +302,7 @@ func (p *NfcProxy) CoreInitialized(
 
 // FactoryReset invokes factoryReset on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) FactoryReset(
 	ctx context.Context,
 ) (_err error) {
@@ -373,7 +373,7 @@ func (p *NfcProxy) FactoryReset(
 
 // GetConfig invokes getConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) GetConfig(
 	ctx context.Context,
 ) (_result NfcConfig, _err error) {
@@ -454,7 +454,7 @@ func (p *NfcProxy) GetConfig(
 
 // PowerCycle invokes powerCycle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) PowerCycle(
 	ctx context.Context,
 ) (_err error) {
@@ -525,7 +525,7 @@ func (p *NfcProxy) PowerCycle(
 
 // PreDiscover invokes preDiscover on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) PreDiscover(
 	ctx context.Context,
 ) (_err error) {
@@ -596,7 +596,7 @@ func (p *NfcProxy) PreDiscover(
 
 // Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) Write(
 	ctx context.Context,
 	data []byte,
@@ -684,7 +684,7 @@ func (p *NfcProxy) Write(
 
 // SetEnableVerboseLogging invokes setEnableVerboseLogging on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) SetEnableVerboseLogging(
 	ctx context.Context,
 	enable bool,
@@ -759,7 +759,7 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 
 // IsVerboseLoggingEnabled invokes isVerboseLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcProxy) IsVerboseLoggingEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {

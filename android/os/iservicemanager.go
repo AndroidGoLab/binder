@@ -90,7 +90,7 @@ var _ IServiceManager = (*ServiceManagerProxy)(nil)
 
 // GetService invokes getService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) GetService(
 	ctx context.Context,
 	name string,
@@ -179,7 +179,7 @@ func (p *ServiceManagerProxy) GetService(
 
 // CheckService invokes checkService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) CheckService(
 	ctx context.Context,
 	name string,
@@ -268,7 +268,7 @@ func (p *ServiceManagerProxy) CheckService(
 
 // AddService invokes addService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) AddService(
 	ctx context.Context,
 	name string,
@@ -367,7 +367,7 @@ func (p *ServiceManagerProxy) AddService(
 
 // ListServices invokes listServices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) ListServices(
 	ctx context.Context,
 	dumpPriority int32,
@@ -460,7 +460,7 @@ func (p *ServiceManagerProxy) ListServices(
 
 // RegisterForNotifications invokes registerForNotifications on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) RegisterForNotifications(
 	ctx context.Context,
 	name string,
@@ -551,7 +551,7 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 
 // UnregisterForNotifications invokes unregisterForNotifications on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) UnregisterForNotifications(
 	ctx context.Context,
 	name string,
@@ -642,7 +642,7 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 
 // IsDeclared invokes isDeclared on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) IsDeclared(
 	ctx context.Context,
 	name string,
@@ -722,7 +722,7 @@ func (p *ServiceManagerProxy) IsDeclared(
 
 // GetDeclaredInstances invokes getDeclaredInstances on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) GetDeclaredInstances(
 	ctx context.Context,
 	iface string,
@@ -815,7 +815,7 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 
 // UpdatableViaApex invokes updatableViaApex on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) UpdatableViaApex(
 	ctx context.Context,
 	name string,
@@ -895,7 +895,7 @@ func (p *ServiceManagerProxy) UpdatableViaApex(
 
 // GetUpdatableNames invokes getUpdatableNames on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) GetUpdatableNames(
 	ctx context.Context,
 	apexName string,
@@ -988,7 +988,7 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 
 // GetConnectionInfo invokes getConnectionInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) GetConnectionInfo(
 	ctx context.Context,
 	name string,
@@ -1073,7 +1073,7 @@ func (p *ServiceManagerProxy) GetConnectionInfo(
 
 // RegisterClientCallback invokes registerClientCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) RegisterClientCallback(
 	ctx context.Context,
 	name string,
@@ -1172,7 +1172,7 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 
 // TryUnregisterService invokes tryUnregisterService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) TryUnregisterService(
 	ctx context.Context,
 	name string,
@@ -1263,7 +1263,7 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 
 // GetServiceDebugInfo invokes getServiceDebugInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ServiceManagerProxy) GetServiceDebugInfo(
 	ctx context.Context,
 ) (_result []ServiceDebugInfo, _err error) {

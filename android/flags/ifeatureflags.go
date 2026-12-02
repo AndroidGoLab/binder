@@ -57,7 +57,7 @@ var _ IFeatureFlags = (*FeatureFlagsProxy)(nil)
 
 // SyncFlags invokes syncFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FeatureFlagsProxy) SyncFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
@@ -175,7 +175,7 @@ func (p *FeatureFlagsProxy) SyncFlags(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FeatureFlagsProxy) RegisterCallback(
 	ctx context.Context,
 	callback IFeatureFlagsCallback,
@@ -262,7 +262,7 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FeatureFlagsProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IFeatureFlagsCallback,
@@ -349,7 +349,7 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 
 // QueryFlags invokes queryFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FeatureFlagsProxy) QueryFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
@@ -467,7 +467,7 @@ func (p *FeatureFlagsProxy) QueryFlags(
 
 // OverrideFlag invokes overrideFlag on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FeatureFlagsProxy) OverrideFlag(
 	ctx context.Context,
 	flag SyncableFlag,
@@ -548,7 +548,7 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 
 // ResetFlag invokes resetFlag on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FeatureFlagsProxy) ResetFlag(
 	ctx context.Context,
 	flag SyncableFlag,

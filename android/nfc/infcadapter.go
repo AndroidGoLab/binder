@@ -183,7 +183,7 @@ var _ INfcAdapter = (*NfcAdapterProxy)(nil)
 
 // GetNfcTagInterface invokes getNfcTagInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcTagInterface(
 	ctx context.Context,
 ) (_result INfcTag, _err error) {
@@ -270,7 +270,7 @@ func (p *NfcAdapterProxy) GetNfcTagInterface(
 
 // GetNfcCardEmulationInterface invokes getNfcCardEmulationInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcCardEmulationInterface(
 	ctx context.Context,
 ) (_result INfcCardEmulation, _err error) {
@@ -357,7 +357,7 @@ func (p *NfcAdapterProxy) GetNfcCardEmulationInterface(
 
 // GetNfcFCardEmulationInterface invokes getNfcFCardEmulationInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcFCardEmulationInterface(
 	ctx context.Context,
 ) (_result INfcFCardEmulation, _err error) {
@@ -444,7 +444,7 @@ func (p *NfcAdapterProxy) GetNfcFCardEmulationInterface(
 
 // GetNfcAdapterExtrasInterface invokes getNfcAdapterExtrasInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcAdapterExtrasInterface(
 	ctx context.Context,
 	pkg string,
@@ -535,7 +535,7 @@ func (p *NfcAdapterProxy) GetNfcAdapterExtrasInterface(
 
 // GetNfcDtaInterface invokes getNfcDtaInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcDtaInterface(
 	ctx context.Context,
 	pkg string,
@@ -626,7 +626,7 @@ func (p *NfcAdapterProxy) GetNfcDtaInterface(
 
 // GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -702,7 +702,7 @@ func (p *NfcAdapterProxy) GetState(
 
 // Disable invokes disable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) Disable(
 	ctx context.Context,
 	saveState bool,
@@ -782,7 +782,7 @@ func (p *NfcAdapterProxy) Disable(
 
 // Enable invokes enable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) Enable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -858,7 +858,7 @@ func (p *NfcAdapterProxy) Enable(
 
 // PausePolling invokes pausePolling on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) PausePolling(
 	ctx context.Context,
 	timeoutInMs int32,
@@ -933,7 +933,7 @@ func (p *NfcAdapterProxy) PausePolling(
 
 // ResumePolling invokes resumePolling on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) ResumePolling(
 	ctx context.Context,
 ) (_err error) {
@@ -1004,7 +1004,7 @@ func (p *NfcAdapterProxy) ResumePolling(
 
 // SetForegroundDispatch invokes setForegroundDispatch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) SetForegroundDispatch(
 	ctx context.Context,
 	intent app.PendingIntent,
@@ -1127,7 +1127,7 @@ func (p *NfcAdapterProxy) SetForegroundDispatch(
 
 // SetAppCallback invokes setAppCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) SetAppCallback(
 	ctx context.Context,
 	callback IAppCallback,
@@ -1214,7 +1214,7 @@ func (p *NfcAdapterProxy) SetAppCallback(
 
 // Ignore invokes ignore on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) Ignore(
 	ctx context.Context,
 	nativeHandle int32,
@@ -1314,7 +1314,7 @@ func (p *NfcAdapterProxy) Ignore(
 
 // Dispatch invokes dispatch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) Dispatch(
 	ctx context.Context,
 	tag Tag,
@@ -1403,7 +1403,7 @@ func (p *NfcAdapterProxy) Dispatch(
 
 // SetReaderMode invokes setReaderMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) SetReaderMode(
 	ctx context.Context,
 	b binder.IBinder,
@@ -1512,7 +1512,7 @@ func (p *NfcAdapterProxy) SetReaderMode(
 
 // AddNfcUnlockHandler invokes addNfcUnlockHandler on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) AddNfcUnlockHandler(
 	ctx context.Context,
 	unlockHandler INfcUnlockHandler,
@@ -1617,7 +1617,7 @@ func (p *NfcAdapterProxy) AddNfcUnlockHandler(
 
 // RemoveNfcUnlockHandler invokes removeNfcUnlockHandler on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) RemoveNfcUnlockHandler(
 	ctx context.Context,
 	unlockHandler INfcUnlockHandler,
@@ -1704,7 +1704,7 @@ func (p *NfcAdapterProxy) RemoveNfcUnlockHandler(
 
 // VerifyNfcPermission invokes verifyNfcPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) VerifyNfcPermission(
 	ctx context.Context,
 ) (_err error) {
@@ -1775,7 +1775,7 @@ func (p *NfcAdapterProxy) VerifyNfcPermission(
 
 // IsNfcSecureEnabled invokes isNfcSecureEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) IsNfcSecureEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1851,7 +1851,7 @@ func (p *NfcAdapterProxy) IsNfcSecureEnabled(
 
 // DeviceSupportsNfcSecure invokes deviceSupportsNfcSecure on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) DeviceSupportsNfcSecure(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1927,7 +1927,7 @@ func (p *NfcAdapterProxy) DeviceSupportsNfcSecure(
 
 // SetNfcSecure invokes setNfcSecure on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) SetNfcSecure(
 	ctx context.Context,
 	enable bool,
@@ -2007,7 +2007,7 @@ func (p *NfcAdapterProxy) SetNfcSecure(
 
 // GetNfcAntennaInfo invokes getNfcAntennaInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetNfcAntennaInfo(
 	ctx context.Context,
 ) (_result NfcAntennaInfo, _err error) {
@@ -2088,7 +2088,7 @@ func (p *NfcAdapterProxy) GetNfcAntennaInfo(
 
 // SetControllerAlwaysOn invokes setControllerAlwaysOn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) SetControllerAlwaysOn(
 	ctx context.Context,
 	value bool,
@@ -2168,7 +2168,7 @@ func (p *NfcAdapterProxy) SetControllerAlwaysOn(
 
 // IsControllerAlwaysOn invokes isControllerAlwaysOn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) IsControllerAlwaysOn(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2244,7 +2244,7 @@ func (p *NfcAdapterProxy) IsControllerAlwaysOn(
 
 // IsControllerAlwaysOnSupported invokes isControllerAlwaysOnSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) IsControllerAlwaysOnSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2320,7 +2320,7 @@ func (p *NfcAdapterProxy) IsControllerAlwaysOnSupported(
 
 // RegisterControllerAlwaysOnListener invokes registerControllerAlwaysOnListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) RegisterControllerAlwaysOnListener(
 	ctx context.Context,
 	listener INfcControllerAlwaysOnListener,
@@ -2407,7 +2407,7 @@ func (p *NfcAdapterProxy) RegisterControllerAlwaysOnListener(
 
 // UnregisterControllerAlwaysOnListener invokes unregisterControllerAlwaysOnListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) UnregisterControllerAlwaysOnListener(
 	ctx context.Context,
 	listener INfcControllerAlwaysOnListener,
@@ -2494,7 +2494,7 @@ func (p *NfcAdapterProxy) UnregisterControllerAlwaysOnListener(
 
 // IsTagIntentAppPreferenceSupported invokes isTagIntentAppPreferenceSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) IsTagIntentAppPreferenceSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2570,7 +2570,7 @@ func (p *NfcAdapterProxy) IsTagIntentAppPreferenceSupported(
 
 // GetTagIntentAppPreferenceForUser invokes getTagIntentAppPreferenceForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetTagIntentAppPreferenceForUser(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -2666,7 +2666,7 @@ func (p *NfcAdapterProxy) GetTagIntentAppPreferenceForUser(
 
 // SetTagIntentAppPreferenceForUser invokes setTagIntentAppPreferenceForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) SetTagIntentAppPreferenceForUser(
 	ctx context.Context,
 	pkg string,
@@ -2754,7 +2754,7 @@ func (p *NfcAdapterProxy) SetTagIntentAppPreferenceForUser(
 
 // IsReaderOptionEnabled invokes isReaderOptionEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) IsReaderOptionEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2830,7 +2830,7 @@ func (p *NfcAdapterProxy) IsReaderOptionEnabled(
 
 // IsReaderOptionSupported invokes isReaderOptionSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) IsReaderOptionSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2906,7 +2906,7 @@ func (p *NfcAdapterProxy) IsReaderOptionSupported(
 
 // EnableReaderOption invokes enableReaderOption on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) EnableReaderOption(
 	ctx context.Context,
 	enable bool,
@@ -2986,7 +2986,7 @@ func (p *NfcAdapterProxy) EnableReaderOption(
 
 // IsObserveModeSupported invokes isObserveModeSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) IsObserveModeSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3062,7 +3062,7 @@ func (p *NfcAdapterProxy) IsObserveModeSupported(
 
 // IsObserveModeEnabled invokes isObserveModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) IsObserveModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3138,7 +3138,7 @@ func (p *NfcAdapterProxy) IsObserveModeEnabled(
 
 // SetObserveMode invokes setObserveMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) SetObserveMode(
 	ctx context.Context,
 	enabled bool,
@@ -3218,7 +3218,7 @@ func (p *NfcAdapterProxy) SetObserveMode(
 
 // SetWlcEnabled invokes setWlcEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) SetWlcEnabled(
 	ctx context.Context,
 	enable bool,
@@ -3298,7 +3298,7 @@ func (p *NfcAdapterProxy) SetWlcEnabled(
 
 // IsWlcEnabled invokes isWlcEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) IsWlcEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3374,7 +3374,7 @@ func (p *NfcAdapterProxy) IsWlcEnabled(
 
 // RegisterWlcStateListener invokes registerWlcStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) RegisterWlcStateListener(
 	ctx context.Context,
 	listener INfcWlcStateListener,
@@ -3461,7 +3461,7 @@ func (p *NfcAdapterProxy) RegisterWlcStateListener(
 
 // UnregisterWlcStateListener invokes unregisterWlcStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) UnregisterWlcStateListener(
 	ctx context.Context,
 	listener INfcWlcStateListener,
@@ -3548,7 +3548,7 @@ func (p *NfcAdapterProxy) UnregisterWlcStateListener(
 
 // GetWlcListenerDeviceInfo invokes getWlcListenerDeviceInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) GetWlcListenerDeviceInfo(
 	ctx context.Context,
 ) (_result WlcListenerDeviceInfo, _err error) {
@@ -3629,7 +3629,7 @@ func (p *NfcAdapterProxy) GetWlcListenerDeviceInfo(
 
 // UpdateDiscoveryTechnology invokes updateDiscoveryTechnology on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) UpdateDiscoveryTechnology(
 	ctx context.Context,
 	b binder.IBinder,
@@ -3724,7 +3724,7 @@ func (p *NfcAdapterProxy) UpdateDiscoveryTechnology(
 
 // NotifyPollingLoop invokes notifyPollingLoop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) NotifyPollingLoop(
 	ctx context.Context,
 	frame os.Bundle,
@@ -3813,7 +3813,7 @@ func (p *NfcAdapterProxy) NotifyPollingLoop(
 
 // NotifyHceDeactivated invokes notifyHceDeactivated on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) NotifyHceDeactivated(
 	ctx context.Context,
 ) (_err error) {
@@ -3884,7 +3884,7 @@ func (p *NfcAdapterProxy) NotifyHceDeactivated(
 
 // SendVendorNciMessage invokes sendVendorNciMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) SendVendorNciMessage(
 	ctx context.Context,
 	mt int32,
@@ -3976,7 +3976,7 @@ func (p *NfcAdapterProxy) SendVendorNciMessage(
 
 // RegisterVendorExtensionCallback invokes registerVendorExtensionCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) RegisterVendorExtensionCallback(
 	ctx context.Context,
 	callbacks INfcVendorNciCallback,
@@ -4063,7 +4063,7 @@ func (p *NfcAdapterProxy) RegisterVendorExtensionCallback(
 
 // UnregisterVendorExtensionCallback invokes unregisterVendorExtensionCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterProxy) UnregisterVendorExtensionCallback(
 	ctx context.Context,
 	callbacks INfcVendorNciCallback,

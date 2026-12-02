@@ -57,7 +57,7 @@ var _ IIvnAndroidDevice = (*IvnAndroidDeviceProxy)(nil)
 
 // GetMyDeviceId invokes getMyDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -133,7 +133,7 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 
 // GetOtherDeviceIds invokes getOtherDeviceIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -222,7 +222,7 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 
 // GetDeviceIdForOccupantZone invokes getDeviceIdForOccupantZone on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	ctx context.Context,
 	zoneId int32,
@@ -302,7 +302,7 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 
 // GetOccupantZonesForDevice invokes getOccupantZonesForDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
@@ -400,7 +400,7 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 
 // GetMyEndpointInfo invokes getMyEndpointInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	ctx context.Context,
 ) (_result EndpointInfo, _err error) {
@@ -481,7 +481,7 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 
 // GetEndpointInfoForDevice invokes getEndpointInfoForDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 	ctx context.Context,
 	androidDeviceId int32,

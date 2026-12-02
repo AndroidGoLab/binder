@@ -61,7 +61,7 @@ var _ IVoiceInteractionSoundTriggerSession = (*VoiceInteractionSoundTriggerSessi
 
 // GetDspModuleProperties invokes getDspModuleProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 	ctx context.Context,
 ) (_result soundtrigger.SoundTriggerModuleProperties, _err error) {
@@ -142,7 +142,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 
 // StartRecognition invokes startRecognition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 	ctx context.Context,
 	keyphraseId int32,
@@ -256,7 +256,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 
 // StopRecognition invokes stopRecognition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 	ctx context.Context,
 	keyphraseId int32,
@@ -352,7 +352,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 
 // SetParameter invokes setParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 	ctx context.Context,
 	keyphraseId int32,
@@ -440,7 +440,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 
 // GetParameter invokes getParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 	ctx context.Context,
 	keyphraseId int32,
@@ -524,7 +524,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 
 // QueryParameter invokes queryParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 	ctx context.Context,
 	keyphraseId int32,
@@ -613,7 +613,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 
 // Detach invokes detach on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionSoundTriggerSessionProxy) Detach(
 	ctx context.Context,
 ) (_err error) {

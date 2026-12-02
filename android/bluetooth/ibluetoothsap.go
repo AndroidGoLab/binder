@@ -67,7 +67,7 @@ var _ IBluetoothSap = (*BluetoothSapProxy)(nil)
 
 // GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSapProxy) GetState(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -161,7 +161,7 @@ func (p *BluetoothSapProxy) GetState(
 
 // GetClient invokes getClient on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSapProxy) GetClient(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -260,7 +260,7 @@ func (p *BluetoothSapProxy) GetClient(
 
 // Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSapProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -364,7 +364,7 @@ func (p *BluetoothSapProxy) Disconnect(
 
 // IsConnected invokes isConnected on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSapProxy) IsConnected(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -468,7 +468,7 @@ func (p *BluetoothSapProxy) IsConnected(
 
 // GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSapProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -580,7 +580,7 @@ func (p *BluetoothSapProxy) GetConnectedDevices(
 
 // GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSapProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -710,7 +710,7 @@ func (p *BluetoothSapProxy) GetDevicesMatchingConnectionStates(
 
 // GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSapProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -814,7 +814,7 @@ func (p *BluetoothSapProxy) GetConnectionState(
 
 // SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSapProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -922,7 +922,7 @@ func (p *BluetoothSapProxy) SetConnectionPolicy(
 
 // GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSapProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,

@@ -49,7 +49,7 @@ var _ IInputSurface = (*InputSurfaceProxy)(nil)
 
 // GetSurface invokes getSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputSurfaceProxy) GetSurface(
 	ctx context.Context,
 ) (_result view.Surface, _err error) {
@@ -130,7 +130,7 @@ func (p *InputSurfaceProxy) GetSurface(
 
 // GetConfigurable invokes getConfigurable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputSurfaceProxy) GetConfigurable(
 	ctx context.Context,
 ) (_result IConfigurable, _err error) {
@@ -217,7 +217,7 @@ func (p *InputSurfaceProxy) GetConfigurable(
 
 // Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputSurfaceProxy) Connect(
 	ctx context.Context,
 	sink IInputSink,

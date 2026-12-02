@@ -45,7 +45,7 @@ var _ ISurfaceSyncGroup = (*SurfaceSyncGroupProxy)(nil)
 
 // OnAddedToSyncGroup invokes onAddedToSyncGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 	ctx context.Context,
 	parentSyncGroupToken binder.IBinder,
@@ -141,7 +141,7 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 
 // AddToSync invokes addToSync on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SurfaceSyncGroupProxy) AddToSync(
 	ctx context.Context,
 	surfaceSyncGroup ISurfaceSyncGroup,

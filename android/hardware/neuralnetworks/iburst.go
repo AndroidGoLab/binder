@@ -48,7 +48,7 @@ var _ IBurst = (*BurstProxy)(nil)
 
 // ExecuteSynchronously invokes executeSynchronously on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BurstProxy) ExecuteSynchronously(
 	ctx context.Context,
 	request Request,
@@ -165,7 +165,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 
 // ReleaseMemoryResource invokes releaseMemoryResource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BurstProxy) ReleaseMemoryResource(
 	ctx context.Context,
 	memoryIdentifierToken int64,
@@ -240,7 +240,7 @@ func (p *BurstProxy) ReleaseMemoryResource(
 
 // ExecuteSynchronouslyWithConfig invokes executeSynchronouslyWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 	ctx context.Context,
 	request Request,

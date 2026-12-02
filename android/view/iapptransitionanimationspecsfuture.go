@@ -42,7 +42,7 @@ var _ IAppTransitionAnimationSpecsFuture = (*AppTransitionAnimationSpecsFuturePr
 
 // Get invokes get on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppTransitionAnimationSpecsFutureProxy) Get(
 	ctx context.Context,
 ) (_result []AppTransitionAnimationSpec, _err error) {

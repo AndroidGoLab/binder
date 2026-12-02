@@ -54,7 +54,7 @@ var _ IEArc = (*EArcProxy)(nil)
 
 // SetEArcEnabled invokes setEArcEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EArcProxy) SetEArcEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -129,7 +129,7 @@ func (p *EArcProxy) SetEArcEnabled(
 
 // IsEArcEnabled invokes isEArcEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EArcProxy) IsEArcEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -205,7 +205,7 @@ func (p *EArcProxy) IsEArcEnabled(
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EArcProxy) SetCallback(
 	ctx context.Context,
 	callback IEArcCallback,
@@ -292,7 +292,7 @@ func (p *EArcProxy) SetCallback(
 
 // GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EArcProxy) GetState(
 	ctx context.Context,
 	portId int32,
@@ -373,7 +373,7 @@ func (p *EArcProxy) GetState(
 
 // GetLastReportedAudioCapabilities invokes getLastReportedAudioCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EArcProxy) GetLastReportedAudioCapabilities(
 	ctx context.Context,
 	portId int32,

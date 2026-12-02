@@ -88,7 +88,7 @@ var _ IContextHub = (*ContextHubProxy)(nil)
 
 // GetContextHubs invokes getContextHubs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) GetContextHubs(
 	ctx context.Context,
 ) (_result []ContextHubInfo, _err error) {
@@ -182,7 +182,7 @@ func (p *ContextHubProxy) GetContextHubs(
 
 // LoadNanoapp invokes loadNanoapp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) LoadNanoapp(
 	ctx context.Context,
 	contextHubId int32,
@@ -271,7 +271,7 @@ func (p *ContextHubProxy) LoadNanoapp(
 
 // UnloadNanoapp invokes unloadNanoapp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) UnloadNanoapp(
 	ctx context.Context,
 	contextHubId int32,
@@ -354,7 +354,7 @@ func (p *ContextHubProxy) UnloadNanoapp(
 
 // DisableNanoapp invokes disableNanoapp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) DisableNanoapp(
 	ctx context.Context,
 	contextHubId int32,
@@ -437,7 +437,7 @@ func (p *ContextHubProxy) DisableNanoapp(
 
 // EnableNanoapp invokes enableNanoapp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) EnableNanoapp(
 	ctx context.Context,
 	contextHubId int32,
@@ -520,7 +520,7 @@ func (p *ContextHubProxy) EnableNanoapp(
 
 // OnSettingChanged invokes onSettingChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) OnSettingChanged(
 	ctx context.Context,
 	setting Setting,
@@ -599,7 +599,7 @@ func (p *ContextHubProxy) OnSettingChanged(
 
 // QueryNanoapps invokes queryNanoapps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) QueryNanoapps(
 	ctx context.Context,
 	contextHubId int32,
@@ -674,7 +674,7 @@ func (p *ContextHubProxy) QueryNanoapps(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) RegisterCallback(
 	ctx context.Context,
 	contextHubId int32,
@@ -765,7 +765,7 @@ func (p *ContextHubProxy) RegisterCallback(
 
 // SendMessageToHub invokes sendMessageToHub on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) SendMessageToHub(
 	ctx context.Context,
 	contextHubId int32,
@@ -850,7 +850,7 @@ func (p *ContextHubProxy) SendMessageToHub(
 
 // OnHostEndpointConnected invokes onHostEndpointConnected on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) OnHostEndpointConnected(
 	ctx context.Context,
 	hostEndpointInfo HostEndpointInfo,
@@ -931,7 +931,7 @@ func (p *ContextHubProxy) OnHostEndpointConnected(
 
 // OnHostEndpointDisconnected invokes onHostEndpointDisconnected on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) OnHostEndpointDisconnected(
 	ctx context.Context,
 	hostEndpointId uint16,
@@ -1006,7 +1006,7 @@ func (p *ContextHubProxy) OnHostEndpointDisconnected(
 
 // GetPreloadedNanoappIds invokes getPreloadedNanoappIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) GetPreloadedNanoappIds(
 	ctx context.Context,
 	contextHubId int32,
@@ -1099,7 +1099,7 @@ func (p *ContextHubProxy) GetPreloadedNanoappIds(
 
 // OnNanSessionStateChanged invokes onNanSessionStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) OnNanSessionStateChanged(
 	ctx context.Context,
 	update NanSessionStateUpdate,
@@ -1180,7 +1180,7 @@ func (p *ContextHubProxy) OnNanSessionStateChanged(
 
 // SetTestMode invokes setTestMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) SetTestMode(
 	ctx context.Context,
 	enable bool,
@@ -1255,7 +1255,7 @@ func (p *ContextHubProxy) SetTestMode(
 
 // SendMessageDeliveryStatusToHub invokes sendMessageDeliveryStatusToHub on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubProxy) SendMessageDeliveryStatusToHub(
 	ctx context.Context,
 	contextHubId int32,

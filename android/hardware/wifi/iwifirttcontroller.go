@@ -69,7 +69,7 @@ var _ IWifiRttController = (*WifiRttControllerProxy)(nil)
 
 // DisableResponder invokes disableResponder on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) DisableResponder(
 	ctx context.Context,
 	cmdId int32,
@@ -144,7 +144,7 @@ func (p *WifiRttControllerProxy) DisableResponder(
 
 // EnableResponder invokes enableResponder on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) EnableResponder(
 	ctx context.Context,
 	cmdId int32,
@@ -243,7 +243,7 @@ func (p *WifiRttControllerProxy) EnableResponder(
 
 // GetBoundIface invokes getBoundIface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) GetBoundIface(
 	ctx context.Context,
 ) (_result IWifiStaIface, _err error) {
@@ -330,7 +330,7 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 
 // GetCapabilities invokes getCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result RttCapabilities, _err error) {
@@ -411,7 +411,7 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 
 // GetResponderInfo invokes getResponderInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) GetResponderInfo(
 	ctx context.Context,
 ) (_result RttResponder, _err error) {
@@ -492,7 +492,7 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 
 // RangeCancel invokes rangeCancel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) RangeCancel(
 	ctx context.Context,
 	cmdId int32,
@@ -587,7 +587,7 @@ func (p *WifiRttControllerProxy) RangeCancel(
 
 // RangeRequest invokes rangeRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) RangeRequest(
 	ctx context.Context,
 	cmdId int32,
@@ -682,7 +682,7 @@ func (p *WifiRttControllerProxy) RangeRequest(
 
 // RegisterEventCallback invokes registerEventCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiRttControllerEventCallback,
@@ -769,7 +769,7 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 
 // SetLci invokes setLci on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) SetLci(
 	ctx context.Context,
 	cmdId int32,
@@ -854,7 +854,7 @@ func (p *WifiRttControllerProxy) SetLci(
 
 // SetLcr invokes setLcr on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiRttControllerProxy) SetLcr(
 	ctx context.Context,
 	cmdId int32,

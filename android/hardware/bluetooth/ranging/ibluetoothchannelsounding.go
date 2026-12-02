@@ -51,7 +51,7 @@ var _ IBluetoothChannelSounding = (*BluetoothChannelSoundingProxy)(nil)
 
 // GetVendorSpecificData invokes getVendorSpecificData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	ctx context.Context,
 ) (_result []VendorSpecificData, _err error) {
@@ -145,7 +145,7 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 
 // GetSupportedSessionTypes invokes getSupportedSessionTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	ctx context.Context,
 ) (_result []SessionType, _err error) {
@@ -235,7 +235,7 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 
 // GetMaxSupportedCsSecurityLevel invokes getMaxSupportedCsSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	ctx context.Context,
 ) (_result CsSecurityLevel, _err error) {
@@ -312,7 +312,7 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 
 // OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingProxy) OpenSession(
 	ctx context.Context,
 	params BluetoothChannelSoundingParameters,

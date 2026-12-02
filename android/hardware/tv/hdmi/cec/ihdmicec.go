@@ -75,7 +75,7 @@ var _ IHdmiCec = (*HdmiCecProxy)(nil)
 
 // AddLogicalAddress invokes addLogicalAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) AddLogicalAddress(
 	ctx context.Context,
 	addr CecLogicalAddress,
@@ -156,7 +156,7 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 
 // ClearLogicalAddress invokes clearLogicalAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) ClearLogicalAddress(
 	ctx context.Context,
 ) (_err error) {
@@ -227,7 +227,7 @@ func (p *HdmiCecProxy) ClearLogicalAddress(
 
 // EnableAudioReturnChannel invokes enableAudioReturnChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) EnableAudioReturnChannel(
 	ctx context.Context,
 	portId int32,
@@ -306,7 +306,7 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 
 // GetCecVersion invokes getCecVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) GetCecVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -382,7 +382,7 @@ func (p *HdmiCecProxy) GetCecVersion(
 
 // GetPhysicalAddress invokes getPhysicalAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) GetPhysicalAddress(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -458,7 +458,7 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 
 // GetVendorId invokes getVendorId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) GetVendorId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -534,7 +534,7 @@ func (p *HdmiCecProxy) GetVendorId(
 
 // SendMessage invokes sendMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) SendMessage(
 	ctx context.Context,
 	message CecMessage,
@@ -621,7 +621,7 @@ func (p *HdmiCecProxy) SendMessage(
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) SetCallback(
 	ctx context.Context,
 	callback IHdmiCecCallback,
@@ -708,7 +708,7 @@ func (p *HdmiCecProxy) SetCallback(
 
 // SetLanguage invokes setLanguage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) SetLanguage(
 	ctx context.Context,
 	language string,
@@ -783,7 +783,7 @@ func (p *HdmiCecProxy) SetLanguage(
 
 // EnableWakeupByOtp invokes enableWakeupByOtp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) EnableWakeupByOtp(
 	ctx context.Context,
 	value bool,
@@ -858,7 +858,7 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 
 // EnableCec invokes enableCec on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) EnableCec(
 	ctx context.Context,
 	value bool,
@@ -933,7 +933,7 @@ func (p *HdmiCecProxy) EnableCec(
 
 // EnableSystemCecControl invokes enableSystemCecControl on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiCecProxy) EnableSystemCecControl(
 	ctx context.Context,
 	value bool,

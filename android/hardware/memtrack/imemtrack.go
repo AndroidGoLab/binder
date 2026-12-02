@@ -45,7 +45,7 @@ var _ IMemtrack = (*MemtrackProxy)(nil)
 
 // GetMemory invokes getMemory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MemtrackProxy) GetMemory(
 	ctx context.Context,
 	pid int32,
@@ -147,7 +147,7 @@ func (p *MemtrackProxy) GetMemory(
 
 // GetGpuDeviceInfo invokes getGpuDeviceInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MemtrackProxy) GetGpuDeviceInfo(
 	ctx context.Context,
 ) (_result []DeviceInfo, _err error) {

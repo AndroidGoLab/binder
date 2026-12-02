@@ -73,7 +73,7 @@ var _ ISliceManager = (*SliceManagerProxy)(nil)
 
 // PinSlice invokes pinSlice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) PinSlice(
 	ctx context.Context,
 	pkg string,
@@ -198,7 +198,7 @@ func (p *SliceManagerProxy) PinSlice(
 
 // UnpinSlice invokes unpinSlice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) UnpinSlice(
 	ctx context.Context,
 	pkg string,
@@ -299,7 +299,7 @@ func (p *SliceManagerProxy) UnpinSlice(
 
 // HasSliceAccess invokes hasSliceAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) HasSliceAccess(
 	ctx context.Context,
 	pkg string,
@@ -379,7 +379,7 @@ func (p *SliceManagerProxy) HasSliceAccess(
 
 // GetPinnedSpecs invokes getPinnedSpecs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) GetPinnedSpecs(
 	ctx context.Context,
 	uri net.Uri,
@@ -495,7 +495,7 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 
 // GetPinnedSlices invokes getPinnedSlices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) GetPinnedSlices(
 	ctx context.Context,
 	pkg string,
@@ -601,7 +601,7 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 
 // GetBackupPayload invokes getBackupPayload on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
@@ -681,7 +681,7 @@ func (p *SliceManagerProxy) GetBackupPayload(
 
 // ApplyRestore invokes applyRestore on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) ApplyRestore(
 	ctx context.Context,
 	payload []byte,
@@ -760,7 +760,7 @@ func (p *SliceManagerProxy) ApplyRestore(
 
 // GrantSlicePermission invokes grantSlicePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) GrantSlicePermission(
 	ctx context.Context,
 	callingPkg string,
@@ -857,7 +857,7 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 
 // RevokeSlicePermission invokes revokeSlicePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) RevokeSlicePermission(
 	ctx context.Context,
 	callingPkg string,
@@ -954,7 +954,7 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 
 // CheckSlicePermission invokes checkSlicePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) CheckSlicePermission(
 	ctx context.Context,
 	uri net.Uri,
@@ -1078,7 +1078,7 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 
 // GrantPermissionFromUser invokes grantPermissionFromUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SliceManagerProxy) GrantPermissionFromUser(
 	ctx context.Context,
 	uri net.Uri,

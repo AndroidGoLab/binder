@@ -54,7 +54,7 @@ var _ IDescrambler = (*DescramblerProxy)(nil)
 
 // SetDemuxSource invokes setDemuxSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DescramblerProxy) SetDemuxSource(
 	ctx context.Context,
 	demuxId int32,
@@ -129,7 +129,7 @@ func (p *DescramblerProxy) SetDemuxSource(
 
 // SetKeyToken invokes setKeyToken on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DescramblerProxy) SetKeyToken(
 	ctx context.Context,
 	keyToken []byte,
@@ -212,7 +212,7 @@ func (p *DescramblerProxy) SetKeyToken(
 
 // AddPid invokes addPid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DescramblerProxy) AddPid(
 	ctx context.Context,
 	pid DemuxPid,
@@ -309,7 +309,7 @@ func (p *DescramblerProxy) AddPid(
 
 // RemovePid invokes removePid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DescramblerProxy) RemovePid(
 	ctx context.Context,
 	pid DemuxPid,
@@ -406,7 +406,7 @@ func (p *DescramblerProxy) RemovePid(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DescramblerProxy) Close(
 	ctx context.Context,
 ) (_err error) {

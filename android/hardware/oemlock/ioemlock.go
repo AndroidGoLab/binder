@@ -54,7 +54,7 @@ var _ IOemLock = (*OemLockProxy)(nil)
 
 // GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -130,7 +130,7 @@ func (p *OemLockProxy) GetName(
 
 // IsOemUnlockAllowedByCarrier invokes isOemUnlockAllowedByCarrier on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockProxy) IsOemUnlockAllowedByCarrier(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -206,7 +206,7 @@ func (p *OemLockProxy) IsOemUnlockAllowedByCarrier(
 
 // IsOemUnlockAllowedByDevice invokes isOemUnlockAllowedByDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockProxy) IsOemUnlockAllowedByDevice(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -282,7 +282,7 @@ func (p *OemLockProxy) IsOemUnlockAllowedByDevice(
 
 // SetOemUnlockAllowedByCarrier invokes setOemUnlockAllowedByCarrier on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 	ctx context.Context,
 	allowed bool,
@@ -375,7 +375,7 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 
 // SetOemUnlockAllowedByDevice invokes setOemUnlockAllowedByDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OemLockProxy) SetOemUnlockAllowedByDevice(
 	ctx context.Context,
 	allowed bool,

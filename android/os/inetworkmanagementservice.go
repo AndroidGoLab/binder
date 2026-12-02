@@ -160,7 +160,7 @@ var _ INetworkManagementService = (*NetworkManagementServiceProxy)(nil)
 
 // RegisterObserver invokes registerObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) RegisterObserver(
 	ctx context.Context,
 	obs net.INetworkManagementEventObserver,
@@ -247,7 +247,7 @@ func (p *NetworkManagementServiceProxy) RegisterObserver(
 
 // UnregisterObserver invokes unregisterObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) UnregisterObserver(
 	ctx context.Context,
 	obs net.INetworkManagementEventObserver,
@@ -334,7 +334,7 @@ func (p *NetworkManagementServiceProxy) UnregisterObserver(
 
 // ListInterfaces invokes listInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) ListInterfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -423,7 +423,7 @@ func (p *NetworkManagementServiceProxy) ListInterfaces(
 
 // GetInterfaceConfig invokes getInterfaceConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) GetInterfaceConfig(
 	ctx context.Context,
 	iface string,
@@ -508,7 +508,7 @@ func (p *NetworkManagementServiceProxy) GetInterfaceConfig(
 
 // SetInterfaceConfig invokes setInterfaceConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetInterfaceConfig(
 	ctx context.Context,
 	iface string,
@@ -593,7 +593,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceConfig(
 
 // ClearInterfaceAddresses invokes clearInterfaceAddresses on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) ClearInterfaceAddresses(
 	ctx context.Context,
 	iface string,
@@ -668,7 +668,7 @@ func (p *NetworkManagementServiceProxy) ClearInterfaceAddresses(
 
 // SetInterfaceDown invokes setInterfaceDown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetInterfaceDown(
 	ctx context.Context,
 	iface string,
@@ -743,7 +743,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceDown(
 
 // SetInterfaceUp invokes setInterfaceUp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetInterfaceUp(
 	ctx context.Context,
 	iface string,
@@ -818,7 +818,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceUp(
 
 // SetInterfaceIpv6PrivacyExtensions invokes setInterfaceIpv6PrivacyExtensions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetInterfaceIpv6PrivacyExtensions(
 	ctx context.Context,
 	iface string,
@@ -897,7 +897,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceIpv6PrivacyExtensions(
 
 // DisableIpv6 invokes disableIpv6 on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) DisableIpv6(
 	ctx context.Context,
 	iface string,
@@ -972,7 +972,7 @@ func (p *NetworkManagementServiceProxy) DisableIpv6(
 
 // EnableIpv6 invokes enableIpv6 on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) EnableIpv6(
 	ctx context.Context,
 	iface string,
@@ -1047,7 +1047,7 @@ func (p *NetworkManagementServiceProxy) EnableIpv6(
 
 // SetIPv6AddrGenMode invokes setIPv6AddrGenMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetIPv6AddrGenMode(
 	ctx context.Context,
 	iface string,
@@ -1126,7 +1126,7 @@ func (p *NetworkManagementServiceProxy) SetIPv6AddrGenMode(
 
 // Shutdown invokes shutdown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
@@ -1197,7 +1197,7 @@ func (p *NetworkManagementServiceProxy) Shutdown(
 
 // GetIpForwardingEnabled invokes getIpForwardingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) GetIpForwardingEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1273,7 +1273,7 @@ func (p *NetworkManagementServiceProxy) GetIpForwardingEnabled(
 
 // SetIpForwardingEnabled invokes setIpForwardingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetIpForwardingEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1348,7 +1348,7 @@ func (p *NetworkManagementServiceProxy) SetIpForwardingEnabled(
 
 // StartTethering invokes startTethering on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) StartTethering(
 	ctx context.Context,
 	dhcpRanges []string,
@@ -1437,7 +1437,7 @@ func (p *NetworkManagementServiceProxy) StartTethering(
 
 // StopTethering invokes stopTethering on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) StopTethering(
 	ctx context.Context,
 ) (_err error) {
@@ -1508,7 +1508,7 @@ func (p *NetworkManagementServiceProxy) StopTethering(
 
 // IsTetheringStarted invokes isTetheringStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) IsTetheringStarted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1584,7 +1584,7 @@ func (p *NetworkManagementServiceProxy) IsTetheringStarted(
 
 // TetherInterface invokes tetherInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) TetherInterface(
 	ctx context.Context,
 	iface string,
@@ -1659,7 +1659,7 @@ func (p *NetworkManagementServiceProxy) TetherInterface(
 
 // UntetherInterface invokes untetherInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) UntetherInterface(
 	ctx context.Context,
 	iface string,
@@ -1734,7 +1734,7 @@ func (p *NetworkManagementServiceProxy) UntetherInterface(
 
 // ListTetheredInterfaces invokes listTetheredInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) ListTetheredInterfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1823,7 +1823,7 @@ func (p *NetworkManagementServiceProxy) ListTetheredInterfaces(
 
 // EnableNat invokes enableNat on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) EnableNat(
 	ctx context.Context,
 	internalInterface string,
@@ -1902,7 +1902,7 @@ func (p *NetworkManagementServiceProxy) EnableNat(
 
 // DisableNat invokes disableNat on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) DisableNat(
 	ctx context.Context,
 	internalInterface string,
@@ -1981,7 +1981,7 @@ func (p *NetworkManagementServiceProxy) DisableNat(
 
 // SetInterfaceQuota invokes setInterfaceQuota on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetInterfaceQuota(
 	ctx context.Context,
 	iface string,
@@ -2060,7 +2060,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceQuota(
 
 // RemoveInterfaceQuota invokes removeInterfaceQuota on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) RemoveInterfaceQuota(
 	ctx context.Context,
 	iface string,
@@ -2135,7 +2135,7 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceQuota(
 
 // SetInterfaceAlert invokes setInterfaceAlert on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetInterfaceAlert(
 	ctx context.Context,
 	iface string,
@@ -2214,7 +2214,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceAlert(
 
 // RemoveInterfaceAlert invokes removeInterfaceAlert on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) RemoveInterfaceAlert(
 	ctx context.Context,
 	iface string,
@@ -2289,7 +2289,7 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceAlert(
 
 // SetUidOnMeteredNetworkDenylist invokes setUidOnMeteredNetworkDenylist on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkDenylist(
 	ctx context.Context,
 	uid int32,
@@ -2368,7 +2368,7 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkDenylist(
 
 // SetUidOnMeteredNetworkAllowlist invokes setUidOnMeteredNetworkAllowlist on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkAllowlist(
 	ctx context.Context,
 	uid int32,
@@ -2447,7 +2447,7 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkAllowlist(
 
 // SetDataSaverModeEnabled invokes setDataSaverModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetDataSaverModeEnabled(
 	ctx context.Context,
 	enable bool,
@@ -2527,7 +2527,7 @@ func (p *NetworkManagementServiceProxy) SetDataSaverModeEnabled(
 
 // SetUidCleartextNetworkPolicy invokes setUidCleartextNetworkPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetUidCleartextNetworkPolicy(
 	ctx context.Context,
 	uid int32,
@@ -2606,7 +2606,7 @@ func (p *NetworkManagementServiceProxy) SetUidCleartextNetworkPolicy(
 
 // IsBandwidthControlEnabled invokes isBandwidthControlEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) IsBandwidthControlEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2682,7 +2682,7 @@ func (p *NetworkManagementServiceProxy) IsBandwidthControlEnabled(
 
 // SetFirewallEnabled invokes setFirewallEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetFirewallEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -2757,7 +2757,7 @@ func (p *NetworkManagementServiceProxy) SetFirewallEnabled(
 
 // IsFirewallEnabled invokes isFirewallEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) IsFirewallEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2833,7 +2833,7 @@ func (p *NetworkManagementServiceProxy) IsFirewallEnabled(
 
 // SetFirewallUidRule invokes setFirewallUidRule on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetFirewallUidRule(
 	ctx context.Context,
 	chain int32,
@@ -2916,7 +2916,7 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRule(
 
 // SetFirewallUidRules invokes setFirewallUidRules on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 	ctx context.Context,
 	chain int32,
@@ -3027,7 +3027,7 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 
 // SetFirewallChainEnabled invokes setFirewallChainEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) SetFirewallChainEnabled(
 	ctx context.Context,
 	chain int32,
@@ -3106,7 +3106,7 @@ func (p *NetworkManagementServiceProxy) SetFirewallChainEnabled(
 
 // AllowProtect invokes allowProtect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) AllowProtect(
 	ctx context.Context,
 	uid int32,
@@ -3181,7 +3181,7 @@ func (p *NetworkManagementServiceProxy) AllowProtect(
 
 // DenyProtect invokes denyProtect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) DenyProtect(
 	ctx context.Context,
 	uid int32,
@@ -3256,7 +3256,7 @@ func (p *NetworkManagementServiceProxy) DenyProtect(
 
 // IsNetworkRestricted invokes isNetworkRestricted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkManagementServiceProxy) IsNetworkRestricted(
 	ctx context.Context,
 	uid int32,

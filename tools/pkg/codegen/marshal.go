@@ -17,6 +17,9 @@ type MarshalInfo struct {
 	// e.g., "_reply.ReadInt32()" which returns (T, error).
 	ReadExpr string
 
+	// ScalarReplyFDReader names the provisional reader for a direct typed reply.
+	ScalarReplyFDReader string
+
 	// NeedsCast is true if the read returns a different type that needs casting.
 	NeedsCast bool
 
@@ -79,12 +82,14 @@ var marshalPrimitiveMap = map[string]MarshalInfo{
 		IsIBinder: true,
 	},
 	"ParcelFileDescriptor": {
-		WriteExpr: "_data.WriteParcelFileDescriptor(%s)",
-		ReadExpr:  "_reply.ReadParcelFileDescriptor()",
+		WriteExpr:           "_data.WriteParcelFileDescriptor(%s)",
+		ReadExpr:            "_reply.ReadParcelFileDescriptor()",
+		ScalarReplyFDReader: "ReadParcelable",
 	},
 	"FileDescriptor": {
-		WriteExpr: "_data.WriteFileDescriptor(%s)",
-		ReadExpr:  "_reply.ReadFileDescriptor()",
+		WriteExpr:           "_data.WriteFileDescriptor(%s)",
+		ReadExpr:            "_reply.ReadFileDescriptor()",
+		ScalarReplyFDReader: "ReadRaw",
 	},
 }
 
@@ -159,7 +164,6 @@ func MarshalForTypeWithRegistry(
 		ReadExpr:  "%s.UnmarshalParcel(_reply)",
 	}
 }
-
 
 // marshalForDefinition returns the MarshalInfo based on the definition kind.
 func marshalForDefinition(def parser.Definition) MarshalInfo {

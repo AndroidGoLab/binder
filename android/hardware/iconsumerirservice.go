@@ -48,7 +48,7 @@ var _ IConsumerIrService = (*ConsumerIrServiceProxy)(nil)
 
 // HasIrEmitter invokes hasIrEmitter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConsumerIrServiceProxy) HasIrEmitter(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -124,7 +124,7 @@ func (p *ConsumerIrServiceProxy) HasIrEmitter(
 
 // Transmit invokes transmit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConsumerIrServiceProxy) Transmit(
 	ctx context.Context,
 	packageName string,
@@ -221,7 +221,7 @@ func (p *ConsumerIrServiceProxy) Transmit(
 
 // GetCarrierFrequencies invokes getCarrierFrequencies on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConsumerIrServiceProxy) GetCarrierFrequencies(
 	ctx context.Context,
 ) (_result []int32, _err error) {

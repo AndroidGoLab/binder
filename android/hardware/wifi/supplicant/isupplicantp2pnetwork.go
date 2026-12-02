@@ -69,7 +69,7 @@ var _ ISupplicantP2pNetwork = (*SupplicantP2pNetworkProxy)(nil)
 
 // GetBssid invokes getBssid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) GetBssid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -145,7 +145,7 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 
 // GetClientList invokes getClientList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) GetClientList(
 	ctx context.Context,
 ) (_result []MacAddress, _err error) {
@@ -239,7 +239,7 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 
 // GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -315,7 +315,7 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 
 // GetInterfaceName invokes getInterfaceName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -391,7 +391,7 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 
 // GetSsid invokes getSsid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) GetSsid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -467,7 +467,7 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 
 // GetType invokes getType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) GetType(
 	ctx context.Context,
 ) (_result IfaceType, _err error) {
@@ -544,7 +544,7 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 
 // IsCurrent invokes isCurrent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -620,7 +620,7 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 
 // IsGroupOwner invokes isGroupOwner on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -696,7 +696,7 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 
 // IsPersistent invokes isPersistent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -772,7 +772,7 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 
 // SetClientList invokes setClientList on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantP2pNetworkProxy) SetClientList(
 	ctx context.Context,
 	clients []MacAddress,

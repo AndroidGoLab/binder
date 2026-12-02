@@ -51,7 +51,7 @@ var _ IPlatformCompatNative = (*PlatformCompatNativeProxy)(nil)
 
 // ReportChangeByPackageName invokes reportChangeByPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -134,7 +134,7 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 
 // ReportChangeByUid invokes reportChangeByUid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	ctx context.Context,
 	changeId int64,
@@ -213,7 +213,7 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 
 // IsChangeEnabledByPackageName invokes isChangeEnabledByPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -301,7 +301,7 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 
 // IsChangeEnabledByUid invokes isChangeEnabledByUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 	ctx context.Context,
 	changeId int64,

@@ -57,7 +57,7 @@ var _ ISecureElementSession = (*SecureElementSessionProxy)(nil)
 
 // GetAtr invokes getAtr on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementSessionProxy) GetAtr(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -133,7 +133,7 @@ func (p *SecureElementSessionProxy) GetAtr(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -204,7 +204,7 @@ func (p *SecureElementSessionProxy) Close(
 
 // CloseChannels invokes closeChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementSessionProxy) CloseChannels(
 	ctx context.Context,
 ) (_err error) {
@@ -275,7 +275,7 @@ func (p *SecureElementSessionProxy) CloseChannels(
 
 // IsClosed invokes isClosed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementSessionProxy) IsClosed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -351,7 +351,7 @@ func (p *SecureElementSessionProxy) IsClosed(
 
 // OpenBasicChannel invokes openBasicChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementSessionProxy) OpenBasicChannel(
 	ctx context.Context,
 	aid []byte,
@@ -462,7 +462,7 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 
 // OpenLogicalChannel invokes openLogicalChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementSessionProxy) OpenLogicalChannel(
 	ctx context.Context,
 	aid []byte,

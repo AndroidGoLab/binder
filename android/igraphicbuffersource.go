@@ -72,7 +72,7 @@ var _ IGraphicBufferSource = (*GraphicBufferSourceProxy)(nil)
 
 // Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) Configure(
 	ctx context.Context,
 	omxNode IOMXNode,
@@ -163,7 +163,7 @@ func (p *GraphicBufferSourceProxy) Configure(
 
 // SetSuspend invokes setSuspend on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) SetSuspend(
 	ctx context.Context,
 	suspend bool,
@@ -242,7 +242,7 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 
 // SetRepeatPreviousFrameDelayUs invokes setRepeatPreviousFrameDelayUs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	ctx context.Context,
 	repeatAfterUs int64,
@@ -317,7 +317,7 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 
 // SetMaxFps invokes setMaxFps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) SetMaxFps(
 	ctx context.Context,
 	maxFps float32,
@@ -392,7 +392,7 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 
 // SetTimeLapseConfig invokes setTimeLapseConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	ctx context.Context,
 	fps float64,
@@ -471,7 +471,7 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 
 // SetStartTimeUs invokes setStartTimeUs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	ctx context.Context,
 	startTimeUs int64,
@@ -546,7 +546,7 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 
 // SetStopTimeUs invokes setStopTimeUs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	ctx context.Context,
 	stopTimeUs int64,
@@ -621,7 +621,7 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 
 // GetStopTimeOffsetUs invokes getStopTimeOffsetUs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -697,7 +697,7 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 
 // SetColorAspects invokes setColorAspects on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) SetColorAspects(
 	ctx context.Context,
 	aspects int32,
@@ -772,7 +772,7 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 
 // SetTimeOffsetUs invokes setTimeOffsetUs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	ctx context.Context,
 	timeOffsetsUs int64,
@@ -847,7 +847,7 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 
 // SignalEndOfInputStream invokes signalEndOfInputStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 	ctx context.Context,
 ) (_err error) {

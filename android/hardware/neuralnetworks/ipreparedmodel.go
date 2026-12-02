@@ -62,7 +62,7 @@ var _ IPreparedModel = (*PreparedModelProxy)(nil)
 
 // ExecuteSynchronously invokes executeSynchronously on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreparedModelProxy) ExecuteSynchronously(
 	ctx context.Context,
 	request Request,
@@ -165,7 +165,7 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 
 // ExecuteFenced invokes executeFenced on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreparedModelProxy) ExecuteFenced(
 	ctx context.Context,
 	request Request,
@@ -294,7 +294,7 @@ func (p *PreparedModelProxy) ExecuteFenced(
 
 // ConfigureExecutionBurst invokes configureExecutionBurst on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	ctx context.Context,
 ) (_result IBurst, _err error) {
@@ -381,7 +381,7 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 
 // CreateReusableExecution invokes createReusableExecution on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreparedModelProxy) CreateReusableExecution(
 	ctx context.Context,
 	request Request,
@@ -488,7 +488,7 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 
 // ExecuteSynchronouslyWithConfig invokes executeSynchronouslyWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	ctx context.Context,
 	request Request,
@@ -593,7 +593,7 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 
 // ExecuteFencedWithConfig invokes executeFencedWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	ctx context.Context,
 	request Request,

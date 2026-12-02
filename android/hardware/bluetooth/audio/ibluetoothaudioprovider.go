@@ -93,7 +93,7 @@ var _ IBluetoothAudioProvider = (*BluetoothAudioProviderProxy)(nil)
 
 // EndSession invokes endSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) EndSession(
 	ctx context.Context,
 ) (_err error) {
@@ -164,7 +164,7 @@ func (p *BluetoothAudioProviderProxy) EndSession(
 
 // StartSession invokes startSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) StartSession(
 	ctx context.Context,
 	hostIf IBluetoothAudioPort,
@@ -285,7 +285,7 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 
 // StreamStarted invokes streamStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) StreamStarted(
 	ctx context.Context,
 	status BluetoothAudioStatus,
@@ -360,7 +360,7 @@ func (p *BluetoothAudioProviderProxy) StreamStarted(
 
 // StreamSuspended invokes streamSuspended on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) StreamSuspended(
 	ctx context.Context,
 	status BluetoothAudioStatus,
@@ -435,7 +435,7 @@ func (p *BluetoothAudioProviderProxy) StreamSuspended(
 
 // UpdateAudioConfiguration invokes updateAudioConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) UpdateAudioConfiguration(
 	ctx context.Context,
 	audioConfig AudioConfiguration,
@@ -516,7 +516,7 @@ func (p *BluetoothAudioProviderProxy) UpdateAudioConfiguration(
 
 // SetLowLatencyModeAllowed invokes setLowLatencyModeAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) SetLowLatencyModeAllowed(
 	ctx context.Context,
 	allowed bool,
@@ -591,7 +591,7 @@ func (p *BluetoothAudioProviderProxy) SetLowLatencyModeAllowed(
 
 // ParseA2dpConfiguration invokes parseA2dpConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 	ctx context.Context,
 	codecId CodecId,
@@ -721,7 +721,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 
 // GetA2dpConfiguration invokes getA2dpConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 	ctx context.Context,
 	remoteA2dpCapabilities []A2dpRemoteCapabilities,
@@ -832,7 +832,7 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 
 // SetCodecPriority invokes setCodecPriority on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) SetCodecPriority(
 	ctx context.Context,
 	codecId CodecId,
@@ -917,7 +917,7 @@ func (p *BluetoothAudioProviderProxy) SetCodecPriority(
 
 // GetLeAudioAseConfiguration invokes getLeAudioAseConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 	ctx context.Context,
 	remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities,
@@ -1079,7 +1079,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 
 // GetLeAudioAseQosConfiguration invokes getLeAudioAseQosConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) GetLeAudioAseQosConfiguration(
 	ctx context.Context,
 	qosRequirement IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement,
@@ -1170,7 +1170,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseQosConfiguration(
 
 // GetLeAudioAseDatapathConfiguration invokes getLeAudioAseDatapathConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 	ctx context.Context,
 	sinkConfig *IBluetoothAudioProviderStreamConfig,
@@ -1287,7 +1287,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 
 // OnSinkAseMetadataChanged invokes onSinkAseMetadataChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) OnSinkAseMetadataChanged(
 	ctx context.Context,
 	state IBluetoothAudioProviderAseState,
@@ -1394,7 +1394,7 @@ func (p *BluetoothAudioProviderProxy) OnSinkAseMetadataChanged(
 
 // OnSourceAseMetadataChanged invokes onSourceAseMetadataChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) OnSourceAseMetadataChanged(
 	ctx context.Context,
 	state IBluetoothAudioProviderAseState,
@@ -1501,7 +1501,7 @@ func (p *BluetoothAudioProviderProxy) OnSourceAseMetadataChanged(
 
 // GetLeAudioBroadcastConfiguration invokes getLeAudioBroadcastConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 	ctx context.Context,
 	remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities,
@@ -1616,7 +1616,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 
 // GetLeAudioBroadcastDatapathConfiguration invokes getLeAudioBroadcastDatapathConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 	ctx context.Context,
 	audioContext AudioContext,

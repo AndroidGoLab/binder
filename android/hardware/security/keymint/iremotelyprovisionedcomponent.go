@@ -60,7 +60,7 @@ var _ IRemotelyProvisionedComponent = (*RemotelyProvisionedComponentProxy)(nil)
 
 // GetHardwareInfo invokes getHardwareInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result RpcHardwareInfo, _err error) {
@@ -141,7 +141,7 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 
 // GenerateEcdsaP256KeyPair invokes generateEcdsaP256KeyPair on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	ctx context.Context,
 	testMode bool,
@@ -252,7 +252,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 
 // GenerateCertificateRequest invokes generateCertificateRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	ctx context.Context,
 	testMode bool,
@@ -431,7 +431,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 
 // GenerateCertificateRequestV2 invokes generateCertificateRequestV2 on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 	ctx context.Context,
 	keysToSign []MacedPublicKey,

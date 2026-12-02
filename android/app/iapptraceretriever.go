@@ -49,6 +49,9 @@ func (p *AppTraceRetrieverProxy) GetTraceFileDescriptor(
 	uid int32,
 	pid int32,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppTraceRetriever, MethodIAppTraceRetrieverGetTraceFileDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppTraceRetriever+"."+MethodIAppTraceRetrieverGetTraceFileDescriptor, _err)
@@ -120,8 +123,7 @@ func (p *AppTraceRetrieverProxy) GetTraceFileDescriptor(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 

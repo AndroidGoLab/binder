@@ -55,7 +55,7 @@ var _ IHalAdapterVendorExtension = (*HalAdapterVendorExtensionProxy)(nil)
 
 // ParseVendorParameterIds invokes parseVendorParameterIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,
@@ -152,7 +152,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 
 // ParseVendorParameters invokes parseVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,
@@ -328,7 +328,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 
 // ParseBluetoothA2dpReconfigureOffload invokes parseBluetoothA2dpReconfigureOffload on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
@@ -426,7 +426,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 
 // ParseBluetoothLeReconfigureOffload invokes parseBluetoothLeReconfigureOffload on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
@@ -524,7 +524,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 
 // ProcessVendorParameters invokes processVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,

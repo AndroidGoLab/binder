@@ -107,7 +107,7 @@ var _ ISession = (*SessionProxy)(nil)
 
 // GenerateChallenge invokes generateChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) GenerateChallenge(
 	ctx context.Context,
 ) (_err error) {
@@ -178,7 +178,7 @@ func (p *SessionProxy) GenerateChallenge(
 
 // RevokeChallenge invokes revokeChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) RevokeChallenge(
 	ctx context.Context,
 	challenge int64,
@@ -253,7 +253,7 @@ func (p *SessionProxy) RevokeChallenge(
 
 // Enroll invokes enroll on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) Enroll(
 	ctx context.Context,
 	hat keymaster.HardwareAuthToken,
@@ -350,7 +350,7 @@ func (p *SessionProxy) Enroll(
 
 // Authenticate invokes authenticate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) Authenticate(
 	ctx context.Context,
 	operationId int64,
@@ -441,7 +441,7 @@ func (p *SessionProxy) Authenticate(
 
 // DetectInteraction invokes detectInteraction on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) DetectInteraction(
 	ctx context.Context,
 ) (_result common.ICancellationSignal, _err error) {
@@ -528,7 +528,7 @@ func (p *SessionProxy) DetectInteraction(
 
 // EnumerateEnrollments invokes enumerateEnrollments on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) EnumerateEnrollments(
 	ctx context.Context,
 ) (_err error) {
@@ -599,7 +599,7 @@ func (p *SessionProxy) EnumerateEnrollments(
 
 // RemoveEnrollments invokes removeEnrollments on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) RemoveEnrollments(
 	ctx context.Context,
 	enrollmentIds []int32,
@@ -684,7 +684,7 @@ func (p *SessionProxy) RemoveEnrollments(
 
 // GetAuthenticatorId invokes getAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) GetAuthenticatorId(
 	ctx context.Context,
 ) (_err error) {
@@ -755,7 +755,7 @@ func (p *SessionProxy) GetAuthenticatorId(
 
 // InvalidateAuthenticatorId invokes invalidateAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) InvalidateAuthenticatorId(
 	ctx context.Context,
 ) (_err error) {
@@ -826,7 +826,7 @@ func (p *SessionProxy) InvalidateAuthenticatorId(
 
 // ResetLockout invokes resetLockout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) ResetLockout(
 	ctx context.Context,
 	hat keymaster.HardwareAuthToken,
@@ -907,7 +907,7 @@ func (p *SessionProxy) ResetLockout(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -978,7 +978,7 @@ func (p *SessionProxy) Close(
 
 // OnPointerDown invokes onPointerDown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) OnPointerDown(
 	ctx context.Context,
 	pointerId int32,
@@ -1069,7 +1069,7 @@ func (p *SessionProxy) OnPointerDown(
 
 // OnPointerUp invokes onPointerUp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) OnPointerUp(
 	ctx context.Context,
 	pointerId int32,
@@ -1144,7 +1144,7 @@ func (p *SessionProxy) OnPointerUp(
 
 // OnUiReady invokes onUiReady on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) OnUiReady(
 	ctx context.Context,
 ) (_err error) {
@@ -1215,7 +1215,7 @@ func (p *SessionProxy) OnUiReady(
 
 // AuthenticateWithContext invokes authenticateWithContext on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) AuthenticateWithContext(
 	ctx context.Context,
 	operationId int64,
@@ -1316,7 +1316,7 @@ func (p *SessionProxy) AuthenticateWithContext(
 
 // EnrollWithContext invokes enrollWithContext on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) EnrollWithContext(
 	ctx context.Context,
 	hat keymaster.HardwareAuthToken,
@@ -1423,7 +1423,7 @@ func (p *SessionProxy) EnrollWithContext(
 
 // DetectInteractionWithContext invokes detectInteractionWithContext on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) DetectInteractionWithContext(
 	ctx context.Context,
 	context_ common.OperationContext,
@@ -1520,7 +1520,7 @@ func (p *SessionProxy) DetectInteractionWithContext(
 
 // OnPointerDownWithContext invokes onPointerDownWithContext on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) OnPointerDownWithContext(
 	ctx context.Context,
 	context_ PointerContext,
@@ -1601,7 +1601,7 @@ func (p *SessionProxy) OnPointerDownWithContext(
 
 // OnPointerUpWithContext invokes onPointerUpWithContext on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) OnPointerUpWithContext(
 	ctx context.Context,
 	context_ PointerContext,
@@ -1682,7 +1682,7 @@ func (p *SessionProxy) OnPointerUpWithContext(
 
 // OnContextChanged invokes onContextChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) OnContextChanged(
 	ctx context.Context,
 	context_ common.OperationContext,
@@ -1763,7 +1763,7 @@ func (p *SessionProxy) OnContextChanged(
 
 // OnPointerCancelWithContext invokes onPointerCancelWithContext on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) OnPointerCancelWithContext(
 	ctx context.Context,
 	context_ PointerContext,
@@ -1844,7 +1844,7 @@ func (p *SessionProxy) OnPointerCancelWithContext(
 
 // SetIgnoreDisplayTouches invokes setIgnoreDisplayTouches on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetIgnoreDisplayTouches(
 	ctx context.Context,
 	shouldIgnore bool,

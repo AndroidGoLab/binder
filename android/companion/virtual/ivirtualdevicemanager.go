@@ -86,7 +86,7 @@ var _ IVirtualDeviceManager = (*VirtualDeviceManagerProxy)(nil)
 
 // CreateVirtualDevice invokes createVirtualDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 	ctx context.Context,
 	token binder.IBinder,
@@ -221,7 +221,7 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 
 // GetVirtualDevices invokes getVirtualDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 	ctx context.Context,
 ) (_result []VirtualDevice, _err error) {
@@ -323,7 +323,7 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 
 // GetVirtualDevice invokes getVirtualDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -416,7 +416,7 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 
 // RegisterVirtualDeviceListener invokes registerVirtualDeviceListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 	ctx context.Context,
 	listener IVirtualDeviceListener,
@@ -503,7 +503,7 @@ func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 
 // UnregisterVirtualDeviceListener invokes unregisterVirtualDeviceListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 	ctx context.Context,
 	listener IVirtualDeviceListener,
@@ -590,7 +590,7 @@ func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 
 // GetDeviceIdForDisplayId invokes getDeviceIdForDisplayId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 	ctx context.Context,
 	displayId int32,
@@ -670,7 +670,7 @@ func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 
 // GetDisplayNameForPersistentDeviceId invokes getDisplayNameForPersistentDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 	ctx context.Context,
 	persistentDeviceId string,
@@ -758,7 +758,7 @@ func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 
 // IsValidVirtualDeviceId invokes isValidVirtualDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 	ctx context.Context,
 	deviceId int32,
@@ -838,7 +838,7 @@ func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 
 // GetDevicePolicy invokes getDevicePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 	ctx context.Context,
 	deviceId int32,
@@ -922,7 +922,7 @@ func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 
 // CreateVirtualDisplay invokes createVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 	ctx context.Context,
 	virtualDisplayConfig display.VirtualDisplayConfig,
@@ -1036,7 +1036,7 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 
 // GetAudioPlaybackSessionId invokes getAudioPlaybackSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 	ctx context.Context,
 	deviceId int32,
@@ -1116,7 +1116,7 @@ func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 
 // GetAudioRecordingSessionId invokes getAudioRecordingSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 	ctx context.Context,
 	deviceId int32,
@@ -1196,7 +1196,7 @@ func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 
 // PlaySoundEffect invokes playSoundEffect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) PlaySoundEffect(
 	ctx context.Context,
 	deviceId int32,
@@ -1275,7 +1275,7 @@ func (p *VirtualDeviceManagerProxy) PlaySoundEffect(
 
 // IsVirtualDeviceOwnedMirrorDisplay invokes isVirtualDeviceOwnedMirrorDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -1355,7 +1355,7 @@ func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 
 // GetAllPersistentDeviceIds invokes getAllPersistentDeviceIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 	ctx context.Context,
 ) (_result []string, _err error) {

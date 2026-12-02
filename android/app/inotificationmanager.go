@@ -506,7 +506,7 @@ var _ INotificationManager = (*NotificationManagerProxy)(nil)
 
 // CancelAllNotifications invokes cancelAllNotifications on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CancelAllNotifications(
 	ctx context.Context,
 	pkg string,
@@ -585,7 +585,7 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 
 // ClearData invokes clearData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) ClearData(
 	ctx context.Context,
 	pkg string,
@@ -668,7 +668,7 @@ func (p *NotificationManagerProxy) ClearData(
 
 // EnqueueTextToast invokes enqueueTextToast on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) EnqueueTextToast(
 	ctx context.Context,
 	pkg string,
@@ -783,7 +783,7 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 
 // EnqueueToast invokes enqueueToast on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) EnqueueToast(
 	ctx context.Context,
 	pkg string,
@@ -894,7 +894,7 @@ func (p *NotificationManagerProxy) EnqueueToast(
 
 // CancelToast invokes cancelToast on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CancelToast(
 	ctx context.Context,
 	pkg string,
@@ -985,7 +985,7 @@ func (p *NotificationManagerProxy) CancelToast(
 
 // FinishToken invokes finishToken on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) FinishToken(
 	ctx context.Context,
 	pkg string,
@@ -1076,7 +1076,7 @@ func (p *NotificationManagerProxy) FinishToken(
 
 // EnqueueNotificationWithTag invokes enqueueNotificationWithTag on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 	ctx context.Context,
 	pkg string,
@@ -1185,7 +1185,7 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 
 // CancelNotificationWithTag invokes cancelNotificationWithTag on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CancelNotificationWithTag(
 	ctx context.Context,
 	pkg string,
@@ -1276,7 +1276,7 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 
 // IsInCall invokes isInCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsInCall(
 	ctx context.Context,
 	pkg string,
@@ -1360,7 +1360,7 @@ func (p *NotificationManagerProxy) IsInCall(
 
 // SetShowBadge invokes setShowBadge on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetShowBadge(
 	ctx context.Context,
 	pkg string,
@@ -1443,7 +1443,7 @@ func (p *NotificationManagerProxy) SetShowBadge(
 
 // CanShowBadge invokes canShowBadge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CanShowBadge(
 	ctx context.Context,
 	pkg string,
@@ -1527,7 +1527,7 @@ func (p *NotificationManagerProxy) CanShowBadge(
 
 // HasSentValidMsg invokes hasSentValidMsg on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) HasSentValidMsg(
 	ctx context.Context,
 	pkg string,
@@ -1611,7 +1611,7 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 
 // IsInInvalidMsgState invokes isInInvalidMsgState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsInInvalidMsgState(
 	ctx context.Context,
 	pkg string,
@@ -1695,7 +1695,7 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 
 // HasUserDemotedInvalidMsgApp invokes hasUserDemotedInvalidMsgApp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 	ctx context.Context,
 	pkg string,
@@ -1779,7 +1779,7 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 
 // SetInvalidMsgAppDemoted invokes setInvalidMsgAppDemoted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 	ctx context.Context,
 	pkg string,
@@ -1862,7 +1862,7 @@ func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 
 // HasSentValidBubble invokes hasSentValidBubble on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) HasSentValidBubble(
 	ctx context.Context,
 	pkg string,
@@ -1946,7 +1946,7 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 
 // SetNotificationsEnabledForPackage invokes setNotificationsEnabledForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 	ctx context.Context,
 	pkg string,
@@ -2029,7 +2029,7 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 
 // SetNotificationsEnabledWithImportanceLockForPackage invokes setNotificationsEnabledWithImportanceLockForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForPackage(
 	ctx context.Context,
 	pkg string,
@@ -2112,7 +2112,7 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForP
 
 // AreNotificationsEnabledForPackage invokes areNotificationsEnabledForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 	ctx context.Context,
 	pkg string,
@@ -2196,7 +2196,7 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 
 // AreNotificationsEnabled invokes areNotificationsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) AreNotificationsEnabled(
 	ctx context.Context,
 	pkg string,
@@ -2276,7 +2276,7 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 
 // GetPackageImportance invokes getPackageImportance on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetPackageImportance(
 	ctx context.Context,
 	pkg string,
@@ -2356,7 +2356,7 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 
 // IsImportanceLocked invokes isImportanceLocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsImportanceLocked(
 	ctx context.Context,
 	pkg string,
@@ -2440,7 +2440,7 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 
 // GetAllowedAssistantAdjustments invokes getAllowedAssistantAdjustments on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 	ctx context.Context,
 	pkg string,
@@ -2533,7 +2533,7 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 
 // ShouldHideSilentStatusIcons invokes shouldHideSilentStatusIcons on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 	ctx context.Context,
 	callingPkg string,
@@ -2613,7 +2613,7 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 
 // SetHideSilentStatusIcons invokes setHideSilentStatusIcons on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 	ctx context.Context,
 	hide bool,
@@ -2688,7 +2688,7 @@ func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 
 // SetBubblesAllowed invokes setBubblesAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetBubblesAllowed(
 	ctx context.Context,
 	pkg string,
@@ -2771,7 +2771,7 @@ func (p *NotificationManagerProxy) SetBubblesAllowed(
 
 // AreBubblesAllowed invokes areBubblesAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) AreBubblesAllowed(
 	ctx context.Context,
 	pkg string,
@@ -2851,7 +2851,7 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 
 // AreBubblesEnabled invokes areBubblesEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) AreBubblesEnabled(
 	ctx context.Context,
 	user os.UserHandle,
@@ -2937,7 +2937,7 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 
 // GetBubblePreferenceForPackage invokes getBubblePreferenceForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3021,7 +3021,7 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 
 // CreateNotificationChannelGroups invokes createNotificationChannelGroups on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 	ctx context.Context,
 	pkg string,
@@ -3106,7 +3106,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 
 // CreateNotificationChannels invokes createNotificationChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CreateNotificationChannels(
 	ctx context.Context,
 	pkg string,
@@ -3191,7 +3191,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 
 // CreateNotificationChannelsForPackage invokes createNotificationChannelsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3280,7 +3280,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 
 // GetConversations invokes getConversations on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetConversations(
 	ctx context.Context,
 	onlyImportant bool,
@@ -3365,7 +3365,7 @@ func (p *NotificationManagerProxy) GetConversations(
 
 // GetConversationsForPackage invokes getConversationsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetConversationsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3454,7 +3454,7 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 
 // GetNotificationChannelGroupsForPackage invokes getNotificationChannelGroupsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3547,7 +3547,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 
 // GetNotificationChannelGroupForPackage invokes getNotificationChannelGroupForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 	ctx context.Context,
 	groupId string,
@@ -3640,7 +3640,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 
 // GetPopulatedNotificationChannelGroupForPackage invokes getPopulatedNotificationChannelGroupForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3737,7 +3737,7 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 
 // GetRecentBlockedNotificationChannelGroupsForPackage invokes getRecentBlockedNotificationChannelGroupsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3826,7 +3826,7 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 
 // UpdateNotificationChannelGroupForPackage invokes updateNotificationChannelGroupForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 	ctx context.Context,
 	pkg string,
@@ -3915,7 +3915,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 
 // UpdateNotificationChannelForPackage invokes updateNotificationChannelForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 	ctx context.Context,
 	pkg string,
@@ -4012,7 +4012,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 
 // UnlockNotificationChannel invokes unlockNotificationChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UnlockNotificationChannel(
 	ctx context.Context,
 	pkg string,
@@ -4095,7 +4095,7 @@ func (p *NotificationManagerProxy) UnlockNotificationChannel(
 
 // UnlockAllNotificationChannels invokes unlockAllNotificationChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 	ctx context.Context,
 ) (_err error) {
@@ -4166,7 +4166,7 @@ func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 
 // GetNotificationChannel invokes getNotificationChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannel(
 	ctx context.Context,
 	callingPkg string,
@@ -4271,7 +4271,7 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 
 // GetConversationNotificationChannel invokes getConversationNotificationChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 	ctx context.Context,
 	callingPkg string,
@@ -4384,7 +4384,7 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 
 // CreateConversationNotificationChannelForPackage invokes createConversationNotificationChannelForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPackage(
 	ctx context.Context,
 	pkg string,
@@ -4485,7 +4485,7 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 
 // GetNotificationChannelForPackage invokes getNotificationChannelForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 	ctx context.Context,
 	pkg string,
@@ -4594,7 +4594,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 
 // DeleteNotificationChannel invokes deleteNotificationChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) DeleteNotificationChannel(
 	ctx context.Context,
 	pkg string,
@@ -4673,7 +4673,7 @@ func (p *NotificationManagerProxy) DeleteNotificationChannel(
 
 // GetNotificationChannels invokes getNotificationChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannels(
 	ctx context.Context,
 	callingPkg string,
@@ -4766,7 +4766,7 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 
 // GetNotificationChannelsForPackage invokes getNotificationChannelsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -4859,7 +4859,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 
 // GetNumNotificationChannelsForPackage invokes getNumNotificationChannelsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 	ctx context.Context,
 	pkg string,
@@ -4947,7 +4947,7 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 
 // GetDeletedChannelCount invokes getDeletedChannelCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetDeletedChannelCount(
 	ctx context.Context,
 	pkg string,
@@ -5031,7 +5031,7 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 
 // GetBlockedChannelCount invokes getBlockedChannelCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetBlockedChannelCount(
 	ctx context.Context,
 	pkg string,
@@ -5115,7 +5115,7 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 
 // DeleteNotificationChannelGroup invokes deleteNotificationChannelGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 	ctx context.Context,
 	pkg string,
@@ -5194,7 +5194,7 @@ func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 
 // GetNotificationChannelGroup invokes getNotificationChannelGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 	ctx context.Context,
 	pkg string,
@@ -5283,7 +5283,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 
 // GetNotificationChannelGroups invokes getNotificationChannelGroups on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 	ctx context.Context,
 	pkg string,
@@ -5368,7 +5368,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 
 // OnlyHasDefaultChannel invokes onlyHasDefaultChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 	ctx context.Context,
 	pkg string,
@@ -5452,7 +5452,7 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 
 // AreChannelsBypassingDnd invokes areChannelsBypassingDnd on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5528,7 +5528,7 @@ func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 
 // GetNotificationChannelsBypassingDnd invokes getNotificationChannelsBypassingDnd on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 	ctx context.Context,
 	pkg string,
@@ -5617,7 +5617,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 
 // IsPackagePaused invokes isPackagePaused on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsPackagePaused(
 	ctx context.Context,
 	pkg string,
@@ -5697,7 +5697,7 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 
 // DeleteNotificationHistoryItem invokes deleteNotificationHistoryItem on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 	ctx context.Context,
 	pkg string,
@@ -5780,7 +5780,7 @@ func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 
 // IsPermissionFixed invokes isPermissionFixed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsPermissionFixed(
 	ctx context.Context,
 	pkg string,
@@ -5864,7 +5864,7 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 
 // SilenceNotificationSound invokes silenceNotificationSound on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SilenceNotificationSound(
 	ctx context.Context,
 ) (_err error) {
@@ -5935,7 +5935,7 @@ func (p *NotificationManagerProxy) SilenceNotificationSound(
 
 // GetActiveNotifications invokes getActiveNotifications on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetActiveNotifications(
 	ctx context.Context,
 	callingPkg string,
@@ -6041,7 +6041,7 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 
 // GetActiveNotificationsWithAttribution invokes getActiveNotificationsWithAttribution on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 	ctx context.Context,
 	callingPkg string,
@@ -6151,7 +6151,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 
 // GetHistoricalNotifications invokes getHistoricalNotifications on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetHistoricalNotifications(
 	ctx context.Context,
 	callingPkg string,
@@ -6265,7 +6265,7 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 
 // GetHistoricalNotificationsWithAttribution invokes getHistoricalNotificationsWithAttribution on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 	ctx context.Context,
 	callingPkg string,
@@ -6383,7 +6383,7 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 
 // GetNotificationHistory invokes getNotificationHistory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationHistory(
 	ctx context.Context,
 	callingPkg string,
@@ -6472,7 +6472,7 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 
 // RegisterListener invokes registerListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RegisterListener(
 	ctx context.Context,
 	listener serviceNotification.INotificationListener,
@@ -6573,7 +6573,7 @@ func (p *NotificationManagerProxy) RegisterListener(
 
 // UnregisterListener invokes unregisterListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UnregisterListener(
 	ctx context.Context,
 	listener serviceNotification.INotificationListener,
@@ -6664,7 +6664,7 @@ func (p *NotificationManagerProxy) UnregisterListener(
 
 // CancelNotificationFromListener invokes cancelNotificationFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CancelNotificationFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6763,7 +6763,7 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 
 // CancelNotificationsFromListener invokes cancelNotificationsFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6868,7 +6868,7 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 
 // SnoozeNotificationUntilContextFromListener invokes snoozeNotificationUntilContextFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -6963,7 +6963,7 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 
 // SnoozeNotificationUntilFromListener invokes snoozeNotificationUntilFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7058,7 +7058,7 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 
 // RequestBindListener invokes requestBindListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RequestBindListener(
 	ctx context.Context,
 	component content.ComponentName,
@@ -7139,7 +7139,7 @@ func (p *NotificationManagerProxy) RequestBindListener(
 
 // RequestUnbindListener invokes requestUnbindListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RequestUnbindListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7226,7 +7226,7 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 
 // RequestUnbindListenerComponent invokes requestUnbindListenerComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 	ctx context.Context,
 	component content.ComponentName,
@@ -7307,7 +7307,7 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 
 // RequestBindProvider invokes requestBindProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RequestBindProvider(
 	ctx context.Context,
 	component content.ComponentName,
@@ -7388,7 +7388,7 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 
 // RequestUnbindProvider invokes requestUnbindProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RequestUnbindProvider(
 	ctx context.Context,
 	token serviceNotification.IConditionProvider,
@@ -7475,7 +7475,7 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 
 // SetNotificationsShownFromListener invokes setNotificationsShownFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7580,7 +7580,7 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 
 // GetActiveNotificationsFromListener invokes getActiveNotificationsFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7699,7 +7699,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 
 // GetSnoozedNotificationsFromListener invokes getSnoozedNotificationsFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7800,7 +7800,7 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 
 // ClearRequestedListenerHints invokes clearRequestedListenerHints on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7887,7 +7887,7 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 
 // RequestHintsFromListener invokes requestHintsFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RequestHintsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -7978,7 +7978,7 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 
 // GetHintsFromListener invokes getHintsFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetHintsFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8070,7 +8070,7 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 
 // GetHintsFromListenerNoToken invokes getHintsFromListenerNoToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -8146,7 +8146,7 @@ func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 
 // RequestInterruptionFilterFromListener invokes requestInterruptionFilterFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8237,7 +8237,7 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 
 // GetInterruptionFilterFromListener invokes getInterruptionFilterFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8329,7 +8329,7 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 
 // SetOnNotificationPostedTrimFromListener invokes setOnNotificationPostedTrimFromListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8420,7 +8420,7 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 
 // SetInterruptionFilter invokes setInterruptionFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetInterruptionFilter(
 	ctx context.Context,
 	pkg string,
@@ -8503,7 +8503,7 @@ func (p *NotificationManagerProxy) SetInterruptionFilter(
 
 // UpdateNotificationChannelGroupFromPrivilegedListener invokes updateNotificationChannelGroupFromPrivilegedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8614,7 +8614,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 
 // UpdateNotificationChannelFromPrivilegedListener invokes updateNotificationChannelFromPrivilegedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8725,7 +8725,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 
 // GetNotificationChannelsFromPrivilegedListener invokes getNotificationChannelsFromPrivilegedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8836,7 +8836,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 
 // GetNotificationChannelGroupsFromPrivilegedListener invokes getNotificationChannelGroupsFromPrivilegedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -8947,7 +8947,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 
 // ApplyEnqueuedAdjustmentFromAssistant invokes applyEnqueuedAdjustmentFromAssistant on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -9044,7 +9044,7 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 
 // ApplyAdjustmentFromAssistant invokes applyAdjustmentFromAssistant on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -9141,7 +9141,7 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 
 // ApplyAdjustmentsFromAssistant invokes applyAdjustmentsFromAssistant on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -9252,7 +9252,7 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 
 // UnsnoozeNotificationFromAssistant invokes unsnoozeNotificationFromAssistant on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -9343,7 +9343,7 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 
 // UnsnoozeNotificationFromSystemListener invokes unsnoozeNotificationFromSystemListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -9434,7 +9434,7 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 
 // GetEffectsSuppressor invokes getEffectsSuppressor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetEffectsSuppressor(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -9515,7 +9515,7 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 
 // MatchesCallFilter invokes matchesCallFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) MatchesCallFilter(
 	ctx context.Context,
 	extras os.Bundle,
@@ -9609,7 +9609,7 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 
 // CleanUpCallersAfter invokes cleanUpCallersAfter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CleanUpCallersAfter(
 	ctx context.Context,
 	timeThreshold int64,
@@ -9684,7 +9684,7 @@ func (p *NotificationManagerProxy) CleanUpCallersAfter(
 
 // IsSystemConditionProviderEnabled invokes isSystemConditionProviderEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 	ctx context.Context,
 	path string,
@@ -9764,7 +9764,7 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 
 // IsNotificationListenerAccessGranted invokes isNotificationListenerAccessGranted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	ctx context.Context,
 	listener content.ComponentName,
@@ -9850,7 +9850,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 
 // IsNotificationListenerAccessGrantedForUser invokes isNotificationListenerAccessGrantedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	ctx context.Context,
 	listener content.ComponentName,
@@ -9940,7 +9940,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 
 // IsNotificationAssistantAccessGranted invokes isNotificationAssistantAccessGranted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	ctx context.Context,
 	assistant content.ComponentName,
@@ -10026,7 +10026,7 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 
 // SetNotificationListenerAccessGranted invokes setNotificationListenerAccessGranted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 	ctx context.Context,
 	listener content.ComponentName,
@@ -10115,7 +10115,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 
 // SetNotificationAssistantAccessGranted invokes setNotificationAssistantAccessGranted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 	ctx context.Context,
 	assistant content.ComponentName,
@@ -10200,7 +10200,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 
 // SetNotificationListenerAccessGrantedForUser invokes setNotificationListenerAccessGrantedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 	ctx context.Context,
 	listener content.ComponentName,
@@ -10293,7 +10293,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 
 // SetNotificationAssistantAccessGrantedForUser invokes setNotificationAssistantAccessGrantedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 	ctx context.Context,
 	assistant content.ComponentName,
@@ -10382,7 +10382,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 
 // GetEnabledNotificationListenerPackages invokes getEnabledNotificationListenerPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -10471,7 +10471,7 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 
 // GetEnabledNotificationListeners invokes getEnabledNotificationListeners on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
@@ -10569,7 +10569,7 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 
 // GetAllowedNotificationAssistantForUser invokes getAllowedNotificationAssistantForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -10654,7 +10654,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 
 // GetAllowedNotificationAssistant invokes getAllowedNotificationAssistant on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -10735,7 +10735,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 
 // GetDefaultNotificationAssistant invokes getDefaultNotificationAssistant on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -10816,7 +10816,7 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 
 // SetNASMigrationDoneAndResetDefault invokes setNASMigrationDoneAndResetDefault on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 	ctx context.Context,
 	loadFromConfig bool,
@@ -10895,7 +10895,7 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 
 // HasEnabledNotificationListener invokes hasEnabledNotificationListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 	ctx context.Context,
 	packageName string,
@@ -10979,7 +10979,7 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 
 // GetZenMode invokes getZenMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetZenMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -11055,7 +11055,7 @@ func (p *NotificationManagerProxy) GetZenMode(
 
 // GetZenModeConfig invokes getZenModeConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetZenModeConfig(
 	ctx context.Context,
 ) (_result serviceNotification.ZenModeConfig, _err error) {
@@ -11136,7 +11136,7 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 
 // GetConsolidatedNotificationPolicy invokes getConsolidatedNotificationPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 	ctx context.Context,
 ) (_result NotificationManagerPolicy, _err error) {
@@ -11395,7 +11395,7 @@ func (p *NotificationManagerProxy) NotifyConditions(
 
 // IsNotificationPolicyAccessGranted invokes isNotificationPolicyAccessGranted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 	ctx context.Context,
 	pkg string,
@@ -11475,7 +11475,7 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 
 // GetNotificationPolicy invokes getNotificationPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationPolicy(
 	ctx context.Context,
 	pkg string,
@@ -11560,7 +11560,7 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 
 // SetNotificationPolicy invokes setNotificationPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationPolicy(
 	ctx context.Context,
 	pkg string,
@@ -11649,7 +11649,7 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 
 // IsNotificationPolicyAccessGrantedForPackage invokes isNotificationPolicyAccessGrantedForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 	ctx context.Context,
 	pkg string,
@@ -11729,7 +11729,7 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 
 // SetNotificationPolicyAccessGranted invokes setNotificationPolicyAccessGranted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 	ctx context.Context,
 	pkg string,
@@ -11808,7 +11808,7 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 
 // SetNotificationPolicyAccessGrantedForUser invokes setNotificationPolicyAccessGrantedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 	ctx context.Context,
 	pkg string,
@@ -11891,7 +11891,7 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 
 // GetDefaultZenPolicy invokes getDefaultZenPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 	ctx context.Context,
 ) (_result serviceNotification.ZenPolicy, _err error) {
@@ -11972,7 +11972,7 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 
 // GetAutomaticZenRule invokes getAutomaticZenRule on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAutomaticZenRule(
 	ctx context.Context,
 	id string,
@@ -12057,7 +12057,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 
 // GetAutomaticZenRules invokes getAutomaticZenRules on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAutomaticZenRules(
 	ctx context.Context,
 ) (_result map[string]AutomaticZenRule, _err error) {
@@ -12152,7 +12152,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 
 // GetZenRules invokes getZenRules on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetZenRules(
 	ctx context.Context,
 ) (_result []serviceNotification.ZenModeConfigZenRule, _err error) {
@@ -12246,7 +12246,7 @@ func (p *NotificationManagerProxy) GetZenRules(
 
 // AddAutomaticZenRule invokes addAutomaticZenRule on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) AddAutomaticZenRule(
 	ctx context.Context,
 	automaticZenRule AutomaticZenRule,
@@ -12340,7 +12340,7 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 
 // UpdateAutomaticZenRule invokes updateAutomaticZenRule on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 	ctx context.Context,
 	id string,
@@ -12434,7 +12434,7 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 
 // RemoveAutomaticZenRule invokes removeAutomaticZenRule on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 	ctx context.Context,
 	id string,
@@ -12518,7 +12518,7 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 
 // RemoveAutomaticZenRules invokes removeAutomaticZenRules on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 	ctx context.Context,
 	packageName string,
@@ -12602,7 +12602,7 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 
 // GetRuleInstanceCount invokes getRuleInstanceCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	ctx context.Context,
 	owner content.ComponentName,
@@ -12688,7 +12688,7 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 
 // GetAutomaticZenRuleState invokes getAutomaticZenRuleState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 	ctx context.Context,
 	id string,
@@ -12768,7 +12768,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 
 // SetAutomaticZenRuleState invokes setAutomaticZenRuleState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 	ctx context.Context,
 	id string,
@@ -12853,7 +12853,7 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 
 // GetBackupPayload invokes getBackupPayload on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
@@ -12933,7 +12933,7 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 
 // ApplyRestore invokes applyRestore on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) ApplyRestore(
 	ctx context.Context,
 	payload []byte,
@@ -13012,7 +13012,7 @@ func (p *NotificationManagerProxy) ApplyRestore(
 
 // GetAppActiveNotifications invokes getAppActiveNotifications on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetAppActiveNotifications(
 	ctx context.Context,
 	callingPkg string,
@@ -13101,7 +13101,7 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 
 // SetNotificationDelegate invokes setNotificationDelegate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetNotificationDelegate(
 	ctx context.Context,
 	callingPkg string,
@@ -13180,7 +13180,7 @@ func (p *NotificationManagerProxy) SetNotificationDelegate(
 
 // GetNotificationDelegate invokes getNotificationDelegate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetNotificationDelegate(
 	ctx context.Context,
 	callingPkg string,
@@ -13260,7 +13260,7 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 
 // CanNotifyAsPackage invokes canNotifyAsPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CanNotifyAsPackage(
 	ctx context.Context,
 	callingPkg string,
@@ -13348,7 +13348,7 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 
 // CanUseFullScreenIntent invokes canUseFullScreenIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -13442,7 +13442,7 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 
 // SetPrivateNotificationsAllowed invokes setPrivateNotificationsAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 	ctx context.Context,
 	allow bool,
@@ -13517,7 +13517,7 @@ func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 
 // GetPrivateNotificationsAllowed invokes getPrivateNotificationsAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -13593,7 +13593,7 @@ func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 
 // PullStats invokes pullStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) PullStats(
 	ctx context.Context,
 	startNs int64,
@@ -13726,7 +13726,7 @@ func (p *NotificationManagerProxy) PullStats(
 
 // GetListenerFilter invokes getListenerFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) GetListenerFilter(
 	ctx context.Context,
 	cn content.ComponentName,
@@ -13821,7 +13821,7 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 
 // SetListenerFilter invokes setListenerFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetListenerFilter(
 	ctx context.Context,
 	cn content.ComponentName,
@@ -13916,7 +13916,7 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 
 // MigrateNotificationFilter invokes migrateNotificationFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) MigrateNotificationFilter(
 	ctx context.Context,
 	token serviceNotification.INotificationListener,
@@ -14025,7 +14025,7 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 
 // SetToastRateLimitingEnabled invokes setToastRateLimitingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 	ctx context.Context,
 	enable bool,
@@ -14100,7 +14100,7 @@ func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 
 // RegisterCallNotificationEventListener invokes registerCallNotificationEventListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 	ctx context.Context,
 	packageName string,
@@ -14201,7 +14201,7 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 
 // UnregisterCallNotificationEventListener invokes unregisterCallNotificationEventListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 	ctx context.Context,
 	packageName string,

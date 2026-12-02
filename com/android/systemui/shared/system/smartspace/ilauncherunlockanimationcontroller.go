@@ -58,7 +58,7 @@ var _ ILauncherUnlockAnimationController = (*LauncherUnlockAnimationControllerPr
 
 // PrepareForUnlock invokes prepareForUnlock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	ctx context.Context,
 	animateSmartspace bool,
@@ -351,7 +351,7 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 
 // SetSmartspaceVisibility invokes setSmartspaceVisibility on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	ctx context.Context,
 	visibility int32,

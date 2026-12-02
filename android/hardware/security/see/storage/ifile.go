@@ -54,7 +54,7 @@ var _ IFile = (*FileProxy)(nil)
 
 // Read invokes read on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FileProxy) Read(
 	ctx context.Context,
 	size int64,
@@ -138,7 +138,7 @@ func (p *FileProxy) Read(
 
 // Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FileProxy) Write(
 	ctx context.Context,
 	offset int64,
@@ -230,7 +230,7 @@ func (p *FileProxy) Write(
 
 // GetSize invokes getSize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FileProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -306,7 +306,7 @@ func (p *FileProxy) GetSize(
 
 // SetSize invokes setSize on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FileProxy) SetSize(
 	ctx context.Context,
 	newSize int64,
@@ -381,7 +381,7 @@ func (p *FileProxy) SetSize(
 
 // Rename invokes rename on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FileProxy) Rename(
 	ctx context.Context,
 	destPath string,

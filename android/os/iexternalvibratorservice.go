@@ -45,7 +45,7 @@ var _ IExternalVibratorService = (*ExternalVibratorServiceProxy)(nil)
 
 // OnExternalVibrationStart invokes onExternalVibrationStart on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	ctx context.Context,
 	vib ExternalVibration,
@@ -144,7 +144,7 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 
 // OnExternalVibrationStop invokes onExternalVibrationStop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ExternalVibratorServiceProxy) OnExternalVibrationStop(
 	ctx context.Context,
 	vib ExternalVibration,

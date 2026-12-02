@@ -134,7 +134,7 @@ func (p *PowerProxy) SetMode(
 
 // IsModeSupported invokes isModeSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerProxy) IsModeSupported(
 	ctx context.Context,
 	type_ Mode,
@@ -282,7 +282,7 @@ func (p *PowerProxy) SetBoost(
 
 // IsBoostSupported invokes isBoostSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerProxy) IsBoostSupported(
 	ctx context.Context,
 	type_ Boost,
@@ -362,7 +362,7 @@ func (p *PowerProxy) IsBoostSupported(
 
 // CreateHintSession invokes createHintSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerProxy) CreateHintSession(
 	ctx context.Context,
 	tgid int32,
@@ -475,7 +475,7 @@ func (p *PowerProxy) CreateHintSession(
 
 // GetHintSessionPreferredRate invokes getHintSessionPreferredRate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -551,7 +551,7 @@ func (p *PowerProxy) GetHintSessionPreferredRate(
 
 // CreateHintSessionWithConfig invokes createHintSessionWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerProxy) CreateHintSessionWithConfig(
 	ctx context.Context,
 	tgid int32,
@@ -699,7 +699,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 
 // GetSessionChannel invokes getSessionChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerProxy) GetSessionChannel(
 	ctx context.Context,
 	tgid int32,

@@ -55,7 +55,7 @@ var _ IPermissionChecker = (*PermissionCheckerProxy)(nil)
 
 // CheckPermission invokes checkPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionCheckerProxy) CheckPermission(
 	ctx context.Context,
 	permission string,
@@ -173,7 +173,7 @@ func (p *PermissionCheckerProxy) CheckPermission(
 
 // FinishDataDelivery invokes finishDataDelivery on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionCheckerProxy) FinishDataDelivery(
 	ctx context.Context,
 	op int32,
@@ -270,7 +270,7 @@ func (p *PermissionCheckerProxy) FinishDataDelivery(
 
 // CheckOp invokes checkOp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionCheckerProxy) CheckOp(
 	ctx context.Context,
 	op int32,

@@ -112,7 +112,7 @@ var _ IImsRcsController = (*ImsRcsControllerProxy)(nil)
 
 // RegisterImsRegistrationCallback invokes registerImsRegistrationCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 	ctx context.Context,
 	subId int32,
@@ -203,7 +203,7 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 
 // UnregisterImsRegistrationCallback invokes unregisterImsRegistrationCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 	ctx context.Context,
 	subId int32,
@@ -294,7 +294,7 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 
 // GetImsRcsRegistrationState invokes getImsRcsRegistrationState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 	ctx context.Context,
 	subId int32,
@@ -385,7 +385,7 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 
 // GetImsRcsRegistrationTransportType invokes getImsRcsRegistrationTransportType on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 	ctx context.Context,
 	subId int32,
@@ -476,7 +476,7 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 
 // RegisterRcsAvailabilityCallback invokes registerRcsAvailabilityCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 	ctx context.Context,
 	subId int32,
@@ -567,7 +567,7 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 
 // UnregisterRcsAvailabilityCallback invokes unregisterRcsAvailabilityCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 	ctx context.Context,
 	subId int32,
@@ -658,7 +658,7 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 
 // IsCapable invokes isCapable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) IsCapable(
 	ctx context.Context,
 	subId int32,
@@ -746,7 +746,7 @@ func (p *ImsRcsControllerProxy) IsCapable(
 
 // IsAvailable invokes isAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) IsAvailable(
 	ctx context.Context,
 	subId int32,
@@ -834,7 +834,7 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 
 // RequestCapabilities invokes requestCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) RequestCapabilities(
 	ctx context.Context,
 	subId int32,
@@ -956,7 +956,7 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 
 // RequestAvailability invokes requestAvailability on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) RequestAvailability(
 	ctx context.Context,
 	subId int32,
@@ -1064,7 +1064,7 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 
 // GetUcePublishState invokes getUcePublishState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) GetUcePublishState(
 	ctx context.Context,
 	subId int32,
@@ -1144,7 +1144,7 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 
 // IsUceSettingEnabled invokes isUceSettingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 	ctx context.Context,
 	subId int32,
@@ -1231,7 +1231,7 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 
 // SetUceSettingEnabled invokes setUceSettingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 	ctx context.Context,
 	subId int32,
@@ -1310,7 +1310,7 @@ func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 
 // RegisterUcePublishStateCallback invokes registerUcePublishStateCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 	ctx context.Context,
 	subId int32,
@@ -1401,7 +1401,7 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 
 // UnregisterUcePublishStateCallback invokes unregisterUcePublishStateCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 	ctx context.Context,
 	subId int32,
@@ -1492,7 +1492,7 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 
 // IsSipDelegateSupported invokes isSipDelegateSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 	ctx context.Context,
 	subId int32,
@@ -1572,7 +1572,7 @@ func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 
 // CreateSipDelegate invokes createSipDelegate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) CreateSipDelegate(
 	ctx context.Context,
 	subId int32,
@@ -1685,7 +1685,7 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 
 // DestroySipDelegate invokes destroySipDelegate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) DestroySipDelegate(
 	ctx context.Context,
 	subId int32,
@@ -1780,7 +1780,7 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 
 // TriggerNetworkRegistration invokes triggerNetworkRegistration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 	ctx context.Context,
 	subId int32,
@@ -1879,7 +1879,7 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 
 // RegisterSipDialogStateCallback invokes registerSipDialogStateCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
@@ -1970,7 +1970,7 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 
 // UnregisterSipDialogStateCallback invokes unregisterSipDialogStateCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
@@ -2061,7 +2061,7 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 
 // RegisterRcsFeatureCallback invokes registerRcsFeatureCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 	ctx context.Context,
 	slotId int32,
@@ -2152,7 +2152,7 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 
 // UnregisterImsFeatureCallback invokes unregisterImsFeatureCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 	ctx context.Context,
 	callback internal.IImsServiceFeatureCallback,

@@ -53,7 +53,7 @@ var _ ISoundDose = (*SoundDoseProxy)(nil)
 
 // SetOutputRs2UpperBound invokes setOutputRs2UpperBound on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	ctx context.Context,
 	rs2ValueDbA float32,
@@ -128,7 +128,7 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 
 // GetOutputRs2UpperBound invokes getOutputRs2UpperBound on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -204,7 +204,7 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 
 // RegisterSoundDoseCallback invokes registerSoundDoseCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundDoseProxy) RegisterSoundDoseCallback(
 	ctx context.Context,
 	callback ISoundDoseIHalSoundDoseCallback,

@@ -61,7 +61,7 @@ var _ ITaskFragmentOrganizerController = (*TaskFragmentOrganizerControllerProxy)
 
 // RegisterOrganizer invokes registerOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -152,7 +152,7 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 
 // UnregisterOrganizer invokes unregisterOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -239,7 +239,7 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 
 // RegisterRemoteAnimations invokes registerRemoteAnimations on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -336,7 +336,7 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 
 // UnregisterRemoteAnimations invokes unregisterRemoteAnimations on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -423,7 +423,7 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 
 // IsActivityEmbedded invokes isActivityEmbedded on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -515,7 +515,7 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 
 // OnTransactionHandled invokes onTransactionHandled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 	ctx context.Context,
 	transactionToken binder.IBinder,
@@ -620,7 +620,7 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 
 // ApplyTransaction invokes applyTransaction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 	ctx context.Context,
 	wct WindowContainerTransaction,

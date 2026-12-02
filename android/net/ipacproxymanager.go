@@ -48,7 +48,7 @@ var _ IPacProxyManager = (*PacProxyManagerProxy)(nil)
 
 // AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PacProxyManagerProxy) AddListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
@@ -135,7 +135,7 @@ func (p *PacProxyManagerProxy) AddListener(
 
 // RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PacProxyManagerProxy) RemoveListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
@@ -222,7 +222,7 @@ func (p *PacProxyManagerProxy) RemoveListener(
 
 // SetCurrentProxyScriptUrl invokes setCurrentProxyScriptUrl on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 	ctx context.Context,
 	proxyInfo *ProxyInfo,

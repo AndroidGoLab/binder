@@ -53,7 +53,7 @@ var _ IRequestUpdateProcessorImpl = (*RequestUpdateProcessorImplProxy)(nil)
 
 // OnOutputSurface invokes onOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -138,7 +138,7 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 
 // OnResolutionUpdate invokes onResolutionUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 	ctx context.Context,
 	size Size,
@@ -219,7 +219,7 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 
 // OnImageFormatUpdate invokes onImageFormatUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 	ctx context.Context,
 	imageFormat int32,
@@ -294,7 +294,7 @@ func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 
 // Process invokes process on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestUpdateProcessorImplProxy) Process(
 	ctx context.Context,
 	result impl.CameraMetadataNative,

@@ -55,7 +55,7 @@ var _ ISoundTriggerMiddlewareService = (*SoundTriggerMiddlewareServiceProxy)(nil
 
 // ListModulesAsOriginator invokes listModulesAsOriginator on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	ctx context.Context,
 	identity permission.Identity,
@@ -159,7 +159,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 
 // ListModulesAsMiddleman invokes listModulesAsMiddleman on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	ctx context.Context,
 	middlemanIdentity permission.Identity,
@@ -273,7 +273,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 
 // AttachAsOriginator invokes attachAsOriginator on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	ctx context.Context,
 	handle int32,
@@ -382,7 +382,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 
 // AttachAsMiddleman invokes attachAsMiddleman on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	ctx context.Context,
 	handle int32,
@@ -505,7 +505,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 
 // AttachFakeHalInjection invokes attachFakeHalInjection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 	ctx context.Context,
 	injection ISoundTriggerInjection,

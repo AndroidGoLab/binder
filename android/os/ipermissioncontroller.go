@@ -54,7 +54,7 @@ var _ IPermissionController = (*PermissionControllerProxy)(nil)
 
 // CheckPermission invokes checkPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionControllerProxy) CheckPermission(
 	ctx context.Context,
 	permission string,
@@ -142,7 +142,7 @@ func (p *PermissionControllerProxy) CheckPermission(
 
 // NoteOp invokes noteOp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionControllerProxy) NoteOp(
 	ctx context.Context,
 	op string,
@@ -230,7 +230,7 @@ func (p *PermissionControllerProxy) NoteOp(
 
 // GetPackagesForUid invokes getPackagesForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionControllerProxy) GetPackagesForUid(
 	ctx context.Context,
 	uid int32,
@@ -323,7 +323,7 @@ func (p *PermissionControllerProxy) GetPackagesForUid(
 
 // IsRuntimePermission invokes isRuntimePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionControllerProxy) IsRuntimePermission(
 	ctx context.Context,
 	permission string,
@@ -403,7 +403,7 @@ func (p *PermissionControllerProxy) IsRuntimePermission(
 
 // GetPackageUid invokes getPackageUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PermissionControllerProxy) GetPackageUid(
 	ctx context.Context,
 	packageName string,

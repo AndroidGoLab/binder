@@ -52,7 +52,7 @@ var _ IFileIntegrityService = (*FileIntegrityServiceProxy)(nil)
 
 // IsApkVeritySupported invokes isApkVeritySupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -128,7 +128,7 @@ func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 
 // IsAppSourceCertificateTrusted invokes isAppSourceCertificateTrusted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	ctx context.Context,
 	certificateBytes []byte,
@@ -212,7 +212,7 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 
 // CreateAuthToken invokes createAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	ctx context.Context,
 	authFd int32,
@@ -303,7 +303,7 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 
 // SetupFsverity invokes setupFsverity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FileIntegrityServiceProxy) SetupFsverity(
 	ctx context.Context,
 	authToken os.IInstalldIFsveritySetupAuthToken,

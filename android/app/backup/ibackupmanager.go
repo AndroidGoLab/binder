@@ -227,7 +227,7 @@ var _ IBackupManager = (*BackupManagerProxy)(nil)
 
 // DataChangedForUser invokes dataChangedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) DataChangedForUser(
 	ctx context.Context,
 	packageName string,
@@ -306,7 +306,7 @@ func (p *BackupManagerProxy) DataChangedForUser(
 
 // DataChanged invokes dataChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) DataChanged(
 	ctx context.Context,
 	packageName string,
@@ -381,7 +381,7 @@ func (p *BackupManagerProxy) DataChanged(
 
 // ClearBackupDataForUser invokes clearBackupDataForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) ClearBackupDataForUser(
 	ctx context.Context,
 	transportName string,
@@ -464,7 +464,7 @@ func (p *BackupManagerProxy) ClearBackupDataForUser(
 
 // ClearBackupData invokes clearBackupData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) ClearBackupData(
 	ctx context.Context,
 	transportName string,
@@ -543,7 +543,7 @@ func (p *BackupManagerProxy) ClearBackupData(
 
 // InitializeTransportsForUser invokes initializeTransportsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) InitializeTransportsForUser(
 	ctx context.Context,
 	transportNames []string,
@@ -652,7 +652,7 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 
 // AgentConnectedForUser invokes agentConnectedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) AgentConnectedForUser(
 	ctx context.Context,
 	packageName string,
@@ -747,7 +747,7 @@ func (p *BackupManagerProxy) AgentConnectedForUser(
 
 // AgentConnected invokes agentConnected on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) AgentConnected(
 	ctx context.Context,
 	packageName string,
@@ -838,7 +838,7 @@ func (p *BackupManagerProxy) AgentConnected(
 
 // AgentDisconnectedForUser invokes agentDisconnectedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) AgentDisconnectedForUser(
 	ctx context.Context,
 	packageName string,
@@ -917,7 +917,7 @@ func (p *BackupManagerProxy) AgentDisconnectedForUser(
 
 // AgentDisconnected invokes agentDisconnected on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) AgentDisconnected(
 	ctx context.Context,
 	packageName string,
@@ -992,7 +992,7 @@ func (p *BackupManagerProxy) AgentDisconnected(
 
 // RestoreAtInstallForUser invokes restoreAtInstallForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) RestoreAtInstallForUser(
 	ctx context.Context,
 	packageName string,
@@ -1075,7 +1075,7 @@ func (p *BackupManagerProxy) RestoreAtInstallForUser(
 
 // RestoreAtInstall invokes restoreAtInstall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) RestoreAtInstall(
 	ctx context.Context,
 	packageName string,
@@ -1154,7 +1154,7 @@ func (p *BackupManagerProxy) RestoreAtInstall(
 
 // SetBackupEnabledForUser invokes setBackupEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SetBackupEnabledForUser(
 	ctx context.Context,
 	isEnabled bool,
@@ -1233,7 +1233,7 @@ func (p *BackupManagerProxy) SetBackupEnabledForUser(
 
 // SetFrameworkSchedulingEnabledForUser invokes setFrameworkSchedulingEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SetFrameworkSchedulingEnabledForUser(
 	ctx context.Context,
 	isEnabled bool,
@@ -1312,7 +1312,7 @@ func (p *BackupManagerProxy) SetFrameworkSchedulingEnabledForUser(
 
 // SetBackupEnabled invokes setBackupEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SetBackupEnabled(
 	ctx context.Context,
 	isEnabled bool,
@@ -1387,7 +1387,7 @@ func (p *BackupManagerProxy) SetBackupEnabled(
 
 // SetAutoRestoreForUser invokes setAutoRestoreForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SetAutoRestoreForUser(
 	ctx context.Context,
 	doAutoRestore bool,
@@ -1466,7 +1466,7 @@ func (p *BackupManagerProxy) SetAutoRestoreForUser(
 
 // SetAutoRestore invokes setAutoRestore on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SetAutoRestore(
 	ctx context.Context,
 	doAutoRestore bool,
@@ -1541,7 +1541,7 @@ func (p *BackupManagerProxy) SetAutoRestore(
 
 // IsBackupEnabledForUser invokes isBackupEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) IsBackupEnabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1621,7 +1621,7 @@ func (p *BackupManagerProxy) IsBackupEnabledForUser(
 
 // IsBackupEnabled invokes isBackupEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) IsBackupEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1697,7 +1697,7 @@ func (p *BackupManagerProxy) IsBackupEnabled(
 
 // SetBackupPassword invokes setBackupPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SetBackupPassword(
 	ctx context.Context,
 	currentPw string,
@@ -1781,7 +1781,7 @@ func (p *BackupManagerProxy) SetBackupPassword(
 
 // HasBackupPassword invokes hasBackupPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) HasBackupPassword(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1857,7 +1857,7 @@ func (p *BackupManagerProxy) HasBackupPassword(
 
 // BackupNowForUser invokes backupNowForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) BackupNowForUser(
 	ctx context.Context,
 ) (_err error) {
@@ -1932,7 +1932,7 @@ func (p *BackupManagerProxy) BackupNowForUser(
 
 // BackupNow invokes backupNow on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) BackupNow(
 	ctx context.Context,
 ) (_err error) {
@@ -2003,7 +2003,7 @@ func (p *BackupManagerProxy) BackupNow(
 
 // AdbBackup invokes adbBackup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) AdbBackup(
 	ctx context.Context,
 	fd int32,
@@ -2132,7 +2132,7 @@ func (p *BackupManagerProxy) AdbBackup(
 
 // FullTransportBackupForUser invokes fullTransportBackupForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) FullTransportBackupForUser(
 	ctx context.Context,
 	packageNames []string,
@@ -2225,7 +2225,7 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 
 // AdbRestore invokes adbRestore on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) AdbRestore(
 	ctx context.Context,
 	fd int32,
@@ -2304,7 +2304,7 @@ func (p *BackupManagerProxy) AdbRestore(
 
 // AcknowledgeFullBackupOrRestoreForUser invokes acknowledgeFullBackupOrRestoreForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestoreForUser(
 	ctx context.Context,
 	token int32,
@@ -2411,7 +2411,7 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestoreForUser(
 
 // AcknowledgeFullBackupOrRestore invokes acknowledgeFullBackupOrRestore on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestore(
 	ctx context.Context,
 	token int32,
@@ -2514,7 +2514,7 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestore(
 
 // UpdateTransportAttributesForUser invokes updateTransportAttributesForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) UpdateTransportAttributesForUser(
 	ctx context.Context,
 	transportComponent content.ComponentName,
@@ -2639,7 +2639,7 @@ func (p *BackupManagerProxy) UpdateTransportAttributesForUser(
 
 // GetCurrentTransportForUser invokes getCurrentTransportForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetCurrentTransportForUser(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2719,7 +2719,7 @@ func (p *BackupManagerProxy) GetCurrentTransportForUser(
 
 // GetCurrentTransport invokes getCurrentTransport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetCurrentTransport(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2795,7 +2795,7 @@ func (p *BackupManagerProxy) GetCurrentTransport(
 
 // GetCurrentTransportComponentForUser invokes getCurrentTransportComponentForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -2880,7 +2880,7 @@ func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 
 // ListAllTransportsForUser invokes listAllTransportsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) ListAllTransportsForUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2973,7 +2973,7 @@ func (p *BackupManagerProxy) ListAllTransportsForUser(
 
 // ListAllTransports invokes listAllTransports on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) ListAllTransports(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -3062,7 +3062,7 @@ func (p *BackupManagerProxy) ListAllTransports(
 
 // ListAllTransportComponentsForUser invokes listAllTransportComponentsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
@@ -3160,7 +3160,7 @@ func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 
 // GetTransportWhitelist invokes getTransportWhitelist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetTransportWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -3249,7 +3249,7 @@ func (p *BackupManagerProxy) GetTransportWhitelist(
 
 // SelectBackupTransportForUser invokes selectBackupTransportForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SelectBackupTransportForUser(
 	ctx context.Context,
 	transport string,
@@ -3333,7 +3333,7 @@ func (p *BackupManagerProxy) SelectBackupTransportForUser(
 
 // SelectBackupTransport invokes selectBackupTransport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SelectBackupTransport(
 	ctx context.Context,
 	transport string,
@@ -3413,7 +3413,7 @@ func (p *BackupManagerProxy) SelectBackupTransport(
 
 // SelectBackupTransportAsyncForUser invokes selectBackupTransportAsyncForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SelectBackupTransportAsyncForUser(
 	ctx context.Context,
 	transport content.ComponentName,
@@ -3514,7 +3514,7 @@ func (p *BackupManagerProxy) SelectBackupTransportAsyncForUser(
 
 // GetConfigurationIntentForUser invokes getConfigurationIntentForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetConfigurationIntentForUser(
 	ctx context.Context,
 	transport string,
@@ -3611,7 +3611,7 @@ func (p *BackupManagerProxy) GetConfigurationIntentForUser(
 
 // GetConfigurationIntent invokes getConfigurationIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetConfigurationIntent(
 	ctx context.Context,
 	transport string,
@@ -3704,7 +3704,7 @@ func (p *BackupManagerProxy) GetConfigurationIntent(
 
 // GetDestinationStringForUser invokes getDestinationStringForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetDestinationStringForUser(
 	ctx context.Context,
 	transport string,
@@ -3788,7 +3788,7 @@ func (p *BackupManagerProxy) GetDestinationStringForUser(
 
 // GetDestinationString invokes getDestinationString on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetDestinationString(
 	ctx context.Context,
 	transport string,
@@ -3868,7 +3868,7 @@ func (p *BackupManagerProxy) GetDestinationString(
 
 // GetDataManagementIntentForUser invokes getDataManagementIntentForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetDataManagementIntentForUser(
 	ctx context.Context,
 	transport string,
@@ -3965,7 +3965,7 @@ func (p *BackupManagerProxy) GetDataManagementIntentForUser(
 
 // GetDataManagementIntent invokes getDataManagementIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetDataManagementIntent(
 	ctx context.Context,
 	transport string,
@@ -4058,7 +4058,7 @@ func (p *BackupManagerProxy) GetDataManagementIntent(
 
 // GetDataManagementLabelForUser invokes getDataManagementLabelForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetDataManagementLabelForUser(
 	ctx context.Context,
 	transport string,
@@ -4150,7 +4150,7 @@ func (p *BackupManagerProxy) GetDataManagementLabelForUser(
 
 // BeginRestoreSessionForUser invokes beginRestoreSessionForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) BeginRestoreSessionForUser(
 	ctx context.Context,
 	packageName string,
@@ -4249,7 +4249,7 @@ func (p *BackupManagerProxy) BeginRestoreSessionForUser(
 
 // OpCompleteForUser invokes opCompleteForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) OpCompleteForUser(
 	ctx context.Context,
 	token int32,
@@ -4332,7 +4332,7 @@ func (p *BackupManagerProxy) OpCompleteForUser(
 
 // OpComplete invokes opComplete on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) OpComplete(
 	ctx context.Context,
 	token int32,
@@ -4411,7 +4411,7 @@ func (p *BackupManagerProxy) OpComplete(
 
 // SetBackupServiceActive invokes setBackupServiceActive on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SetBackupServiceActive(
 	ctx context.Context,
 	whichUser int32,
@@ -4490,7 +4490,7 @@ func (p *BackupManagerProxy) SetBackupServiceActive(
 
 // IsBackupServiceActive invokes isBackupServiceActive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) IsBackupServiceActive(
 	ctx context.Context,
 	whichUser int32,
@@ -4570,7 +4570,7 @@ func (p *BackupManagerProxy) IsBackupServiceActive(
 
 // IsUserReadyForBackup invokes isUserReadyForBackup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) IsUserReadyForBackup(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4650,7 +4650,7 @@ func (p *BackupManagerProxy) IsUserReadyForBackup(
 
 // GetAvailableRestoreTokenForUser invokes getAvailableRestoreTokenForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetAvailableRestoreTokenForUser(
 	ctx context.Context,
 	packageName string,
@@ -4734,7 +4734,7 @@ func (p *BackupManagerProxy) GetAvailableRestoreTokenForUser(
 
 // IsAppEligibleForBackupForUser invokes isAppEligibleForBackupForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) IsAppEligibleForBackupForUser(
 	ctx context.Context,
 	packageName string,
@@ -4818,7 +4818,7 @@ func (p *BackupManagerProxy) IsAppEligibleForBackupForUser(
 
 // FilterAppsEligibleForBackupForUser invokes filterAppsEligibleForBackupForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 	ctx context.Context,
 	packages []string,
@@ -4929,7 +4929,7 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 
 // RequestBackupForUser invokes requestBackupForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) RequestBackupForUser(
 	ctx context.Context,
 	packages []string,
@@ -5055,7 +5055,7 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 
 // RequestBackup invokes requestBackup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) RequestBackup(
 	ctx context.Context,
 	packages []string,
@@ -5177,7 +5177,7 @@ func (p *BackupManagerProxy) RequestBackup(
 
 // CancelBackupsForUser invokes cancelBackupsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) CancelBackupsForUser(
 	ctx context.Context,
 ) (_err error) {
@@ -5252,7 +5252,7 @@ func (p *BackupManagerProxy) CancelBackupsForUser(
 
 // CancelBackups invokes cancelBackups on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) CancelBackups(
 	ctx context.Context,
 ) (_err error) {
@@ -5323,7 +5323,7 @@ func (p *BackupManagerProxy) CancelBackups(
 
 // GetUserForAncestralSerialNumber invokes getUserForAncestralSerialNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) GetUserForAncestralSerialNumber(
 	ctx context.Context,
 	ancestralSerialNumber int64,
@@ -5408,7 +5408,7 @@ func (p *BackupManagerProxy) GetUserForAncestralSerialNumber(
 
 // SetAncestralSerialNumber invokes setAncestralSerialNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) SetAncestralSerialNumber(
 	ctx context.Context,
 	ancestralSerialNumber int64,
@@ -5483,7 +5483,7 @@ func (p *BackupManagerProxy) SetAncestralSerialNumber(
 
 // ExcludeKeysFromRestore invokes excludeKeysFromRestore on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 	ctx context.Context,
 	packageName string,
@@ -5576,7 +5576,7 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 
 // ReportDelayedRestoreResult invokes reportDelayedRestoreResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 	ctx context.Context,
 	packageName string,

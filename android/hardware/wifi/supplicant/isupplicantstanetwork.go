@@ -340,7 +340,7 @@ var _ ISupplicantStaNetwork = (*SupplicantStaNetworkProxy)(nil)
 
 // Disable invokes disable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) Disable(
 	ctx context.Context,
 ) (_err error) {
@@ -411,7 +411,7 @@ func (p *SupplicantStaNetworkProxy) Disable(
 
 // Enable invokes enable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) Enable(
 	ctx context.Context,
 	noConnect bool,
@@ -486,7 +486,7 @@ func (p *SupplicantStaNetworkProxy) Enable(
 
 // EnableSaePkOnlyMode invokes enableSaePkOnlyMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) EnableSaePkOnlyMode(
 	ctx context.Context,
 	enable bool,
@@ -561,7 +561,7 @@ func (p *SupplicantStaNetworkProxy) EnableSaePkOnlyMode(
 
 // EnableSuiteBEapOpenSslCiphers invokes enableSuiteBEapOpenSslCiphers on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) EnableSuiteBEapOpenSslCiphers(
 	ctx context.Context,
 ) (_err error) {
@@ -632,7 +632,7 @@ func (p *SupplicantStaNetworkProxy) EnableSuiteBEapOpenSslCiphers(
 
 // EnableTlsSuiteBEapPhase1Param invokes enableTlsSuiteBEapPhase1Param on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) EnableTlsSuiteBEapPhase1Param(
 	ctx context.Context,
 	enable bool,
@@ -707,7 +707,7 @@ func (p *SupplicantStaNetworkProxy) EnableTlsSuiteBEapPhase1Param(
 
 // GetAuthAlg invokes getAuthAlg on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetAuthAlg(
 	ctx context.Context,
 ) (_result AuthAlgMask, _err error) {
@@ -784,7 +784,7 @@ func (p *SupplicantStaNetworkProxy) GetAuthAlg(
 
 // GetBssid invokes getBssid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetBssid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -860,7 +860,7 @@ func (p *SupplicantStaNetworkProxy) GetBssid(
 
 // GetEapAltSubjectMatch invokes getEapAltSubjectMatch on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapAltSubjectMatch(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -936,7 +936,7 @@ func (p *SupplicantStaNetworkProxy) GetEapAltSubjectMatch(
 
 // GetEapAnonymousIdentity invokes getEapAnonymousIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapAnonymousIdentity(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1012,7 +1012,7 @@ func (p *SupplicantStaNetworkProxy) GetEapAnonymousIdentity(
 
 // GetEapCACert invokes getEapCACert on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapCACert(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1088,7 +1088,7 @@ func (p *SupplicantStaNetworkProxy) GetEapCACert(
 
 // GetEapCAPath invokes getEapCAPath on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapCAPath(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1164,7 +1164,7 @@ func (p *SupplicantStaNetworkProxy) GetEapCAPath(
 
 // GetEapClientCert invokes getEapClientCert on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapClientCert(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1240,7 +1240,7 @@ func (p *SupplicantStaNetworkProxy) GetEapClientCert(
 
 // GetEapDomainSuffixMatch invokes getEapDomainSuffixMatch on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapDomainSuffixMatch(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1316,7 +1316,7 @@ func (p *SupplicantStaNetworkProxy) GetEapDomainSuffixMatch(
 
 // GetEapEngine invokes getEapEngine on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapEngine(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1392,7 +1392,7 @@ func (p *SupplicantStaNetworkProxy) GetEapEngine(
 
 // GetEapEngineId invokes getEapEngineId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapEngineId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1468,7 +1468,7 @@ func (p *SupplicantStaNetworkProxy) GetEapEngineId(
 
 // GetEapIdentity invokes getEapIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapIdentity(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1544,7 +1544,7 @@ func (p *SupplicantStaNetworkProxy) GetEapIdentity(
 
 // GetEapMethod invokes getEapMethod on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapMethod(
 	ctx context.Context,
 ) (_result EapMethod, _err error) {
@@ -1621,7 +1621,7 @@ func (p *SupplicantStaNetworkProxy) GetEapMethod(
 
 // GetEapPassword invokes getEapPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapPassword(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1697,7 +1697,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPassword(
 
 // GetEapPhase2Method invokes getEapPhase2Method on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapPhase2Method(
 	ctx context.Context,
 ) (_result EapPhase2Method, _err error) {
@@ -1774,7 +1774,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPhase2Method(
 
 // GetEapPrivateKeyId invokes getEapPrivateKeyId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapPrivateKeyId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1850,7 +1850,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPrivateKeyId(
 
 // GetEapSubjectMatch invokes getEapSubjectMatch on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEapSubjectMatch(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1926,7 +1926,7 @@ func (p *SupplicantStaNetworkProxy) GetEapSubjectMatch(
 
 // GetEdmg invokes getEdmg on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetEdmg(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2002,7 +2002,7 @@ func (p *SupplicantStaNetworkProxy) GetEdmg(
 
 // GetGroupCipher invokes getGroupCipher on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetGroupCipher(
 	ctx context.Context,
 ) (_result GroupCipherMask, _err error) {
@@ -2079,7 +2079,7 @@ func (p *SupplicantStaNetworkProxy) GetGroupCipher(
 
 // GetGroupMgmtCipher invokes getGroupMgmtCipher on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetGroupMgmtCipher(
 	ctx context.Context,
 ) (_result GroupMgmtCipherMask, _err error) {
@@ -2156,7 +2156,7 @@ func (p *SupplicantStaNetworkProxy) GetGroupMgmtCipher(
 
 // GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2232,7 +2232,7 @@ func (p *SupplicantStaNetworkProxy) GetId(
 
 // GetIdStr invokes getIdStr on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetIdStr(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2308,7 +2308,7 @@ func (p *SupplicantStaNetworkProxy) GetIdStr(
 
 // GetInterfaceName invokes getInterfaceName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2384,7 +2384,7 @@ func (p *SupplicantStaNetworkProxy) GetInterfaceName(
 
 // GetKeyMgmt invokes getKeyMgmt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetKeyMgmt(
 	ctx context.Context,
 ) (_result KeyMgmtMask, _err error) {
@@ -2461,7 +2461,7 @@ func (p *SupplicantStaNetworkProxy) GetKeyMgmt(
 
 // GetOcsp invokes getOcsp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetOcsp(
 	ctx context.Context,
 ) (_result OcspType, _err error) {
@@ -2538,7 +2538,7 @@ func (p *SupplicantStaNetworkProxy) GetOcsp(
 
 // GetPairwiseCipher invokes getPairwiseCipher on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetPairwiseCipher(
 	ctx context.Context,
 ) (_result PairwiseCipherMask, _err error) {
@@ -2615,7 +2615,7 @@ func (p *SupplicantStaNetworkProxy) GetPairwiseCipher(
 
 // GetProto invokes getProto on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetProto(
 	ctx context.Context,
 ) (_result ProtoMask, _err error) {
@@ -2692,7 +2692,7 @@ func (p *SupplicantStaNetworkProxy) GetProto(
 
 // GetPsk invokes getPsk on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetPsk(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -2768,7 +2768,7 @@ func (p *SupplicantStaNetworkProxy) GetPsk(
 
 // GetPskPassphrase invokes getPskPassphrase on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetPskPassphrase(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2844,7 +2844,7 @@ func (p *SupplicantStaNetworkProxy) GetPskPassphrase(
 
 // GetRequirePmf invokes getRequirePmf on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetRequirePmf(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2920,7 +2920,7 @@ func (p *SupplicantStaNetworkProxy) GetRequirePmf(
 
 // GetSaePassword invokes getSaePassword on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetSaePassword(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2996,7 +2996,7 @@ func (p *SupplicantStaNetworkProxy) GetSaePassword(
 
 // GetSaePasswordId invokes getSaePasswordId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetSaePasswordId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -3072,7 +3072,7 @@ func (p *SupplicantStaNetworkProxy) GetSaePasswordId(
 
 // GetScanSsid invokes getScanSsid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetScanSsid(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3148,7 +3148,7 @@ func (p *SupplicantStaNetworkProxy) GetScanSsid(
 
 // GetSsid invokes getSsid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetSsid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -3224,7 +3224,7 @@ func (p *SupplicantStaNetworkProxy) GetSsid(
 
 // GetType invokes getType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetType(
 	ctx context.Context,
 ) (_result IfaceType, _err error) {
@@ -3301,7 +3301,7 @@ func (p *SupplicantStaNetworkProxy) GetType(
 
 // GetWapiCertSuite invokes getWapiCertSuite on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetWapiCertSuite(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -3377,7 +3377,7 @@ func (p *SupplicantStaNetworkProxy) GetWapiCertSuite(
 
 // GetWepKey invokes getWepKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetWepKey(
 	ctx context.Context,
 	keyIdx int32,
@@ -3457,7 +3457,7 @@ func (p *SupplicantStaNetworkProxy) GetWepKey(
 
 // GetWepTxKeyIdx invokes getWepTxKeyIdx on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetWepTxKeyIdx(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3533,7 +3533,7 @@ func (p *SupplicantStaNetworkProxy) GetWepTxKeyIdx(
 
 // GetWpsNfcConfigurationToken invokes getWpsNfcConfigurationToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) GetWpsNfcConfigurationToken(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -3609,7 +3609,7 @@ func (p *SupplicantStaNetworkProxy) GetWpsNfcConfigurationToken(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISupplicantStaNetworkCallback,
@@ -3696,7 +3696,7 @@ func (p *SupplicantStaNetworkProxy) RegisterCallback(
 
 // Select invokes select on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) Select(
 	ctx context.Context,
 ) (_err error) {
@@ -3767,7 +3767,7 @@ func (p *SupplicantStaNetworkProxy) Select(
 
 // SendNetworkEapIdentityResponse invokes sendNetworkEapIdentityResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SendNetworkEapIdentityResponse(
 	ctx context.Context,
 	identity []byte,
@@ -3862,7 +3862,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapIdentityResponse(
 
 // SendNetworkEapSimGsmAuthFailure invokes sendNetworkEapSimGsmAuthFailure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthFailure(
 	ctx context.Context,
 ) (_err error) {
@@ -3933,7 +3933,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthFailure(
 
 // SendNetworkEapSimGsmAuthResponse invokes sendNetworkEapSimGsmAuthResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthResponse(
 	ctx context.Context,
 	params []NetworkResponseEapSimGsmAuthParams,
@@ -4024,7 +4024,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthResponse(
 
 // SendNetworkEapSimUmtsAuthFailure invokes sendNetworkEapSimUmtsAuthFailure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthFailure(
 	ctx context.Context,
 ) (_err error) {
@@ -4095,7 +4095,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthFailure(
 
 // SendNetworkEapSimUmtsAuthResponse invokes sendNetworkEapSimUmtsAuthResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthResponse(
 	ctx context.Context,
 	params NetworkResponseEapSimUmtsAuthParams,
@@ -4176,7 +4176,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthResponse(
 
 // SendNetworkEapSimUmtsAutsResponse invokes sendNetworkEapSimUmtsAutsResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAutsResponse(
 	ctx context.Context,
 	auts []byte,
@@ -4259,7 +4259,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAutsResponse(
 
 // SetAuthAlg invokes setAuthAlg on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetAuthAlg(
 	ctx context.Context,
 	authAlgMask AuthAlgMask,
@@ -4334,7 +4334,7 @@ func (p *SupplicantStaNetworkProxy) SetAuthAlg(
 
 // SetBssid invokes setBssid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetBssid(
 	ctx context.Context,
 	bssid []byte,
@@ -4417,7 +4417,7 @@ func (p *SupplicantStaNetworkProxy) SetBssid(
 
 // SetDppKeys invokes setDppKeys on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetDppKeys(
 	ctx context.Context,
 	keys DppConnectionKeys,
@@ -4498,7 +4498,7 @@ func (p *SupplicantStaNetworkProxy) SetDppKeys(
 
 // SetEapAltSubjectMatch invokes setEapAltSubjectMatch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapAltSubjectMatch(
 	ctx context.Context,
 	match string,
@@ -4573,7 +4573,7 @@ func (p *SupplicantStaNetworkProxy) SetEapAltSubjectMatch(
 
 // SetEapAnonymousIdentity invokes setEapAnonymousIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapAnonymousIdentity(
 	ctx context.Context,
 	identity []byte,
@@ -4656,7 +4656,7 @@ func (p *SupplicantStaNetworkProxy) SetEapAnonymousIdentity(
 
 // SetEapCACert invokes setEapCACert on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapCACert(
 	ctx context.Context,
 	path string,
@@ -4731,7 +4731,7 @@ func (p *SupplicantStaNetworkProxy) SetEapCACert(
 
 // SetEapCAPath invokes setEapCAPath on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapCAPath(
 	ctx context.Context,
 	path string,
@@ -4806,7 +4806,7 @@ func (p *SupplicantStaNetworkProxy) SetEapCAPath(
 
 // SetEapClientCert invokes setEapClientCert on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapClientCert(
 	ctx context.Context,
 	path string,
@@ -4881,7 +4881,7 @@ func (p *SupplicantStaNetworkProxy) SetEapClientCert(
 
 // SetEapDomainSuffixMatch invokes setEapDomainSuffixMatch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapDomainSuffixMatch(
 	ctx context.Context,
 	match string,
@@ -4956,7 +4956,7 @@ func (p *SupplicantStaNetworkProxy) SetEapDomainSuffixMatch(
 
 // SetEapEncryptedImsiIdentity invokes setEapEncryptedImsiIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapEncryptedImsiIdentity(
 	ctx context.Context,
 	identity []byte,
@@ -5039,7 +5039,7 @@ func (p *SupplicantStaNetworkProxy) SetEapEncryptedImsiIdentity(
 
 // SetEapEngine invokes setEapEngine on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapEngine(
 	ctx context.Context,
 	enable bool,
@@ -5114,7 +5114,7 @@ func (p *SupplicantStaNetworkProxy) SetEapEngine(
 
 // SetEapEngineID invokes setEapEngineID on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapEngineID(
 	ctx context.Context,
 	id string,
@@ -5189,7 +5189,7 @@ func (p *SupplicantStaNetworkProxy) SetEapEngineID(
 
 // SetEapErp invokes setEapErp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapErp(
 	ctx context.Context,
 	enable bool,
@@ -5264,7 +5264,7 @@ func (p *SupplicantStaNetworkProxy) SetEapErp(
 
 // SetEapIdentity invokes setEapIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapIdentity(
 	ctx context.Context,
 	identity []byte,
@@ -5347,7 +5347,7 @@ func (p *SupplicantStaNetworkProxy) SetEapIdentity(
 
 // SetEapMethod invokes setEapMethod on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapMethod(
 	ctx context.Context,
 	method EapMethod,
@@ -5422,7 +5422,7 @@ func (p *SupplicantStaNetworkProxy) SetEapMethod(
 
 // SetEapPassword invokes setEapPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapPassword(
 	ctx context.Context,
 	password []byte,
@@ -5505,7 +5505,7 @@ func (p *SupplicantStaNetworkProxy) SetEapPassword(
 
 // SetEapPhase2Method invokes setEapPhase2Method on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapPhase2Method(
 	ctx context.Context,
 	method EapPhase2Method,
@@ -5580,7 +5580,7 @@ func (p *SupplicantStaNetworkProxy) SetEapPhase2Method(
 
 // SetEapPrivateKeyId invokes setEapPrivateKeyId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapPrivateKeyId(
 	ctx context.Context,
 	id string,
@@ -5655,7 +5655,7 @@ func (p *SupplicantStaNetworkProxy) SetEapPrivateKeyId(
 
 // SetEapSubjectMatch invokes setEapSubjectMatch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEapSubjectMatch(
 	ctx context.Context,
 	match string,
@@ -5730,7 +5730,7 @@ func (p *SupplicantStaNetworkProxy) SetEapSubjectMatch(
 
 // SetEdmg invokes setEdmg on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetEdmg(
 	ctx context.Context,
 	enable bool,
@@ -5805,7 +5805,7 @@ func (p *SupplicantStaNetworkProxy) SetEdmg(
 
 // SetGroupCipher invokes setGroupCipher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetGroupCipher(
 	ctx context.Context,
 	groupCipherMask GroupCipherMask,
@@ -5880,7 +5880,7 @@ func (p *SupplicantStaNetworkProxy) SetGroupCipher(
 
 // SetGroupMgmtCipher invokes setGroupMgmtCipher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetGroupMgmtCipher(
 	ctx context.Context,
 	groupMgmtCipherMask GroupMgmtCipherMask,
@@ -5955,7 +5955,7 @@ func (p *SupplicantStaNetworkProxy) SetGroupMgmtCipher(
 
 // SetIdStr invokes setIdStr on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetIdStr(
 	ctx context.Context,
 	idStr string,
@@ -6030,7 +6030,7 @@ func (p *SupplicantStaNetworkProxy) SetIdStr(
 
 // SetKeyMgmt invokes setKeyMgmt on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetKeyMgmt(
 	ctx context.Context,
 	keyMgmtMask KeyMgmtMask,
@@ -6105,7 +6105,7 @@ func (p *SupplicantStaNetworkProxy) SetKeyMgmt(
 
 // SetOcsp invokes setOcsp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetOcsp(
 	ctx context.Context,
 	ocspType OcspType,
@@ -6180,7 +6180,7 @@ func (p *SupplicantStaNetworkProxy) SetOcsp(
 
 // SetPairwiseCipher invokes setPairwiseCipher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetPairwiseCipher(
 	ctx context.Context,
 	pairwiseCipherMask PairwiseCipherMask,
@@ -6255,7 +6255,7 @@ func (p *SupplicantStaNetworkProxy) SetPairwiseCipher(
 
 // SetPmkCache invokes setPmkCache on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetPmkCache(
 	ctx context.Context,
 	serializedEntry []byte,
@@ -6338,7 +6338,7 @@ func (p *SupplicantStaNetworkProxy) SetPmkCache(
 
 // SetProactiveKeyCaching invokes setProactiveKeyCaching on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetProactiveKeyCaching(
 	ctx context.Context,
 	enable bool,
@@ -6413,7 +6413,7 @@ func (p *SupplicantStaNetworkProxy) SetProactiveKeyCaching(
 
 // SetProto invokes setProto on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetProto(
 	ctx context.Context,
 	protoMask ProtoMask,
@@ -6488,7 +6488,7 @@ func (p *SupplicantStaNetworkProxy) SetProto(
 
 // SetPsk invokes setPsk on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetPsk(
 	ctx context.Context,
 	psk []byte,
@@ -6571,7 +6571,7 @@ func (p *SupplicantStaNetworkProxy) SetPsk(
 
 // SetPskPassphrase invokes setPskPassphrase on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetPskPassphrase(
 	ctx context.Context,
 	psk string,
@@ -6646,7 +6646,7 @@ func (p *SupplicantStaNetworkProxy) SetPskPassphrase(
 
 // SetRequirePmf invokes setRequirePmf on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetRequirePmf(
 	ctx context.Context,
 	enable bool,
@@ -6721,7 +6721,7 @@ func (p *SupplicantStaNetworkProxy) SetRequirePmf(
 
 // SetSaeH2eMode invokes setSaeH2eMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetSaeH2eMode(
 	ctx context.Context,
 	mode SaeH2eMode,
@@ -6796,7 +6796,7 @@ func (p *SupplicantStaNetworkProxy) SetSaeH2eMode(
 
 // SetSaePassword invokes setSaePassword on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetSaePassword(
 	ctx context.Context,
 	saePassword string,
@@ -6871,7 +6871,7 @@ func (p *SupplicantStaNetworkProxy) SetSaePassword(
 
 // SetSaePasswordId invokes setSaePasswordId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetSaePasswordId(
 	ctx context.Context,
 	saePasswordId string,
@@ -6946,7 +6946,7 @@ func (p *SupplicantStaNetworkProxy) SetSaePasswordId(
 
 // SetScanSsid invokes setScanSsid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetScanSsid(
 	ctx context.Context,
 	enable bool,
@@ -7021,7 +7021,7 @@ func (p *SupplicantStaNetworkProxy) SetScanSsid(
 
 // SetSsid invokes setSsid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetSsid(
 	ctx context.Context,
 	ssid []byte,
@@ -7104,7 +7104,7 @@ func (p *SupplicantStaNetworkProxy) SetSsid(
 
 // SetUpdateIdentifier invokes setUpdateIdentifier on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetUpdateIdentifier(
 	ctx context.Context,
 	id int32,
@@ -7179,7 +7179,7 @@ func (p *SupplicantStaNetworkProxy) SetUpdateIdentifier(
 
 // SetWapiCertSuite invokes setWapiCertSuite on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetWapiCertSuite(
 	ctx context.Context,
 	suite string,
@@ -7254,7 +7254,7 @@ func (p *SupplicantStaNetworkProxy) SetWapiCertSuite(
 
 // SetWepKey invokes setWepKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetWepKey(
 	ctx context.Context,
 	keyIdx int32,
@@ -7341,7 +7341,7 @@ func (p *SupplicantStaNetworkProxy) SetWepKey(
 
 // SetWepTxKeyIdx invokes setWepTxKeyIdx on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetWepTxKeyIdx(
 	ctx context.Context,
 	keyIdx int32,
@@ -7416,7 +7416,7 @@ func (p *SupplicantStaNetworkProxy) SetWepTxKeyIdx(
 
 // SetRoamingConsortiumSelection invokes setRoamingConsortiumSelection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetRoamingConsortiumSelection(
 	ctx context.Context,
 	selectedRcoi []byte,
@@ -7499,7 +7499,7 @@ func (p *SupplicantStaNetworkProxy) SetRoamingConsortiumSelection(
 
 // SetMinimumTlsVersionEapPhase1Param invokes setMinimumTlsVersionEapPhase1Param on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetMinimumTlsVersionEapPhase1Param(
 	ctx context.Context,
 	tlsVersion TlsVersion,
@@ -7574,7 +7574,7 @@ func (p *SupplicantStaNetworkProxy) SetMinimumTlsVersionEapPhase1Param(
 
 // SetStrictConservativePeerMode invokes setStrictConservativePeerMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetStrictConservativePeerMode(
 	ctx context.Context,
 	enable bool,
@@ -7649,7 +7649,7 @@ func (p *SupplicantStaNetworkProxy) SetStrictConservativePeerMode(
 
 // DisableEht invokes disableEht on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) DisableEht(
 	ctx context.Context,
 ) (_err error) {
@@ -7720,7 +7720,7 @@ func (p *SupplicantStaNetworkProxy) DisableEht(
 
 // SetVendorData invokes setVendorData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SupplicantStaNetworkProxy) SetVendorData(
 	ctx context.Context,
 	vendorData []common.OuiKeyedData,

@@ -85,7 +85,7 @@ var _ IPreviewExtenderImpl = (*PreviewExtenderImplProxy)(nil)
 
 // OnInit invokes onInit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) OnInit(
 	ctx context.Context,
 	token binder.IBinder,
@@ -186,7 +186,7 @@ func (p *PreviewExtenderImplProxy) OnInit(
 
 // OnDeInit invokes onDeInit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) OnDeInit(
 	ctx context.Context,
 	token binder.IBinder,
@@ -273,7 +273,7 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 
 // OnPresetSession invokes onPresetSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) OnPresetSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
@@ -354,7 +354,7 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 
 // OnEnableSession invokes onEnableSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) OnEnableSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
@@ -435,7 +435,7 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 
 // OnDisableSession invokes onDisableSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) OnDisableSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
@@ -516,7 +516,7 @@ func (p *PreviewExtenderImplProxy) OnDisableSession(
 
 // Init invokes init on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) Init(
 	ctx context.Context,
 	cameraId string,
@@ -601,7 +601,7 @@ func (p *PreviewExtenderImplProxy) Init(
 
 // IsExtensionAvailable invokes isExtensionAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 	ctx context.Context,
 	cameraId string,
@@ -691,7 +691,7 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 
 // GetCaptureStage invokes getCaptureStage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetCaptureStage(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
@@ -772,7 +772,7 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 
 // GetSessionType invokes getSessionType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetSessionType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -848,7 +848,7 @@ func (p *PreviewExtenderImplProxy) GetSessionType(
 
 // GetProcessorType invokes getProcessorType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetProcessorType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -924,7 +924,7 @@ func (p *PreviewExtenderImplProxy) GetProcessorType(
 
 // GetPreviewImageProcessor invokes getPreviewImageProcessor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 	ctx context.Context,
 ) (_result IPreviewImageProcessorImpl, _err error) {
@@ -1011,7 +1011,7 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 
 // GetRequestUpdateProcessor invokes getRequestUpdateProcessor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 	ctx context.Context,
 ) (_result IRequestUpdateProcessorImpl, _err error) {
@@ -1098,7 +1098,7 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 
 // GetSupportedResolutions invokes getSupportedResolutions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 	ctx context.Context,
 ) (_result []SizeList, _err error) {

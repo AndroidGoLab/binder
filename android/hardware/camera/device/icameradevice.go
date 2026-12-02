@@ -76,7 +76,7 @@ var _ ICameraDevice = (*CameraDeviceProxy)(nil)
 
 // GetCameraCharacteristics invokes getCameraCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) GetCameraCharacteristics(
 	ctx context.Context,
 ) (_result CameraMetadata, _err error) {
@@ -157,7 +157,7 @@ func (p *CameraDeviceProxy) GetCameraCharacteristics(
 
 // GetPhysicalCameraCharacteristics invokes getPhysicalCameraCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) GetPhysicalCameraCharacteristics(
 	ctx context.Context,
 	physicalCameraId string,
@@ -242,7 +242,7 @@ func (p *CameraDeviceProxy) GetPhysicalCameraCharacteristics(
 
 // GetResourceCost invokes getResourceCost on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) GetResourceCost(
 	ctx context.Context,
 ) (_result common.CameraResourceCost, _err error) {
@@ -323,7 +323,7 @@ func (p *CameraDeviceProxy) GetResourceCost(
 
 // IsStreamCombinationSupported invokes isStreamCombinationSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) IsStreamCombinationSupported(
 	ctx context.Context,
 	streams StreamConfiguration,
@@ -409,7 +409,7 @@ func (p *CameraDeviceProxy) IsStreamCombinationSupported(
 
 // Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) Open(
 	ctx context.Context,
 	callback ICameraDeviceCallback,
@@ -504,7 +504,7 @@ func (p *CameraDeviceProxy) Open(
 
 // OpenInjectionSession invokes openInjectionSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) OpenInjectionSession(
 	ctx context.Context,
 	callback ICameraDeviceCallback,
@@ -599,7 +599,7 @@ func (p *CameraDeviceProxy) OpenInjectionSession(
 
 // SetTorchMode invokes setTorchMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) SetTorchMode(
 	ctx context.Context,
 	on bool,
@@ -674,7 +674,7 @@ func (p *CameraDeviceProxy) SetTorchMode(
 
 // TurnOnTorchWithStrengthLevel invokes turnOnTorchWithStrengthLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) TurnOnTorchWithStrengthLevel(
 	ctx context.Context,
 	torchStrength int32,
@@ -749,7 +749,7 @@ func (p *CameraDeviceProxy) TurnOnTorchWithStrengthLevel(
 
 // GetTorchStrengthLevel invokes getTorchStrengthLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) GetTorchStrengthLevel(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -825,7 +825,7 @@ func (p *CameraDeviceProxy) GetTorchStrengthLevel(
 
 // ConstructDefaultRequestSettings invokes constructDefaultRequestSettings on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) ConstructDefaultRequestSettings(
 	ctx context.Context,
 	type_ RequestTemplate,
@@ -910,7 +910,7 @@ func (p *CameraDeviceProxy) ConstructDefaultRequestSettings(
 
 // IsStreamCombinationWithSettingsSupported invokes isStreamCombinationWithSettingsSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) IsStreamCombinationWithSettingsSupported(
 	ctx context.Context,
 	streams StreamConfiguration,
@@ -996,7 +996,7 @@ func (p *CameraDeviceProxy) IsStreamCombinationWithSettingsSupported(
 
 // GetSessionCharacteristics invokes getSessionCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceProxy) GetSessionCharacteristics(
 	ctx context.Context,
 	sessionConfig StreamConfiguration,

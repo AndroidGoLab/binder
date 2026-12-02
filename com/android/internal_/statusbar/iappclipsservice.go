@@ -45,7 +45,7 @@ var _ IAppClipsService = (*AppClipsServiceProxy)(nil)
 
 // CanLaunchCaptureContentActivityForNote invokes canLaunchCaptureContentActivityForNote on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 	ctx context.Context,
 	taskId int32,
@@ -125,7 +125,7 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 
 // CanLaunchCaptureContentActivityForNoteInternal invokes canLaunchCaptureContentActivityForNoteInternal on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNoteInternal(
 	ctx context.Context,
 	taskId int32,

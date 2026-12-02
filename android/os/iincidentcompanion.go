@@ -292,7 +292,7 @@ func (p *IncidentCompanionProxy) SendReportReadyBroadcast(
 
 // GetPendingReports invokes getPendingReports on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentCompanionProxy) GetPendingReports(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -381,7 +381,7 @@ func (p *IncidentCompanionProxy) GetPendingReports(
 
 // ApproveReport invokes approveReport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentCompanionProxy) ApproveReport(
 	ctx context.Context,
 	uri string,
@@ -456,7 +456,7 @@ func (p *IncidentCompanionProxy) ApproveReport(
 
 // DenyReport invokes denyReport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentCompanionProxy) DenyReport(
 	ctx context.Context,
 	uri string,
@@ -531,7 +531,7 @@ func (p *IncidentCompanionProxy) DenyReport(
 
 // GetIncidentReportList invokes getIncidentReportList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentCompanionProxy) GetIncidentReportList(
 	ctx context.Context,
 	pkg string,
@@ -628,7 +628,7 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 
 // GetIncidentReport invokes getIncidentReport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentCompanionProxy) GetIncidentReport(
 	ctx context.Context,
 	pkg string,
@@ -721,7 +721,7 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 
 // DeleteIncidentReports invokes deleteIncidentReports on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentCompanionProxy) DeleteIncidentReports(
 	ctx context.Context,
 	pkg string,
@@ -804,7 +804,7 @@ func (p *IncidentCompanionProxy) DeleteIncidentReports(
 
 // DeleteAllIncidentReports invokes deleteAllIncidentReports on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncidentCompanionProxy) DeleteAllIncidentReports(
 	ctx context.Context,
 	pkg string,

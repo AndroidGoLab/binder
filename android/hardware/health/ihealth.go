@@ -89,7 +89,7 @@ var _ IHealth = (*HealthProxy)(nil)
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) RegisterCallback(
 	ctx context.Context,
 	callback IHealthInfoCallback,
@@ -176,7 +176,7 @@ func (p *HealthProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IHealthInfoCallback,
@@ -263,7 +263,7 @@ func (p *HealthProxy) UnregisterCallback(
 
 // Update invokes update on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) Update(
 	ctx context.Context,
 ) (_err error) {
@@ -334,7 +334,7 @@ func (p *HealthProxy) Update(
 
 // GetChargeCounterUah invokes getChargeCounterUah on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetChargeCounterUah(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -410,7 +410,7 @@ func (p *HealthProxy) GetChargeCounterUah(
 
 // GetCurrentNowMicroamps invokes getCurrentNowMicroamps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetCurrentNowMicroamps(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -486,7 +486,7 @@ func (p *HealthProxy) GetCurrentNowMicroamps(
 
 // GetCurrentAverageMicroamps invokes getCurrentAverageMicroamps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetCurrentAverageMicroamps(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -562,7 +562,7 @@ func (p *HealthProxy) GetCurrentAverageMicroamps(
 
 // GetCapacity invokes getCapacity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetCapacity(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -638,7 +638,7 @@ func (p *HealthProxy) GetCapacity(
 
 // GetEnergyCounterNwh invokes getEnergyCounterNwh on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetEnergyCounterNwh(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -714,7 +714,7 @@ func (p *HealthProxy) GetEnergyCounterNwh(
 
 // GetChargeStatus invokes getChargeStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetChargeStatus(
 	ctx context.Context,
 ) (_result BatteryStatus, _err error) {
@@ -791,7 +791,7 @@ func (p *HealthProxy) GetChargeStatus(
 
 // GetStorageInfo invokes getStorageInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetStorageInfo(
 	ctx context.Context,
 ) (_result []StorageInfo, _err error) {
@@ -885,7 +885,7 @@ func (p *HealthProxy) GetStorageInfo(
 
 // GetDiskStats invokes getDiskStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetDiskStats(
 	ctx context.Context,
 ) (_result []DiskStats, _err error) {
@@ -979,7 +979,7 @@ func (p *HealthProxy) GetDiskStats(
 
 // GetHealthInfo invokes getHealthInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetHealthInfo(
 	ctx context.Context,
 ) (_result HealthInfo, _err error) {
@@ -1060,7 +1060,7 @@ func (p *HealthProxy) GetHealthInfo(
 
 // SetChargingPolicy invokes setChargingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) SetChargingPolicy(
 	ctx context.Context,
 	in_value BatteryChargingPolicy,
@@ -1135,7 +1135,7 @@ func (p *HealthProxy) SetChargingPolicy(
 
 // GetChargingPolicy invokes getChargingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetChargingPolicy(
 	ctx context.Context,
 ) (_result BatteryChargingPolicy, _err error) {
@@ -1212,7 +1212,7 @@ func (p *HealthProxy) GetChargingPolicy(
 
 // GetBatteryHealthData invokes getBatteryHealthData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HealthProxy) GetBatteryHealthData(
 	ctx context.Context,
 ) (_result BatteryHealthData, _err error) {

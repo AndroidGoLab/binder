@@ -45,7 +45,7 @@ var _ INested = (*NestedProxy)(nil)
 
 // ProtectedByAccessNetworkState invokes ProtectedByAccessNetworkState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NestedProxy) ProtectedByAccessNetworkState(
 	ctx context.Context,
 ) (_err error) {
@@ -116,7 +116,7 @@ func (p *NestedProxy) ProtectedByAccessNetworkState(
 
 // ProtectedByReadSyncSettings invokes ProtectedByReadSyncSettings on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NestedProxy) ProtectedByReadSyncSettings(
 	ctx context.Context,
 ) (_err error) {

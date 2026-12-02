@@ -51,7 +51,7 @@ var _ IBluetoothLe = (*BluetoothLeProxy)(nil)
 
 // IsEnabled invokes isEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -127,7 +127,7 @@ func (p *BluetoothLeProxy) IsEnabled(
 
 // SetEnabled invokes setEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeProxy) SetEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -202,7 +202,7 @@ func (p *BluetoothLeProxy) SetEnabled(
 
 // SupportsOffloadReconfiguration invokes supportsOffloadReconfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeProxy) SupportsOffloadReconfiguration(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -278,7 +278,7 @@ func (p *BluetoothLeProxy) SupportsOffloadReconfiguration(
 
 // ReconfigureOffload invokes reconfigureOffload on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeProxy) ReconfigureOffload(
 	ctx context.Context,
 	parameters []VendorParameter,

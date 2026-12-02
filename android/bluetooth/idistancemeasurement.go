@@ -60,7 +60,7 @@ var _ IDistanceMeasurement = (*DistanceMeasurementProxy)(nil)
 
 // GetSupportedDistanceMeasurementMethods invokes getSupportedDistanceMeasurementMethods on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -172,7 +172,7 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 
 // StartDistanceMeasurement invokes startDistanceMeasurement on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -289,7 +289,7 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 
 // StopDistanceMeasurement invokes stopDistanceMeasurement on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -407,7 +407,7 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 
 // GetChannelSoundingMaxSupportedSecurityLevel invokes getChannelSoundingMaxSupportedSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 	ctx context.Context,
 	remoteDevice BluetoothDevice,
@@ -511,7 +511,7 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 
 // GetLocalChannelSoundingMaxSupportedSecurityLevel invokes getLocalChannelSoundingMaxSupportedSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLevel(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -605,7 +605,7 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 
 // GetChannelSoundingSupportedSecurityLevels invokes getChannelSoundingSupportedSecurityLevels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 	ctx context.Context,
 	attributionSource content.AttributionSource,

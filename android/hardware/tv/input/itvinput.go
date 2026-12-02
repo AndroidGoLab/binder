@@ -66,7 +66,7 @@ var _ ITvInput = (*TvInputProxy)(nil)
 
 // CloseStream invokes closeStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputProxy) CloseStream(
 	ctx context.Context,
 	deviceId int32,
@@ -145,7 +145,7 @@ func (p *TvInputProxy) CloseStream(
 
 // GetStreamConfigurations invokes getStreamConfigurations on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputProxy) GetStreamConfigurations(
 	ctx context.Context,
 	deviceId int32,
@@ -243,7 +243,7 @@ func (p *TvInputProxy) GetStreamConfigurations(
 
 // OpenStream invokes openStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputProxy) OpenStream(
 	ctx context.Context,
 	deviceId int32,
@@ -332,7 +332,7 @@ func (p *TvInputProxy) OpenStream(
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputProxy) SetCallback(
 	ctx context.Context,
 	callback ITvInputCallback,
@@ -419,7 +419,7 @@ func (p *TvInputProxy) SetCallback(
 
 // SetTvMessageEnabled invokes setTvMessageEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputProxy) SetTvMessageEnabled(
 	ctx context.Context,
 	deviceId int32,
@@ -506,7 +506,7 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 
 // GetTvMessageQueueDesc invokes getTvMessageQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputProxy) GetTvMessageQueueDesc(
 	ctx context.Context,
 	deviceId int32,

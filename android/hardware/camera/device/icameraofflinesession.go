@@ -49,7 +49,7 @@ var _ ICameraOfflineSession = (*CameraOfflineSessionProxy)(nil)
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraOfflineSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -120,7 +120,7 @@ func (p *CameraOfflineSessionProxy) Close(
 
 // GetCaptureResultMetadataQueue invokes getCaptureResultMetadataQueue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
@@ -201,7 +201,7 @@ func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraOfflineSessionProxy) SetCallback(
 	ctx context.Context,
 	cb ICameraDeviceCallback,

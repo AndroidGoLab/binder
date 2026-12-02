@@ -45,7 +45,7 @@ var _ ISystemUpdateManager = (*SystemUpdateManagerProxy)(nil)
 
 // RetrieveSystemUpdateInfo invokes retrieveSystemUpdateInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
@@ -134,7 +134,7 @@ func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 
 // UpdateSystemUpdateInfo invokes updateSystemUpdateInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 	ctx context.Context,
 	data PersistableBundle,

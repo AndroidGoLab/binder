@@ -55,7 +55,7 @@ var _ IPdfEditor = (*PdfEditorProxy)(nil)
 
 // OpenDocument invokes openDocument on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PdfEditorProxy) OpenDocument(
 	ctx context.Context,
 	source int32,
@@ -135,7 +135,7 @@ func (p *PdfEditorProxy) OpenDocument(
 
 // RemovePages invokes removePages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PdfEditorProxy) RemovePages(
 	ctx context.Context,
 	pages []print.PageRange,
@@ -230,7 +230,7 @@ func (p *PdfEditorProxy) RemovePages(
 
 // ApplyPrintAttributes invokes applyPrintAttributes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PdfEditorProxy) ApplyPrintAttributes(
 	ctx context.Context,
 	attributes print.PrintAttributes,
@@ -311,7 +311,7 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 
 // Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PdfEditorProxy) Write(
 	ctx context.Context,
 	destination int32,
@@ -386,7 +386,7 @@ func (p *PdfEditorProxy) Write(
 
 // CloseDocument invokes closeDocument on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PdfEditorProxy) CloseDocument(
 	ctx context.Context,
 ) (_err error) {

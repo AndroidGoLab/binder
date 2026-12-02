@@ -46,7 +46,7 @@ var _ IFeatureCallback = (*FeatureCallbackProxy)(nil)
 
 // OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FeatureCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result Feature,
@@ -127,7 +127,7 @@ func (p *FeatureCallbackProxy) OnSuccess(
 
 // OnFailure invokes onFailure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FeatureCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorCode int32,

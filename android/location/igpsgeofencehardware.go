@@ -54,7 +54,7 @@ var _ IGpsGeofenceHardware = (*GpsGeofenceHardwareProxy)(nil)
 
 // IsHardwareGeofenceSupported invokes isHardwareGeofenceSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -130,7 +130,7 @@ func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 
 // AddCircularHardwareGeofence invokes addCircularHardwareGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -238,7 +238,7 @@ func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 
 // RemoveHardwareGeofence invokes removeHardwareGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -318,7 +318,7 @@ func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 
 // PauseHardwareGeofence invokes pauseHardwareGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -398,7 +398,7 @@ func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 
 // ResumeHardwareGeofence invokes resumeHardwareGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GpsGeofenceHardwareProxy) ResumeHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,

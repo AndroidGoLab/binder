@@ -137,7 +137,7 @@ var _ IIncrementalService = (*IncrementalServiceProxy)(nil)
 
 // OpenStorage invokes openStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) OpenStorage(
 	ctx context.Context,
 	path string,
@@ -217,7 +217,7 @@ func (p *IncrementalServiceProxy) OpenStorage(
 
 // CreateStorage invokes createStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) CreateStorage(
 	ctx context.Context,
 	path string,
@@ -311,7 +311,7 @@ func (p *IncrementalServiceProxy) CreateStorage(
 
 // CreateLinkedStorage invokes createLinkedStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	ctx context.Context,
 	path string,
@@ -399,7 +399,7 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 
 // StartLoading invokes startLoading on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) StartLoading(
 	ctx context.Context,
 	storageId int32,
@@ -547,7 +547,7 @@ func (p *IncrementalServiceProxy) StartLoading(
 
 // OnInstallationComplete invokes onInstallationComplete on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) OnInstallationComplete(
 	ctx context.Context,
 	storageId int32,
@@ -622,7 +622,7 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 
 // MakeBindMount invokes makeBindMount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) MakeBindMount(
 	ctx context.Context,
 	storageId int32,
@@ -714,7 +714,7 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 
 // DeleteBindMount invokes deleteBindMount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) DeleteBindMount(
 	ctx context.Context,
 	storageId int32,
@@ -798,7 +798,7 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 
 // MakeDirectory invokes makeDirectory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) MakeDirectory(
 	ctx context.Context,
 	storageId int32,
@@ -882,7 +882,7 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 
 // MakeDirectories invokes makeDirectories on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) MakeDirectories(
 	ctx context.Context,
 	storageId int32,
@@ -966,7 +966,7 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 
 // MakeFile invokes makeFile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) MakeFile(
 	ctx context.Context,
 	storageId int32,
@@ -1068,7 +1068,7 @@ func (p *IncrementalServiceProxy) MakeFile(
 
 // MakeFileFromRange invokes makeFileFromRange on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) MakeFileFromRange(
 	ctx context.Context,
 	storageId int32,
@@ -1164,7 +1164,7 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 
 // MakeLink invokes makeLink on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) MakeLink(
 	ctx context.Context,
 	sourceStorageId int32,
@@ -1256,7 +1256,7 @@ func (p *IncrementalServiceProxy) MakeLink(
 
 // Unlink invokes unlink on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) Unlink(
 	ctx context.Context,
 	storageId int32,
@@ -1340,7 +1340,7 @@ func (p *IncrementalServiceProxy) Unlink(
 
 // IsFileFullyLoaded invokes isFileFullyLoaded on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	ctx context.Context,
 	storageId int32,
@@ -1424,7 +1424,7 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 
 // IsFullyLoaded invokes isFullyLoaded on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) IsFullyLoaded(
 	ctx context.Context,
 	storageId int32,
@@ -1504,7 +1504,7 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 
 // GetLoadingProgress invokes getLoadingProgress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) GetLoadingProgress(
 	ctx context.Context,
 	storageId int32,
@@ -1584,7 +1584,7 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 
 // GetMetadataByPath invokes getMetadataByPath on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) GetMetadataByPath(
 	ctx context.Context,
 	storageId int32,
@@ -1668,7 +1668,7 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 
 // GetMetadataById invokes getMetadataById on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) GetMetadataById(
 	ctx context.Context,
 	storageId int32,
@@ -1752,7 +1752,7 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 
 // DeleteStorage invokes deleteStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) DeleteStorage(
 	ctx context.Context,
 	storageId int32,
@@ -1827,7 +1827,7 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 
 // DisallowReadLogs invokes disallowReadLogs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) DisallowReadLogs(
 	ctx context.Context,
 	storageId int32,
@@ -1902,7 +1902,7 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 
 // ConfigureNativeBinaries invokes configureNativeBinaries on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	ctx context.Context,
 	storageId int32,
@@ -1998,7 +1998,7 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 
 // WaitForNativeBinariesExtraction invokes waitForNativeBinariesExtraction on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	ctx context.Context,
 	storageId int32,
@@ -2078,7 +2078,7 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 
 // RegisterLoadingProgressListener invokes registerLoadingProgressListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	ctx context.Context,
 	storageId int32,
@@ -2174,7 +2174,7 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 
 // UnregisterLoadingProgressListener invokes unregisterLoadingProgressListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	ctx context.Context,
 	storageId int32,
@@ -2254,7 +2254,7 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 
 // GetMetrics invokes getMetrics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IncrementalServiceProxy) GetMetrics(
 	ctx context.Context,
 	storageId int32,

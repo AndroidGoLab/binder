@@ -177,7 +177,7 @@ var _ IUsbManager = (*UsbManagerProxy)(nil)
 
 // GetDeviceList invokes getDeviceList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GetDeviceList(
 	ctx context.Context,
 ) (_outDevices os.Bundle, _err error) {
@@ -293,6 +293,9 @@ func (p *UsbManagerProxy) OpenDevice(
 	deviceName string,
 	packageName string,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerOpenDevice, _err)
@@ -361,8 +364,7 @@ func (p *UsbManagerProxy) OpenDevice(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -371,7 +373,7 @@ func (p *UsbManagerProxy) OpenDevice(
 
 // GetCurrentAccessory invokes getCurrentAccessory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GetCurrentAccessory(
 	ctx context.Context,
 ) (_result UsbAccessory, _err error) {
@@ -465,6 +467,9 @@ func (p *UsbManagerProxy) OpenAccessory(
 	ctx context.Context,
 	accessory UsbAccessory,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory)
 	if _err != nil {
@@ -544,8 +549,7 @@ func (p *UsbManagerProxy) OpenAccessory(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -554,7 +558,7 @@ func (p *UsbManagerProxy) OpenAccessory(
 
 // SetDevicePackage invokes setDevicePackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) SetDevicePackage(
 	ctx context.Context,
 	device UsbDevice,
@@ -651,7 +655,7 @@ func (p *UsbManagerProxy) SetDevicePackage(
 
 // SetAccessoryPackage invokes setAccessoryPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) SetAccessoryPackage(
 	ctx context.Context,
 	accessory UsbAccessory,
@@ -748,7 +752,7 @@ func (p *UsbManagerProxy) SetAccessoryPackage(
 
 // AddDevicePackagesToPreferenceDenied invokes addDevicePackagesToPreferenceDenied on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 	ctx context.Context,
 	device UsbDevice,
@@ -865,7 +869,7 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 
 // AddAccessoryPackagesToPreferenceDenied invokes addAccessoryPackagesToPreferenceDenied on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 	ctx context.Context,
 	accessory UsbAccessory,
@@ -982,7 +986,7 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 
 // RemoveDevicePackagesFromPreferenceDenied invokes removeDevicePackagesFromPreferenceDenied on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 	ctx context.Context,
 	device UsbDevice,
@@ -1099,7 +1103,7 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 
 // RemoveAccessoryPackagesFromPreferenceDenied invokes removeAccessoryPackagesFromPreferenceDenied on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 	ctx context.Context,
 	device UsbAccessory,
@@ -1216,7 +1220,7 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 
 // SetDevicePersistentPermission invokes setDevicePersistentPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) SetDevicePersistentPermission(
 	ctx context.Context,
 	device UsbDevice,
@@ -1323,7 +1327,7 @@ func (p *UsbManagerProxy) SetDevicePersistentPermission(
 
 // SetAccessoryPersistentPermission invokes setAccessoryPersistentPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) SetAccessoryPersistentPermission(
 	ctx context.Context,
 	accessory UsbAccessory,
@@ -1430,7 +1434,7 @@ func (p *UsbManagerProxy) SetAccessoryPersistentPermission(
 
 // HasDevicePermission invokes hasDevicePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) HasDevicePermission(
 	ctx context.Context,
 	device UsbDevice,
@@ -1528,7 +1532,7 @@ func (p *UsbManagerProxy) HasDevicePermission(
 
 // HasDevicePermissionWithIdentity invokes hasDevicePermissionWithIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 	ctx context.Context,
 	device UsbDevice,
@@ -1634,7 +1638,7 @@ func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 
 // HasAccessoryPermission invokes hasAccessoryPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) HasAccessoryPermission(
 	ctx context.Context,
 	accessory UsbAccessory,
@@ -1728,7 +1732,7 @@ func (p *UsbManagerProxy) HasAccessoryPermission(
 
 // HasAccessoryPermissionWithIdentity invokes hasAccessoryPermissionWithIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) HasAccessoryPermissionWithIdentity(
 	ctx context.Context,
 	accessory UsbAccessory,
@@ -1830,7 +1834,7 @@ func (p *UsbManagerProxy) HasAccessoryPermissionWithIdentity(
 
 // RequestDevicePermission invokes requestDevicePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) RequestDevicePermission(
 	ctx context.Context,
 	device UsbDevice,
@@ -1933,7 +1937,7 @@ func (p *UsbManagerProxy) RequestDevicePermission(
 
 // RequestAccessoryPermission invokes requestAccessoryPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) RequestAccessoryPermission(
 	ctx context.Context,
 	accessory UsbAccessory,
@@ -2036,7 +2040,7 @@ func (p *UsbManagerProxy) RequestAccessoryPermission(
 
 // GrantDevicePermission invokes grantDevicePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GrantDevicePermission(
 	ctx context.Context,
 	device UsbDevice,
@@ -2129,7 +2133,7 @@ func (p *UsbManagerProxy) GrantDevicePermission(
 
 // GrantAccessoryPermission invokes grantAccessoryPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GrantAccessoryPermission(
 	ctx context.Context,
 	accessory UsbAccessory,
@@ -2222,7 +2226,7 @@ func (p *UsbManagerProxy) GrantAccessoryPermission(
 
 // HasDefaults invokes hasDefaults on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) HasDefaults(
 	ctx context.Context,
 	packageName string,
@@ -2306,7 +2310,7 @@ func (p *UsbManagerProxy) HasDefaults(
 
 // ClearDefaults invokes clearDefaults on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) ClearDefaults(
 	ctx context.Context,
 	packageName string,
@@ -2385,7 +2389,7 @@ func (p *UsbManagerProxy) ClearDefaults(
 
 // IsFunctionEnabled invokes isFunctionEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) IsFunctionEnabled(
 	ctx context.Context,
 	function string,
@@ -2465,7 +2469,7 @@ func (p *UsbManagerProxy) IsFunctionEnabled(
 
 // SetCurrentFunctions invokes setCurrentFunctions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) SetCurrentFunctions(
 	ctx context.Context,
 	functions int64,
@@ -2544,7 +2548,7 @@ func (p *UsbManagerProxy) SetCurrentFunctions(
 
 // SetCurrentFunction invokes setCurrentFunction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) SetCurrentFunction(
 	ctx context.Context,
 	function string,
@@ -2627,7 +2631,7 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 
 // GetCurrentFunctions invokes getCurrentFunctions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GetCurrentFunctions(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -2703,7 +2707,7 @@ func (p *UsbManagerProxy) GetCurrentFunctions(
 
 // GetCurrentUsbSpeed invokes getCurrentUsbSpeed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GetCurrentUsbSpeed(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2779,7 +2783,7 @@ func (p *UsbManagerProxy) GetCurrentUsbSpeed(
 
 // GetGadgetHalVersion invokes getGadgetHalVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GetGadgetHalVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2855,7 +2859,7 @@ func (p *UsbManagerProxy) GetGadgetHalVersion(
 
 // SetScreenUnlockedFunctions invokes setScreenUnlockedFunctions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 	ctx context.Context,
 	functions int64,
@@ -2930,7 +2934,7 @@ func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 
 // GetScreenUnlockedFunctions invokes getScreenUnlockedFunctions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GetScreenUnlockedFunctions(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -3006,7 +3010,7 @@ func (p *UsbManagerProxy) GetScreenUnlockedFunctions(
 
 // ResetUsbGadget invokes resetUsbGadget on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) ResetUsbGadget(
 	ctx context.Context,
 ) (_err error) {
@@ -3077,7 +3081,7 @@ func (p *UsbManagerProxy) ResetUsbGadget(
 
 // ResetUsbPort invokes resetUsbPort on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) ResetUsbPort(
 	ctx context.Context,
 	portId string,
@@ -3172,7 +3176,7 @@ func (p *UsbManagerProxy) ResetUsbPort(
 
 // EnableUsbData invokes enableUsbData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) EnableUsbData(
 	ctx context.Context,
 	portId string,
@@ -3276,7 +3280,7 @@ func (p *UsbManagerProxy) EnableUsbData(
 
 // EnableUsbDataWhileDocked invokes enableUsbDataWhileDocked on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 	ctx context.Context,
 	portId string,
@@ -3371,7 +3375,7 @@ func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 
 // GetUsbHalVersion invokes getUsbHalVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GetUsbHalVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3452,6 +3456,9 @@ func (p *UsbManagerProxy) GetControlFd(
 	ctx context.Context,
 	function int64,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetControlFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetControlFd, _err)
@@ -3517,8 +3524,7 @@ func (p *UsbManagerProxy) GetControlFd(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -3527,7 +3533,7 @@ func (p *UsbManagerProxy) GetControlFd(
 
 // GetPorts invokes getPorts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GetPorts(
 	ctx context.Context,
 ) (_result []ParcelableUsbPort, _err error) {
@@ -3621,7 +3627,7 @@ func (p *UsbManagerProxy) GetPorts(
 
 // GetPortStatus invokes getPortStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) GetPortStatus(
 	ctx context.Context,
 	portId string,
@@ -3706,7 +3712,7 @@ func (p *UsbManagerProxy) GetPortStatus(
 
 // IsModeChangeSupported invokes isModeChangeSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) IsModeChangeSupported(
 	ctx context.Context,
 	portId string,
@@ -3786,7 +3792,7 @@ func (p *UsbManagerProxy) IsModeChangeSupported(
 
 // SetPortRoles invokes setPortRoles on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) SetPortRoles(
 	ctx context.Context,
 	portId string,
@@ -3869,7 +3875,7 @@ func (p *UsbManagerProxy) SetPortRoles(
 
 // EnableLimitPowerTransfer invokes enableLimitPowerTransfer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) EnableLimitPowerTransfer(
 	ctx context.Context,
 	portId string,
@@ -3968,7 +3974,7 @@ func (p *UsbManagerProxy) EnableLimitPowerTransfer(
 
 // EnableContaminantDetection invokes enableContaminantDetection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) EnableContaminantDetection(
 	ctx context.Context,
 	portId string,
@@ -4047,7 +4053,7 @@ func (p *UsbManagerProxy) EnableContaminantDetection(
 
 // SetUsbDeviceConnectionHandler invokes setUsbDeviceConnectionHandler on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 	ctx context.Context,
 	usbDeviceConnectionHandler content.ComponentName,
@@ -4128,7 +4134,7 @@ func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 
 // RegisterForDisplayPortEvents invokes registerForDisplayPortEvents on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) RegisterForDisplayPortEvents(
 	ctx context.Context,
 	listener IDisplayPortAltModeInfoListener,
@@ -4220,7 +4226,7 @@ func (p *UsbManagerProxy) RegisterForDisplayPortEvents(
 
 // UnregisterForDisplayPortEvents invokes unregisterForDisplayPortEvents on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsbManagerProxy) UnregisterForDisplayPortEvents(
 	ctx context.Context,
 	listener IDisplayPortAltModeInfoListener,

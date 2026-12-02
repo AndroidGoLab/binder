@@ -105,7 +105,7 @@ var _ IDeviceIdleController = (*DeviceIdleControllerProxy)(nil)
 
 // AddPowerSaveWhitelistApp invokes addPowerSaveWhitelistApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -180,7 +180,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 
 // AddPowerSaveWhitelistApps invokes addPowerSaveWhitelistApps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	ctx context.Context,
 	packageNames []string,
@@ -274,7 +274,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 
 // RemovePowerSaveWhitelistApp invokes removePowerSaveWhitelistApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -349,7 +349,7 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 
 // RemoveSystemPowerWhitelistApp invokes removeSystemPowerWhitelistApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -424,7 +424,7 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 
 // RestoreSystemPowerWhitelistApp invokes restoreSystemPowerWhitelistApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -499,7 +499,7 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 
 // GetRemovedSystemPowerWhitelistApps invokes getRemovedSystemPowerWhitelistApps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -588,7 +588,7 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 
 // GetSystemPowerWhitelistExceptIdle invokes getSystemPowerWhitelistExceptIdle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -677,7 +677,7 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 
 // GetSystemPowerWhitelist invokes getSystemPowerWhitelist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -766,7 +766,7 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 
 // GetUserPowerWhitelist invokes getUserPowerWhitelist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -855,7 +855,7 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 
 // GetFullPowerWhitelistExceptIdle invokes getFullPowerWhitelistExceptIdle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -944,7 +944,7 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 
 // GetFullPowerWhitelist invokes getFullPowerWhitelist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1033,7 +1033,7 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 
 // GetAppIdWhitelistExceptIdle invokes getAppIdWhitelistExceptIdle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1122,7 +1122,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 
 // GetAppIdWhitelist invokes getAppIdWhitelist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1211,7 +1211,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 
 // GetAppIdUserWhitelist invokes getAppIdUserWhitelist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1300,7 +1300,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 
 // GetAppIdTempWhitelist invokes getAppIdTempWhitelist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1389,7 +1389,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 
 // IsPowerSaveWhitelistExceptIdleApp invokes isPowerSaveWhitelistExceptIdleApp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	ctx context.Context,
 	name string,
@@ -1469,7 +1469,7 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 
 // IsPowerSaveWhitelistApp invokes isPowerSaveWhitelistApp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -1549,7 +1549,7 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 
 // AddPowerSaveTempWhitelistApp invokes addPowerSaveTempWhitelistApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 	ctx context.Context,
 	name string,
@@ -1640,7 +1640,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 
 // AddPowerSaveTempWhitelistAppForMms invokes addPowerSaveTempWhitelistAppForMms on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	ctx context.Context,
 	name string,
@@ -1732,7 +1732,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 
 // AddPowerSaveTempWhitelistAppForSms invokes addPowerSaveTempWhitelistAppForSms on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	ctx context.Context,
 	name string,
@@ -1824,7 +1824,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 
 // WhitelistAppTemporarily invokes whitelistAppTemporarily on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	ctx context.Context,
 	name string,
@@ -1916,7 +1916,7 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 
 // ExitIdle invokes exitIdle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceIdleControllerProxy) ExitIdle(
 	ctx context.Context,
 	reason string,

@@ -54,7 +54,7 @@ var _ IMediaContainerService = (*MediaContainerServiceProxy)(nil)
 
 // CopyPackage invokes copyPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaContainerServiceProxy) CopyPackage(
 	ctx context.Context,
 	packagePath string,
@@ -150,7 +150,7 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 
 // GetMinimalPackageInfo invokes getMinimalPackageInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	ctx context.Context,
 	packagePath string,
@@ -243,7 +243,7 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 
 // GetObbInfo invokes getObbInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaContainerServiceProxy) GetObbInfo(
 	ctx context.Context,
 	filename string,
@@ -328,7 +328,7 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 
 // CalculateInstalledSize invokes calculateInstalledSize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 	ctx context.Context,
 	packagePath string,

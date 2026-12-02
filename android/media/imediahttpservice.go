@@ -42,7 +42,7 @@ var _ IMediaHTTPService = (*MediaHTTPServiceProxy)(nil)
 
 // MakeHTTPConnection invokes makeHTTPConnection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaHTTPServiceProxy) MakeHTTPConnection(
 	ctx context.Context,
 ) (_result IMediaHTTPConnection, _err error) {

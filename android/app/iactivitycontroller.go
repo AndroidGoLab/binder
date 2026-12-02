@@ -58,7 +58,7 @@ var _ IActivityController = (*ActivityControllerProxy)(nil)
 
 // ActivityStarting invokes activityStarting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityControllerProxy) ActivityStarting(
 	ctx context.Context,
 	intent content.Intent,
@@ -156,7 +156,7 @@ func (p *ActivityControllerProxy) ActivityStarting(
 
 // ActivityResuming invokes activityResuming on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityControllerProxy) ActivityResuming(
 	ctx context.Context,
 	pkg string,
@@ -236,7 +236,7 @@ func (p *ActivityControllerProxy) ActivityResuming(
 
 // AppCrashed invokes appCrashed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityControllerProxy) AppCrashed(
 	ctx context.Context,
 	processName string,
@@ -336,7 +336,7 @@ func (p *ActivityControllerProxy) AppCrashed(
 
 // AppEarlyNotResponding invokes appEarlyNotResponding on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityControllerProxy) AppEarlyNotResponding(
 	ctx context.Context,
 	processName string,
@@ -424,7 +424,7 @@ func (p *ActivityControllerProxy) AppEarlyNotResponding(
 
 // AppNotResponding invokes appNotResponding on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityControllerProxy) AppNotResponding(
 	ctx context.Context,
 	processName string,
@@ -512,7 +512,7 @@ func (p *ActivityControllerProxy) AppNotResponding(
 
 // SystemNotResponding invokes systemNotResponding on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityControllerProxy) SystemNotResponding(
 	ctx context.Context,
 	msg string,

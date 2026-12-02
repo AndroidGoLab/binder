@@ -81,7 +81,7 @@ var _ IProtected = (*ProtectedProxy)(nil)
 
 // ProtectedByInternet invokes ProtectedByInternet on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByInternet(
 	ctx context.Context,
 ) (_err error) {
@@ -152,7 +152,7 @@ func (p *ProtectedProxy) ProtectedByInternet(
 
 // ProtectedByVibrate invokes ProtectedByVibrate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByVibrate(
 	ctx context.Context,
 ) (_err error) {
@@ -223,7 +223,7 @@ func (p *ProtectedProxy) ProtectedByVibrate(
 
 // ProtectedByInternetAndVibrateImplicitly invokes ProtectedByInternetAndVibrateImplicitly on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 	ctx context.Context,
 ) (_err error) {
@@ -294,7 +294,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 
 // ProtectedByInternetAndAccessNetworkStateImplicitly invokes ProtectedByInternetAndAccessNetworkStateImplicitly on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 	ctx context.Context,
 ) (_err error) {
@@ -365,7 +365,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 
 // ProtectedByInternetAndReadSyncSettingsImplicitly invokes ProtectedByInternetAndReadSyncSettingsImplicitly on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 	ctx context.Context,
 ) (_err error) {
@@ -436,7 +436,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 
 // ProtectedByTurnScreenOn invokes ProtectedByTurnScreenOn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 	ctx context.Context,
 ) (_err error) {
@@ -507,7 +507,7 @@ func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 
 // ProtectedByReadContacts invokes ProtectedByReadContacts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByReadContacts(
 	ctx context.Context,
 ) (_err error) {
@@ -578,7 +578,7 @@ func (p *ProtectedProxy) ProtectedByReadContacts(
 
 // ProtectedByReadCalendar invokes ProtectedByReadCalendar on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByReadCalendar(
 	ctx context.Context,
 ) (_err error) {
@@ -649,7 +649,7 @@ func (p *ProtectedProxy) ProtectedByReadCalendar(
 
 // ProtectedByInternetAndVibrate invokes ProtectedByInternetAndVibrate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 	ctx context.Context,
 ) (_err error) {
@@ -720,7 +720,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 
 // ProtectedByInternetAndReadSyncSettings invokes ProtectedByInternetAndReadSyncSettings on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 	ctx context.Context,
 ) (_err error) {
@@ -791,7 +791,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 
 // ProtectedByAccessWifiStateOrVibrate invokes ProtectedByAccessWifiStateOrVibrate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 	ctx context.Context,
 ) (_err error) {
@@ -862,7 +862,7 @@ func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 
 // ProtectedByInternetOrVibrate invokes ProtectedByInternetOrVibrate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 	ctx context.Context,
 ) (_err error) {
@@ -933,7 +933,7 @@ func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 
 // NotProtected invokes NotProtected on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) NotProtected(
 	ctx context.Context,
 ) (_err error) {
@@ -1004,7 +1004,7 @@ func (p *ProtectedProxy) NotProtected(
 
 // ManuallyProtected invokes ManuallyProtected on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProtectedProxy) ManuallyProtected(
 	ctx context.Context,
 ) (_err error) {

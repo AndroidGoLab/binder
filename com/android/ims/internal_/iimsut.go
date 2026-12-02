@@ -100,7 +100,7 @@ var _ IImsUt = (*ImsUtProxy)(nil)
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -171,7 +171,7 @@ func (p *ImsUtProxy) Close(
 
 // QueryCallBarring invokes queryCallBarring on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) QueryCallBarring(
 	ctx context.Context,
 	cbType int32,
@@ -251,7 +251,7 @@ func (p *ImsUtProxy) QueryCallBarring(
 
 // QueryCallForward invokes queryCallForward on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) QueryCallForward(
 	ctx context.Context,
 	condition int32,
@@ -335,7 +335,7 @@ func (p *ImsUtProxy) QueryCallForward(
 
 // QueryCallWaiting invokes queryCallWaiting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) QueryCallWaiting(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -411,7 +411,7 @@ func (p *ImsUtProxy) QueryCallWaiting(
 
 // QueryCLIR invokes queryCLIR on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) QueryCLIR(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -487,7 +487,7 @@ func (p *ImsUtProxy) QueryCLIR(
 
 // QueryCLIP invokes queryCLIP on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) QueryCLIP(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -563,7 +563,7 @@ func (p *ImsUtProxy) QueryCLIP(
 
 // QueryCOLR invokes queryCOLR on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) QueryCOLR(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -639,7 +639,7 @@ func (p *ImsUtProxy) QueryCOLR(
 
 // QueryCOLP invokes queryCOLP on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) QueryCOLP(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -715,7 +715,7 @@ func (p *ImsUtProxy) QueryCOLP(
 
 // Transact invokes transact on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) Transact(
 	ctx context.Context,
 	ssInfo types.Bundle,
@@ -809,7 +809,7 @@ func (p *ImsUtProxy) Transact(
 
 // UpdateCallBarring invokes updateCallBarring on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) UpdateCallBarring(
 	ctx context.Context,
 	cbType int32,
@@ -911,7 +911,7 @@ func (p *ImsUtProxy) UpdateCallBarring(
 
 // UpdateCallForward invokes updateCallForward on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) UpdateCallForward(
 	ctx context.Context,
 	action int32,
@@ -1007,7 +1007,7 @@ func (p *ImsUtProxy) UpdateCallForward(
 
 // UpdateCallWaiting invokes updateCallWaiting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) UpdateCallWaiting(
 	ctx context.Context,
 	enable bool,
@@ -1091,7 +1091,7 @@ func (p *ImsUtProxy) UpdateCallWaiting(
 
 // UpdateCLIR invokes updateCLIR on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) UpdateCLIR(
 	ctx context.Context,
 	clirMode int32,
@@ -1171,7 +1171,7 @@ func (p *ImsUtProxy) UpdateCLIR(
 
 // UpdateCLIP invokes updateCLIP on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) UpdateCLIP(
 	ctx context.Context,
 	enable bool,
@@ -1251,7 +1251,7 @@ func (p *ImsUtProxy) UpdateCLIP(
 
 // UpdateCOLR invokes updateCOLR on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) UpdateCOLR(
 	ctx context.Context,
 	presentation int32,
@@ -1331,7 +1331,7 @@ func (p *ImsUtProxy) UpdateCOLR(
 
 // UpdateCOLP invokes updateCOLP on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) UpdateCOLP(
 	ctx context.Context,
 	enable bool,
@@ -1411,7 +1411,7 @@ func (p *ImsUtProxy) UpdateCOLP(
 
 // SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) SetListener(
 	ctx context.Context,
 	listener IImsUtListener,
@@ -1498,7 +1498,7 @@ func (p *ImsUtProxy) SetListener(
 
 // QueryCallBarringForServiceClass invokes queryCallBarringForServiceClass on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 	ctx context.Context,
 	cbType int32,
@@ -1582,7 +1582,7 @@ func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 
 // UpdateCallBarringForServiceClass invokes updateCallBarringForServiceClass on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 	ctx context.Context,
 	cbType int32,
@@ -1688,7 +1688,7 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 
 // UpdateCallBarringWithPassword invokes updateCallBarringWithPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 	ctx context.Context,
 	cbType int32,

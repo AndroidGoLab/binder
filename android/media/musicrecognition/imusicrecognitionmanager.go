@@ -42,7 +42,7 @@ var _ IMusicRecognitionManager = (*MusicRecognitionManagerProxy)(nil)
 
 // BeginRecognition invokes beginRecognition on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MusicRecognitionManagerProxy) BeginRecognition(
 	ctx context.Context,
 	recognitionRequest RecognitionRequest,

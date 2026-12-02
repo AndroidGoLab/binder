@@ -69,7 +69,7 @@ var _ INetworkStatsSession = (*NetworkStatsSessionProxy)(nil)
 
 // GetDeviceSummaryForNetwork invokes getDeviceSummaryForNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -165,7 +165,7 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 
 // GetSummaryForNetwork invokes getSummaryForNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -261,7 +261,7 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 
 // GetHistoryForNetwork invokes getHistoryForNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -353,7 +353,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 
 // GetHistoryIntervalForNetwork invokes getHistoryIntervalForNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -453,7 +453,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 
 // GetSummaryForAllUid invokes getSummaryForAllUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -553,7 +553,7 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 
 // GetTaggedSummaryForAllUid invokes getTaggedSummaryForAllUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -649,7 +649,7 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 
 // GetHistoryForUid invokes getHistoryForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -753,7 +753,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 
 // GetHistoryIntervalForUid invokes getHistoryIntervalForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -865,7 +865,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 
 // GetRelevantUids invokes getRelevantUids on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) GetRelevantUids(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -954,7 +954,7 @@ func (p *NetworkStatsSessionProxy) GetRelevantUids(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {

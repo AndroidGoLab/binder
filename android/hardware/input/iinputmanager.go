@@ -259,7 +259,7 @@ var _ IInputManager = (*InputManagerProxy)(nil)
 
 // GetVelocityTrackerStrategy invokes getVelocityTrackerStrategy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -335,7 +335,7 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 
 // GetInputDevice invokes getInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetInputDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -428,7 +428,7 @@ func (p *InputManagerProxy) GetInputDevice(
 
 // GetInputDeviceIds invokes getInputDeviceIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetInputDeviceIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -517,7 +517,7 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 
 // IsInputDeviceEnabled invokes isInputDeviceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) IsInputDeviceEnabled(
 	ctx context.Context,
 	deviceId int32,
@@ -597,7 +597,7 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 
 // EnableInputDevice invokes enableInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) EnableInputDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -672,7 +672,7 @@ func (p *InputManagerProxy) EnableInputDevice(
 
 // DisableInputDevice invokes disableInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) DisableInputDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -747,7 +747,7 @@ func (p *InputManagerProxy) DisableInputDevice(
 
 // HasKeys invokes hasKeys on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) HasKeys(
 	ctx context.Context,
 	deviceId int32,
@@ -897,7 +897,7 @@ func (p *InputManagerProxy) HasKeys(
 
 // GetKeyCodeForKeyLocation invokes getKeyCodeForKeyLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	ctx context.Context,
 	deviceId int32,
@@ -981,7 +981,7 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 
 // GetKeyCharacterMap invokes getKeyCharacterMap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetKeyCharacterMap(
 	ctx context.Context,
 	layoutDescriptor string,
@@ -1074,7 +1074,7 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 
 // GetMousePointerSpeed invokes getMousePointerSpeed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetMousePointerSpeed(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1150,7 +1150,7 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 
 // TryPointerSpeed invokes tryPointerSpeed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) TryPointerSpeed(
 	ctx context.Context,
 	speed int32,
@@ -1225,7 +1225,7 @@ func (p *InputManagerProxy) TryPointerSpeed(
 
 // InjectInputEvent invokes injectInputEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) InjectInputEvent(
 	ctx context.Context,
 	ev view.InputEvent,
@@ -1315,7 +1315,7 @@ func (p *InputManagerProxy) InjectInputEvent(
 
 // InjectInputEventToTarget invokes injectInputEventToTarget on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) InjectInputEventToTarget(
 	ctx context.Context,
 	ev view.InputEvent,
@@ -1409,7 +1409,7 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 
 // VerifyInputEvent invokes verifyInputEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) VerifyInputEvent(
 	ctx context.Context,
 	ev view.InputEvent,
@@ -1500,7 +1500,7 @@ func (p *InputManagerProxy) VerifyInputEvent(
 
 // GetTouchCalibrationForInputDevice invokes getTouchCalibrationForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	ctx context.Context,
 	inputDeviceDescriptor string,
@@ -1589,7 +1589,7 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 
 // SetTouchCalibrationForInputDevice invokes setTouchCalibrationForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	ctx context.Context,
 	inputDeviceDescriptor string,
@@ -1678,7 +1678,7 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 
 // GetKeyboardLayouts invokes getKeyboardLayouts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetKeyboardLayouts(
 	ctx context.Context,
 ) (_result []KeyboardLayout, _err error) {
@@ -1772,7 +1772,7 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 
 // GetKeyboardLayoutsForInputDevice invokes getKeyboardLayoutsForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -1876,7 +1876,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 
 // GetKeyboardLayout invokes getKeyboardLayout on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetKeyboardLayout(
 	ctx context.Context,
 	keyboardLayoutDescriptor string,
@@ -1961,7 +1961,7 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 
 // GetCurrentKeyboardLayoutForInputDevice invokes getCurrentKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2047,7 +2047,7 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 
 // SetCurrentKeyboardLayoutForInputDevice invokes setCurrentKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2132,7 +2132,7 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 
 // GetEnabledKeyboardLayoutsForInputDevice invokes getEnabledKeyboardLayoutsForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2231,7 +2231,7 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 
 // AddKeyboardLayoutForInputDevice invokes addKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2316,7 +2316,7 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 
 // RemoveKeyboardLayoutForInputDevice invokes removeKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2401,7 +2401,7 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 
 // GetKeyboardLayoutForInputDevice invokes getKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2524,7 +2524,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 
 // SetKeyboardLayoutForInputDevice invokes setKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2641,7 +2641,7 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 
 // GetKeyboardLayoutListForInputDevice invokes getKeyboardLayoutListForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2777,7 +2777,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 
 // RemapModifierKey invokes remapModifierKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RemapModifierKey(
 	ctx context.Context,
 	fromKey int32,
@@ -2856,7 +2856,7 @@ func (p *InputManagerProxy) RemapModifierKey(
 
 // ClearAllModifierKeyRemappings invokes clearAllModifierKeyRemappings on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	ctx context.Context,
 ) (_err error) {
@@ -2927,7 +2927,7 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 
 // GetModifierKeyRemapping invokes getModifierKeyRemapping on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetModifierKeyRemapping(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -3019,7 +3019,7 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 
 // RegisterInputDevicesChangedListener invokes registerInputDevicesChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	ctx context.Context,
 	listener IInputDevicesChangedListener,
@@ -3106,7 +3106,7 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 
 // IsInTabletMode invokes isInTabletMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) IsInTabletMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3182,7 +3182,7 @@ func (p *InputManagerProxy) IsInTabletMode(
 
 // RegisterTabletModeChangedListener invokes registerTabletModeChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	ctx context.Context,
 	listener ITabletModeChangedListener,
@@ -3269,7 +3269,7 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 
 // IsMicMuted invokes isMicMuted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) IsMicMuted(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3345,7 +3345,7 @@ func (p *InputManagerProxy) IsMicMuted(
 
 // Vibrate invokes vibrate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) Vibrate(
 	ctx context.Context,
 	deviceId int32,
@@ -3446,7 +3446,7 @@ func (p *InputManagerProxy) Vibrate(
 
 // VibrateCombined invokes vibrateCombined on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) VibrateCombined(
 	ctx context.Context,
 	deviceId int32,
@@ -3547,7 +3547,7 @@ func (p *InputManagerProxy) VibrateCombined(
 
 // CancelVibrate invokes cancelVibrate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) CancelVibrate(
 	ctx context.Context,
 	deviceId int32,
@@ -3638,7 +3638,7 @@ func (p *InputManagerProxy) CancelVibrate(
 
 // GetVibratorIds invokes getVibratorIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetVibratorIds(
 	ctx context.Context,
 	deviceId int32,
@@ -3731,7 +3731,7 @@ func (p *InputManagerProxy) GetVibratorIds(
 
 // IsVibrating invokes isVibrating on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) IsVibrating(
 	ctx context.Context,
 	deviceId int32,
@@ -3811,7 +3811,7 @@ func (p *InputManagerProxy) IsVibrating(
 
 // RegisterVibratorStateListener invokes registerVibratorStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RegisterVibratorStateListener(
 	ctx context.Context,
 	deviceId int32,
@@ -3907,7 +3907,7 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 
 // UnregisterVibratorStateListener invokes unregisterVibratorStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	ctx context.Context,
 	deviceId int32,
@@ -4003,7 +4003,7 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 
 // GetBatteryState invokes getBatteryState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetBatteryState(
 	ctx context.Context,
 	deviceId int32,
@@ -4088,7 +4088,7 @@ func (p *InputManagerProxy) GetBatteryState(
 
 // SetPointerIconType invokes setPointerIconType on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) SetPointerIconType(
 	ctx context.Context,
 	typeId int32,
@@ -4163,7 +4163,7 @@ func (p *InputManagerProxy) SetPointerIconType(
 
 // SetCustomPointerIcon invokes setCustomPointerIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) SetCustomPointerIcon(
 	ctx context.Context,
 	icon view.PointerIcon,
@@ -4244,7 +4244,7 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 
 // SetPointerIcon invokes setPointerIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) SetPointerIcon(
 	ctx context.Context,
 	icon view.PointerIcon,
@@ -4430,7 +4430,7 @@ func (p *InputManagerProxy) RequestPointerCapture(
 
 // MonitorGestureInput invokes monitorGestureInput on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) MonitorGestureInput(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4535,7 +4535,7 @@ func (p *InputManagerProxy) MonitorGestureInput(
 
 // AddPortAssociation invokes addPortAssociation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) AddPortAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4614,7 +4614,7 @@ func (p *InputManagerProxy) AddPortAssociation(
 
 // RemovePortAssociation invokes removePortAssociation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RemovePortAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4689,7 +4689,7 @@ func (p *InputManagerProxy) RemovePortAssociation(
 
 // AddUniqueIdAssociation invokes addUniqueIdAssociation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) AddUniqueIdAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4768,7 +4768,7 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 
 // RemoveUniqueIdAssociation invokes removeUniqueIdAssociation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4843,7 +4843,7 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 
 // GetSensorList invokes getSensorList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetSensorList(
 	ctx context.Context,
 	deviceId int32,
@@ -4941,7 +4941,7 @@ func (p *InputManagerProxy) GetSensorList(
 
 // RegisterSensorListener invokes registerSensorListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RegisterSensorListener(
 	ctx context.Context,
 	listener IInputSensorEventListener,
@@ -5033,7 +5033,7 @@ func (p *InputManagerProxy) RegisterSensorListener(
 
 // UnregisterSensorListener invokes unregisterSensorListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) UnregisterSensorListener(
 	ctx context.Context,
 	listener IInputSensorEventListener,
@@ -5120,7 +5120,7 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 
 // EnableSensor invokes enableSensor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) EnableSensor(
 	ctx context.Context,
 	deviceId int32,
@@ -5212,7 +5212,7 @@ func (p *InputManagerProxy) EnableSensor(
 
 // DisableSensor invokes disableSensor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) DisableSensor(
 	ctx context.Context,
 	deviceId int32,
@@ -5291,7 +5291,7 @@ func (p *InputManagerProxy) DisableSensor(
 
 // FlushSensor invokes flushSensor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) FlushSensor(
 	ctx context.Context,
 	deviceId int32,
@@ -5375,7 +5375,7 @@ func (p *InputManagerProxy) FlushSensor(
 
 // GetLights invokes getLights on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetLights(
 	ctx context.Context,
 	deviceId int32,
@@ -5473,7 +5473,7 @@ func (p *InputManagerProxy) GetLights(
 
 // GetLightState invokes getLightState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetLightState(
 	ctx context.Context,
 	deviceId int32,
@@ -5562,7 +5562,7 @@ func (p *InputManagerProxy) GetLightState(
 
 // SetLightStates invokes setLightStates on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) SetLightStates(
 	ctx context.Context,
 	deviceId int32,
@@ -5695,7 +5695,7 @@ func (p *InputManagerProxy) SetLightStates(
 
 // OpenLightSession invokes openLightSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) OpenLightSession(
 	ctx context.Context,
 	deviceId int32,
@@ -5790,7 +5790,7 @@ func (p *InputManagerProxy) OpenLightSession(
 
 // CloseLightSession invokes closeLightSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) CloseLightSession(
 	ctx context.Context,
 	deviceId int32,
@@ -5881,7 +5881,7 @@ func (p *InputManagerProxy) CloseLightSession(
 
 // CancelCurrentTouch invokes cancelCurrentTouch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) CancelCurrentTouch(
 	ctx context.Context,
 ) (_err error) {
@@ -5952,7 +5952,7 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 
 // RegisterBatteryListener invokes registerBatteryListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RegisterBatteryListener(
 	ctx context.Context,
 	deviceId int32,
@@ -6043,7 +6043,7 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 
 // UnregisterBatteryListener invokes unregisterBatteryListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) UnregisterBatteryListener(
 	ctx context.Context,
 	deviceId int32,
@@ -6134,7 +6134,7 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 
 // GetInputDeviceBluetoothAddress invokes getInputDeviceBluetoothAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	ctx context.Context,
 	deviceId int32,
@@ -6214,7 +6214,7 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 
 // PilferPointers invokes pilferPointers on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) PilferPointers(
 	ctx context.Context,
 	inputChannelToken binder.IBinder,
@@ -6301,7 +6301,7 @@ func (p *InputManagerProxy) PilferPointers(
 
 // RegisterKeyboardBacklightListener invokes registerKeyboardBacklightListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	ctx context.Context,
 	listener IKeyboardBacklightListener,
@@ -6388,7 +6388,7 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 
 // UnregisterKeyboardBacklightListener invokes unregisterKeyboardBacklightListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	ctx context.Context,
 	listener IKeyboardBacklightListener,
@@ -6475,7 +6475,7 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 
 // GetHostUsiVersionFromDisplayConfig invokes getHostUsiVersionFromDisplayConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	ctx context.Context,
 	displayId int32,
@@ -6560,7 +6560,7 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 
 // RegisterStickyModifierStateListener invokes registerStickyModifierStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	ctx context.Context,
 	listener IStickyModifierStateListener,
@@ -6647,7 +6647,7 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 
 // UnregisterStickyModifierStateListener invokes unregisterStickyModifierStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 	ctx context.Context,
 	listener IStickyModifierStateListener,

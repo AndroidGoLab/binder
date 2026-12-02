@@ -54,7 +54,7 @@ var _ IBluetoothChannelSoundingSession = (*BluetoothChannelSoundingSessionProxy)
 
 // GetVendorSpecificReplies invokes getVendorSpecificReplies on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionProxy) GetVendorSpecificReplies(
 	ctx context.Context,
 ) (_result []VendorSpecificData, _err error) {
@@ -148,7 +148,7 @@ func (p *BluetoothChannelSoundingSessionProxy) GetVendorSpecificReplies(
 
 // GetSupportedResultTypes invokes getSupportedResultTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionProxy) GetSupportedResultTypes(
 	ctx context.Context,
 ) (_result []ResultType, _err error) {
@@ -238,7 +238,7 @@ func (p *BluetoothChannelSoundingSessionProxy) GetSupportedResultTypes(
 
 // IsAbortedProcedureRequired invokes isAbortedProcedureRequired on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionProxy) IsAbortedProcedureRequired(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -314,7 +314,7 @@ func (p *BluetoothChannelSoundingSessionProxy) IsAbortedProcedureRequired(
 
 // WriteRawData invokes writeRawData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionProxy) WriteRawData(
 	ctx context.Context,
 	rawData ChannelSoudingRawData,
@@ -395,7 +395,7 @@ func (p *BluetoothChannelSoundingSessionProxy) WriteRawData(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionProxy) Close(
 	ctx context.Context,
 	reason Reason,

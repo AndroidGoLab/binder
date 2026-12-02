@@ -57,7 +57,7 @@ var _ IWifiApIface = (*WifiApIfaceProxy)(nil)
 
 // GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiApIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -133,7 +133,7 @@ func (p *WifiApIfaceProxy) GetName(
 
 // GetBridgedInstances invokes getBridgedInstances on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiApIfaceProxy) GetBridgedInstances(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -222,7 +222,7 @@ func (p *WifiApIfaceProxy) GetBridgedInstances(
 
 // GetFactoryMacAddress invokes getFactoryMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiApIfaceProxy) GetFactoryMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -298,7 +298,7 @@ func (p *WifiApIfaceProxy) GetFactoryMacAddress(
 
 // SetCountryCode invokes setCountryCode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiApIfaceProxy) SetCountryCode(
 	ctx context.Context,
 	code []byte,
@@ -381,7 +381,7 @@ func (p *WifiApIfaceProxy) SetCountryCode(
 
 // ResetToFactoryMacAddress invokes resetToFactoryMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiApIfaceProxy) ResetToFactoryMacAddress(
 	ctx context.Context,
 ) (_err error) {
@@ -452,7 +452,7 @@ func (p *WifiApIfaceProxy) ResetToFactoryMacAddress(
 
 // SetMacAddress invokes setMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiApIfaceProxy) SetMacAddress(
 	ctx context.Context,
 	mac []byte,

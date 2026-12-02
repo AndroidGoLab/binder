@@ -86,7 +86,7 @@ var _ IFilter = (*FilterProxy)(nil)
 
 // GetQueueDesc invokes getQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) GetQueueDesc(
 	ctx context.Context,
 ) (_outQueue fmq.MQDescriptor, _err error) {
@@ -188,7 +188,7 @@ func (p *FilterProxy) GetQueueDesc(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -259,7 +259,7 @@ func (p *FilterProxy) Close(
 
 // Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) Configure(
 	ctx context.Context,
 	settings DemuxFilterSettings,
@@ -340,7 +340,7 @@ func (p *FilterProxy) Configure(
 
 // ConfigureAvStreamType invokes configureAvStreamType on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) ConfigureAvStreamType(
 	ctx context.Context,
 	avStreamType AvStreamType,
@@ -421,7 +421,7 @@ func (p *FilterProxy) ConfigureAvStreamType(
 
 // ConfigureIpCid invokes configureIpCid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) ConfigureIpCid(
 	ctx context.Context,
 	ipCid int32,
@@ -496,7 +496,7 @@ func (p *FilterProxy) ConfigureIpCid(
 
 // ConfigureMonitorEvent invokes configureMonitorEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) ConfigureMonitorEvent(
 	ctx context.Context,
 	monitorEventTypes int32,
@@ -571,7 +571,7 @@ func (p *FilterProxy) ConfigureMonitorEvent(
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -642,7 +642,7 @@ func (p *FilterProxy) Start(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -713,7 +713,7 @@ func (p *FilterProxy) Stop(
 
 // Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -784,7 +784,7 @@ func (p *FilterProxy) Flush(
 
 // GetAvSharedHandle invokes getAvSharedHandle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) GetAvSharedHandle(
 	ctx context.Context,
 ) (_result int64, _outAvMemory common.NativeHandle, _err error) {
@@ -891,7 +891,7 @@ func (p *FilterProxy) GetAvSharedHandle(
 
 // GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -967,7 +967,7 @@ func (p *FilterProxy) GetId(
 
 // GetId64Bit invokes getId64Bit on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) GetId64Bit(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1043,7 +1043,7 @@ func (p *FilterProxy) GetId64Bit(
 
 // ReleaseAvHandle invokes releaseAvHandle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) ReleaseAvHandle(
 	ctx context.Context,
 	avMemory common.NativeHandle,
@@ -1128,7 +1128,7 @@ func (p *FilterProxy) ReleaseAvHandle(
 
 // SetDataSource invokes setDataSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) SetDataSource(
 	ctx context.Context,
 	filter IFilter,
@@ -1215,7 +1215,7 @@ func (p *FilterProxy) SetDataSource(
 
 // SetDelayHint invokes setDelayHint on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FilterProxy) SetDelayHint(
 	ctx context.Context,
 	hint FilterDelayHint,

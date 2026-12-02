@@ -114,7 +114,7 @@ var _ IColorDisplayManager = (*ColorDisplayManagerProxy)(nil)
 
 // IsDeviceColorManaged invokes isDeviceColorManaged on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -190,7 +190,7 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 
 // SetSaturationLevel invokes setSaturationLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 	ctx context.Context,
 	saturationLevel int32,
@@ -270,7 +270,7 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 
 // SetAppSaturationLevel invokes setAppSaturationLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 	ctx context.Context,
 	packageName string,
@@ -354,7 +354,7 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 
 // IsSaturationActivated invokes isSaturationActivated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -430,7 +430,7 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 
 // GetTransformCapabilities invokes getTransformCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -506,7 +506,7 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 
 // IsNightDisplayActivated invokes isNightDisplayActivated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -582,7 +582,7 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 
 // SetNightDisplayActivated invokes setNightDisplayActivated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 	ctx context.Context,
 	activated bool,
@@ -662,7 +662,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 
 // GetNightDisplayColorTemperature invokes getNightDisplayColorTemperature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -738,7 +738,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 
 // SetNightDisplayColorTemperature invokes setNightDisplayColorTemperature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 	ctx context.Context,
 	temperature int32,
@@ -818,7 +818,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 
 // GetNightDisplayAutoMode invokes getNightDisplayAutoMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -894,7 +894,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 
 // GetNightDisplayAutoModeRaw invokes getNightDisplayAutoModeRaw on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -970,7 +970,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 
 // SetNightDisplayAutoMode invokes setNightDisplayAutoMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 	ctx context.Context,
 	autoMode int32,
@@ -1050,7 +1050,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 
 // GetNightDisplayCustomStartTime invokes getNightDisplayCustomStartTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 	ctx context.Context,
 ) (_result Time, _err error) {
@@ -1131,7 +1131,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 
 // SetNightDisplayCustomStartTime invokes setNightDisplayCustomStartTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	ctx context.Context,
 	time Time,
@@ -1217,7 +1217,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 
 // GetNightDisplayCustomEndTime invokes getNightDisplayCustomEndTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 	ctx context.Context,
 ) (_result Time, _err error) {
@@ -1298,7 +1298,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 
 // SetNightDisplayCustomEndTime invokes setNightDisplayCustomEndTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	ctx context.Context,
 	time Time,
@@ -1384,7 +1384,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 
 // GetColorMode invokes getColorMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetColorMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1460,7 +1460,7 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 
 // SetColorMode invokes setColorMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetColorMode(
 	ctx context.Context,
 	colorMode int32,
@@ -1535,7 +1535,7 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 
 // IsDisplayWhiteBalanceEnabled invokes isDisplayWhiteBalanceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1611,7 +1611,7 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 
 // SetDisplayWhiteBalanceEnabled invokes setDisplayWhiteBalanceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1691,7 +1691,7 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 
 // IsReduceBrightColorsActivated invokes isReduceBrightColorsActivated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1767,7 +1767,7 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 
 // SetReduceBrightColorsActivated invokes setReduceBrightColorsActivated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 	ctx context.Context,
 	activated bool,
@@ -1847,7 +1847,7 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 
 // GetReduceBrightColorsStrength invokes getReduceBrightColorsStrength on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1923,7 +1923,7 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 
 // SetReduceBrightColorsStrength invokes setReduceBrightColorsStrength on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 	ctx context.Context,
 	strength int32,
@@ -2003,7 +2003,7 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 
 // GetReduceBrightColorsOffsetFactor invokes getReduceBrightColorsOffsetFactor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 	ctx context.Context,
 ) (_result float32, _err error) {

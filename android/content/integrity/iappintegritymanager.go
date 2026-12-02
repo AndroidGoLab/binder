@@ -56,7 +56,7 @@ var _ IAppIntegrityManager = (*AppIntegrityManagerProxy)(nil)
 
 // UpdateRuleSet invokes updateRuleSet on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	ctx context.Context,
 	version string,
@@ -159,7 +159,7 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 
 // GetCurrentRuleSetVersion invokes getCurrentRuleSetVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -235,7 +235,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 
 // GetCurrentRuleSetProvider invokes getCurrentRuleSetProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -311,7 +311,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 
 // GetCurrentRules invokes getCurrentRules on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -392,7 +392,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 
 // GetWhitelistedRuleProviders invokes getWhitelistedRuleProviders on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 	ctx context.Context,
 ) (_result []string, _err error) {

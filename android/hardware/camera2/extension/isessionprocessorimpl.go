@@ -71,7 +71,7 @@ var _ ISessionProcessorImpl = (*SessionProcessorImplProxy)(nil)
 
 // InitSession invokes initSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) InitSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -228,7 +228,7 @@ func (p *SessionProcessorImplProxy) InitSession(
 
 // DeInitSession invokes deInitSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) DeInitSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -315,7 +315,7 @@ func (p *SessionProcessorImplProxy) DeInitSession(
 
 // OnCaptureSessionStart invokes onCaptureSessionStart on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) OnCaptureSessionStart(
 	ctx context.Context,
 	requestProcessor IRequestProcessorImpl,
@@ -406,7 +406,7 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionStart(
 
 // OnCaptureSessionEnd invokes onCaptureSessionEnd on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) OnCaptureSessionEnd(
 	ctx context.Context,
 ) (_err error) {
@@ -477,7 +477,7 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionEnd(
 
 // StartRepeating invokes startRepeating on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) StartRepeating(
 	ctx context.Context,
 	callback ICaptureCallback,
@@ -569,7 +569,7 @@ func (p *SessionProcessorImplProxy) StartRepeating(
 
 // StopRepeating invokes stopRepeating on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) StopRepeating(
 	ctx context.Context,
 ) (_err error) {
@@ -640,7 +640,7 @@ func (p *SessionProcessorImplProxy) StopRepeating(
 
 // StartCapture invokes startCapture on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) StartCapture(
 	ctx context.Context,
 	callback ICaptureCallback,
@@ -736,7 +736,7 @@ func (p *SessionProcessorImplProxy) StartCapture(
 
 // SetParameters invokes setParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) SetParameters(
 	ctx context.Context,
 	captureRequest camera2.CaptureRequest,
@@ -817,7 +817,7 @@ func (p *SessionProcessorImplProxy) SetParameters(
 
 // StartTrigger invokes startTrigger on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) StartTrigger(
 	ctx context.Context,
 	captureRequest camera2.CaptureRequest,
@@ -919,7 +919,7 @@ func (p *SessionProcessorImplProxy) StartTrigger(
 
 // GetRealtimeCaptureLatency invokes getRealtimeCaptureLatency on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProcessorImplProxy) GetRealtimeCaptureLatency(
 	ctx context.Context,
 ) (_result LatencyPair, _err error) {

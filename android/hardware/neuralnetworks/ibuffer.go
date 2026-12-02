@@ -45,7 +45,7 @@ var _ IBuffer = (*BufferProxy)(nil)
 
 // CopyFrom invokes copyFrom on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BufferProxy) CopyFrom(
 	ctx context.Context,
 	src Memory,
@@ -140,7 +140,7 @@ func (p *BufferProxy) CopyFrom(
 
 // CopyTo invokes copyTo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BufferProxy) CopyTo(
 	ctx context.Context,
 	dst Memory,

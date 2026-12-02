@@ -58,7 +58,7 @@ var _ IFusedGeofenceHardware = (*FusedGeofenceHardwareProxy)(nil)
 
 // IsSupported invokes isSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FusedGeofenceHardwareProxy) IsSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -134,7 +134,7 @@ func (p *FusedGeofenceHardwareProxy) IsSupported(
 
 // AddGeofences invokes addGeofences on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FusedGeofenceHardwareProxy) AddGeofences(
 	ctx context.Context,
 	geofenceRequestsArray []types.GeofenceHardwareRequestParcelable,
@@ -229,7 +229,7 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 
 // RemoveGeofences invokes removeGeofences on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 	ctx context.Context,
 	geofenceIds []int32,
@@ -318,7 +318,7 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 
 // PauseMonitoringGeofence invokes pauseMonitoringGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FusedGeofenceHardwareProxy) PauseMonitoringGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -393,7 +393,7 @@ func (p *FusedGeofenceHardwareProxy) PauseMonitoringGeofence(
 
 // ResumeMonitoringGeofence invokes resumeMonitoringGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FusedGeofenceHardwareProxy) ResumeMonitoringGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -472,7 +472,7 @@ func (p *FusedGeofenceHardwareProxy) ResumeMonitoringGeofence(
 
 // ModifyGeofenceOptions invokes modifyGeofenceOptions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FusedGeofenceHardwareProxy) ModifyGeofenceOptions(
 	ctx context.Context,
 	geofenceId int32,

@@ -45,7 +45,7 @@ var _ IBluetooth = (*BluetoothProxy)(nil)
 
 // SetScoConfig invokes setScoConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothProxy) SetScoConfig(
 	ctx context.Context,
 	config IBluetoothScoConfig,
@@ -136,7 +136,7 @@ func (p *BluetoothProxy) SetScoConfig(
 
 // SetHfpConfig invokes setHfpConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothProxy) SetHfpConfig(
 	ctx context.Context,
 	config IBluetoothHfpConfig,

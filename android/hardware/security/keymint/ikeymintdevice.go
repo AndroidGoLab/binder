@@ -95,7 +95,7 @@ var _ IKeyMintDevice = (*KeyMintDeviceProxy)(nil)
 
 // GetHardwareInfo invokes getHardwareInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result KeyMintHardwareInfo, _err error) {
@@ -176,7 +176,7 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 
 // AddRngEntropy invokes addRngEntropy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) AddRngEntropy(
 	ctx context.Context,
 	data []byte,
@@ -259,7 +259,7 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 
 // GenerateKey invokes generateKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) GenerateKey(
 	ctx context.Context,
 	keyParams []KeyParameter,
@@ -378,7 +378,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 
 // ImportKey invokes importKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) ImportKey(
 	ctx context.Context,
 	keyParams []KeyParameter,
@@ -513,7 +513,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 
 // ImportWrappedKey invokes importWrappedKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) ImportWrappedKey(
 	ctx context.Context,
 	wrappedKeyData []byte,
@@ -658,7 +658,7 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 
 // UpgradeKey invokes upgradeKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) UpgradeKey(
 	ctx context.Context,
 	keyBlobToUpgrade []byte,
@@ -766,7 +766,7 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 
 // DeleteKey invokes deleteKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) DeleteKey(
 	ctx context.Context,
 	keyBlob []byte,
@@ -849,7 +849,7 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 
 // DeleteAllKeys invokes deleteAllKeys on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) DeleteAllKeys(
 	ctx context.Context,
 ) (_err error) {
@@ -920,7 +920,7 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 
 // DestroyAttestationIds invokes destroyAttestationIds on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 	ctx context.Context,
 ) (_err error) {
@@ -991,7 +991,7 @@ func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 
 // Begin invokes begin on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) Begin(
 	ctx context.Context,
 	purpose KeyPurpose,
@@ -1134,7 +1134,7 @@ func (p *KeyMintDeviceProxy) Begin(
 
 // DeviceLocked invokes deviceLocked on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) DeviceLocked(
 	ctx context.Context,
 	passwordOnly bool,
@@ -1227,7 +1227,7 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 
 // EarlyBootEnded invokes earlyBootEnded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) EarlyBootEnded(
 	ctx context.Context,
 ) (_err error) {
@@ -1298,7 +1298,7 @@ func (p *KeyMintDeviceProxy) EarlyBootEnded(
 
 // ConvertStorageKeyToEphemeral invokes convertStorageKeyToEphemeral on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	ctx context.Context,
 	storageKeyBlob []byte,
@@ -1386,7 +1386,7 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 
 // GetKeyCharacteristics invokes getKeyCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 	ctx context.Context,
 	keyBlob []byte,
@@ -1516,7 +1516,7 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 
 // GetRootOfTrustChallenge invokes getRootOfTrustChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1592,7 +1592,7 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 
 // GetRootOfTrust invokes getRootOfTrust on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	ctx context.Context,
 	challenge []byte,
@@ -1680,7 +1680,7 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 
 // SendRootOfTrust invokes sendRootOfTrust on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintDeviceProxy) SendRootOfTrust(
 	ctx context.Context,
 	rootOfTrust []byte,

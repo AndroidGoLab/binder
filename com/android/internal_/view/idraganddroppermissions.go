@@ -48,7 +48,7 @@ var _ IDragAndDropPermissions = (*DragAndDropPermissionsProxy)(nil)
 
 // Take invokes take on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DragAndDropPermissionsProxy) Take(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -135,7 +135,7 @@ func (p *DragAndDropPermissionsProxy) Take(
 
 // TakeTransient invokes takeTransient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DragAndDropPermissionsProxy) TakeTransient(
 	ctx context.Context,
 ) (_err error) {
@@ -206,7 +206,7 @@ func (p *DragAndDropPermissionsProxy) TakeTransient(
 
 // Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DragAndDropPermissionsProxy) Release(
 	ctx context.Context,
 ) (_err error) {

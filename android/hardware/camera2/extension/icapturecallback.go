@@ -64,7 +64,7 @@ var _ ICaptureCallback = (*CaptureCallbackProxy)(nil)
 
 // OnCaptureStarted invokes onCaptureStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureCallbackProxy) OnCaptureStarted(
 	ctx context.Context,
 	captureSequenceId int32,
@@ -143,7 +143,7 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 
 // OnCaptureProcessStarted invokes onCaptureProcessStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 	ctx context.Context,
 	captureSequenceId int32,
@@ -218,7 +218,7 @@ func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 
 // OnCaptureFailed invokes onCaptureFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureCallbackProxy) OnCaptureFailed(
 	ctx context.Context,
 	captureSequenceId int32,
@@ -293,7 +293,7 @@ func (p *CaptureCallbackProxy) OnCaptureFailed(
 
 // OnCaptureSequenceCompleted invokes onCaptureSequenceCompleted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 	ctx context.Context,
 	captureSequenceId int32,
@@ -368,7 +368,7 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 
 // OnCaptureSequenceAborted invokes onCaptureSequenceAborted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 	ctx context.Context,
 	captureSequenceId int32,
@@ -443,7 +443,7 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 
 // OnCaptureCompleted invokes onCaptureCompleted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureCallbackProxy) OnCaptureCompleted(
 	ctx context.Context,
 	shutterTimestamp int64,
@@ -532,7 +532,7 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 
 // OnCaptureProcessProgressed invokes onCaptureProcessProgressed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 	ctx context.Context,
 	progress int32,
@@ -607,7 +607,7 @@ func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 
 // OnCaptureProcessFailed invokes onCaptureProcessFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureCallbackProxy) OnCaptureProcessFailed(
 	ctx context.Context,
 	captureSequenceId int32,

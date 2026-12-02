@@ -93,7 +93,7 @@ var _ IEvsCamera = (*EvsCameraProxy)(nil)
 
 // DoneWithFrame invokes doneWithFrame on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) DoneWithFrame(
 	ctx context.Context,
 	buffer []BufferDesc,
@@ -184,7 +184,7 @@ func (p *EvsCameraProxy) DoneWithFrame(
 
 // ForcePrimaryClient invokes forcePrimaryClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) ForcePrimaryClient(
 	ctx context.Context,
 	display IEvsDisplay,
@@ -271,7 +271,7 @@ func (p *EvsCameraProxy) ForcePrimaryClient(
 
 // GetCameraInfo invokes getCameraInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) GetCameraInfo(
 	ctx context.Context,
 ) (_result CameraDesc, _err error) {
@@ -352,7 +352,7 @@ func (p *EvsCameraProxy) GetCameraInfo(
 
 // GetExtendedInfo invokes getExtendedInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) GetExtendedInfo(
 	ctx context.Context,
 	opaqueIdentifier int32,
@@ -432,7 +432,7 @@ func (p *EvsCameraProxy) GetExtendedInfo(
 
 // GetIntParameter invokes getIntParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) GetIntParameter(
 	ctx context.Context,
 	id CameraParam,
@@ -525,7 +525,7 @@ func (p *EvsCameraProxy) GetIntParameter(
 
 // GetIntParameterRange invokes getIntParameterRange on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) GetIntParameterRange(
 	ctx context.Context,
 	id CameraParam,
@@ -610,7 +610,7 @@ func (p *EvsCameraProxy) GetIntParameterRange(
 
 // GetParameterList invokes getParameterList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) GetParameterList(
 	ctx context.Context,
 ) (_result []CameraParam, _err error) {
@@ -700,7 +700,7 @@ func (p *EvsCameraProxy) GetParameterList(
 
 // GetPhysicalCameraInfo invokes getPhysicalCameraInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) GetPhysicalCameraInfo(
 	ctx context.Context,
 	deviceId string,
@@ -785,7 +785,7 @@ func (p *EvsCameraProxy) GetPhysicalCameraInfo(
 
 // ImportExternalBuffers invokes importExternalBuffers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) ImportExternalBuffers(
 	ctx context.Context,
 	buffers []BufferDesc,
@@ -881,7 +881,7 @@ func (p *EvsCameraProxy) ImportExternalBuffers(
 
 // PauseVideoStream invokes pauseVideoStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) PauseVideoStream(
 	ctx context.Context,
 ) (_err error) {
@@ -952,7 +952,7 @@ func (p *EvsCameraProxy) PauseVideoStream(
 
 // ResumeVideoStream invokes resumeVideoStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) ResumeVideoStream(
 	ctx context.Context,
 ) (_err error) {
@@ -1023,7 +1023,7 @@ func (p *EvsCameraProxy) ResumeVideoStream(
 
 // SetExtendedInfo invokes setExtendedInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) SetExtendedInfo(
 	ctx context.Context,
 	opaqueIdentifier int32,
@@ -1110,7 +1110,7 @@ func (p *EvsCameraProxy) SetExtendedInfo(
 
 // SetIntParameter invokes setIntParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) SetIntParameter(
 	ctx context.Context,
 	id CameraParam,
@@ -1207,7 +1207,7 @@ func (p *EvsCameraProxy) SetIntParameter(
 
 // SetPrimaryClient invokes setPrimaryClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) SetPrimaryClient(
 	ctx context.Context,
 ) (_err error) {
@@ -1278,7 +1278,7 @@ func (p *EvsCameraProxy) SetPrimaryClient(
 
 // SetMaxFramesInFlight invokes setMaxFramesInFlight on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) SetMaxFramesInFlight(
 	ctx context.Context,
 	bufferCount int32,
@@ -1353,7 +1353,7 @@ func (p *EvsCameraProxy) SetMaxFramesInFlight(
 
 // StartVideoStream invokes startVideoStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) StartVideoStream(
 	ctx context.Context,
 	receiver IEvsCameraStream,
@@ -1440,7 +1440,7 @@ func (p *EvsCameraProxy) StartVideoStream(
 
 // StopVideoStream invokes stopVideoStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) StopVideoStream(
 	ctx context.Context,
 ) (_err error) {
@@ -1511,7 +1511,7 @@ func (p *EvsCameraProxy) StopVideoStream(
 
 // UnsetPrimaryClient invokes unsetPrimaryClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsCameraProxy) UnsetPrimaryClient(
 	ctx context.Context,
 ) (_err error) {

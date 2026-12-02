@@ -51,7 +51,7 @@ var _ IKeyguardStateCallback = (*KeyguardStateCallbackProxy)(nil)
 
 // OnShowingStateChanged invokes onShowingStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	ctx context.Context,
 	showing bool,
@@ -130,7 +130,7 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 
 // OnSimSecureStateChanged invokes onSimSecureStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	ctx context.Context,
 	simSecure bool,
@@ -205,7 +205,7 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 
 // OnInputRestrictedStateChanged invokes onInputRestrictedStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	ctx context.Context,
 	inputRestricted bool,
@@ -280,7 +280,7 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 
 // OnTrustedChanged invokes onTrustedChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 	ctx context.Context,
 	trusted bool,

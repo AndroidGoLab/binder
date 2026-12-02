@@ -76,7 +76,7 @@ var _ IWindowOrganizerController = (*WindowOrganizerControllerProxy)(nil)
 
 // ApplyTransaction invokes applyTransaction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) ApplyTransaction(
 	ctx context.Context,
 	t WindowContainerTransaction,
@@ -165,7 +165,7 @@ func (p *WindowOrganizerControllerProxy) ApplyTransaction(
 
 // ApplySyncTransaction invokes applySyncTransaction on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) ApplySyncTransaction(
 	ctx context.Context,
 	t WindowContainerTransaction,
@@ -267,7 +267,7 @@ func (p *WindowOrganizerControllerProxy) ApplySyncTransaction(
 
 // StartNewTransition invokes startNewTransition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) StartNewTransition(
 	ctx context.Context,
 	type_ int32,
@@ -374,7 +374,7 @@ func (p *WindowOrganizerControllerProxy) StartNewTransition(
 
 // StartTransition invokes startTransition on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) StartTransition(
 	ctx context.Context,
 	transitionToken binder.IBinder,
@@ -479,7 +479,7 @@ func (p *WindowOrganizerControllerProxy) StartTransition(
 
 // StartLegacyTransition invokes startLegacyTransition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) StartLegacyTransition(
 	ctx context.Context,
 	type_ int32,
@@ -595,7 +595,7 @@ func (p *WindowOrganizerControllerProxy) StartLegacyTransition(
 
 // FinishTransition invokes finishTransition on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) FinishTransition(
 	ctx context.Context,
 	transitionToken binder.IBinder,
@@ -700,7 +700,7 @@ func (p *WindowOrganizerControllerProxy) FinishTransition(
 
 // GetTaskOrganizerController invokes getTaskOrganizerController on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 	ctx context.Context,
 ) (_result ITaskOrganizerController, _err error) {
@@ -787,7 +787,7 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 
 // GetDisplayAreaOrganizerController invokes getDisplayAreaOrganizerController on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 	ctx context.Context,
 ) (_result IDisplayAreaOrganizerController, _err error) {
@@ -874,7 +874,7 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 
 // GetTaskFragmentOrganizerController invokes getTaskFragmentOrganizerController on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 	ctx context.Context,
 ) (_result ITaskFragmentOrganizerController, _err error) {
@@ -961,7 +961,7 @@ func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 
 // RegisterTransitionPlayer invokes registerTransitionPlayer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 	ctx context.Context,
 	player ITransitionPlayer,
@@ -1048,7 +1048,7 @@ func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 
 // GetTransitionMetricsReporter invokes getTransitionMetricsReporter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 	ctx context.Context,
 ) (_result ITransitionMetricsReporter, _err error) {
@@ -1135,7 +1135,7 @@ func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 
 // GetApplyToken invokes getApplyToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowOrganizerControllerProxy) GetApplyToken(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {

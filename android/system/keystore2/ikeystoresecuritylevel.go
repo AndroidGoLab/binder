@@ -62,7 +62,7 @@ var _ IKeystoreSecurityLevel = (*KeystoreSecurityLevelProxy)(nil)
 
 // CreateOperation invokes createOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreSecurityLevelProxy) CreateOperation(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -185,7 +185,7 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 
 // GenerateKey invokes generateKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreSecurityLevelProxy) GenerateKey(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -330,7 +330,7 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 
 // ImportKey invokes importKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreSecurityLevelProxy) ImportKey(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -475,7 +475,7 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 
 // ImportWrappedKey invokes importWrappedKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -620,7 +620,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 
 // ConvertStorageKeyToEphemeral invokes convertStorageKeyToEphemeral on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 	ctx context.Context,
 	storageKey KeyDescriptor,
@@ -711,7 +711,7 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 
 // DeleteKey invokes deleteKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreSecurityLevelProxy) DeleteKey(
 	ctx context.Context,
 	key KeyDescriptor,

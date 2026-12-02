@@ -65,7 +65,7 @@ var _ IVehicle = (*VehicleProxy)(nil)
 
 // GetAllPropConfigs invokes getAllPropConfigs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VehicleProxy) GetAllPropConfigs(
 	ctx context.Context,
 ) (_result VehiclePropConfigs, _err error) {
@@ -146,7 +146,7 @@ func (p *VehicleProxy) GetAllPropConfigs(
 
 // GetPropConfigs invokes getPropConfigs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VehicleProxy) GetPropConfigs(
 	ctx context.Context,
 	props []int32,
@@ -241,7 +241,7 @@ func (p *VehicleProxy) GetPropConfigs(
 
 // GetValues invokes getValues on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VehicleProxy) GetValues(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -338,7 +338,7 @@ func (p *VehicleProxy) GetValues(
 
 // SetValues invokes setValues on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VehicleProxy) SetValues(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -435,7 +435,7 @@ func (p *VehicleProxy) SetValues(
 
 // Subscribe invokes subscribe on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VehicleProxy) Subscribe(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -546,7 +546,7 @@ func (p *VehicleProxy) Subscribe(
 
 // Unsubscribe invokes unsubscribe on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VehicleProxy) Unsubscribe(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -647,7 +647,7 @@ func (p *VehicleProxy) Unsubscribe(
 
 // ReturnSharedMemory invokes returnSharedMemory on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VehicleProxy) ReturnSharedMemory(
 	ctx context.Context,
 	callback IVehicleCallback,

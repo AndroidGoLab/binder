@@ -71,7 +71,7 @@ var _ INetd = (*NetdProxy)(nil)
 
 // AddInterfaceToOemNetwork invokes addInterfaceToOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetdProxy) AddInterfaceToOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -150,7 +150,7 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 
 // AddRouteToOemNetwork invokes addRouteToOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetdProxy) AddRouteToOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -237,7 +237,7 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 
 // CreateOemNetwork invokes createOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetdProxy) CreateOemNetwork(
 	ctx context.Context,
 ) (_result INetdOemNetwork, _err error) {
@@ -318,7 +318,7 @@ func (p *NetdProxy) CreateOemNetwork(
 
 // DestroyOemNetwork invokes destroyOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetdProxy) DestroyOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -393,7 +393,7 @@ func (p *NetdProxy) DestroyOemNetwork(
 
 // RemoveInterfaceFromOemNetwork invokes removeInterfaceFromOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -472,7 +472,7 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 
 // RemoveRouteFromOemNetwork invokes removeRouteFromOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetdProxy) RemoveRouteFromOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -559,7 +559,7 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 
 // SetForwardingBetweenInterfaces invokes setForwardingBetweenInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetdProxy) SetForwardingBetweenInterfaces(
 	ctx context.Context,
 	inputIfName string,
@@ -642,7 +642,7 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 
 // SetIpForwardEnable invokes setIpForwardEnable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetdProxy) SetIpForwardEnable(
 	ctx context.Context,
 	enable bool,

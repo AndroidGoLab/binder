@@ -85,7 +85,7 @@ var _ IIdentityCredential = (*IdentityCredentialProxy)(nil)
 
 // DeleteCredential invokes deleteCredential on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) DeleteCredential(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -161,7 +161,7 @@ func (p *IdentityCredentialProxy) DeleteCredential(
 
 // CreateEphemeralKeyPair invokes createEphemeralKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) CreateEphemeralKeyPair(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -237,7 +237,7 @@ func (p *IdentityCredentialProxy) CreateEphemeralKeyPair(
 
 // SetReaderEphemeralPublicKey invokes setReaderEphemeralPublicKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 	ctx context.Context,
 	publicKey []byte,
@@ -320,7 +320,7 @@ func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 
 // CreateAuthChallenge invokes createAuthChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) CreateAuthChallenge(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -396,7 +396,7 @@ func (p *IdentityCredentialProxy) CreateAuthChallenge(
 
 // StartRetrieval invokes startRetrieval on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) StartRetrieval(
 	ctx context.Context,
 	accessControlProfiles []SecureAccessControlProfile,
@@ -559,7 +559,7 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 
 // StartRetrieveEntryValue invokes startRetrieveEntryValue on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 	ctx context.Context,
 	nameSpace string,
@@ -656,7 +656,7 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 
 // RetrieveEntryValue invokes retrieveEntryValue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) RetrieveEntryValue(
 	ctx context.Context,
 	encryptedContent []byte,
@@ -744,7 +744,7 @@ func (p *IdentityCredentialProxy) RetrieveEntryValue(
 
 // FinishRetrieval invokes finishRetrieval on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) FinishRetrieval(
 	ctx context.Context,
 	macLen int,
@@ -848,7 +848,7 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 
 // GenerateSigningKeyPair invokes generateSigningKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 	ctx context.Context,
 	signingKeyBlobLen int,
@@ -949,7 +949,7 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 
 // SetRequestedNamespaces invokes setRequestedNamespaces on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 	ctx context.Context,
 	requestNamespaces []RequestNamespace,
@@ -1040,7 +1040,7 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 
 // SetVerificationToken invokes setVerificationToken on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) SetVerificationToken(
 	ctx context.Context,
 	verificationToken keymaster.VerificationToken,
@@ -1121,7 +1121,7 @@ func (p *IdentityCredentialProxy) SetVerificationToken(
 
 // DeleteCredentialWithChallenge invokes deleteCredentialWithChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 	ctx context.Context,
 	challenge []byte,
@@ -1209,7 +1209,7 @@ func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 
 // ProveOwnership invokes proveOwnership on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) ProveOwnership(
 	ctx context.Context,
 	challenge []byte,
@@ -1297,7 +1297,7 @@ func (p *IdentityCredentialProxy) ProveOwnership(
 
 // UpdateCredential invokes updateCredential on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) UpdateCredential(
 	ctx context.Context,
 ) (_result IWritableIdentityCredential, _err error) {
@@ -1384,7 +1384,7 @@ func (p *IdentityCredentialProxy) UpdateCredential(
 
 // FinishRetrievalWithSignature invokes finishRetrievalWithSignature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 	ctx context.Context,
 	macLen int,

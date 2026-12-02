@@ -99,7 +99,7 @@ var _ IMediaProjectionManager = (*MediaProjectionManagerProxy)(nil)
 
 // HasProjectionPermission invokes hasProjectionPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 	ctx context.Context,
 	processUid int32,
@@ -183,7 +183,7 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 
 // CreateProjection invokes createProjection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) CreateProjection(
 	ctx context.Context,
 	processUid int32,
@@ -286,7 +286,7 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 
 // GetProjection invokes getProjection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) GetProjection(
 	ctx context.Context,
 	processUid int32,
@@ -381,7 +381,7 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 
 // IsCurrentProjection invokes isCurrentProjection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 	ctx context.Context,
 	projection IMediaProjection,
@@ -473,7 +473,7 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 
 // RequestConsentForInvalidProjection invokes requestConsentForInvalidProjection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 	ctx context.Context,
 	projection IMediaProjection,
@@ -560,7 +560,7 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 
 // GetActiveProjectionInfo invokes getActiveProjectionInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 	ctx context.Context,
 ) (_result MediaProjectionInfo, _err error) {
@@ -641,7 +641,7 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 
 // StopActiveProjection invokes stopActiveProjection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) StopActiveProjection(
 	ctx context.Context,
 ) (_err error) {
@@ -712,7 +712,7 @@ func (p *MediaProjectionManagerProxy) StopActiveProjection(
 
 // NotifyActiveProjectionCapturedContentResized invokes notifyActiveProjectionCapturedContentResized on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResized(
 	ctx context.Context,
 	width int32,
@@ -791,7 +791,7 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 
 // NotifyActiveProjectionCapturedContentVisibilityChanged invokes notifyActiveProjectionCapturedContentVisibilityChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisibilityChanged(
 	ctx context.Context,
 	isVisible bool,
@@ -866,7 +866,7 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 
 // AddCallback invokes addCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) AddCallback(
 	ctx context.Context,
 	callback IMediaProjectionWatcherCallback,
@@ -963,7 +963,7 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 
 // RemoveCallback invokes removeCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) RemoveCallback(
 	ctx context.Context,
 	callback IMediaProjectionWatcherCallback,
@@ -1050,7 +1050,7 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 
 // SetContentRecordingSession invokes setContentRecordingSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 	ctx context.Context,
 	incomingSession view.ContentRecordingSession,
@@ -1152,7 +1152,7 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 
 // SetUserReviewGrantedConsentResult invokes setUserReviewGrantedConsentResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 	ctx context.Context,
 	consentResult ReviewGrantedConsentResult,
@@ -1503,7 +1503,7 @@ func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 
 // NotifyWindowingModeChanged invokes notifyWindowingModeChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 	ctx context.Context,
 	contentToRecord int32,

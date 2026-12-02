@@ -54,7 +54,7 @@ var _ IBluetoothChannelSoundingSessionCallback = (*BluetoothChannelSoundingSessi
 
 // OnOpened invokes onOpened on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpened(
 	ctx context.Context,
 	reason Reason,
@@ -129,7 +129,7 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpened(
 
 // OnOpenFailed invokes onOpenFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpenFailed(
 	ctx context.Context,
 	reason Reason,
@@ -204,7 +204,7 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpenFailed(
 
 // OnResult invokes onResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnResult(
 	ctx context.Context,
 	result RangingResult,
@@ -285,7 +285,7 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnResult(
 
 // OnClose invokes onClose on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnClose(
 	ctx context.Context,
 	reason Reason,
@@ -360,7 +360,7 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnClose(
 
 // OnCloseFailed invokes onCloseFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnCloseFailed(
 	ctx context.Context,
 	reason Reason,

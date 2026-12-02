@@ -166,7 +166,7 @@ var _ IContentService = (*ContentServiceProxy)(nil)
 
 // UnregisterContentObserver invokes unregisterContentObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) UnregisterContentObserver(
 	ctx context.Context,
 	observer database.IContentObserver,
@@ -253,7 +253,7 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 
 // RegisterContentObserver invokes registerContentObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) RegisterContentObserver(
 	ctx context.Context,
 	uri net.Uri,
@@ -362,7 +362,7 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 
 // NotifyChange invokes notifyChange on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) NotifyChange(
 	ctx context.Context,
 	uris []net.Uri,
@@ -492,7 +492,7 @@ func (p *ContentServiceProxy) NotifyChange(
 
 // RequestSync invokes requestSync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) RequestSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -599,7 +599,7 @@ func (p *ContentServiceProxy) RequestSync(
 
 // Sync invokes sync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) Sync(
 	ctx context.Context,
 	request SyncRequest,
@@ -684,7 +684,7 @@ func (p *ContentServiceProxy) Sync(
 
 // SyncAsUser invokes syncAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) SyncAsUser(
 	ctx context.Context,
 	request SyncRequest,
@@ -772,7 +772,7 @@ func (p *ContentServiceProxy) SyncAsUser(
 
 // CancelSync invokes cancelSync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) CancelSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -867,7 +867,7 @@ func (p *ContentServiceProxy) CancelSync(
 
 // CancelSyncAsUser invokes cancelSyncAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) CancelSyncAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -966,7 +966,7 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 
 // CancelRequest invokes cancelRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) CancelRequest(
 	ctx context.Context,
 	request SyncRequest,
@@ -1047,7 +1047,7 @@ func (p *ContentServiceProxy) CancelRequest(
 
 // GetSyncAutomatically invokes getSyncAutomatically on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncAutomatically(
 	ctx context.Context,
 	account accounts.Account,
@@ -1137,7 +1137,7 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 
 // GetSyncAutomaticallyAsUser invokes getSyncAutomaticallyAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1231,7 +1231,7 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 
 // SetSyncAutomatically invokes setSyncAutomatically on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) SetSyncAutomatically(
 	ctx context.Context,
 	account accounts.Account,
@@ -1320,7 +1320,7 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 
 // SetSyncAutomaticallyAsUser invokes setSyncAutomaticallyAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1413,7 +1413,7 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 
 // GetPeriodicSyncs invokes getPeriodicSyncs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetPeriodicSyncs(
 	ctx context.Context,
 	account accounts.Account,
@@ -1531,7 +1531,7 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 
 // AddPeriodicSync invokes addPeriodicSync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) AddPeriodicSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -1638,7 +1638,7 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 
 // RemovePeriodicSync invokes removePeriodicSync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) RemovePeriodicSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -1741,7 +1741,7 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 
 // GetIsSyncable invokes getIsSyncable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetIsSyncable(
 	ctx context.Context,
 	account accounts.Account,
@@ -1831,7 +1831,7 @@ func (p *ContentServiceProxy) GetIsSyncable(
 
 // GetIsSyncableAsUser invokes getIsSyncableAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1925,7 +1925,7 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 
 // SetIsSyncable invokes setIsSyncable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) SetIsSyncable(
 	ctx context.Context,
 	account accounts.Account,
@@ -2014,7 +2014,7 @@ func (p *ContentServiceProxy) SetIsSyncable(
 
 // SetIsSyncableAsUser invokes setIsSyncableAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -2107,7 +2107,7 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 
 // SetMasterSyncAutomatically invokes setMasterSyncAutomatically on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	ctx context.Context,
 	flag bool,
@@ -2182,7 +2182,7 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 
 // SetMasterSyncAutomaticallyAsUser invokes setMasterSyncAutomaticallyAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
 	flag bool,
@@ -2261,7 +2261,7 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 
 // GetMasterSyncAutomatically invokes getMasterSyncAutomatically on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2337,7 +2337,7 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 
 // GetMasterSyncAutomaticallyAsUser invokes getMasterSyncAutomaticallyAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2417,7 +2417,7 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 
 // GetCurrentSyncs invokes getCurrentSyncs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetCurrentSyncs(
 	ctx context.Context,
 ) (_result []SyncInfo, _err error) {
@@ -2511,7 +2511,7 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 
 // GetCurrentSyncsAsUser invokes getCurrentSyncsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	ctx context.Context,
 ) (_result []SyncInfo, _err error) {
@@ -2609,7 +2609,7 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 
 // GetSyncAdapterTypes invokes getSyncAdapterTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	ctx context.Context,
 ) (_result []SyncAdapterType, _err error) {
@@ -2703,7 +2703,7 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 
 // GetSyncAdapterTypesAsUser invokes getSyncAdapterTypesAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	ctx context.Context,
 ) (_result []SyncAdapterType, _err error) {
@@ -2801,7 +2801,7 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 
 // GetSyncAdapterPackagesForAuthorityAsUser invokes getSyncAdapterPackagesForAuthorityAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	ctx context.Context,
 	authority string,
@@ -2898,7 +2898,7 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 
 // GetSyncAdapterPackageAsUser invokes getSyncAdapterPackageAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	ctx context.Context,
 	accountType string,
@@ -2986,7 +2986,7 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 
 // IsSyncActive invokes isSyncActive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) IsSyncActive(
 	ctx context.Context,
 	account accounts.Account,
@@ -3086,7 +3086,7 @@ func (p *ContentServiceProxy) IsSyncActive(
 
 // GetSyncStatus invokes getSyncStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncStatus(
 	ctx context.Context,
 	account accounts.Account,
@@ -3191,7 +3191,7 @@ func (p *ContentServiceProxy) GetSyncStatus(
 
 // GetSyncStatusAsUser invokes getSyncStatusAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -3300,7 +3300,7 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 
 // IsSyncPending invokes isSyncPending on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) IsSyncPending(
 	ctx context.Context,
 	account accounts.Account,
@@ -3400,7 +3400,7 @@ func (p *ContentServiceProxy) IsSyncPending(
 
 // IsSyncPendingAsUser invokes isSyncPendingAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -3504,7 +3504,7 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 
 // AddStatusChangeListener invokes addStatusChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) AddStatusChangeListener(
 	ctx context.Context,
 	mask int32,
@@ -3595,7 +3595,7 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 
 // RemoveStatusChangeListener invokes removeStatusChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	ctx context.Context,
 	callback ISyncStatusObserver,
@@ -3682,7 +3682,7 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 
 // PutCache invokes putCache on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) PutCache(
 	ctx context.Context,
 	packageName string,
@@ -3789,7 +3789,7 @@ func (p *ContentServiceProxy) PutCache(
 
 // GetCache invokes getCache on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) GetCache(
 	ctx context.Context,
 	packageName string,
@@ -3896,7 +3896,7 @@ func (p *ContentServiceProxy) GetCache(
 
 // ResetTodayStats invokes resetTodayStats on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) ResetTodayStats(
 	ctx context.Context,
 ) (_err error) {
@@ -3967,7 +3967,7 @@ func (p *ContentServiceProxy) ResetTodayStats(
 
 // OnDbCorruption invokes onDbCorruption on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContentServiceProxy) OnDbCorruption(
 	ctx context.Context,
 	tag string,

@@ -60,7 +60,7 @@ var _ IBluetoothHidDeviceCallback = (*BluetoothHidDeviceCallbackProxy)(nil)
 
 // OnAppStatusChanged invokes onAppStatusChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -145,7 +145,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 
 // OnConnectionStateChanged invokes onConnectionStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -230,7 +230,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 
 // OnGetReport invokes onGetReport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -323,7 +323,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 
 // OnSetReport invokes onSetReport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -416,7 +416,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 
 // OnSetProtocol invokes onSetProtocol on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -501,7 +501,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 
 // OnInterruptData invokes onInterruptData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -590,7 +590,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 
 // OnVirtualCableUnplug invokes onVirtualCableUnplug on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 	ctx context.Context,
 	device BluetoothDevice,

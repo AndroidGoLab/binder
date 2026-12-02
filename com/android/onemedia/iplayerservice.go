@@ -58,7 +58,7 @@ var _ IPlayerService = (*PlayerServiceProxy)(nil)
 
 // GetSessionToken invokes getSessionToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlayerServiceProxy) GetSessionToken(
 	ctx context.Context,
 ) (_result session.MediaSessionToken, _err error) {
@@ -139,7 +139,7 @@ func (p *PlayerServiceProxy) GetSessionToken(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlayerServiceProxy) RegisterCallback(
 	ctx context.Context,
 	cb IPlayerCallback,
@@ -226,7 +226,7 @@ func (p *PlayerServiceProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlayerServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	cb IPlayerCallback,
@@ -313,7 +313,7 @@ func (p *PlayerServiceProxy) UnregisterCallback(
 
 // SendRequest invokes sendRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlayerServiceProxy) SendRequest(
 	ctx context.Context,
 	action string,
@@ -414,7 +414,7 @@ func (p *PlayerServiceProxy) SendRequest(
 
 // SetIcon invokes setIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PlayerServiceProxy) SetIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,

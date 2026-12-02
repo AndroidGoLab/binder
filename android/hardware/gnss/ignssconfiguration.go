@@ -70,7 +70,7 @@ var _ IGnssConfiguration = (*GnssConfigurationProxy)(nil)
 
 // SetSuplVersion invokes setSuplVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssConfigurationProxy) SetSuplVersion(
 	ctx context.Context,
 	version int32,
@@ -145,7 +145,7 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 
 // SetSuplMode invokes setSuplMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssConfigurationProxy) SetSuplMode(
 	ctx context.Context,
 	mode int32,
@@ -220,7 +220,7 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 
 // SetLppProfile invokes setLppProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssConfigurationProxy) SetLppProfile(
 	ctx context.Context,
 	lppProfile int32,
@@ -295,7 +295,7 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 
 // SetGlonassPositioningProtocol invokes setGlonassPositioningProtocol on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	ctx context.Context,
 	protocol int32,
@@ -370,7 +370,7 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 
 // SetEmergencySuplPdn invokes setEmergencySuplPdn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	ctx context.Context,
 	enable bool,
@@ -445,7 +445,7 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 
 // SetEsExtensionSec invokes setEsExtensionSec on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	ctx context.Context,
 	emergencyExtensionSeconds int32,
@@ -520,7 +520,7 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 
 // SetBlocklist invokes setBlocklist on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssConfigurationProxy) SetBlocklist(
 	ctx context.Context,
 	blocklist []BlocklistedSource,

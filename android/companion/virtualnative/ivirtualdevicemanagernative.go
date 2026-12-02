@@ -54,7 +54,7 @@ var _ IVirtualDeviceManagerNative = (*VirtualDeviceManagerNativeProxy)(nil)
 
 // GetDeviceIdsForUid invokes getDeviceIdsForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 	ctx context.Context,
 	uid int32,
@@ -147,7 +147,7 @@ func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 
 // GetDevicePolicy invokes getDevicePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceManagerNativeProxy) GetDevicePolicy(
 	ctx context.Context,
 	deviceId int32,

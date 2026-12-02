@@ -81,7 +81,7 @@ var _ IEvsEnumerator = (*EvsEnumeratorProxy)(nil)
 
 // CloseCamera invokes closeCamera on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) CloseCamera(
 	ctx context.Context,
 	carCamera IEvsCamera,
@@ -168,7 +168,7 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 
 // CloseDisplay invokes closeDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) CloseDisplay(
 	ctx context.Context,
 	display IEvsDisplay,
@@ -255,7 +255,7 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 
 // CloseUltrasonicsArray invokes closeUltrasonicsArray on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 	ctx context.Context,
 	evsUltrasonicsArray IEvsUltrasonicsArray,
@@ -342,7 +342,7 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 
 // GetCameraList invokes getCameraList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetCameraList(
 	ctx context.Context,
 ) (_result []CameraDesc, _err error) {
@@ -436,7 +436,7 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 
 // GetDisplayIdList invokes getDisplayIdList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetDisplayIdList(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -512,7 +512,7 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 
 // GetDisplayState invokes getDisplayState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetDisplayState(
 	ctx context.Context,
 ) (_result DisplayState, _err error) {
@@ -589,7 +589,7 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 
 // GetStreamList invokes getStreamList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetStreamList(
 	ctx context.Context,
 	description CameraDesc,
@@ -693,7 +693,7 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 
 // GetUltrasonicsArrayList invokes getUltrasonicsArrayList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 	ctx context.Context,
 ) (_result []UltrasonicsArrayDesc, _err error) {
@@ -787,7 +787,7 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 
 // IsHardware invokes isHardware on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) IsHardware(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -863,7 +863,7 @@ func (p *EvsEnumeratorProxy) IsHardware(
 
 // OpenCamera invokes openCamera on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) OpenCamera(
 	ctx context.Context,
 	cameraId string,
@@ -964,7 +964,7 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 
 // OpenDisplay invokes openDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) OpenDisplay(
 	ctx context.Context,
 	id int32,
@@ -1055,7 +1055,7 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 
 // OpenUltrasonicsArray invokes openUltrasonicsArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	ctx context.Context,
 	ultrasonicsArrayId string,
@@ -1146,7 +1146,7 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 
 // RegisterStatusCallback invokes registerStatusCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 	ctx context.Context,
 	callback IEvsEnumeratorStatusCallback,
@@ -1233,7 +1233,7 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 
 // GetDisplayStateById invokes getDisplayStateById on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsEnumeratorProxy) GetDisplayStateById(
 	ctx context.Context,
 	id int32,

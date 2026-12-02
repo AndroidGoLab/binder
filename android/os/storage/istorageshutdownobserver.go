@@ -42,7 +42,7 @@ var _ IStorageShutdownObserver = (*StorageShutdownObserverProxy)(nil)
 
 // OnShutDownComplete invokes onShutDownComplete on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageShutdownObserverProxy) OnShutDownComplete(
 	ctx context.Context,
 	statusCode int32,

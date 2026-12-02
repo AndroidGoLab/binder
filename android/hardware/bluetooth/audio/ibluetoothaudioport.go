@@ -61,7 +61,7 @@ var _ IBluetoothAudioPort = (*BluetoothAudioPortProxy)(nil)
 
 // GetPresentationPosition invokes getPresentationPosition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 	ctx context.Context,
 ) (_result PresentationPosition, _err error) {
@@ -142,7 +142,7 @@ func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 
 // StartStream invokes startStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioPortProxy) StartStream(
 	ctx context.Context,
 	isLowLatency bool,
@@ -217,7 +217,7 @@ func (p *BluetoothAudioPortProxy) StartStream(
 
 // StopStream invokes stopStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioPortProxy) StopStream(
 	ctx context.Context,
 ) (_err error) {
@@ -288,7 +288,7 @@ func (p *BluetoothAudioPortProxy) StopStream(
 
 // SuspendStream invokes suspendStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioPortProxy) SuspendStream(
 	ctx context.Context,
 ) (_err error) {
@@ -359,7 +359,7 @@ func (p *BluetoothAudioPortProxy) SuspendStream(
 
 // UpdateSourceMetadata invokes updateSourceMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 	ctx context.Context,
 	sourceMetadata common.SourceMetadata,
@@ -440,7 +440,7 @@ func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 
 // UpdateSinkMetadata invokes updateSinkMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 	ctx context.Context,
 	sinkMetadata common.SinkMetadata,
@@ -521,7 +521,7 @@ func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 
 // SetLatencyMode invokes setLatencyMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothAudioPortProxy) SetLatencyMode(
 	ctx context.Context,
 	latencyMode LatencyMode,

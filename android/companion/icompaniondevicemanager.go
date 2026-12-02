@@ -162,7 +162,7 @@ var _ ICompanionDeviceManager = (*CompanionDeviceManagerProxy)(nil)
 
 // Associate invokes associate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) Associate(
 	ctx context.Context,
 	request AssociationRequest,
@@ -266,7 +266,7 @@ func (p *CompanionDeviceManagerProxy) Associate(
 
 // GetAssociations invokes getAssociations on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) GetAssociations(
 	ctx context.Context,
 ) (_result []AssociationInfo, _err error) {
@@ -367,7 +367,7 @@ func (p *CompanionDeviceManagerProxy) GetAssociations(
 
 // GetAllAssociationsForUser invokes getAllAssociationsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 	ctx context.Context,
 ) (_result []AssociationInfo, _err error) {
@@ -465,7 +465,7 @@ func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 
 // LegacyDisassociate invokes legacyDisassociate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) LegacyDisassociate(
 	ctx context.Context,
 	deviceMacAddress string,
@@ -547,7 +547,7 @@ func (p *CompanionDeviceManagerProxy) LegacyDisassociate(
 
 // Disassociate invokes disassociate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) Disassociate(
 	ctx context.Context,
 	associationId int32,
@@ -622,7 +622,7 @@ func (p *CompanionDeviceManagerProxy) Disassociate(
 
 // HasNotificationAccess invokes hasNotificationAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) HasNotificationAccess(
 	ctx context.Context,
 	component content.ComponentName,
@@ -708,7 +708,7 @@ func (p *CompanionDeviceManagerProxy) HasNotificationAccess(
 
 // RequestNotificationAccess invokes requestNotificationAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 	ctx context.Context,
 	component content.ComponentName,
@@ -811,7 +811,7 @@ func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 
 // IsDeviceAssociatedForWifiConnection invokes isDeviceAssociatedForWifiConnection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) IsDeviceAssociatedForWifiConnection(
 	ctx context.Context,
 	packageName string,
@@ -899,7 +899,7 @@ func (p *CompanionDeviceManagerProxy) IsDeviceAssociatedForWifiConnection(
 
 // RegisterDevicePresenceListenerService invokes registerDevicePresenceListenerService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) RegisterDevicePresenceListenerService(
 	ctx context.Context,
 	deviceAddress string,
@@ -981,7 +981,7 @@ func (p *CompanionDeviceManagerProxy) RegisterDevicePresenceListenerService(
 
 // UnregisterDevicePresenceListenerService invokes unregisterDevicePresenceListenerService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) UnregisterDevicePresenceListenerService(
 	ctx context.Context,
 	deviceAddress string,
@@ -1063,7 +1063,7 @@ func (p *CompanionDeviceManagerProxy) UnregisterDevicePresenceListenerService(
 
 // CanPairWithoutPrompt invokes canPairWithoutPrompt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) CanPairWithoutPrompt(
 	ctx context.Context,
 	packageName string,
@@ -1151,7 +1151,7 @@ func (p *CompanionDeviceManagerProxy) CanPairWithoutPrompt(
 
 // CreateAssociation invokes createAssociation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) CreateAssociation(
 	ctx context.Context,
 	packageName string,
@@ -1238,7 +1238,7 @@ func (p *CompanionDeviceManagerProxy) CreateAssociation(
 
 // AddOnAssociationsChangedListener invokes addOnAssociationsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) AddOnAssociationsChangedListener(
 	ctx context.Context,
 	listener IOnAssociationsChangedListener,
@@ -1329,7 +1329,7 @@ func (p *CompanionDeviceManagerProxy) AddOnAssociationsChangedListener(
 
 // RemoveOnAssociationsChangedListener invokes removeOnAssociationsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) RemoveOnAssociationsChangedListener(
 	ctx context.Context,
 	listener IOnAssociationsChangedListener,
@@ -1420,7 +1420,7 @@ func (p *CompanionDeviceManagerProxy) RemoveOnAssociationsChangedListener(
 
 // AddOnTransportsChangedListener invokes addOnTransportsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) AddOnTransportsChangedListener(
 	ctx context.Context,
 	listener IOnTransportsChangedListener,
@@ -1507,7 +1507,7 @@ func (p *CompanionDeviceManagerProxy) AddOnTransportsChangedListener(
 
 // RemoveOnTransportsChangedListener invokes removeOnTransportsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) RemoveOnTransportsChangedListener(
 	ctx context.Context,
 	listener IOnTransportsChangedListener,
@@ -1594,7 +1594,7 @@ func (p *CompanionDeviceManagerProxy) RemoveOnTransportsChangedListener(
 
 // SendMessage invokes sendMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) SendMessage(
 	ctx context.Context,
 	messageType int32,
@@ -1691,7 +1691,7 @@ func (p *CompanionDeviceManagerProxy) SendMessage(
 
 // AddOnMessageReceivedListener invokes addOnMessageReceivedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) AddOnMessageReceivedListener(
 	ctx context.Context,
 	messageType int32,
@@ -1782,7 +1782,7 @@ func (p *CompanionDeviceManagerProxy) AddOnMessageReceivedListener(
 
 // RemoveOnMessageReceivedListener invokes removeOnMessageReceivedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) RemoveOnMessageReceivedListener(
 	ctx context.Context,
 	messageType int32,
@@ -1873,7 +1873,7 @@ func (p *CompanionDeviceManagerProxy) RemoveOnMessageReceivedListener(
 
 // NotifyDeviceAppeared invokes notifyDeviceAppeared on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) NotifyDeviceAppeared(
 	ctx context.Context,
 	associationId int32,
@@ -1948,7 +1948,7 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceAppeared(
 
 // NotifyDeviceDisappeared invokes notifyDeviceDisappeared on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) NotifyDeviceDisappeared(
 	ctx context.Context,
 	associationId int32,
@@ -2023,7 +2023,7 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceDisappeared(
 
 // BuildPermissionTransferUserConsentIntent invokes buildPermissionTransferUserConsentIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 	ctx context.Context,
 	associationId int32,
@@ -2123,7 +2123,7 @@ func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 
 // IsPermissionTransferUserConsented invokes isPermissionTransferUserConsented on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) IsPermissionTransferUserConsented(
 	ctx context.Context,
 	associationId int32,
@@ -2210,7 +2210,7 @@ func (p *CompanionDeviceManagerProxy) IsPermissionTransferUserConsented(
 
 // StartSystemDataTransfer invokes startSystemDataTransfer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) StartSystemDataTransfer(
 	ctx context.Context,
 	packageName string,
@@ -2309,7 +2309,7 @@ func (p *CompanionDeviceManagerProxy) StartSystemDataTransfer(
 
 // AttachSystemDataTransport invokes attachSystemDataTransport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) AttachSystemDataTransport(
 	ctx context.Context,
 	packageName string,
@@ -2396,7 +2396,7 @@ func (p *CompanionDeviceManagerProxy) AttachSystemDataTransport(
 
 // DetachSystemDataTransport invokes detachSystemDataTransport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) DetachSystemDataTransport(
 	ctx context.Context,
 	packageName string,
@@ -2479,7 +2479,7 @@ func (p *CompanionDeviceManagerProxy) DetachSystemDataTransport(
 
 // IsCompanionApplicationBound invokes isCompanionApplicationBound on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) IsCompanionApplicationBound(
 	ctx context.Context,
 	packageName string,
@@ -2563,7 +2563,7 @@ func (p *CompanionDeviceManagerProxy) IsCompanionApplicationBound(
 
 // BuildAssociationCancellationIntent invokes buildAssociationCancellationIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 	ctx context.Context,
 ) (_result app.PendingIntent, _err error) {
@@ -2659,7 +2659,7 @@ func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 
 // EnableSystemDataSync invokes enableSystemDataSync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) EnableSystemDataSync(
 	ctx context.Context,
 	associationId int32,
@@ -2738,7 +2738,7 @@ func (p *CompanionDeviceManagerProxy) EnableSystemDataSync(
 
 // DisableSystemDataSync invokes disableSystemDataSync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) DisableSystemDataSync(
 	ctx context.Context,
 	associationId int32,
@@ -2817,7 +2817,7 @@ func (p *CompanionDeviceManagerProxy) DisableSystemDataSync(
 
 // EnablePermissionsSync invokes enablePermissionsSync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) EnablePermissionsSync(
 	ctx context.Context,
 	associationId int32,
@@ -2892,7 +2892,7 @@ func (p *CompanionDeviceManagerProxy) EnablePermissionsSync(
 
 // DisablePermissionsSync invokes disablePermissionsSync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) DisablePermissionsSync(
 	ctx context.Context,
 	associationId int32,
@@ -2967,7 +2967,7 @@ func (p *CompanionDeviceManagerProxy) DisablePermissionsSync(
 
 // GetPermissionSyncRequest invokes getPermissionSyncRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 	ctx context.Context,
 	associationId int32,
@@ -3052,7 +3052,7 @@ func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 
 // EnableSecureTransport invokes enableSecureTransport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) EnableSecureTransport(
 	ctx context.Context,
 	enabled bool,
@@ -3127,7 +3127,7 @@ func (p *CompanionDeviceManagerProxy) EnableSecureTransport(
 
 // SetAssociationTag invokes setAssociationTag on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) SetAssociationTag(
 	ctx context.Context,
 	associationId int32,
@@ -3206,7 +3206,7 @@ func (p *CompanionDeviceManagerProxy) SetAssociationTag(
 
 // ClearAssociationTag invokes clearAssociationTag on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) ClearAssociationTag(
 	ctx context.Context,
 	associationId int32,
@@ -3281,7 +3281,7 @@ func (p *CompanionDeviceManagerProxy) ClearAssociationTag(
 
 // GetBackupPayload invokes getBackupPayload on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -3361,7 +3361,7 @@ func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 
 // ApplyRestoredPayload invokes applyRestoredPayload on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) ApplyRestoredPayload(
 	ctx context.Context,
 	payload []byte,
@@ -3440,7 +3440,7 @@ func (p *CompanionDeviceManagerProxy) ApplyRestoredPayload(
 
 // StartObservingDevicePresence invokes startObservingDevicePresence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) StartObservingDevicePresence(
 	ctx context.Context,
 	request ObservingDevicePresenceRequest,
@@ -3529,7 +3529,7 @@ func (p *CompanionDeviceManagerProxy) StartObservingDevicePresence(
 
 // StopObservingDevicePresence invokes stopObservingDevicePresence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CompanionDeviceManagerProxy) StopObservingDevicePresence(
 	ctx context.Context,
 	request ObservingDevicePresenceRequest,

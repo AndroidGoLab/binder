@@ -51,7 +51,7 @@ var _ IBinderThreadPriorityService = (*BinderThreadPriorityServiceProxy)(nil)
 
 // GetThreadPriority invokes getThreadPriority on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -127,7 +127,7 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 
 // GetThreadSchedulerGroup invokes getThreadSchedulerGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -203,7 +203,7 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 
 // CallBack invokes callBack on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderThreadPriorityServiceProxy) CallBack(
 	ctx context.Context,
 	recurse IBinderThreadPriorityService,
@@ -290,7 +290,7 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 
 // SetPriorityAndCallBack invokes setPriorityAndCallBack on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 	ctx context.Context,
 	priority int32,

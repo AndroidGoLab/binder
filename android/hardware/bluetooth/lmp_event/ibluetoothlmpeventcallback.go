@@ -45,7 +45,7 @@ var _ IBluetoothLmpEventCallback = (*BluetoothLmpEventCallbackProxy)(nil)
 
 // OnEventGenerated invokes onEventGenerated on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 	ctx context.Context,
 	timestamp Timestamp,
@@ -154,7 +154,7 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 
 // OnRegistered invokes onRegistered on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 	ctx context.Context,
 	status bool,

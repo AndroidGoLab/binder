@@ -58,7 +58,7 @@ var _ IMediaCommunicationService = (*MediaCommunicationServiceProxy)(nil)
 
 // NotifySession2Created invokes notifySession2Created on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCommunicationServiceProxy) NotifySession2Created(
 	ctx context.Context,
 	sessionToken *Session2Token,
@@ -136,7 +136,7 @@ func (p *MediaCommunicationServiceProxy) NotifySession2Created(
 
 // IsTrusted invokes isTrusted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCommunicationServiceProxy) IsTrusted(
 	ctx context.Context,
 	controllerPackageName string,
@@ -224,7 +224,7 @@ func (p *MediaCommunicationServiceProxy) IsTrusted(
 
 // GetSession2Tokens invokes getSession2Tokens on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCommunicationServiceProxy) GetSession2Tokens(
 	ctx context.Context,
 ) (_result MediaParceledListSlice, _err error) {
@@ -309,7 +309,7 @@ func (p *MediaCommunicationServiceProxy) GetSession2Tokens(
 
 // DispatchMediaKeyEvent invokes dispatchMediaKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCommunicationServiceProxy) DispatchMediaKeyEvent(
 	ctx context.Context,
 	packageName string,
@@ -398,7 +398,7 @@ func (p *MediaCommunicationServiceProxy) DispatchMediaKeyEvent(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCommunicationServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback IMediaCommunicationServiceCallback,
@@ -489,7 +489,7 @@ func (p *MediaCommunicationServiceProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCommunicationServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IMediaCommunicationServiceCallback,

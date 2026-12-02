@@ -125,7 +125,7 @@ var _ IGnss = (*GnssProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssCallback,
@@ -212,7 +212,7 @@ func (p *GnssProxy) SetCallback(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -283,7 +283,7 @@ func (p *GnssProxy) Close(
 
 // GetExtensionPsds invokes getExtensionPsds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionPsds(
 	ctx context.Context,
 ) (_result IGnssPsds, _err error) {
@@ -370,7 +370,7 @@ func (p *GnssProxy) GetExtensionPsds(
 
 // GetExtensionGnssConfiguration invokes getExtensionGnssConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssConfiguration(
 	ctx context.Context,
 ) (_result IGnssConfiguration, _err error) {
@@ -457,7 +457,7 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 
 // GetExtensionGnssMeasurement invokes getExtensionGnssMeasurement on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssMeasurement(
 	ctx context.Context,
 ) (_result IGnssMeasurementInterface, _err error) {
@@ -544,7 +544,7 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 
 // GetExtensionGnssPowerIndication invokes getExtensionGnssPowerIndication on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssPowerIndication(
 	ctx context.Context,
 ) (_result IGnssPowerIndication, _err error) {
@@ -631,7 +631,7 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 
 // GetExtensionGnssBatching invokes getExtensionGnssBatching on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssBatching(
 	ctx context.Context,
 ) (_result IGnssBatching, _err error) {
@@ -718,7 +718,7 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 
 // GetExtensionGnssGeofence invokes getExtensionGnssGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssGeofence(
 	ctx context.Context,
 ) (_result IGnssGeofence, _err error) {
@@ -805,7 +805,7 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 
 // GetExtensionGnssNavigationMessage invokes getExtensionGnssNavigationMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 	ctx context.Context,
 ) (_result IGnssNavigationMessageInterface, _err error) {
@@ -892,7 +892,7 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 
 // GetExtensionAGnss invokes getExtensionAGnss on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionAGnss(
 	ctx context.Context,
 ) (_result IAGnss, _err error) {
@@ -979,7 +979,7 @@ func (p *GnssProxy) GetExtensionAGnss(
 
 // GetExtensionAGnssRil invokes getExtensionAGnssRil on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionAGnssRil(
 	ctx context.Context,
 ) (_result IAGnssRil, _err error) {
@@ -1066,7 +1066,7 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 
 // GetExtensionGnssDebug invokes getExtensionGnssDebug on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssDebug(
 	ctx context.Context,
 ) (_result IGnssDebug, _err error) {
@@ -1153,7 +1153,7 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 
 // GetExtensionGnssVisibilityControl invokes getExtensionGnssVisibilityControl on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 	ctx context.Context,
 ) (_result visibility_control.IGnssVisibilityControl, _err error) {
@@ -1240,7 +1240,7 @@ func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -1311,7 +1311,7 @@ func (p *GnssProxy) Start(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -1382,7 +1382,7 @@ func (p *GnssProxy) Stop(
 
 // InjectTime invokes injectTime on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) InjectTime(
 	ctx context.Context,
 	timeMs int64,
@@ -1465,7 +1465,7 @@ func (p *GnssProxy) InjectTime(
 
 // InjectLocation invokes injectLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) InjectLocation(
 	ctx context.Context,
 	location GnssLocation,
@@ -1546,7 +1546,7 @@ func (p *GnssProxy) InjectLocation(
 
 // InjectBestLocation invokes injectBestLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) InjectBestLocation(
 	ctx context.Context,
 	location GnssLocation,
@@ -1627,7 +1627,7 @@ func (p *GnssProxy) InjectBestLocation(
 
 // DeleteAidingData invokes deleteAidingData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) DeleteAidingData(
 	ctx context.Context,
 	aidingDataFlags IGnssGnssAidingData,
@@ -1702,7 +1702,7 @@ func (p *GnssProxy) DeleteAidingData(
 
 // SetPositionMode invokes setPositionMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) SetPositionMode(
 	ctx context.Context,
 	options IGnssPositionModeOptions,
@@ -1783,7 +1783,7 @@ func (p *GnssProxy) SetPositionMode(
 
 // GetExtensionGnssAntennaInfo invokes getExtensionGnssAntennaInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 	ctx context.Context,
 ) (_result IGnssAntennaInfo, _err error) {
@@ -1870,7 +1870,7 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 
 // GetExtensionMeasurementCorrections invokes getExtensionMeasurementCorrections on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) GetExtensionMeasurementCorrections(
 	ctx context.Context,
 ) (_result measurement_corrections.IMeasurementCorrectionsInterface, _err error) {
@@ -1957,7 +1957,7 @@ func (p *GnssProxy) GetExtensionMeasurementCorrections(
 
 // StartSvStatus invokes startSvStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) StartSvStatus(
 	ctx context.Context,
 ) (_err error) {
@@ -2028,7 +2028,7 @@ func (p *GnssProxy) StartSvStatus(
 
 // StopSvStatus invokes stopSvStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) StopSvStatus(
 	ctx context.Context,
 ) (_err error) {
@@ -2099,7 +2099,7 @@ func (p *GnssProxy) StopSvStatus(
 
 // StartNmea invokes startNmea on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) StartNmea(
 	ctx context.Context,
 ) (_err error) {
@@ -2170,7 +2170,7 @@ func (p *GnssProxy) StartNmea(
 
 // StopNmea invokes stopNmea on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssProxy) StopNmea(
 	ctx context.Context,
 ) (_err error) {

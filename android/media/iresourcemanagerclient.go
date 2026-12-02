@@ -45,7 +45,7 @@ var _ IResourceManagerClient = (*ResourceManagerClientProxy)(nil)
 
 // ReclaimResource invokes reclaimResource on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerClientProxy) ReclaimResource(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -121,7 +121,7 @@ func (p *ResourceManagerClientProxy) ReclaimResource(
 
 // GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceManagerClientProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {

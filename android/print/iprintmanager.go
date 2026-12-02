@@ -119,7 +119,7 @@ var _ IPrintManager = (*PrintManagerProxy)(nil)
 
 // GetPrintJobInfos invokes getPrintJobInfos on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) GetPrintJobInfos(
 	ctx context.Context,
 	appId int32,
@@ -221,7 +221,7 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 
 // GetPrintJobInfo invokes getPrintJobInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) GetPrintJobInfo(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -320,7 +320,7 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 
 // Print invokes print on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) Print(
 	ctx context.Context,
 	printJobName string,
@@ -443,7 +443,7 @@ func (p *PrintManagerProxy) Print(
 
 // CancelPrintJob invokes cancelPrintJob on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) CancelPrintJob(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -532,7 +532,7 @@ func (p *PrintManagerProxy) CancelPrintJob(
 
 // RestartPrintJob invokes restartPrintJob on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) RestartPrintJob(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -621,7 +621,7 @@ func (p *PrintManagerProxy) RestartPrintJob(
 
 // AddPrintJobStateChangeListener invokes addPrintJobStateChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	ctx context.Context,
 	listener IPrintJobStateChangeListener,
@@ -716,7 +716,7 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 
 // RemovePrintJobStateChangeListener invokes removePrintJobStateChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	ctx context.Context,
 	listener IPrintJobStateChangeListener,
@@ -807,7 +807,7 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 
 // AddPrintServicesChangeListener invokes addPrintServicesChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
@@ -898,7 +898,7 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 
 // RemovePrintServicesChangeListener invokes removePrintServicesChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
@@ -989,7 +989,7 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 
 // GetPrintServices invokes getPrintServices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) GetPrintServices(
 	ctx context.Context,
 	selectionFlags int32,
@@ -1099,7 +1099,7 @@ func (p *PrintManagerProxy) GetPrintServices(
 
 // SetPrintServiceEnabled invokes setPrintServiceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1188,7 +1188,7 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 
 // IsPrintServiceEnabled invokes isPrintServiceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1278,7 +1278,7 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 
 // AddPrintServiceRecommendationsChangeListener invokes addPrintServiceRecommendationsChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
@@ -1369,7 +1369,7 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 
 // RemovePrintServiceRecommendationsChangeListener invokes removePrintServiceRecommendationsChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
@@ -1460,7 +1460,7 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 
 // GetPrintServiceRecommendations invokes getPrintServiceRecommendations on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	ctx context.Context,
 ) (_result []recommendation.RecommendationInfo, _err error) {
@@ -1558,7 +1558,7 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 
 // CreatePrinterDiscoverySession invokes createPrinterDiscoverySession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -1649,7 +1649,7 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 
 // StartPrinterDiscovery invokes startPrinterDiscovery on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) StartPrinterDiscovery(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -1764,7 +1764,7 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 
 // StopPrinterDiscovery invokes stopPrinterDiscovery on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) StopPrinterDiscovery(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -1855,7 +1855,7 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 
 // ValidatePrinters invokes validatePrinters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) ValidatePrinters(
 	ctx context.Context,
 	printerIds []PrinterId,
@@ -1954,7 +1954,7 @@ func (p *PrintManagerProxy) ValidatePrinters(
 
 // StartPrinterStateTracking invokes startPrinterStateTracking on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) StartPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
@@ -2039,7 +2039,7 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 
 // GetCustomPrinterIcon invokes getCustomPrinterIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	ctx context.Context,
 	printerId PrinterId,
@@ -2134,7 +2134,7 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 
 // StopPrinterStateTracking invokes stopPrinterStateTracking on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) StopPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
@@ -2219,7 +2219,7 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 
 // DestroyPrinterDiscoverySession invokes destroyPrinterDiscoverySession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -2310,7 +2310,7 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 
 // GetBindInstantServiceAllowed invokes getBindInstantServiceAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2390,7 +2390,7 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 
 // SetBindInstantServiceAllowed invokes setBindInstantServiceAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 	ctx context.Context,
 	allowed bool,

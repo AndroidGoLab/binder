@@ -61,7 +61,7 @@ var _ IGnssBatching = (*GnssBatchingProxy)(nil)
 
 // Init invokes init on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssBatchingProxy) Init(
 	ctx context.Context,
 	callback IGnssBatchingCallback,
@@ -148,7 +148,7 @@ func (p *GnssBatchingProxy) Init(
 
 // GetBatchSize invokes getBatchSize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssBatchingProxy) GetBatchSize(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -224,7 +224,7 @@ func (p *GnssBatchingProxy) GetBatchSize(
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssBatchingProxy) Start(
 	ctx context.Context,
 	options IGnssBatchingOptions,
@@ -305,7 +305,7 @@ func (p *GnssBatchingProxy) Start(
 
 // Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssBatchingProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -376,7 +376,7 @@ func (p *GnssBatchingProxy) Flush(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssBatchingProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -447,7 +447,7 @@ func (p *GnssBatchingProxy) Stop(
 
 // Cleanup invokes cleanup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssBatchingProxy) Cleanup(
 	ctx context.Context,
 ) (_err error) {

@@ -72,7 +72,7 @@ var _ ICrossProfileApps = (*CrossProfileAppsProxy)(nil)
 
 // StartActivityAsUser invokes startActivityAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) StartActivityAsUser(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -201,7 +201,7 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 
 // StartActivityAsUserByIntent invokes startActivityAsUserByIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -326,7 +326,7 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 
 // GetTargetUserProfiles invokes getTargetUserProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 	ctx context.Context,
 ) (_result []os.UserHandle, _err error) {
@@ -424,7 +424,7 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 
 // CanInteractAcrossProfiles invokes canInteractAcrossProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -504,7 +504,7 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 
 // CanRequestInteractAcrossProfiles invokes canRequestInteractAcrossProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -584,7 +584,7 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 
 // SetInteractAcrossProfilesAppOp invokes setInteractAcrossProfilesAppOp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 	ctx context.Context,
 	packageName string,
@@ -667,7 +667,7 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 
 // CanConfigureInteractAcrossProfiles invokes canConfigureInteractAcrossProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	ctx context.Context,
 	packageName string,
@@ -751,7 +751,7 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 
 // CanUserAttemptToConfigureInteractAcrossProfiles invokes canUserAttemptToConfigureInteractAcrossProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	ctx context.Context,
 	packageName string,
@@ -835,7 +835,7 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 
 // ResetInteractAcrossProfilesAppOps invokes resetInteractAcrossProfilesAppOps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	ctx context.Context,
 	packageNames []string,
@@ -928,7 +928,7 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 
 // ClearInteractAcrossProfilesAppOps invokes clearInteractAcrossProfilesAppOps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 	ctx context.Context,
 ) (_err error) {

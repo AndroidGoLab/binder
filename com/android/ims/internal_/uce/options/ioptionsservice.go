@@ -64,7 +64,7 @@ var _ IOptionsService = (*OptionsServiceProxy)(nil)
 
 // GetVersion invokes getVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsServiceProxy) GetVersion(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -149,7 +149,7 @@ func (p *OptionsServiceProxy) GetVersion(
 
 // AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsServiceProxy) AddListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -291,7 +291,7 @@ func (p *OptionsServiceProxy) AddListener(
 
 // RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsServiceProxy) RemoveListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -386,7 +386,7 @@ func (p *OptionsServiceProxy) RemoveListener(
 
 // SetMyInfo invokes setMyInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsServiceProxy) SetMyInfo(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -485,7 +485,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 
 // GetMyInfo invokes getMyInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsServiceProxy) GetMyInfo(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -574,7 +574,7 @@ func (p *OptionsServiceProxy) GetMyInfo(
 
 // GetContactCap invokes getContactCap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsServiceProxy) GetContactCap(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -667,7 +667,7 @@ func (p *OptionsServiceProxy) GetContactCap(
 
 // GetContactListCap invokes getContactListCap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsServiceProxy) GetContactListCap(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -774,7 +774,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 
 // ResponseIncomingOptions invokes responseIncomingOptions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsServiceProxy) ResponseIncomingOptions(
 	ctx context.Context,
 	optionsServiceHandle int32,

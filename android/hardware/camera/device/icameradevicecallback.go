@@ -51,7 +51,7 @@ var _ ICameraDeviceCallback = (*CameraDeviceCallbackProxy)(nil)
 
 // Notify invokes notify on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceCallbackProxy) Notify(
 	ctx context.Context,
 	msgs []NotifyMsg,
@@ -142,7 +142,7 @@ func (p *CameraDeviceCallbackProxy) Notify(
 
 // ProcessCaptureResult invokes processCaptureResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 	ctx context.Context,
 	results []CaptureResult,
@@ -233,7 +233,7 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 
 // RequestStreamBuffers invokes requestStreamBuffers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 	ctx context.Context,
 	bufReqs []BufferRequest,
@@ -382,7 +382,7 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 
 // ReturnStreamBuffers invokes returnStreamBuffers on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
 	ctx context.Context,
 	buffers []StreamBuffer,

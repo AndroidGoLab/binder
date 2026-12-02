@@ -66,6 +66,9 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 	token binder.IBinder,
 	portNumber int32,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenInputPort)
 	if _err != nil {
@@ -146,8 +149,7 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadRaw(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -162,6 +164,9 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 	token binder.IBinder,
 	portNumber int32,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenOutputPort)
 	if _err != nil {
@@ -242,8 +247,7 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadRaw(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -252,7 +256,7 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 
 // ClosePort invokes closePort on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiDeviceServerProxy) ClosePort(
 	ctx context.Context,
 	token binder.IBinder,
@@ -399,7 +403,7 @@ func (p *MidiDeviceServerProxy) CloseDevice(
 
 // ConnectPorts invokes connectPorts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiDeviceServerProxy) ConnectPorts(
 	ctx context.Context,
 	token binder.IBinder,
@@ -499,7 +503,7 @@ func (p *MidiDeviceServerProxy) ConnectPorts(
 
 // GetDeviceInfo invokes getDeviceInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiDeviceServerProxy) GetDeviceInfo(
 	ctx context.Context,
 ) (_result MidiDeviceInfo, _err error) {

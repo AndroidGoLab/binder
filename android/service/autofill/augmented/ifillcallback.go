@@ -53,7 +53,7 @@ var _ IFillCallback = (*FillCallbackProxy)(nil)
 
 // OnCancellable invokes onCancellable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FillCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -140,7 +140,7 @@ func (p *FillCallbackProxy) OnCancellable(
 
 // OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FillCallbackProxy) OnSuccess(
 	ctx context.Context,
 	inlineSuggestionsData []autofill.Dataset,
@@ -265,7 +265,7 @@ func (p *FillCallbackProxy) OnSuccess(
 
 // IsCompleted invokes isCompleted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FillCallbackProxy) IsCompleted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -341,7 +341,7 @@ func (p *FillCallbackProxy) IsCompleted(
 
 // Cancel invokes cancel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FillCallbackProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {

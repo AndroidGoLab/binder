@@ -143,7 +143,7 @@ var _ IPackageInstallerSession = (*PackageInstallerSessionProxy)(nil)
 
 // SetClientProgress invokes setClientProgress on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) SetClientProgress(
 	ctx context.Context,
 	progress float32,
@@ -218,7 +218,7 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 
 // AddClientProgress invokes addClientProgress on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) AddClientProgress(
 	ctx context.Context,
 	progress float32,
@@ -293,7 +293,7 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 
 // GetNames invokes getNames on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -389,6 +389,9 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 	offsetBytes int64,
 	lengthBytes int64,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
@@ -460,8 +463,7 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -475,6 +477,9 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 	ctx context.Context,
 	name string,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
@@ -540,8 +545,7 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -550,7 +554,7 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 
 // Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) Write(
 	ctx context.Context,
 	name string,
@@ -637,7 +641,7 @@ func (p *PackageInstallerSessionProxy) Write(
 
 // StageViaHardLink invokes stageViaHardLink on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) StageViaHardLink(
 	ctx context.Context,
 	target string,
@@ -712,7 +716,7 @@ func (p *PackageInstallerSessionProxy) StageViaHardLink(
 
 // SetChecksums invokes setChecksums on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) SetChecksums(
 	ctx context.Context,
 	name string,
@@ -815,7 +819,7 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 
 // RequestChecksums invokes requestChecksums on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) RequestChecksums(
 	ctx context.Context,
 	name string,
@@ -926,7 +930,7 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 
 // RemoveSplit invokes removeSplit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) RemoveSplit(
 	ctx context.Context,
 	splitName string,
@@ -1001,7 +1005,7 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -1072,7 +1076,7 @@ func (p *PackageInstallerSessionProxy) Close(
 
 // Commit invokes commit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) Commit(
 	ctx context.Context,
 	statusReceiver content.IntentSender,
@@ -1165,7 +1169,7 @@ func (p *PackageInstallerSessionProxy) Commit(
 
 // Transfer invokes transfer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) Transfer(
 	ctx context.Context,
 	packageName string,
@@ -1240,7 +1244,7 @@ func (p *PackageInstallerSessionProxy) Transfer(
 
 // Abandon invokes abandon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) Abandon(
 	ctx context.Context,
 ) (_err error) {
@@ -1311,7 +1315,7 @@ func (p *PackageInstallerSessionProxy) Abandon(
 
 // Seal invokes seal on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) Seal(
 	ctx context.Context,
 ) (_err error) {
@@ -1382,7 +1386,7 @@ func (p *PackageInstallerSessionProxy) Seal(
 
 // FetchPackageNames invokes fetchPackageNames on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) FetchPackageNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1471,7 +1475,7 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 
 // GetDataLoaderParams invokes getDataLoaderParams on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 	ctx context.Context,
 ) (_result DataLoaderParamsParcel, _err error) {
@@ -1552,7 +1556,7 @@ func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 
 // AddFile invokes addFile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) AddFile(
 	ctx context.Context,
 	location int32,
@@ -1643,7 +1647,7 @@ func (p *PackageInstallerSessionProxy) AddFile(
 
 // RemoveFile invokes removeFile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) RemoveFile(
 	ctx context.Context,
 	location int32,
@@ -1722,7 +1726,7 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 
 // IsMultiPackage invokes isMultiPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) IsMultiPackage(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1798,7 +1802,7 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 
 // GetChildSessionIds invokes getChildSessionIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1887,7 +1891,7 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 
 // AddChildSessionId invokes addChildSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) AddChildSessionId(
 	ctx context.Context,
 	sessionId int32,
@@ -1962,7 +1966,7 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 
 // RemoveChildSessionId invokes removeChildSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 	ctx context.Context,
 	sessionId int32,
@@ -2037,7 +2041,7 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 
 // GetParentSessionId invokes getParentSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetParentSessionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2113,7 +2117,7 @@ func (p *PackageInstallerSessionProxy) GetParentSessionId(
 
 // IsStaged invokes isStaged on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) IsStaged(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2189,7 +2193,7 @@ func (p *PackageInstallerSessionProxy) IsStaged(
 
 // GetInstallFlags invokes getInstallFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetInstallFlags(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2265,7 +2269,7 @@ func (p *PackageInstallerSessionProxy) GetInstallFlags(
 
 // RequestUserPreapproval invokes requestUserPreapproval on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 	ctx context.Context,
 	details PackageInstallerPreapprovalDetails,
@@ -2364,7 +2368,7 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 
 // IsApplicationEnabledSettingPersistent invokes isApplicationEnabledSettingPersistent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2440,7 +2444,7 @@ func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 
 // IsRequestUpdateOwnership invokes isRequestUpdateOwnership on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2520,6 +2524,9 @@ func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
@@ -2582,8 +2589,7 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -2596,6 +2602,9 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
@@ -2658,8 +2667,7 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -2668,7 +2676,7 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 
 // RemoveAppMetadata invokes removeAppMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 	ctx context.Context,
 ) (_err error) {
@@ -2739,7 +2747,7 @@ func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 
 // SetPreVerifiedDomains invokes setPreVerifiedDomains on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 	ctx context.Context,
 	preVerifiedDomains domain.DomainSet,
@@ -2820,7 +2828,7 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 
 // GetPreVerifiedDomains invokes getPreVerifiedDomains on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 	ctx context.Context,
 ) (_result domain.DomainSet, _err error) {

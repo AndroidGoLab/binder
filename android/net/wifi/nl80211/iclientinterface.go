@@ -57,7 +57,7 @@ var _ IClientInterface = (*ClientInterfaceProxy)(nil)
 
 // GetPacketCounters invokes getPacketCounters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClientInterfaceProxy) GetPacketCounters(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -146,7 +146,7 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 
 // SignalPoll invokes signalPoll on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClientInterfaceProxy) SignalPoll(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -235,7 +235,7 @@ func (p *ClientInterfaceProxy) SignalPoll(
 
 // GetMacAddress invokes getMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClientInterfaceProxy) GetMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -311,7 +311,7 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 
 // GetInterfaceName invokes getInterfaceName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClientInterfaceProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -387,7 +387,7 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 
 // GetWifiScannerImpl invokes getWifiScannerImpl on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	ctx context.Context,
 ) (_result IWifiScannerImpl, _err error) {

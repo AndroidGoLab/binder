@@ -52,7 +52,7 @@ var _ IFactory = (*FactoryProxy)(nil)
 
 // QueryEffects invokes queryEffects on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FactoryProxy) QueryEffects(
 	ctx context.Context,
 	type_ *common.AudioUuid,
@@ -200,7 +200,7 @@ func (p *FactoryProxy) QueryEffects(
 
 // QueryProcessing invokes queryProcessing on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FactoryProxy) QueryProcessing(
 	ctx context.Context,
 	type_ *ProcessingType,
@@ -312,7 +312,7 @@ func (p *FactoryProxy) QueryProcessing(
 
 // CreateEffect invokes createEffect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FactoryProxy) CreateEffect(
 	ctx context.Context,
 	implUuid common.AudioUuid,
@@ -409,7 +409,7 @@ func (p *FactoryProxy) CreateEffect(
 
 // DestroyEffect invokes destroyEffect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FactoryProxy) DestroyEffect(
 	ctx context.Context,
 	handle IEffect,

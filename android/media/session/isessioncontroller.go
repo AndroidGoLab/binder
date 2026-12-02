@@ -156,7 +156,7 @@ var _ ISessionController = (*SessionControllerProxy)(nil)
 
 // SendCommand invokes sendCommand on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) SendCommand(
 	ctx context.Context,
 	packageName string,
@@ -263,7 +263,7 @@ func (p *SessionControllerProxy) SendCommand(
 
 // SendMediaButton invokes sendMediaButton on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) SendMediaButton(
 	ctx context.Context,
 	packageName string,
@@ -353,7 +353,7 @@ func (p *SessionControllerProxy) SendMediaButton(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) RegisterCallback(
 	ctx context.Context,
 	packageName string,
@@ -444,7 +444,7 @@ func (p *SessionControllerProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) UnregisterCallback(
 	ctx context.Context,
 	cb ISessionControllerCallback,
@@ -531,7 +531,7 @@ func (p *SessionControllerProxy) UnregisterCallback(
 
 // GetPackageName invokes getPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -607,7 +607,7 @@ func (p *SessionControllerProxy) GetPackageName(
 
 // GetTag invokes getTag on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetTag(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -683,7 +683,7 @@ func (p *SessionControllerProxy) GetTag(
 
 // GetSessionInfo invokes getSessionInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetSessionInfo(
 	ctx context.Context,
 ) (_result os.Bundle, _err error) {
@@ -772,7 +772,7 @@ func (p *SessionControllerProxy) GetSessionInfo(
 
 // GetLaunchPendingIntent invokes getLaunchPendingIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetLaunchPendingIntent(
 	ctx context.Context,
 ) (_result types.PendingIntent, _err error) {
@@ -861,7 +861,7 @@ func (p *SessionControllerProxy) GetLaunchPendingIntent(
 
 // GetFlags invokes getFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetFlags(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -937,7 +937,7 @@ func (p *SessionControllerProxy) GetFlags(
 
 // GetVolumeAttributes invokes getVolumeAttributes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetVolumeAttributes(
 	ctx context.Context,
 ) (_result MediaControllerPlaybackInfo, _err error) {
@@ -1018,7 +1018,7 @@ func (p *SessionControllerProxy) GetVolumeAttributes(
 
 // AdjustVolume invokes adjustVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) AdjustVolume(
 	ctx context.Context,
 	packageName string,
@@ -1105,7 +1105,7 @@ func (p *SessionControllerProxy) AdjustVolume(
 
 // SetVolumeTo invokes setVolumeTo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) SetVolumeTo(
 	ctx context.Context,
 	packageName string,
@@ -1192,7 +1192,7 @@ func (p *SessionControllerProxy) SetVolumeTo(
 
 // Prepare invokes prepare on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) Prepare(
 	ctx context.Context,
 	packageName string,
@@ -1267,7 +1267,7 @@ func (p *SessionControllerProxy) Prepare(
 
 // PrepareFromMediaId invokes prepareFromMediaId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) PrepareFromMediaId(
 	ctx context.Context,
 	packageName string,
@@ -1364,7 +1364,7 @@ func (p *SessionControllerProxy) PrepareFromMediaId(
 
 // PrepareFromSearch invokes prepareFromSearch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) PrepareFromSearch(
 	ctx context.Context,
 	packageName string,
@@ -1461,7 +1461,7 @@ func (p *SessionControllerProxy) PrepareFromSearch(
 
 // PrepareFromUri invokes prepareFromUri on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) PrepareFromUri(
 	ctx context.Context,
 	packageName string,
@@ -1564,7 +1564,7 @@ func (p *SessionControllerProxy) PrepareFromUri(
 
 // Play invokes play on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) Play(
 	ctx context.Context,
 	packageName string,
@@ -1639,7 +1639,7 @@ func (p *SessionControllerProxy) Play(
 
 // PlayFromMediaId invokes playFromMediaId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) PlayFromMediaId(
 	ctx context.Context,
 	packageName string,
@@ -1736,7 +1736,7 @@ func (p *SessionControllerProxy) PlayFromMediaId(
 
 // PlayFromSearch invokes playFromSearch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) PlayFromSearch(
 	ctx context.Context,
 	packageName string,
@@ -1833,7 +1833,7 @@ func (p *SessionControllerProxy) PlayFromSearch(
 
 // PlayFromUri invokes playFromUri on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) PlayFromUri(
 	ctx context.Context,
 	packageName string,
@@ -1936,7 +1936,7 @@ func (p *SessionControllerProxy) PlayFromUri(
 
 // SkipToQueueItem invokes skipToQueueItem on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) SkipToQueueItem(
 	ctx context.Context,
 	packageName string,
@@ -2015,7 +2015,7 @@ func (p *SessionControllerProxy) SkipToQueueItem(
 
 // Pause invokes pause on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) Pause(
 	ctx context.Context,
 	packageName string,
@@ -2090,7 +2090,7 @@ func (p *SessionControllerProxy) Pause(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) Stop(
 	ctx context.Context,
 	packageName string,
@@ -2165,7 +2165,7 @@ func (p *SessionControllerProxy) Stop(
 
 // Next invokes next on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) Next(
 	ctx context.Context,
 	packageName string,
@@ -2240,7 +2240,7 @@ func (p *SessionControllerProxy) Next(
 
 // Previous invokes previous on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) Previous(
 	ctx context.Context,
 	packageName string,
@@ -2315,7 +2315,7 @@ func (p *SessionControllerProxy) Previous(
 
 // FastForward invokes fastForward on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) FastForward(
 	ctx context.Context,
 	packageName string,
@@ -2390,7 +2390,7 @@ func (p *SessionControllerProxy) FastForward(
 
 // Rewind invokes rewind on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) Rewind(
 	ctx context.Context,
 	packageName string,
@@ -2465,7 +2465,7 @@ func (p *SessionControllerProxy) Rewind(
 
 // SeekTo invokes seekTo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) SeekTo(
 	ctx context.Context,
 	packageName string,
@@ -2544,7 +2544,7 @@ func (p *SessionControllerProxy) SeekTo(
 
 // Rate invokes rate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) Rate(
 	ctx context.Context,
 	packageName string,
@@ -2629,7 +2629,7 @@ func (p *SessionControllerProxy) Rate(
 
 // SetPlaybackSpeed invokes setPlaybackSpeed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) SetPlaybackSpeed(
 	ctx context.Context,
 	packageName string,
@@ -2708,7 +2708,7 @@ func (p *SessionControllerProxy) SetPlaybackSpeed(
 
 // SendCustomAction invokes sendCustomAction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) SendCustomAction(
 	ctx context.Context,
 	packageName string,
@@ -2805,7 +2805,7 @@ func (p *SessionControllerProxy) SendCustomAction(
 
 // GetMetadata invokes getMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetMetadata(
 	ctx context.Context,
 ) (_result mediaTypes.MediaMetadata, _err error) {
@@ -2886,7 +2886,7 @@ func (p *SessionControllerProxy) GetMetadata(
 
 // GetPlaybackState invokes getPlaybackState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetPlaybackState(
 	ctx context.Context,
 ) (_result PlaybackState, _err error) {
@@ -2975,7 +2975,7 @@ func (p *SessionControllerProxy) GetPlaybackState(
 
 // GetQueue invokes getQueue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetQueue(
 	ctx context.Context,
 ) (_result pmTypes.ParceledListSlice, _err error) {
@@ -3056,7 +3056,7 @@ func (p *SessionControllerProxy) GetQueue(
 
 // GetQueueTitle invokes getQueueTitle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetQueueTitle(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -3140,7 +3140,7 @@ func (p *SessionControllerProxy) GetQueueTitle(
 
 // GetExtras invokes getExtras on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetExtras(
 	ctx context.Context,
 ) (_result os.Bundle, _err error) {
@@ -3229,7 +3229,7 @@ func (p *SessionControllerProxy) GetExtras(
 
 // GetRatingType invokes getRatingType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionControllerProxy) GetRatingType(
 	ctx context.Context,
 ) (_result int32, _err error) {

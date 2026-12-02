@@ -362,7 +362,7 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 
 // GetEid invokes getEid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) GetEid(
 	ctx context.Context,
 	cardId int32,
@@ -446,7 +446,7 @@ func (p *EuiccControllerProxy) GetEid(
 
 // GetOtaStatus invokes getOtaStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) GetOtaStatus(
 	ctx context.Context,
 	cardId int32,
@@ -628,7 +628,7 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 
 // GetEuiccInfo invokes getEuiccInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) GetEuiccInfo(
 	ctx context.Context,
 	cardId int32,
@@ -1275,7 +1275,7 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 
 // SetSupportedCountries invokes setSupportedCountries on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) SetSupportedCountries(
 	ctx context.Context,
 	isSupported bool,
@@ -1368,7 +1368,7 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 
 // GetSupportedCountries invokes getSupportedCountries on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) GetSupportedCountries(
 	ctx context.Context,
 	isSupported bool,
@@ -1461,7 +1461,7 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 
 // IsSupportedCountry invokes isSupportedCountry on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) IsSupportedCountry(
 	ctx context.Context,
 	countryIso string,
@@ -1541,7 +1541,7 @@ func (p *EuiccControllerProxy) IsSupportedCountry(
 
 // IsSimPortAvailable invokes isSimPortAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) IsSimPortAvailable(
 	ctx context.Context,
 	cardId int32,
@@ -1629,7 +1629,7 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 
 // HasCarrierPrivilegesForPackageOnAnyPhone invokes hasCarrierPrivilegesForPackageOnAnyPhone on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1709,7 +1709,7 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 
 // IsCompatChangeEnabled invokes isCompatChangeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 	ctx context.Context,
 	changeId int64,
@@ -1793,7 +1793,7 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 
 // SetPsimConversionSupportedCarriers invokes setPsimConversionSupportedCarriers on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 	ctx context.Context,
 	carrierIds []int32,
@@ -1882,7 +1882,7 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 
 // IsPsimConversionSupported invokes isPsimConversionSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) IsPsimConversionSupported(
 	ctx context.Context,
 	carrierId int32,
@@ -1962,7 +1962,7 @@ func (p *EuiccControllerProxy) IsPsimConversionSupported(
 
 // GetAvailableMemoryInBytes invokes getAvailableMemoryInBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 	ctx context.Context,
 	cardId int32,

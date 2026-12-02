@@ -76,7 +76,7 @@ var _ IMediaProjection = (*MediaProjectionProxy)(nil)
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) Start(
 	ctx context.Context,
 	callback IMediaProjectionCallback,
@@ -163,7 +163,7 @@ func (p *MediaProjectionProxy) Start(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -234,7 +234,7 @@ func (p *MediaProjectionProxy) Stop(
 
 // CanProjectAudio invokes canProjectAudio on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) CanProjectAudio(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -310,7 +310,7 @@ func (p *MediaProjectionProxy) CanProjectAudio(
 
 // CanProjectVideo invokes canProjectVideo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) CanProjectVideo(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -386,7 +386,7 @@ func (p *MediaProjectionProxy) CanProjectVideo(
 
 // CanProjectSecureVideo invokes canProjectSecureVideo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) CanProjectSecureVideo(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -462,7 +462,7 @@ func (p *MediaProjectionProxy) CanProjectSecureVideo(
 
 // ApplyVirtualDisplayFlags invokes applyVirtualDisplayFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) ApplyVirtualDisplayFlags(
 	ctx context.Context,
 	flags int32,
@@ -542,7 +542,7 @@ func (p *MediaProjectionProxy) ApplyVirtualDisplayFlags(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) RegisterCallback(
 	ctx context.Context,
 	callback IMediaProjectionCallback,
@@ -629,7 +629,7 @@ func (p *MediaProjectionProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IMediaProjectionCallback,
@@ -716,7 +716,7 @@ func (p *MediaProjectionProxy) UnregisterCallback(
 
 // GetLaunchCookie invokes getLaunchCookie on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) GetLaunchCookie(
 	ctx context.Context,
 ) (_result types.ActivityOptionsLaunchCookie, _err error) {
@@ -797,7 +797,7 @@ func (p *MediaProjectionProxy) GetLaunchCookie(
 
 // SetLaunchCookie invokes setLaunchCookie on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) SetLaunchCookie(
 	ctx context.Context,
 	launchCookie types.ActivityOptionsLaunchCookie,
@@ -878,7 +878,7 @@ func (p *MediaProjectionProxy) SetLaunchCookie(
 
 // IsValid invokes isValid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) IsValid(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -954,7 +954,7 @@ func (p *MediaProjectionProxy) IsValid(
 
 // NotifyVirtualDisplayCreated invokes notifyVirtualDisplayCreated on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaProjectionProxy) NotifyVirtualDisplayCreated(
 	ctx context.Context,
 	displayId int32,

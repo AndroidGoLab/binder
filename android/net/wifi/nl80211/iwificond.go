@@ -93,7 +93,7 @@ var _ IWificond = (*WificondProxy)(nil)
 
 // CreateApInterface invokes createApInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) CreateApInterface(
 	ctx context.Context,
 	iface_name string,
@@ -184,7 +184,7 @@ func (p *WificondProxy) CreateApInterface(
 
 // CreateClientInterface invokes createClientInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) CreateClientInterface(
 	ctx context.Context,
 	iface_name string,
@@ -275,7 +275,7 @@ func (p *WificondProxy) CreateClientInterface(
 
 // TearDownApInterface invokes tearDownApInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) TearDownApInterface(
 	ctx context.Context,
 	iface_name string,
@@ -355,7 +355,7 @@ func (p *WificondProxy) TearDownApInterface(
 
 // TearDownClientInterface invokes tearDownClientInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) TearDownClientInterface(
 	ctx context.Context,
 	iface_name string,
@@ -435,7 +435,7 @@ func (p *WificondProxy) TearDownClientInterface(
 
 // TearDownInterfaces invokes tearDownInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) TearDownInterfaces(
 	ctx context.Context,
 ) (_err error) {
@@ -506,7 +506,7 @@ func (p *WificondProxy) TearDownInterfaces(
 
 // GetClientInterfaces invokes GetClientInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetClientInterfaces(
 	ctx context.Context,
 ) (_result []binder.IBinder, _err error) {
@@ -604,7 +604,7 @@ func (p *WificondProxy) GetClientInterfaces(
 
 // GetApInterfaces invokes GetApInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetApInterfaces(
 	ctx context.Context,
 ) (_result []binder.IBinder, _err error) {
@@ -702,7 +702,7 @@ func (p *WificondProxy) GetApInterfaces(
 
 // GetAvailable2gChannels invokes getAvailable2gChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailable2gChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -791,7 +791,7 @@ func (p *WificondProxy) GetAvailable2gChannels(
 
 // GetAvailable5gNonDFSChannels invokes getAvailable5gNonDFSChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -880,7 +880,7 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 
 // GetAvailableDFSChannels invokes getAvailableDFSChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailableDFSChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -969,7 +969,7 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 
 // GetAvailable6gChannels invokes getAvailable6gChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailable6gChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1058,7 +1058,7 @@ func (p *WificondProxy) GetAvailable6gChannels(
 
 // GetAvailable60gChannels invokes getAvailable60gChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetAvailable60gChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1419,7 +1419,7 @@ func (p *WificondProxy) UnregisterWificondEventCallback(
 
 // GetDeviceWiphyCapabilities invokes getDeviceWiphyCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WificondProxy) GetDeviceWiphyCapabilities(
 	ctx context.Context,
 	iface_name string,

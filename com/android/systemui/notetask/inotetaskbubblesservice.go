@@ -48,7 +48,7 @@ var _ INoteTaskBubblesService = (*NoteTaskBubblesServiceProxy)(nil)
 
 // AreBubblesAvailable invokes areBubblesAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -124,7 +124,7 @@ func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 
 // ShowOrHideAppBubble invokes showOrHideAppBubble on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NoteTaskBubblesServiceProxy) ShowOrHideAppBubble(
 	ctx context.Context,
 	intent content.Intent,

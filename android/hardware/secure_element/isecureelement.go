@@ -71,7 +71,7 @@ var _ ISecureElement = (*SecureElementProxy)(nil)
 
 // CloseChannel invokes closeChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementProxy) CloseChannel(
 	ctx context.Context,
 	channelNumber byte,
@@ -146,7 +146,7 @@ func (p *SecureElementProxy) CloseChannel(
 
 // GetAtr invokes getAtr on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementProxy) GetAtr(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -222,7 +222,7 @@ func (p *SecureElementProxy) GetAtr(
 
 // Init invokes init on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementProxy) Init(
 	ctx context.Context,
 	clientCallback ISecureElementCallback,
@@ -309,7 +309,7 @@ func (p *SecureElementProxy) Init(
 
 // IsCardPresent invokes isCardPresent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementProxy) IsCardPresent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -385,7 +385,7 @@ func (p *SecureElementProxy) IsCardPresent(
 
 // OpenBasicChannel invokes openBasicChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementProxy) OpenBasicChannel(
 	ctx context.Context,
 	aid []byte,
@@ -477,7 +477,7 @@ func (p *SecureElementProxy) OpenBasicChannel(
 
 // OpenLogicalChannel invokes openLogicalChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementProxy) OpenLogicalChannel(
 	ctx context.Context,
 	aid []byte,
@@ -574,7 +574,7 @@ func (p *SecureElementProxy) OpenLogicalChannel(
 
 // Reset invokes reset on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
@@ -645,7 +645,7 @@ func (p *SecureElementProxy) Reset(
 
 // Transmit invokes transmit on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementProxy) Transmit(
 	ctx context.Context,
 	data []byte,

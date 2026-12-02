@@ -49,7 +49,7 @@ var _ IBackgroundInstallControlService = (*BackgroundInstallControlServiceProxy)
 
 // GetBackgroundInstalledPackages invokes getBackgroundInstalledPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 	ctx context.Context,
 	flags int64,
@@ -138,7 +138,7 @@ func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 
 // RegisterBackgroundInstallCallback invokes registerBackgroundInstallCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -225,7 +225,7 @@ func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback
 
 // UnregisterBackgroundInstallCallback invokes unregisterBackgroundInstallCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BackgroundInstallControlServiceProxy) UnregisterBackgroundInstallCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,

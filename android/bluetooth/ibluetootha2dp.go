@@ -106,7 +106,7 @@ var _ IBluetoothA2dp = (*BluetoothA2dpProxy)(nil)
 
 // Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -210,7 +210,7 @@ func (p *BluetoothA2dpProxy) Connect(
 
 // Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -314,7 +314,7 @@ func (p *BluetoothA2dpProxy) Disconnect(
 
 // GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -426,7 +426,7 @@ func (p *BluetoothA2dpProxy) GetConnectedDevices(
 
 // GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -556,7 +556,7 @@ func (p *BluetoothA2dpProxy) GetDevicesMatchingConnectionStates(
 
 // GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -660,7 +660,7 @@ func (p *BluetoothA2dpProxy) GetConnectionState(
 
 // SetActiveDevice invokes setActiveDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) SetActiveDevice(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -764,7 +764,7 @@ func (p *BluetoothA2dpProxy) SetActiveDevice(
 
 // GetActiveDevice invokes getActiveDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) GetActiveDevice(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -863,7 +863,7 @@ func (p *BluetoothA2dpProxy) GetActiveDevice(
 
 // SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -971,7 +971,7 @@ func (p *BluetoothA2dpProxy) SetConnectionPolicy(
 
 // GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1149,7 +1149,7 @@ func (p *BluetoothA2dpProxy) SetAvrcpAbsoluteVolume(
 
 // IsA2dpPlaying invokes isA2dpPlaying on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) IsA2dpPlaying(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1253,7 +1253,7 @@ func (p *BluetoothA2dpProxy) IsA2dpPlaying(
 
 // GetSupportedCodecTypes invokes getSupportedCodecTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) GetSupportedCodecTypes(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1365,7 +1365,7 @@ func (p *BluetoothA2dpProxy) GetSupportedCodecTypes(
 
 // GetCodecStatus invokes getCodecStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) GetCodecStatus(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1724,7 +1724,7 @@ func (p *BluetoothA2dpProxy) DisableOptionalCodecs(
 
 // IsOptionalCodecsSupported invokes isOptionalCodecsSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) IsOptionalCodecsSupported(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1828,7 +1828,7 @@ func (p *BluetoothA2dpProxy) IsOptionalCodecsSupported(
 
 // IsOptionalCodecsEnabled invokes isOptionalCodecsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) IsOptionalCodecsEnabled(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2016,7 +2016,7 @@ func (p *BluetoothA2dpProxy) SetOptionalCodecsEnabled(
 
 // GetDynamicBufferSupport invokes getDynamicBufferSupport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) GetDynamicBufferSupport(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2110,7 +2110,7 @@ func (p *BluetoothA2dpProxy) GetDynamicBufferSupport(
 
 // GetBufferConstraints invokes getBufferConstraints on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) GetBufferConstraints(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2209,7 +2209,7 @@ func (p *BluetoothA2dpProxy) GetBufferConstraints(
 
 // SetBufferLengthMillis invokes setBufferLengthMillis on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothA2dpProxy) SetBufferLengthMillis(
 	ctx context.Context,
 	codec int32,

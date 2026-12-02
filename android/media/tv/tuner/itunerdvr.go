@@ -68,7 +68,7 @@ var _ ITunerDvr = (*TunerDvrProxy)(nil)
 
 // GetQueueDesc invokes getQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDvrProxy) GetQueueDesc(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
@@ -149,7 +149,7 @@ func (p *TunerDvrProxy) GetQueueDesc(
 
 // Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDvrProxy) Configure(
 	ctx context.Context,
 	settings tvTuner.DvrSettings,
@@ -230,7 +230,7 @@ func (p *TunerDvrProxy) Configure(
 
 // AttachFilter invokes attachFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDvrProxy) AttachFilter(
 	ctx context.Context,
 	filter ITunerFilter,
@@ -317,7 +317,7 @@ func (p *TunerDvrProxy) AttachFilter(
 
 // DetachFilter invokes detachFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDvrProxy) DetachFilter(
 	ctx context.Context,
 	filter ITunerFilter,
@@ -404,7 +404,7 @@ func (p *TunerDvrProxy) DetachFilter(
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDvrProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -475,7 +475,7 @@ func (p *TunerDvrProxy) Start(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDvrProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -546,7 +546,7 @@ func (p *TunerDvrProxy) Stop(
 
 // Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDvrProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -617,7 +617,7 @@ func (p *TunerDvrProxy) Flush(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDvrProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -688,7 +688,7 @@ func (p *TunerDvrProxy) Close(
 
 // SetStatusCheckIntervalHint invokes setStatusCheckIntervalHint on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerDvrProxy) SetStatusCheckIntervalHint(
 	ctx context.Context,
 	milliseconds int64,

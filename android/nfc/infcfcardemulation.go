@@ -68,7 +68,7 @@ var _ INfcFCardEmulation = (*NfcFCardEmulationProxy)(nil)
 
 // GetSystemCodeForService invokes getSystemCodeForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -158,7 +158,7 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 
 // RegisterSystemCodeForService invokes registerSystemCodeForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -252,7 +252,7 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 
 // RemoveSystemCodeForService invokes removeSystemCodeForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -342,7 +342,7 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 
 // GetNfcid2ForService invokes getNfcid2ForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -432,7 +432,7 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 
 // SetNfcid2ForService invokes setNfcid2ForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -526,7 +526,7 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 
 // EnableNfcFForegroundService invokes enableNfcFForegroundService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -612,7 +612,7 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 
 // DisableNfcFForegroundService invokes disableNfcFForegroundService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -688,7 +688,7 @@ func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 
 // GetNfcFServices invokes getNfcFServices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	ctx context.Context,
 ) (_result []cardemulation.NfcFServiceInfo, _err error) {
@@ -794,7 +794,7 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 
 // GetMaxNumOfRegisterableSystemCodes invokes getMaxNumOfRegisterableSystemCodes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcFCardEmulationProxy) GetMaxNumOfRegisterableSystemCodes(
 	ctx context.Context,
 ) (_result int32, _err error) {

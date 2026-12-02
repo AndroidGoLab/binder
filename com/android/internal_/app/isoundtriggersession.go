@@ -90,7 +90,7 @@ var _ ISoundTriggerSession = (*SoundTriggerSessionProxy)(nil)
 
 // GetSoundModel invokes getSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) GetSoundModel(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,
@@ -181,7 +181,7 @@ func (p *SoundTriggerSessionProxy) GetSoundModel(
 
 // UpdateSoundModel invokes updateSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) UpdateSoundModel(
 	ctx context.Context,
 	soundModel soundtrigger.SoundTriggerGenericSoundModel,
@@ -262,7 +262,7 @@ func (p *SoundTriggerSessionProxy) UpdateSoundModel(
 
 // DeleteSoundModel invokes deleteSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) DeleteSoundModel(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,
@@ -343,7 +343,7 @@ func (p *SoundTriggerSessionProxy) DeleteSoundModel(
 
 // StartRecognition invokes startRecognition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) StartRecognition(
 	ctx context.Context,
 	soundModel soundtrigger.SoundTriggerGenericSoundModel,
@@ -459,7 +459,7 @@ func (p *SoundTriggerSessionProxy) StartRecognition(
 
 // StopRecognition invokes stopRecognition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) StopRecognition(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,
@@ -561,7 +561,7 @@ func (p *SoundTriggerSessionProxy) StopRecognition(
 
 // LoadGenericSoundModel invokes loadGenericSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) LoadGenericSoundModel(
 	ctx context.Context,
 	soundModel soundtrigger.SoundTriggerGenericSoundModel,
@@ -647,7 +647,7 @@ func (p *SoundTriggerSessionProxy) LoadGenericSoundModel(
 
 // LoadKeyphraseSoundModel invokes loadKeyphraseSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) LoadKeyphraseSoundModel(
 	ctx context.Context,
 	soundModel soundtrigger.SoundTriggerKeyphraseSoundModel,
@@ -733,7 +733,7 @@ func (p *SoundTriggerSessionProxy) LoadKeyphraseSoundModel(
 
 // StartRecognitionForService invokes startRecognitionForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) StartRecognitionForService(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,
@@ -857,7 +857,7 @@ func (p *SoundTriggerSessionProxy) StartRecognitionForService(
 
 // StopRecognitionForService invokes stopRecognitionForService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) StopRecognitionForService(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,
@@ -943,7 +943,7 @@ func (p *SoundTriggerSessionProxy) StopRecognitionForService(
 
 // UnloadSoundModel invokes unloadSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) UnloadSoundModel(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,
@@ -1029,7 +1029,7 @@ func (p *SoundTriggerSessionProxy) UnloadSoundModel(
 
 // IsRecognitionActive invokes isRecognitionActive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) IsRecognitionActive(
 	ctx context.Context,
 	parcelUuid os.ParcelUuid,
@@ -1115,7 +1115,7 @@ func (p *SoundTriggerSessionProxy) IsRecognitionActive(
 
 // GetModelState invokes getModelState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) GetModelState(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,
@@ -1201,7 +1201,7 @@ func (p *SoundTriggerSessionProxy) GetModelState(
 
 // GetModuleProperties invokes getModuleProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) GetModuleProperties(
 	ctx context.Context,
 ) (_result soundtrigger.SoundTriggerModuleProperties, _err error) {
@@ -1282,7 +1282,7 @@ func (p *SoundTriggerSessionProxy) GetModuleProperties(
 
 // SetParameter invokes setParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) SetParameter(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,
@@ -1376,7 +1376,7 @@ func (p *SoundTriggerSessionProxy) SetParameter(
 
 // GetParameter invokes getParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) GetParameter(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,
@@ -1466,7 +1466,7 @@ func (p *SoundTriggerSessionProxy) GetParameter(
 
 // QueryParameter invokes queryParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerSessionProxy) QueryParameter(
 	ctx context.Context,
 	soundModelId os.ParcelUuid,

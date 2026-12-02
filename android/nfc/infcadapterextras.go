@@ -61,7 +61,7 @@ var _ INfcAdapterExtras = (*NfcAdapterExtrasProxy)(nil)
 
 // Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterExtrasProxy) Open(
 	ctx context.Context,
 	pkg string,
@@ -162,7 +162,7 @@ func (p *NfcAdapterExtrasProxy) Open(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterExtrasProxy) Close(
 	ctx context.Context,
 	pkg string,
@@ -263,7 +263,7 @@ func (p *NfcAdapterExtrasProxy) Close(
 
 // Transceive invokes transceive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterExtrasProxy) Transceive(
 	ctx context.Context,
 	pkg string,
@@ -360,7 +360,7 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 
 // GetCardEmulationRoute invokes getCardEmulationRoute on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	ctx context.Context,
 	pkg string,
@@ -440,7 +440,7 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 
 // SetCardEmulationRoute invokes setCardEmulationRoute on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 	ctx context.Context,
 	pkg string,
@@ -519,7 +519,7 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 
 // Authenticate invokes authenticate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterExtrasProxy) Authenticate(
 	ctx context.Context,
 	pkg string,
@@ -598,7 +598,7 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 
 // GetDriverName invokes getDriverName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcAdapterExtrasProxy) GetDriverName(
 	ctx context.Context,
 	pkg string,

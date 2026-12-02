@@ -54,7 +54,7 @@ var _ IBinderWorkSourceService = (*BinderWorkSourceServiceProxy)(nil)
 
 // GetIncomingWorkSourceUid invokes getIncomingWorkSourceUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -130,7 +130,7 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 
 // GetBinderCallingUid invokes getBinderCallingUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -206,7 +206,7 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 
 // GetThreadLocalWorkSourceUid invokes getThreadLocalWorkSourceUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -282,7 +282,7 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 
 // SetWorkSourceProvider invokes setWorkSourceProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 	ctx context.Context,
 	uid int32,
@@ -357,7 +357,7 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 
 // ClearWorkSourceProvider invokes clearWorkSourceProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 	ctx context.Context,
 ) (_err error) {

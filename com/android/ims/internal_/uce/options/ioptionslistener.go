@@ -58,7 +58,7 @@ var _ IOptionsListener = (*OptionsListenerProxy)(nil)
 
 // GetVersionCb invokes getVersionCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsListenerProxy) GetVersionCb(
 	ctx context.Context,
 	version string,
@@ -133,7 +133,7 @@ func (p *OptionsListenerProxy) GetVersionCb(
 
 // ServiceAvailable invokes serviceAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsListenerProxy) ServiceAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -214,7 +214,7 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 
 // ServiceUnavailable invokes serviceUnavailable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsListenerProxy) ServiceUnavailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -295,7 +295,7 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 
 // SipResponseReceived invokes sipResponseReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsListenerProxy) SipResponseReceived(
 	ctx context.Context,
 	uri string,
@@ -390,7 +390,7 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 
 // CmdStatus invokes cmdStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsListenerProxy) CmdStatus(
 	ctx context.Context,
 	cmdStatus OptionsCmdStatus,
@@ -471,7 +471,7 @@ func (p *OptionsListenerProxy) CmdStatus(
 
 // IncomingOptions invokes incomingOptions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OptionsListenerProxy) IncomingOptions(
 	ctx context.Context,
 	uri string,

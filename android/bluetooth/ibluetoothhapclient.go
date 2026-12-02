@@ -114,7 +114,7 @@ var _ IBluetoothHapClient = (*BluetoothHapClientProxy)(nil)
 
 // GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -226,7 +226,7 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 
 // GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -356,7 +356,7 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 
 // GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -460,7 +460,7 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 
 // SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -568,7 +568,7 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 
 // GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -672,7 +672,7 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 
 // GetHapGroup invokes getHapGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetHapGroup(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -776,7 +776,7 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 
 // GetActivePresetIndex invokes getActivePresetIndex on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -880,7 +880,7 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 
 // GetActivePresetInfo invokes getActivePresetInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1459,7 +1459,7 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 
 // GetPresetInfo invokes getPresetInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetPresetInfo(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1572,7 +1572,7 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 
 // GetAllPresetInfo invokes getAllPresetInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1694,7 +1694,7 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 
 // GetFeatures invokes getFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) GetFeatures(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1968,7 +1968,7 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) RegisterCallback(
 	ctx context.Context,
 	callback IBluetoothHapClientCallback,
@@ -2065,7 +2065,7 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHapClientProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IBluetoothHapClientCallback,

@@ -91,7 +91,7 @@ var _ IJobScheduler = (*JobSchedulerProxy)(nil)
 
 // Schedule invokes schedule on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) Schedule(
 	ctx context.Context,
 	namespace string,
@@ -189,7 +189,7 @@ func (p *JobSchedulerProxy) Schedule(
 
 // Enqueue invokes enqueue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) Enqueue(
 	ctx context.Context,
 	namespace string,
@@ -297,7 +297,7 @@ func (p *JobSchedulerProxy) Enqueue(
 
 // ScheduleAsPackage invokes scheduleAsPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) ScheduleAsPackage(
 	ctx context.Context,
 	namespace string,
@@ -407,7 +407,7 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 
 // Cancel invokes cancel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) Cancel(
 	ctx context.Context,
 	namespace string,
@@ -486,7 +486,7 @@ func (p *JobSchedulerProxy) Cancel(
 
 // CancelAll invokes cancelAll on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) CancelAll(
 	ctx context.Context,
 ) (_err error) {
@@ -557,7 +557,7 @@ func (p *JobSchedulerProxy) CancelAll(
 
 // CancelAllInNamespace invokes cancelAllInNamespace on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) CancelAllInNamespace(
 	ctx context.Context,
 	namespace string,
@@ -632,7 +632,7 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 
 // GetAllPendingJobs invokes getAllPendingJobs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) GetAllPendingJobs(
 	ctx context.Context,
 ) (_result map[string]pm.ParceledListSlice, _err error) {
@@ -735,7 +735,7 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 
 // GetAllPendingJobsInNamespace invokes getAllPendingJobsInNamespace on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 	ctx context.Context,
 	namespace string,
@@ -828,7 +828,7 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 
 // GetPendingJob invokes getPendingJob on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) GetPendingJob(
 	ctx context.Context,
 	namespace string,
@@ -925,7 +925,7 @@ func (p *JobSchedulerProxy) GetPendingJob(
 
 // GetPendingJobReason invokes getPendingJobReason on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) GetPendingJobReason(
 	ctx context.Context,
 	namespace string,
@@ -1009,7 +1009,7 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 
 // CanRunUserInitiatedJobs invokes canRunUserInitiatedJobs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	ctx context.Context,
 	packageName string,
@@ -1089,7 +1089,7 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 
 // HasRunUserInitiatedJobsPermission invokes hasRunUserInitiatedJobsPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	ctx context.Context,
 	packageName string,
@@ -1173,7 +1173,7 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 
 // GetStartedJobs invokes getStartedJobs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) GetStartedJobs(
 	ctx context.Context,
 ) (_result []JobInfo, _err error) {
@@ -1275,7 +1275,7 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 
 // GetAllJobSnapshots invokes getAllJobSnapshots on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1356,7 +1356,7 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 
 // RegisterUserVisibleJobObserver invokes registerUserVisibleJobObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	ctx context.Context,
 	observer IUserVisibleJobObserver,
@@ -1443,7 +1443,7 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 
 // UnregisterUserVisibleJobObserver invokes unregisterUserVisibleJobObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	ctx context.Context,
 	observer IUserVisibleJobObserver,
@@ -1530,7 +1530,7 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 
 // NotePendingUserRequestedAppStop invokes notePendingUserRequestedAppStop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 	ctx context.Context,
 	packageName string,

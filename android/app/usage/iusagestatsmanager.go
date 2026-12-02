@@ -159,7 +159,7 @@ var _ IUsageStatsManager = (*UsageStatsManagerProxy)(nil)
 
 // QueryUsageStats invokes queryUsageStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) QueryUsageStats(
 	ctx context.Context,
 	bucketType int32,
@@ -259,7 +259,7 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 
 // QueryConfigurationStats invokes queryConfigurationStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 	ctx context.Context,
 	bucketType int32,
@@ -356,7 +356,7 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 
 // QueryEventStats invokes queryEventStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) QueryEventStats(
 	ctx context.Context,
 	bucketType int32,
@@ -453,7 +453,7 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 
 // QueryEvents invokes queryEvents on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) QueryEvents(
 	ctx context.Context,
 	beginTime int64,
@@ -546,7 +546,7 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 
 // QueryEventsForPackage invokes queryEventsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 	ctx context.Context,
 	beginTime int64,
@@ -639,7 +639,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 
 // QueryEventsForUser invokes queryEventsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) QueryEventsForUser(
 	ctx context.Context,
 	beginTime int64,
@@ -735,7 +735,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 
 // QueryEventsForPackageForUser invokes queryEventsForPackageForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 	ctx context.Context,
 	beginTime int64,
@@ -835,7 +835,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 
 // QueryEventsWithFilter invokes queryEventsWithFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	ctx context.Context,
 	query UsageEventsQuery,
@@ -930,7 +930,7 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 
 // SetAppInactive invokes setAppInactive on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) SetAppInactive(
 	ctx context.Context,
 	packageName string,
@@ -1013,7 +1013,7 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 
 // IsAppStandbyEnabled invokes isAppStandbyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1089,7 +1089,7 @@ func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 
 // IsAppInactive invokes isAppInactive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) IsAppInactive(
 	ctx context.Context,
 	packageName string,
@@ -1176,7 +1176,7 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 
 // OnCarrierPrivilegedAppsChanged invokes onCarrierPrivilegedAppsChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -1247,7 +1247,7 @@ func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 
 // ReportChooserSelection invokes reportChooserSelection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) ReportChooserSelection(
 	ctx context.Context,
 	packageName string,
@@ -1352,7 +1352,7 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 
 // GetAppStandbyBucket invokes getAppStandbyBucket on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 	ctx context.Context,
 	packageName string,
@@ -1439,7 +1439,7 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 
 // SetAppStandbyBucket invokes setAppStandbyBucket on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 	ctx context.Context,
 	packageName string,
@@ -1522,7 +1522,7 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 
 // GetAppStandbyBuckets invokes getAppStandbyBuckets on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1610,7 +1610,7 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 
 // SetAppStandbyBuckets invokes setAppStandbyBuckets on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 	ctx context.Context,
 	appBuckets pm.ParceledListSlice,
@@ -1695,7 +1695,7 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 
 // GetAppMinStandbyBucket invokes getAppMinStandbyBucket on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 	ctx context.Context,
 	packageName string,
@@ -1782,7 +1782,7 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 
 // SetEstimatedLaunchTime invokes setEstimatedLaunchTime on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 	ctx context.Context,
 	packageName string,
@@ -1865,7 +1865,7 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 
 // SetEstimatedLaunchTimes invokes setEstimatedLaunchTimes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 	ctx context.Context,
 	appLaunchTimes pm.ParceledListSlice,
@@ -1950,7 +1950,7 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 
 // RegisterAppUsageObserver invokes registerAppUsageObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2069,7 +2069,7 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 
 // UnregisterAppUsageObserver invokes unregisterAppUsageObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2148,7 +2148,7 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 
 // RegisterUsageSessionObserver invokes registerUsageSessionObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	ctx context.Context,
 	sessionObserverId int32,
@@ -2281,7 +2281,7 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 
 // UnregisterUsageSessionObserver invokes unregisterUsageSessionObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 	ctx context.Context,
 	sessionObserverId int32,
@@ -2360,7 +2360,7 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 
 // RegisterAppUsageLimitObserver invokes registerAppUsageLimitObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2483,7 +2483,7 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 
 // UnregisterAppUsageLimitObserver invokes unregisterAppUsageLimitObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2562,7 +2562,7 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 
 // ReportUsageStart invokes reportUsageStart on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) ReportUsageStart(
 	ctx context.Context,
 	activity binder.IBinder,
@@ -2657,7 +2657,7 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 
 // ReportPastUsageStart invokes reportPastUsageStart on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 	ctx context.Context,
 	activity binder.IBinder,
@@ -2756,7 +2756,7 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 
 // ReportUsageStop invokes reportUsageStop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) ReportUsageStop(
 	ctx context.Context,
 	activity binder.IBinder,
@@ -2851,7 +2851,7 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 
 // ReportUserInteraction invokes reportUserInteraction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) ReportUserInteraction(
 	ctx context.Context,
 	packageName string,
@@ -2930,7 +2930,7 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 
 // ReportUserInteractionWithBundle invokes reportUserInteractionWithBundle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 	ctx context.Context,
 	packageName string,
@@ -3019,7 +3019,7 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 
 // GetUsageSource invokes getUsageSource on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) GetUsageSource(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3095,7 +3095,7 @@ func (p *UsageStatsManagerProxy) GetUsageSource(
 
 // ForceUsageSourceSettingRead invokes forceUsageSourceSettingRead on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 	ctx context.Context,
 ) (_err error) {
@@ -3166,7 +3166,7 @@ func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 
 // GetLastTimeAnyComponentUsed invokes getLastTimeAnyComponentUsed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 	ctx context.Context,
 	packageName string,
@@ -3250,7 +3250,7 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 
 // QueryBroadcastResponseStats invokes queryBroadcastResponseStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
@@ -3346,7 +3346,7 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 
 // ClearBroadcastResponseStats invokes clearBroadcastResponseStats on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
@@ -3432,7 +3432,7 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 
 // ClearBroadcastEvents invokes clearBroadcastEvents on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 	ctx context.Context,
 ) (_err error) {
@@ -3510,7 +3510,7 @@ func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 
 // IsPackageExemptedFromBroadcastResponseStats invokes isPackageExemptedFromBroadcastResponseStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
@@ -3594,7 +3594,7 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 
 // GetAppStandbyConstant invokes getAppStandbyConstant on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 	ctx context.Context,
 	key string,

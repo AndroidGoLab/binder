@@ -219,7 +219,7 @@ var _ IAppOpsService = (*AppOpsServiceProxy)(nil)
 
 // CheckOperation invokes checkOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) CheckOperation(
 	ctx context.Context,
 	code int32,
@@ -307,7 +307,7 @@ func (p *AppOpsServiceProxy) CheckOperation(
 
 // NoteOperation invokes noteOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) NoteOperation(
 	ctx context.Context,
 	code int32,
@@ -416,7 +416,7 @@ func (p *AppOpsServiceProxy) NoteOperation(
 
 // StartOperation invokes startOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartOperation(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -553,7 +553,7 @@ func (p *AppOpsServiceProxy) StartOperation(
 
 // FinishOperation invokes finishOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) FinishOperation(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -656,7 +656,7 @@ func (p *AppOpsServiceProxy) FinishOperation(
 
 // StartWatchingMode invokes startWatchingMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartWatchingMode(
 	ctx context.Context,
 	op int32,
@@ -751,7 +751,7 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 
 // StopWatchingMode invokes stopWatchingMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StopWatchingMode(
 	ctx context.Context,
 	callback IAppOpsCallback,
@@ -838,7 +838,7 @@ func (p *AppOpsServiceProxy) StopWatchingMode(
 
 // PermissionToOpCode invokes permissionToOpCode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) PermissionToOpCode(
 	ctx context.Context,
 	permission string,
@@ -918,7 +918,7 @@ func (p *AppOpsServiceProxy) PermissionToOpCode(
 
 // CheckAudioOperation invokes checkAudioOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) CheckAudioOperation(
 	ctx context.Context,
 	code int32,
@@ -1010,7 +1010,7 @@ func (p *AppOpsServiceProxy) CheckAudioOperation(
 
 // ShouldCollectNotes invokes shouldCollectNotes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) ShouldCollectNotes(
 	ctx context.Context,
 	opCode int32,
@@ -1090,7 +1090,7 @@ func (p *AppOpsServiceProxy) ShouldCollectNotes(
 
 // SetCameraAudioRestriction invokes setCameraAudioRestriction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 	ctx context.Context,
 	mode int32,
@@ -1165,7 +1165,7 @@ func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 
 // StartWatchingModeWithFlags invokes startWatchingModeWithFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 	ctx context.Context,
 	op int32,
@@ -1264,7 +1264,7 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 
 // NoteProxyOperation invokes noteProxyOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) NoteProxyOperation(
 	ctx context.Context,
 	code int32,
@@ -1383,7 +1383,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 
 // StartProxyOperation invokes startProxyOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartProxyOperation(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -1526,7 +1526,7 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 
 // FinishProxyOperation invokes finishProxyOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) FinishProxyOperation(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -1631,7 +1631,7 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 
 // CheckPackage invokes checkPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) CheckPackage(
 	ctx context.Context,
 	uid int32,
@@ -1715,7 +1715,7 @@ func (p *AppOpsServiceProxy) CheckPackage(
 
 // CollectRuntimeAppOpAccessMessage invokes collectRuntimeAppOpAccessMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 	ctx context.Context,
 ) (_result types.RuntimeAppOpAccessMessage, _err error) {
@@ -1796,7 +1796,7 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 
 // ReportRuntimeAppOpAccessMessageAndGetConfig invokes reportRuntimeAppOpAccessMessageAndGetConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 	ctx context.Context,
 	packageName string,
@@ -1895,7 +1895,7 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 
 // GetPackagesForOps invokes getPackagesForOps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) GetPackagesForOps(
 	ctx context.Context,
 	ops []int32,
@@ -2015,7 +2015,7 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 
 // GetOpsForPackage invokes getOpsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) GetOpsForPackage(
 	ctx context.Context,
 	uid int32,
@@ -2143,7 +2143,7 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 
 // GetHistoricalOps invokes getHistoricalOps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) GetHistoricalOps(
 	ctx context.Context,
 	uid int32,
@@ -2282,7 +2282,7 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 
 // GetHistoricalOpsFromDiskRaw invokes getHistoricalOpsFromDiskRaw on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 	ctx context.Context,
 	uid int32,
@@ -2421,7 +2421,7 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 
 // OffsetHistory invokes offsetHistory on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) OffsetHistory(
 	ctx context.Context,
 	duration int64,
@@ -2496,7 +2496,7 @@ func (p *AppOpsServiceProxy) OffsetHistory(
 
 // SetHistoryParameters invokes setHistoryParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) SetHistoryParameters(
 	ctx context.Context,
 	mode int32,
@@ -2579,7 +2579,7 @@ func (p *AppOpsServiceProxy) SetHistoryParameters(
 
 // AddHistoricalOps invokes addHistoricalOps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) AddHistoricalOps(
 	ctx context.Context,
 	ops types.AppOpsManagerHistoricalOps,
@@ -2660,7 +2660,7 @@ func (p *AppOpsServiceProxy) AddHistoricalOps(
 
 // ResetHistoryParameters invokes resetHistoryParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) ResetHistoryParameters(
 	ctx context.Context,
 ) (_err error) {
@@ -2731,7 +2731,7 @@ func (p *AppOpsServiceProxy) ResetHistoryParameters(
 
 // ResetPackageOpsNoHistory invokes resetPackageOpsNoHistory on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 	ctx context.Context,
 	packageName string,
@@ -2806,7 +2806,7 @@ func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 
 // ClearHistory invokes clearHistory on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) ClearHistory(
 	ctx context.Context,
 ) (_err error) {
@@ -2877,7 +2877,7 @@ func (p *AppOpsServiceProxy) ClearHistory(
 
 // RebootHistory invokes rebootHistory on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) RebootHistory(
 	ctx context.Context,
 	offlineDurationMillis int64,
@@ -2952,7 +2952,7 @@ func (p *AppOpsServiceProxy) RebootHistory(
 
 // GetUidOps invokes getUidOps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) GetUidOps(
 	ctx context.Context,
 	uid int32,
@@ -3076,7 +3076,7 @@ func (p *AppOpsServiceProxy) GetUidOps(
 
 // SetUidMode invokes setUidMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) SetUidMode(
 	ctx context.Context,
 	code int32,
@@ -3159,7 +3159,7 @@ func (p *AppOpsServiceProxy) SetUidMode(
 
 // SetMode invokes setMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) SetMode(
 	ctx context.Context,
 	code int32,
@@ -3246,7 +3246,7 @@ func (p *AppOpsServiceProxy) SetMode(
 
 // ResetAllModes invokes resetAllModes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) ResetAllModes(
 	ctx context.Context,
 	reqUserId int32,
@@ -3325,7 +3325,7 @@ func (p *AppOpsServiceProxy) ResetAllModes(
 
 // SetAudioRestriction invokes setAudioRestriction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) SetAudioRestriction(
 	ctx context.Context,
 	code int32,
@@ -3430,7 +3430,7 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 
 // SetUserRestrictions invokes setUserRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) SetUserRestrictions(
 	ctx context.Context,
 	restrictions os.Bundle,
@@ -3531,7 +3531,7 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 
 // SetUserRestriction invokes setUserRestriction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) SetUserRestriction(
 	ctx context.Context,
 	code int32,
@@ -3640,7 +3640,7 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 
 // RemoveUser invokes removeUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) RemoveUser(
 	ctx context.Context,
 ) (_err error) {
@@ -3715,7 +3715,7 @@ func (p *AppOpsServiceProxy) RemoveUser(
 
 // StartWatchingActive invokes startWatchingActive on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartWatchingActive(
 	ctx context.Context,
 	ops []int32,
@@ -3820,7 +3820,7 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 
 // StopWatchingActive invokes stopWatchingActive on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StopWatchingActive(
 	ctx context.Context,
 	callback IAppOpsActiveCallback,
@@ -3907,7 +3907,7 @@ func (p *AppOpsServiceProxy) StopWatchingActive(
 
 // IsOperationActive invokes isOperationActive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) IsOperationActive(
 	ctx context.Context,
 	code int32,
@@ -3995,7 +3995,7 @@ func (p *AppOpsServiceProxy) IsOperationActive(
 
 // IsProxying invokes isProxying on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) IsProxying(
 	ctx context.Context,
 	op int32,
@@ -4091,7 +4091,7 @@ func (p *AppOpsServiceProxy) IsProxying(
 
 // StartWatchingStarted invokes startWatchingStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartWatchingStarted(
 	ctx context.Context,
 	ops []int32,
@@ -4196,7 +4196,7 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 
 // StopWatchingStarted invokes stopWatchingStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StopWatchingStarted(
 	ctx context.Context,
 	callback IAppOpsStartedCallback,
@@ -4283,7 +4283,7 @@ func (p *AppOpsServiceProxy) StopWatchingStarted(
 
 // StartWatchingNoted invokes startWatchingNoted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartWatchingNoted(
 	ctx context.Context,
 	ops []int32,
@@ -4388,7 +4388,7 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 
 // StopWatchingNoted invokes stopWatchingNoted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StopWatchingNoted(
 	ctx context.Context,
 	callback IAppOpsNotedCallback,
@@ -4475,7 +4475,7 @@ func (p *AppOpsServiceProxy) StopWatchingNoted(
 
 // StartWatchingAsyncNoted invokes startWatchingAsyncNoted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 	ctx context.Context,
 	packageName string,
@@ -4566,7 +4566,7 @@ func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 
 // StopWatchingAsyncNoted invokes stopWatchingAsyncNoted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 	ctx context.Context,
 	packageName string,
@@ -4657,7 +4657,7 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 
 // ExtractAsyncOps invokes extractAsyncOps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) ExtractAsyncOps(
 	ctx context.Context,
 	packageName string,
@@ -4755,7 +4755,7 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 
 // CheckOperationRaw invokes checkOperationRaw on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) CheckOperationRaw(
 	ctx context.Context,
 	code int32,
@@ -4847,7 +4847,7 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 
 // ReloadNonHistoricalState invokes reloadNonHistoricalState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 	ctx context.Context,
 ) (_err error) {
@@ -4918,7 +4918,7 @@ func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 
 // CollectNoteOpCallsForValidation invokes collectNoteOpCallsForValidation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 	ctx context.Context,
 	stackTrace string,
@@ -5005,7 +5005,7 @@ func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 
 // NoteProxyOperationWithState invokes noteProxyOperationWithState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 	ctx context.Context,
 	code int32,
@@ -5124,7 +5124,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 
 // StartProxyOperationWithState invokes startProxyOperationWithState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -5267,7 +5267,7 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 
 // FinishProxyOperationWithState invokes finishProxyOperationWithState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -5372,7 +5372,7 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 
 // CheckOperationRawForDevice invokes checkOperationRawForDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 	ctx context.Context,
 	code int32,
@@ -5468,7 +5468,7 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 
 // CheckOperationForDevice invokes checkOperationForDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) CheckOperationForDevice(
 	ctx context.Context,
 	code int32,
@@ -5560,7 +5560,7 @@ func (p *AppOpsServiceProxy) CheckOperationForDevice(
 
 // NoteOperationForDevice invokes noteOperationForDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) NoteOperationForDevice(
 	ctx context.Context,
 	code int32,
@@ -5673,7 +5673,7 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 
 // StartOperationForDevice invokes startOperationForDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) StartOperationForDevice(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -5814,7 +5814,7 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 
 // FinishOperationForDevice invokes finishOperationForDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) FinishOperationForDevice(
 	ctx context.Context,
 	clientId binder.IBinder,
@@ -5921,7 +5921,7 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 
 // GetPackagesForOpsForDevice invokes getPackagesForOpsForDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 	ctx context.Context,
 	ops []int32,

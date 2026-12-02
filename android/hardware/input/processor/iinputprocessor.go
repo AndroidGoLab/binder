@@ -49,7 +49,7 @@ var _ IInputProcessor = (*InputProcessorProxy)(nil)
 
 // Classify invokes classify on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputProcessorProxy) Classify(
 	ctx context.Context,
 	event common.MotionEvent,
@@ -136,7 +136,7 @@ func (p *InputProcessorProxy) Classify(
 
 // Reset invokes reset on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputProcessorProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
@@ -207,7 +207,7 @@ func (p *InputProcessorProxy) Reset(
 
 // ResetDevice invokes resetDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputProcessorProxy) ResetDevice(
 	ctx context.Context,
 	deviceId int32,

@@ -59,7 +59,7 @@ var _ ITextServicesManager = (*TextServicesManagerProxy)(nil)
 
 // GetCurrentSpellChecker invokes getCurrentSpellChecker on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	ctx context.Context,
 	locale string,
@@ -156,7 +156,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 
 // GetCurrentSpellCheckerSubtype invokes getCurrentSpellCheckerSubtype on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	ctx context.Context,
 	allowImplicitlySelectedSubtype bool,
@@ -419,7 +419,7 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 
 // IsSpellCheckerEnabled invokes isSpellCheckerEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -499,7 +499,7 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 
 // GetEnabledSpellCheckers invokes getEnabledSpellCheckers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	ctx context.Context,
 ) (_result []viewTextservice.SpellCheckerInfo, _err error) {

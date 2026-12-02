@@ -57,7 +57,7 @@ var _ IEffect = (*EffectProxy)(nil)
 
 // Enable invokes enable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) Enable(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -133,7 +133,7 @@ func (p *EffectProxy) Enable(
 
 // Disable invokes disable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) Disable(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -209,7 +209,7 @@ func (p *EffectProxy) Disable(
 
 // Command invokes command on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) Command(
 	ctx context.Context,
 	cmdCode int32,
@@ -325,7 +325,7 @@ func (p *EffectProxy) Command(
 
 // Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -396,7 +396,7 @@ func (p *EffectProxy) Disconnect(
 
 // GetCblk invokes getCblk on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) GetCblk(
 	ctx context.Context,
 ) (_result SharedFileRegion, _err error) {
@@ -477,7 +477,7 @@ func (p *EffectProxy) GetCblk(
 
 // GetConfig invokes getConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EffectProxy) GetConfig(
 	ctx context.Context,
 ) (_result int32, _outConfig EffectConfig, _err error) {

@@ -219,7 +219,7 @@ var _ ITvInteractiveAppManager = (*TvInteractiveAppManagerProxy)(nil)
 
 // GetTvInteractiveAppServiceList invokes getTvInteractiveAppServiceList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 	ctx context.Context,
 ) (_result []TvInteractiveAppServiceInfo, _err error) {
@@ -325,7 +325,7 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 
 // GetAppLinkInfoList invokes getAppLinkInfoList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 	ctx context.Context,
 ) (_result []AppLinkInfo, _err error) {
@@ -423,7 +423,7 @@ func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 
 // RegisterAppLinkInfo invokes registerAppLinkInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) RegisterAppLinkInfo(
 	ctx context.Context,
 	tiasId string,
@@ -512,7 +512,7 @@ func (p *TvInteractiveAppManagerProxy) RegisterAppLinkInfo(
 
 // UnregisterAppLinkInfo invokes unregisterAppLinkInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) UnregisterAppLinkInfo(
 	ctx context.Context,
 	tiasId string,
@@ -601,7 +601,7 @@ func (p *TvInteractiveAppManagerProxy) UnregisterAppLinkInfo(
 
 // SendAppLinkCommand invokes sendAppLinkCommand on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendAppLinkCommand(
 	ctx context.Context,
 	tiasId string,
@@ -698,7 +698,7 @@ func (p *TvInteractiveAppManagerProxy) SendAppLinkCommand(
 
 // StartInteractiveApp invokes startInteractiveApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -789,7 +789,7 @@ func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 
 // StopInteractiveApp invokes stopInteractiveApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -880,7 +880,7 @@ func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 
 // ResetInteractiveApp invokes resetInteractiveApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) ResetInteractiveApp(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -971,7 +971,7 @@ func (p *TvInteractiveAppManagerProxy) ResetInteractiveApp(
 
 // CreateBiInteractiveApp invokes createBiInteractiveApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1082,7 +1082,7 @@ func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 
 // DestroyBiInteractiveApp invokes destroyBiInteractiveApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1177,7 +1177,7 @@ func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 
 // SetTeletextAppEnabled invokes setTeletextAppEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1272,7 +1272,7 @@ func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 
 // SendCurrentVideoBounds invokes sendCurrentVideoBounds on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1373,7 +1373,7 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 
 // SendCurrentChannelUri invokes sendCurrentChannelUri on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1474,7 +1474,7 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 
 // SendCurrentChannelLcn invokes sendCurrentChannelLcn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1569,7 +1569,7 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 
 // SendStreamVolume invokes sendStreamVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1664,7 +1664,7 @@ func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 
 // SendTrackInfoList invokes sendTrackInfoList on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1779,7 +1779,7 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 
 // SendCurrentTvInputId invokes sendCurrentTvInputId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1874,7 +1874,7 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 
 // SendTimeShiftMode invokes sendTimeShiftMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1969,7 +1969,7 @@ func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 
 // SendAvailableSpeeds invokes sendAvailableSpeeds on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2078,7 +2078,7 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 
 // SendSigningResult invokes sendSigningResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2177,7 +2177,7 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 
 // SendCertificate invokes sendCertificate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendCertificate(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2286,7 +2286,7 @@ func (p *TvInteractiveAppManagerProxy) SendCertificate(
 
 // SendTvRecordingInfo invokes sendTvRecordingInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2387,7 +2387,7 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 
 // SendTvRecordingInfoList invokes sendTvRecordingInfoList on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2502,7 +2502,7 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 
 // NotifyError invokes notifyError on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyError(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2607,7 +2607,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyError(
 
 // NotifyTimeShiftPlaybackParams invokes notifyTimeShiftPlaybackParams on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2708,7 +2708,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 
 // NotifyTimeShiftStatusChanged invokes notifyTimeShiftStatusChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2807,7 +2807,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 
 // NotifyTimeShiftStartPositionChanged invokes notifyTimeShiftStartPositionChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2906,7 +2906,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 
 // NotifyTimeShiftCurrentPositionChanged invokes notifyTimeShiftCurrentPositionChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3005,7 +3005,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 
 // NotifyRecordingConnectionFailed invokes notifyRecordingConnectionFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3104,7 +3104,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 
 // NotifyRecordingDisconnected invokes notifyRecordingDisconnected on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3203,7 +3203,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 
 // NotifyRecordingTuned invokes notifyRecordingTuned on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3308,7 +3308,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 
 // NotifyRecordingError invokes notifyRecordingError on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3407,7 +3407,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 
 // NotifyRecordingScheduled invokes notifyRecordingScheduled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3506,7 +3506,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 
 // CreateSession invokes createSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) CreateSession(
 	ctx context.Context,
 	client ITvInteractiveAppClient,
@@ -3609,7 +3609,7 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 
 // ReleaseSession invokes releaseSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) ReleaseSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3700,7 +3700,7 @@ func (p *TvInteractiveAppManagerProxy) ReleaseSession(
 
 // NotifyTuned invokes notifyTuned on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3801,7 +3801,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 
 // NotifyTrackSelected invokes notifyTrackSelected on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3900,7 +3900,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 
 // NotifyTracksChanged invokes notifyTracksChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4015,7 +4015,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 
 // NotifyVideoAvailable invokes notifyVideoAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyVideoAvailable(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4106,7 +4106,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoAvailable(
 
 // NotifyVideoUnavailable invokes notifyVideoUnavailable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4201,7 +4201,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 
 // NotifyVideoFreezeUpdated invokes notifyVideoFreezeUpdated on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4296,7 +4296,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 
 // NotifyContentAllowed invokes notifyContentAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyContentAllowed(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4387,7 +4387,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentAllowed(
 
 // NotifyContentBlocked invokes notifyContentBlocked on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4482,7 +4482,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 
 // NotifySignalStrength invokes notifySignalStrength on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4577,7 +4577,7 @@ func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 
 // NotifyRecordingStarted invokes notifyRecordingStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4676,7 +4676,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 
 // NotifyRecordingStopped invokes notifyRecordingStopped on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4771,7 +4771,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 
 // NotifyTvMessage invokes notifyTvMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4876,7 +4876,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 
 // SetSurface invokes setSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SetSurface(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4977,7 +4977,7 @@ func (p *TvInteractiveAppManagerProxy) SetSurface(
 
 // DispatchSurfaceChanged invokes dispatchSurfaceChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5080,7 +5080,7 @@ func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 
 // NotifyBroadcastInfoResponse invokes notifyBroadcastInfoResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5181,7 +5181,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 
 // NotifyAdResponse invokes notifyAdResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5282,7 +5282,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 
 // NotifyAdBufferConsumed invokes notifyAdBufferConsumed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5383,7 +5383,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 
 // SendSelectedTrackInfo invokes sendSelectedTrackInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5498,7 +5498,7 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 
 // CreateMediaView invokes createMediaView on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5607,7 +5607,7 @@ func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 
 // RelayoutMediaView invokes relayoutMediaView on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5708,7 +5708,7 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 
 // RemoveMediaView invokes removeMediaView on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5799,7 +5799,7 @@ func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITvInteractiveAppManagerCallback,
@@ -5890,7 +5890,7 @@ func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInteractiveAppManagerProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITvInteractiveAppManagerCallback,

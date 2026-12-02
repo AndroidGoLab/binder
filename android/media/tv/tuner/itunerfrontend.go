@@ -82,7 +82,7 @@ var _ ITunerFrontend = (*TunerFrontendProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) SetCallback(
 	ctx context.Context,
 	tunerFrontendCallback ITunerFrontendCallback,
@@ -169,7 +169,7 @@ func (p *TunerFrontendProxy) SetCallback(
 
 // Tune invokes tune on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) Tune(
 	ctx context.Context,
 	settings tvTuner.FrontendSettings,
@@ -250,7 +250,7 @@ func (p *TunerFrontendProxy) Tune(
 
 // StopTune invokes stopTune on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) StopTune(
 	ctx context.Context,
 ) (_err error) {
@@ -321,7 +321,7 @@ func (p *TunerFrontendProxy) StopTune(
 
 // Scan invokes scan on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) Scan(
 	ctx context.Context,
 	settings tvTuner.FrontendSettings,
@@ -406,7 +406,7 @@ func (p *TunerFrontendProxy) Scan(
 
 // StopScan invokes stopScan on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) StopScan(
 	ctx context.Context,
 ) (_err error) {
@@ -477,7 +477,7 @@ func (p *TunerFrontendProxy) StopScan(
 
 // SetLnb invokes setLnb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) SetLnb(
 	ctx context.Context,
 	lnb ITunerLnb,
@@ -564,7 +564,7 @@ func (p *TunerFrontendProxy) SetLnb(
 
 // LinkCiCamToFrontend invokes linkCiCamToFrontend on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) LinkCiCamToFrontend(
 	ctx context.Context,
 	ciCamId int32,
@@ -644,7 +644,7 @@ func (p *TunerFrontendProxy) LinkCiCamToFrontend(
 
 // UnlinkCiCamToFrontend invokes unlinkCiCamToFrontend on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) UnlinkCiCamToFrontend(
 	ctx context.Context,
 	ciCamId int32,
@@ -719,7 +719,7 @@ func (p *TunerFrontendProxy) UnlinkCiCamToFrontend(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -790,7 +790,7 @@ func (p *TunerFrontendProxy) Close(
 
 // GetStatus invokes getStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) GetStatus(
 	ctx context.Context,
 	statusTypes []tvTuner.FrontendStatusType,
@@ -898,7 +898,7 @@ func (p *TunerFrontendProxy) GetStatus(
 
 // GetFrontendId invokes getFrontendId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) GetFrontendId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -974,7 +974,7 @@ func (p *TunerFrontendProxy) GetFrontendId(
 
 // GetHardwareInfo invokes getHardwareInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1050,7 +1050,7 @@ func (p *TunerFrontendProxy) GetHardwareInfo(
 
 // RemoveOutputPid invokes removeOutputPid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) RemoveOutputPid(
 	ctx context.Context,
 	pid int32,
@@ -1125,7 +1125,7 @@ func (p *TunerFrontendProxy) RemoveOutputPid(
 
 // GetFrontendStatusReadiness invokes getFrontendStatusReadiness on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendProxy) GetFrontendStatusReadiness(
 	ctx context.Context,
 	statusTypes []tvTuner.FrontendStatusType,

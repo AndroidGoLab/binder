@@ -89,7 +89,7 @@ var _ IImsServiceController = (*ImsServiceControllerProxy)(nil)
 
 // SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) SetListener(
 	ctx context.Context,
 	l IImsServiceControllerListener,
@@ -176,7 +176,7 @@ func (p *ImsServiceControllerProxy) SetListener(
 
 // CreateMmTelFeature invokes createMmTelFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) CreateMmTelFeature(
 	ctx context.Context,
 	slotId int32,
@@ -271,7 +271,7 @@ func (p *ImsServiceControllerProxy) CreateMmTelFeature(
 
 // CreateEmergencyOnlyMmTelFeature invokes createEmergencyOnlyMmTelFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) CreateEmergencyOnlyMmTelFeature(
 	ctx context.Context,
 	slotId int32,
@@ -362,7 +362,7 @@ func (p *ImsServiceControllerProxy) CreateEmergencyOnlyMmTelFeature(
 
 // CreateRcsFeature invokes createRcsFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) CreateRcsFeature(
 	ctx context.Context,
 	slotId int32,
@@ -457,7 +457,7 @@ func (p *ImsServiceControllerProxy) CreateRcsFeature(
 
 // QuerySupportedImsFeatures invokes querySupportedImsFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) QuerySupportedImsFeatures(
 	ctx context.Context,
 ) (_result stub.ImsFeatureConfiguration, _err error) {
@@ -538,7 +538,7 @@ func (p *ImsServiceControllerProxy) QuerySupportedImsFeatures(
 
 // GetImsServiceCapabilities invokes getImsServiceCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) GetImsServiceCapabilities(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -614,7 +614,7 @@ func (p *ImsServiceControllerProxy) GetImsServiceCapabilities(
 
 // AddFeatureStatusCallback invokes addFeatureStatusCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 	ctx context.Context,
 	slotId int32,
@@ -709,7 +709,7 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 
 // RemoveFeatureStatusCallback invokes removeFeatureStatusCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 	ctx context.Context,
 	slotId int32,
@@ -804,7 +804,7 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 
 // NotifyImsServiceReadyForFeatureCreation invokes notifyImsServiceReadyForFeatureCreation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) NotifyImsServiceReadyForFeatureCreation(
 	ctx context.Context,
 ) (_err error) {
@@ -875,7 +875,7 @@ func (p *ImsServiceControllerProxy) NotifyImsServiceReadyForFeatureCreation(
 
 // RemoveImsFeature invokes removeImsFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) RemoveImsFeature(
 	ctx context.Context,
 	slotId int32,
@@ -958,7 +958,7 @@ func (p *ImsServiceControllerProxy) RemoveImsFeature(
 
 // GetConfig invokes getConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) GetConfig(
 	ctx context.Context,
 	slotId int32,
@@ -1053,7 +1053,7 @@ func (p *ImsServiceControllerProxy) GetConfig(
 
 // GetRegistration invokes getRegistration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) GetRegistration(
 	ctx context.Context,
 	slotId int32,
@@ -1148,7 +1148,7 @@ func (p *ImsServiceControllerProxy) GetRegistration(
 
 // GetSipTransport invokes getSipTransport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsServiceControllerProxy) GetSipTransport(
 	ctx context.Context,
 	slotId int32,

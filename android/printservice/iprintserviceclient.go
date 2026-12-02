@@ -75,7 +75,7 @@ var _ IPrintServiceClient = (*PrintServiceClientProxy)(nil)
 
 // GetPrintJobInfos invokes getPrintJobInfos on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) GetPrintJobInfos(
 	ctx context.Context,
 ) (_result []types.PrintJobInfo, _err error) {
@@ -169,7 +169,7 @@ func (p *PrintServiceClientProxy) GetPrintJobInfos(
 
 // GetPrintJobInfo invokes getPrintJobInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) GetPrintJobInfo(
 	ctx context.Context,
 	printJobId types.PrintJobId,
@@ -260,7 +260,7 @@ func (p *PrintServiceClientProxy) GetPrintJobInfo(
 
 // SetPrintJobState invokes setPrintJobState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) SetPrintJobState(
 	ctx context.Context,
 	printJobId types.PrintJobId,
@@ -354,7 +354,7 @@ func (p *PrintServiceClientProxy) SetPrintJobState(
 
 // SetPrintJobTag invokes setPrintJobTag on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) SetPrintJobTag(
 	ctx context.Context,
 	printJobId types.PrintJobId,
@@ -518,7 +518,7 @@ func (p *PrintServiceClientProxy) WritePrintJobData(
 
 // SetProgress invokes setProgress on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) SetProgress(
 	ctx context.Context,
 	printJobId types.PrintJobId,
@@ -603,7 +603,7 @@ func (p *PrintServiceClientProxy) SetProgress(
 
 // SetStatus invokes setStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) SetStatus(
 	ctx context.Context,
 	printJobId types.PrintJobId,
@@ -696,7 +696,7 @@ func (p *PrintServiceClientProxy) SetStatus(
 
 // SetStatusRes invokes setStatusRes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) SetStatusRes(
 	ctx context.Context,
 	printJobId types.PrintJobId,
@@ -793,7 +793,7 @@ func (p *PrintServiceClientProxy) SetStatusRes(
 
 // OnPrintersAdded invokes onPrintersAdded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) OnPrintersAdded(
 	ctx context.Context,
 	printers pm.ParceledListSlice,
@@ -874,7 +874,7 @@ func (p *PrintServiceClientProxy) OnPrintersAdded(
 
 // OnPrintersRemoved invokes onPrintersRemoved on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) OnPrintersRemoved(
 	ctx context.Context,
 	printerIds pm.ParceledListSlice,
@@ -955,7 +955,7 @@ func (p *PrintServiceClientProxy) OnPrintersRemoved(
 
 // OnCustomPrinterIconLoaded invokes onCustomPrinterIconLoaded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PrintServiceClientProxy) OnCustomPrinterIconLoaded(
 	ctx context.Context,
 	printerId types.PrinterId,

@@ -110,7 +110,7 @@ var _ ITvAdManager = (*TvAdManagerProxy)(nil)
 
 // GetTvAdServiceList invokes getTvAdServiceList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) GetTvAdServiceList(
 	ctx context.Context,
 ) (_result []TvAdServiceInfo, _err error) {
@@ -216,7 +216,7 @@ func (p *TvAdManagerProxy) GetTvAdServiceList(
 
 // SendAppLinkCommand invokes sendAppLinkCommand on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) SendAppLinkCommand(
 	ctx context.Context,
 	serviceId string,
@@ -313,7 +313,7 @@ func (p *TvAdManagerProxy) SendAppLinkCommand(
 
 // CreateSession invokes createSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) CreateSession(
 	ctx context.Context,
 	client ITvAdClient,
@@ -416,7 +416,7 @@ func (p *TvAdManagerProxy) CreateSession(
 
 // ReleaseSession invokes releaseSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) ReleaseSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -507,7 +507,7 @@ func (p *TvAdManagerProxy) ReleaseSession(
 
 // StartAdService invokes startAdService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) StartAdService(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -598,7 +598,7 @@ func (p *TvAdManagerProxy) StartAdService(
 
 // StopAdService invokes stopAdService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) StopAdService(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -689,7 +689,7 @@ func (p *TvAdManagerProxy) StopAdService(
 
 // ResetAdService invokes resetAdService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) ResetAdService(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -780,7 +780,7 @@ func (p *TvAdManagerProxy) ResetAdService(
 
 // SetSurface invokes setSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) SetSurface(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -881,7 +881,7 @@ func (p *TvAdManagerProxy) SetSurface(
 
 // DispatchSurfaceChanged invokes dispatchSurfaceChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) DispatchSurfaceChanged(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -984,7 +984,7 @@ func (p *TvAdManagerProxy) DispatchSurfaceChanged(
 
 // SendCurrentVideoBounds invokes sendCurrentVideoBounds on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) SendCurrentVideoBounds(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1085,7 +1085,7 @@ func (p *TvAdManagerProxy) SendCurrentVideoBounds(
 
 // SendCurrentChannelUri invokes sendCurrentChannelUri on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) SendCurrentChannelUri(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1186,7 +1186,7 @@ func (p *TvAdManagerProxy) SendCurrentChannelUri(
 
 // SendTrackInfoList invokes sendTrackInfoList on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) SendTrackInfoList(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1301,7 +1301,7 @@ func (p *TvAdManagerProxy) SendTrackInfoList(
 
 // SendCurrentTvInputId invokes sendCurrentTvInputId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) SendCurrentTvInputId(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1396,7 +1396,7 @@ func (p *TvAdManagerProxy) SendCurrentTvInputId(
 
 // SendSigningResult invokes sendSigningResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) SendSigningResult(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1495,7 +1495,7 @@ func (p *TvAdManagerProxy) SendSigningResult(
 
 // NotifyError invokes notifyError on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) NotifyError(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1600,7 +1600,7 @@ func (p *TvAdManagerProxy) NotifyError(
 
 // NotifyTvMessage invokes notifyTvMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) NotifyTvMessage(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1705,7 +1705,7 @@ func (p *TvAdManagerProxy) NotifyTvMessage(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITvAdManagerCallback,
@@ -1796,7 +1796,7 @@ func (p *TvAdManagerProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITvAdManagerCallback,
@@ -1887,7 +1887,7 @@ func (p *TvAdManagerProxy) UnregisterCallback(
 
 // CreateMediaView invokes createMediaView on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) CreateMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1996,7 +1996,7 @@ func (p *TvAdManagerProxy) CreateMediaView(
 
 // RelayoutMediaView invokes relayoutMediaView on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) RelayoutMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2097,7 +2097,7 @@ func (p *TvAdManagerProxy) RelayoutMediaView(
 
 // RemoveMediaView invokes removeMediaView on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) RemoveMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2188,7 +2188,7 @@ func (p *TvAdManagerProxy) RemoveMediaView(
 
 // NotifyTvInputSessionData invokes notifyTvInputSessionData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvAdManagerProxy) NotifyTvInputSessionData(
 	ctx context.Context,
 	sessionToken binder.IBinder,

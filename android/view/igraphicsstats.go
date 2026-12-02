@@ -48,6 +48,9 @@ func (p *GraphicsStatsProxy) RequestBufferForProcess(
 	packageName string,
 	callback IGraphicsStatsCallback,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicsStats, MethodIGraphicsStatsRequestBufferForProcess)
 	if _err != nil {
@@ -128,8 +131,7 @@ func (p *GraphicsStatsProxy) RequestBufferForProcess(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 

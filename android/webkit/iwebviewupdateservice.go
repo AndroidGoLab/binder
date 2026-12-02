@@ -70,7 +70,7 @@ var _ IWebViewUpdateService = (*WebViewUpdateServiceProxy)(nil)
 
 // NotifyRelroCreationCompleted invokes notifyRelroCreationCompleted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 	ctx context.Context,
 ) (_err error) {
@@ -141,7 +141,7 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 
 // WaitForAndGetProvider invokes waitForAndGetProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 	ctx context.Context,
 ) (_result WebViewProviderResponse, _err error) {
@@ -222,7 +222,7 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 
 // ChangeProviderAndSetting invokes changeProviderAndSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 	ctx context.Context,
 	newProvider string,
@@ -302,7 +302,7 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 
 // GetValidWebViewPackages invokes getValidWebViewPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	ctx context.Context,
 ) (_result []WebViewProviderInfo, _err error) {
@@ -396,7 +396,7 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 
 // GetAllWebViewPackages invokes getAllWebViewPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	ctx context.Context,
 ) (_result []WebViewProviderInfo, _err error) {
@@ -490,7 +490,7 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 
 // GetCurrentWebViewPackageName invokes getCurrentWebViewPackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -566,7 +566,7 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 
 // GetCurrentWebViewPackage invokes getCurrentWebViewPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 	ctx context.Context,
 ) (_result pm.PackageInfo, _err error) {
@@ -647,7 +647,7 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 
 // IsMultiProcessEnabled invokes isMultiProcessEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -723,7 +723,7 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 
 // EnableMultiProcess invokes enableMultiProcess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 	ctx context.Context,
 	enable bool,
@@ -798,7 +798,7 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 
 // GetDefaultWebViewPackage invokes getDefaultWebViewPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 	ctx context.Context,
 ) (_result WebViewProviderInfo, _err error) {

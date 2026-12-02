@@ -45,7 +45,7 @@ var _ IDataVerify = (*DataVerifyProxy)(nil)
 
 // VerifyData invokes verifyData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DataVerifyProxy) VerifyData(
 	ctx context.Context,
 	pdu []byte,
@@ -125,7 +125,7 @@ func (p *DataVerifyProxy) VerifyData(
 
 // ResetData invokes resetData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DataVerifyProxy) ResetData(
 	ctx context.Context,
 ) (_err error) {

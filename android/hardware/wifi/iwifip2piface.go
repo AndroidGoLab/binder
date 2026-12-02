@@ -42,7 +42,7 @@ var _ IWifiP2pIface = (*WifiP2pIfaceProxy)(nil)
 
 // GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiP2pIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {

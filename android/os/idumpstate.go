@@ -65,7 +65,7 @@ var _ IDumpstate = (*DumpstateProxy)(nil)
 
 // PreDumpUiData invokes preDumpUiData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DumpstateProxy) PreDumpUiData(
 	ctx context.Context,
 ) (_err error) {
@@ -140,7 +140,7 @@ func (p *DumpstateProxy) PreDumpUiData(
 
 // StartBugreport invokes startBugreport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DumpstateProxy) StartBugreport(
 	ctx context.Context,
 	bugreportFd int32,
@@ -254,7 +254,7 @@ func (p *DumpstateProxy) StartBugreport(
 
 // CancelBugreport invokes cancelBugreport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DumpstateProxy) CancelBugreport(
 	ctx context.Context,
 ) (_err error) {
@@ -332,7 +332,7 @@ func (p *DumpstateProxy) CancelBugreport(
 
 // RetrieveBugreport invokes retrieveBugreport on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DumpstateProxy) RetrieveBugreport(
 	ctx context.Context,
 	bugreportFd int32,

@@ -52,7 +52,7 @@ var _ IWapPushManager = (*WapPushManagerProxy)(nil)
 
 // ProcessMessage invokes processMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WapPushManagerProxy) ProcessMessage(
 	ctx context.Context,
 	app_id string,
@@ -154,7 +154,7 @@ func (p *WapPushManagerProxy) ProcessMessage(
 
 // AddPackage invokes addPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WapPushManagerProxy) AddPackage(
 	ctx context.Context,
 	x_app_id string,
@@ -258,7 +258,7 @@ func (p *WapPushManagerProxy) AddPackage(
 
 // UpdatePackage invokes updatePackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WapPushManagerProxy) UpdatePackage(
 	ctx context.Context,
 	x_app_id string,
@@ -362,7 +362,7 @@ func (p *WapPushManagerProxy) UpdatePackage(
 
 // DeletePackage invokes deletePackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WapPushManagerProxy) DeletePackage(
 	ctx context.Context,
 	x_app_id string,

@@ -75,7 +75,7 @@ var _ IThermalService = (*ThermalServiceProxy)(nil)
 
 // RegisterThermalEventListener invokes registerThermalEventListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) RegisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
@@ -167,7 +167,7 @@ func (p *ThermalServiceProxy) RegisterThermalEventListener(
 
 // RegisterThermalEventListenerWithType invokes registerThermalEventListenerWithType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 	ctx context.Context,
 	listener IThermalEventListener,
@@ -263,7 +263,7 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 
 // UnregisterThermalEventListener invokes unregisterThermalEventListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
@@ -355,7 +355,7 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 
 // GetCurrentTemperatures invokes getCurrentTemperatures on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) GetCurrentTemperatures(
 	ctx context.Context,
 ) (_result []Temperature, _err error) {
@@ -449,7 +449,7 @@ func (p *ThermalServiceProxy) GetCurrentTemperatures(
 
 // GetCurrentTemperaturesWithType invokes getCurrentTemperaturesWithType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 	ctx context.Context,
 	type_ int32,
@@ -547,7 +547,7 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 
 // RegisterThermalStatusListener invokes registerThermalStatusListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
@@ -639,7 +639,7 @@ func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 
 // UnregisterThermalStatusListener invokes unregisterThermalStatusListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
@@ -731,7 +731,7 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 
 // GetCurrentThermalStatus invokes getCurrentThermalStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -807,7 +807,7 @@ func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 
 // GetCurrentCoolingDevices invokes getCurrentCoolingDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 	ctx context.Context,
 ) (_result []CoolingDevice, _err error) {
@@ -901,7 +901,7 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 
 // GetCurrentCoolingDevicesWithType invokes getCurrentCoolingDevicesWithType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 	ctx context.Context,
 	type_ int32,
@@ -999,7 +999,7 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 
 // GetThermalHeadroom invokes getThermalHeadroom on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) GetThermalHeadroom(
 	ctx context.Context,
 	forecastSeconds int32,
@@ -1079,7 +1079,7 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 
 // GetThermalHeadroomThresholds invokes getThermalHeadroomThresholds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThermalServiceProxy) GetThermalHeadroomThresholds(
 	ctx context.Context,
 ) (_result []float32, _err error) {

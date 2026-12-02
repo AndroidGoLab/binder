@@ -78,7 +78,7 @@ var _ IBluetoothLeBroadcastAssistantCallback = (*BluetoothLeBroadcastAssistantCa
 
 // OnSearchStarted invokes onSearchStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 	ctx context.Context,
 	reason int32,
@@ -153,7 +153,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 
 // OnSearchStartFailed invokes onSearchStartFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 	ctx context.Context,
 	reason int32,
@@ -228,7 +228,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 
 // OnSearchStopped invokes onSearchStopped on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 	ctx context.Context,
 	reason int32,
@@ -303,7 +303,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 
 // OnSearchStopFailed invokes onSearchStopFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 	ctx context.Context,
 	reason int32,
@@ -378,7 +378,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 
 // OnSourceFound invokes onSourceFound on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 	ctx context.Context,
 	source BluetoothLeBroadcastMetadata,
@@ -459,7 +459,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 
 // OnSourceAdded invokes onSourceAdded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -548,7 +548,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 
 // OnSourceAddFailed invokes onSourceAddFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -643,7 +643,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 
 // OnSourceModified invokes onSourceModified on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -732,7 +732,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 
 // OnSourceModifyFailed invokes onSourceModifyFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -821,7 +821,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 
 // OnSourceRemoved invokes onSourceRemoved on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -910,7 +910,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 
 // OnSourceRemoveFailed invokes onSourceRemoveFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -999,7 +999,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 
 // OnReceiveStateChanged invokes onReceiveStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -1094,7 +1094,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 
 // OnSourceLost invokes onSourceLost on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceLost(
 	ctx context.Context,
 	broadcastId int32,

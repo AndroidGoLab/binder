@@ -81,6 +81,9 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 	offsetBytes int64,
 	lengthBytes int64,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _err)
@@ -149,8 +152,7 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -163,6 +165,9 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 func (p *BlobStoreSessionProxy) OpenRead(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _err)
@@ -225,8 +230,7 @@ func (p *BlobStoreSessionProxy) OpenRead(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -235,7 +239,7 @@ func (p *BlobStoreSessionProxy) OpenRead(
 
 // AllowPackageAccess invokes allowPackageAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) AllowPackageAccess(
 	ctx context.Context,
 	packageName string,
@@ -314,7 +318,7 @@ func (p *BlobStoreSessionProxy) AllowPackageAccess(
 
 // AllowSameSignatureAccess invokes allowSameSignatureAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 	ctx context.Context,
 ) (_err error) {
@@ -385,7 +389,7 @@ func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 
 // AllowPublicAccess invokes allowPublicAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) AllowPublicAccess(
 	ctx context.Context,
 ) (_err error) {
@@ -456,7 +460,7 @@ func (p *BlobStoreSessionProxy) AllowPublicAccess(
 
 // IsPackageAccessAllowed invokes isPackageAccessAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 	ctx context.Context,
 	packageName string,
@@ -540,7 +544,7 @@ func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 
 // IsSameSignatureAccessAllowed invokes isSameSignatureAccessAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -616,7 +620,7 @@ func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 
 // IsPublicAccessAllowed invokes isPublicAccessAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -692,7 +696,7 @@ func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 
 // GetSize invokes getSize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -768,7 +772,7 @@ func (p *BlobStoreSessionProxy) GetSize(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -839,7 +843,7 @@ func (p *BlobStoreSessionProxy) Close(
 
 // Abandon invokes abandon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) Abandon(
 	ctx context.Context,
 ) (_err error) {
@@ -910,7 +914,7 @@ func (p *BlobStoreSessionProxy) Abandon(
 
 // Commit invokes commit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BlobStoreSessionProxy) Commit(
 	ctx context.Context,
 	callback IBlobCommitCallback,

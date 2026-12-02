@@ -46,7 +46,7 @@ var _ ITokenCountCallback = (*TokenCountCallbackProxy)(nil)
 
 // OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TokenCountCallbackProxy) OnSuccess(
 	ctx context.Context,
 	tokenCount int64,
@@ -121,7 +121,7 @@ func (p *TokenCountCallbackProxy) OnSuccess(
 
 // OnFailure invokes onFailure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TokenCountCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorCode int32,

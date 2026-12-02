@@ -57,7 +57,7 @@ var _ IConfigurable = (*ConfigurableProxy)(nil)
 
 // Config invokes config on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigurableProxy) Config(
 	ctx context.Context,
 	inParams Params,
@@ -152,7 +152,7 @@ func (p *ConfigurableProxy) Config(
 
 // GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigurableProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -228,7 +228,7 @@ func (p *ConfigurableProxy) GetId(
 
 // GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigurableProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -304,7 +304,7 @@ func (p *ConfigurableProxy) GetName(
 
 // Query invokes query on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigurableProxy) Query(
 	ctx context.Context,
 	indices []int32,
@@ -403,7 +403,7 @@ func (p *ConfigurableProxy) Query(
 
 // QuerySupportedParams invokes querySupportedParams on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigurableProxy) QuerySupportedParams(
 	ctx context.Context,
 	start int32,
@@ -505,7 +505,7 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 
 // QuerySupportedValues invokes querySupportedValues on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConfigurableProxy) QuerySupportedValues(
 	ctx context.Context,
 	inFields []FieldSupportedValuesQuery,

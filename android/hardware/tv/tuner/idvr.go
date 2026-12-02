@@ -67,7 +67,7 @@ var _ IDvr = (*DvrProxy)(nil)
 
 // GetQueueDesc invokes getQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) GetQueueDesc(
 	ctx context.Context,
 ) (_outQueue fmq.MQDescriptor, _err error) {
@@ -169,7 +169,7 @@ func (p *DvrProxy) GetQueueDesc(
 
 // Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) Configure(
 	ctx context.Context,
 	settings DvrSettings,
@@ -250,7 +250,7 @@ func (p *DvrProxy) Configure(
 
 // AttachFilter invokes attachFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) AttachFilter(
 	ctx context.Context,
 	filter IFilter,
@@ -337,7 +337,7 @@ func (p *DvrProxy) AttachFilter(
 
 // DetachFilter invokes detachFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) DetachFilter(
 	ctx context.Context,
 	filter IFilter,
@@ -424,7 +424,7 @@ func (p *DvrProxy) DetachFilter(
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -495,7 +495,7 @@ func (p *DvrProxy) Start(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -566,7 +566,7 @@ func (p *DvrProxy) Stop(
 
 // Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -637,7 +637,7 @@ func (p *DvrProxy) Flush(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -708,7 +708,7 @@ func (p *DvrProxy) Close(
 
 // SetStatusCheckIntervalHint invokes setStatusCheckIntervalHint on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DvrProxy) SetStatusCheckIntervalHint(
 	ctx context.Context,
 	milliseconds int64,

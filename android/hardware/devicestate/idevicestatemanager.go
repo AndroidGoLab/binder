@@ -60,7 +60,7 @@ var _ IDeviceStateManager = (*DeviceStateManagerProxy)(nil)
 
 // GetDeviceStateInfo invokes getDeviceStateInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	ctx context.Context,
 ) (_result DeviceStateInfo, _err error) {
@@ -141,7 +141,7 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceStateManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IDeviceStateManagerCallback,
@@ -228,7 +228,7 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 
 // RequestState invokes requestState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceStateManagerProxy) RequestState(
 	ctx context.Context,
 	token binder.IBinder,
@@ -323,7 +323,7 @@ func (p *DeviceStateManagerProxy) RequestState(
 
 // CancelStateRequest invokes cancelStateRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceStateManagerProxy) CancelStateRequest(
 	ctx context.Context,
 ) (_err error) {
@@ -394,7 +394,7 @@ func (p *DeviceStateManagerProxy) CancelStateRequest(
 
 // RequestBaseStateOverride invokes requestBaseStateOverride on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	ctx context.Context,
 	token binder.IBinder,
@@ -489,7 +489,7 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 
 // CancelBaseStateOverride invokes cancelBaseStateOverride on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	ctx context.Context,
 ) (_err error) {
@@ -560,7 +560,7 @@ func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 
 // OnStateRequestOverlayDismissed invokes onStateRequestOverlayDismissed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceStateManagerProxy) OnStateRequestOverlayDismissed(
 	ctx context.Context,
 	shouldCancelRequest bool,

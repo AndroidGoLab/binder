@@ -179,7 +179,7 @@ var _ IAccountManager = (*AccountManagerProxy)(nil)
 
 // GetPassword invokes getPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetPassword(
 	ctx context.Context,
 	account Account,
@@ -265,7 +265,7 @@ func (p *AccountManagerProxy) GetPassword(
 
 // GetUserData invokes getUserData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetUserData(
 	ctx context.Context,
 	account Account,
@@ -355,7 +355,7 @@ func (p *AccountManagerProxy) GetUserData(
 
 // GetAuthenticatorTypes invokes getAuthenticatorTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAuthenticatorTypes(
 	ctx context.Context,
 ) (_result []AuthenticatorDescription, _err error) {
@@ -453,7 +453,7 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 
 // GetAccountsForPackage invokes getAccountsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAccountsForPackage(
 	ctx context.Context,
 	packageName string,
@@ -559,7 +559,7 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 
 // GetAccountsByTypeForPackage invokes getAccountsByTypeForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 	ctx context.Context,
 	type_ string,
@@ -665,7 +665,7 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 
 // GetAccountsAsUser invokes getAccountsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAccountsAsUser(
 	ctx context.Context,
 	accountType string,
@@ -770,7 +770,7 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 
 // HasFeatures invokes hasFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) HasFeatures(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -892,7 +892,7 @@ func (p *AccountManagerProxy) HasFeatures(
 
 // GetAccountByTypeAndFeatures invokes getAccountByTypeAndFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -1005,7 +1005,7 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 
 // GetAccountsByFeatures invokes getAccountsByFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAccountsByFeatures(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -1118,7 +1118,7 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 
 // AddAccountExplicitly invokes addAccountExplicitly on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) AddAccountExplicitly(
 	ctx context.Context,
 	account Account,
@@ -1230,7 +1230,7 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 
 // RemoveAccountAsUser invokes removeAccountAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) RemoveAccountAsUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -1335,7 +1335,7 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 
 // RemoveAccountExplicitly invokes removeAccountExplicitly on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) RemoveAccountExplicitly(
 	ctx context.Context,
 	account Account,
@@ -1421,7 +1421,7 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 
 // CopyAccountToUser invokes copyAccountToUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) CopyAccountToUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -1526,7 +1526,7 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 
 // InvalidateAuthToken invokes invalidateAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) InvalidateAuthToken(
 	ctx context.Context,
 	accountType string,
@@ -1605,7 +1605,7 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 
 // PeekAuthToken invokes peekAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) PeekAuthToken(
 	ctx context.Context,
 	account Account,
@@ -1695,7 +1695,7 @@ func (p *AccountManagerProxy) PeekAuthToken(
 
 // SetAuthToken invokes setAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) SetAuthToken(
 	ctx context.Context,
 	account Account,
@@ -1784,7 +1784,7 @@ func (p *AccountManagerProxy) SetAuthToken(
 
 // SetPassword invokes setPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) SetPassword(
 	ctx context.Context,
 	account Account,
@@ -1869,7 +1869,7 @@ func (p *AccountManagerProxy) SetPassword(
 
 // ClearPassword invokes clearPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) ClearPassword(
 	ctx context.Context,
 	account Account,
@@ -1950,7 +1950,7 @@ func (p *AccountManagerProxy) ClearPassword(
 
 // SetUserData invokes setUserData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) SetUserData(
 	ctx context.Context,
 	account Account,
@@ -2039,7 +2039,7 @@ func (p *AccountManagerProxy) SetUserData(
 
 // UpdateAppPermission invokes updateAppPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) UpdateAppPermission(
 	ctx context.Context,
 	account Account,
@@ -2132,7 +2132,7 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 
 // GetAuthToken invokes getAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAuthToken(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2251,7 +2251,7 @@ func (p *AccountManagerProxy) GetAuthToken(
 
 // AddAccount invokes addAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) AddAccount(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2378,7 +2378,7 @@ func (p *AccountManagerProxy) AddAccount(
 
 // AddAccountAsUser invokes addAccountAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) AddAccountAsUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2509,7 +2509,7 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 
 // UpdateCredentials invokes updateCredentials on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) UpdateCredentials(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2624,7 +2624,7 @@ func (p *AccountManagerProxy) UpdateCredentials(
 
 // EditProperties invokes editProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) EditProperties(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2719,7 +2719,7 @@ func (p *AccountManagerProxy) EditProperties(
 
 // ConfirmCredentialsAsUser invokes confirmCredentialsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2834,7 +2834,7 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 
 // AccountAuthenticated invokes accountAuthenticated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) AccountAuthenticated(
 	ctx context.Context,
 	account Account,
@@ -2920,7 +2920,7 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 
 // GetAuthTokenLabel invokes getAuthTokenLabel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAuthTokenLabel(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3015,7 +3015,7 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 
 // AddSharedAccountsFromParentUser invokes addSharedAccountsFromParentUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 	ctx context.Context,
 	parentUserId int32,
@@ -3097,7 +3097,7 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 
 // RenameAccount invokes renameAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) RenameAccount(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3198,7 +3198,7 @@ func (p *AccountManagerProxy) RenameAccount(
 
 // GetPreviousName invokes getPreviousName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetPreviousName(
 	ctx context.Context,
 	account Account,
@@ -3284,7 +3284,7 @@ func (p *AccountManagerProxy) GetPreviousName(
 
 // StartAddAccountSession invokes startAddAccountSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) StartAddAccountSession(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3411,7 +3411,7 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 
 // StartUpdateCredentialsSession invokes startUpdateCredentialsSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3526,7 +3526,7 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 
 // FinishSessionAsUser invokes finishSessionAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) FinishSessionAsUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3641,7 +3641,7 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 
 // SomeUserHasAccount invokes someUserHasAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) SomeUserHasAccount(
 	ctx context.Context,
 	account Account,
@@ -3727,7 +3727,7 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 
 // IsCredentialsUpdateSuggested invokes isCredentialsUpdateSuggested on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3828,7 +3828,7 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 
 // GetPackagesAndVisibilityForAccount invokes getPackagesAndVisibilityForAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 	ctx context.Context,
 	account Account,
@@ -3930,7 +3930,7 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 
 // AddAccountExplicitlyWithVisibility invokes addAccountExplicitlyWithVisibility on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 	ctx context.Context,
 	account Account,
@@ -4062,7 +4062,7 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 
 // SetAccountVisibility invokes setAccountVisibility on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) SetAccountVisibility(
 	ctx context.Context,
 	a Account,
@@ -4156,7 +4156,7 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 
 // GetAccountVisibility invokes getAccountVisibility on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAccountVisibility(
 	ctx context.Context,
 	a Account,
@@ -4246,7 +4246,7 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 
 // GetAccountsAndVisibilityForPackage invokes getAccountsAndVisibilityForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 	ctx context.Context,
 	packageName string,
@@ -4346,7 +4346,7 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 
 // RegisterAccountListener invokes registerAccountListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) RegisterAccountListener(
 	ctx context.Context,
 	accountTypes []string,
@@ -4439,7 +4439,7 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 
 // UnregisterAccountListener invokes unregisterAccountListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) UnregisterAccountListener(
 	ctx context.Context,
 	accountTypes []string,
@@ -4532,7 +4532,7 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 
 // HasAccountAccess invokes hasAccountAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) HasAccountAccess(
 	ctx context.Context,
 	account Account,
@@ -4632,7 +4632,7 @@ func (p *AccountManagerProxy) HasAccountAccess(
 
 // CreateRequestAccountAccessIntentSenderAsUser invokes createRequestAccountAccessIntentSenderAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 	ctx context.Context,
 	account Account,
@@ -4745,7 +4745,7 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 
 // OnAccountAccessed invokes onAccountAccessed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AccountManagerProxy) OnAccountAccessed(
 	ctx context.Context,
 	token string,

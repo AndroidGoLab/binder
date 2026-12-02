@@ -1901,7 +1901,7 @@ func (p *SplitScreenProxy) StartIntents(
 
 // OnGoingToRecentsLegacy invokes onGoingToRecentsLegacy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,
@@ -2019,7 +2019,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 
 // OnStartingSplitLegacy invokes onStartingSplitLegacy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,

@@ -59,7 +59,7 @@ var _ IAGnssRil = (*AGnssRilProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssRilProxy) SetCallback(
 	ctx context.Context,
 	callback IAGnssRilCallback,
@@ -146,7 +146,7 @@ func (p *AGnssRilProxy) SetCallback(
 
 // SetRefLocation invokes setRefLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssRilProxy) SetRefLocation(
 	ctx context.Context,
 	agnssReflocation IAGnssRilAGnssRefLocation,
@@ -227,7 +227,7 @@ func (p *AGnssRilProxy) SetRefLocation(
 
 // SetSetId invokes setSetId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssRilProxy) SetSetId(
 	ctx context.Context,
 	type_ IAGnssRilSetIdType,
@@ -306,7 +306,7 @@ func (p *AGnssRilProxy) SetSetId(
 
 // UpdateNetworkState invokes updateNetworkState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssRilProxy) UpdateNetworkState(
 	ctx context.Context,
 	attributes IAGnssRilNetworkAttributes,
@@ -387,7 +387,7 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 
 // InjectNiSuplMessageData invokes injectNiSuplMessageData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AGnssRilProxy) InjectNiSuplMessageData(
 	ctx context.Context,
 	msgData []byte,

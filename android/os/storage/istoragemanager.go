@@ -227,7 +227,7 @@ var _ IStorageManager = (*StorageManagerProxy)(nil)
 
 // RegisterListener invokes registerListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) RegisterListener(
 	ctx context.Context,
 	listener IStorageEventListener,
@@ -314,7 +314,7 @@ func (p *StorageManagerProxy) RegisterListener(
 
 // UnregisterListener invokes unregisterListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) UnregisterListener(
 	ctx context.Context,
 	listener IStorageEventListener,
@@ -401,7 +401,7 @@ func (p *StorageManagerProxy) UnregisterListener(
 
 // Shutdown invokes shutdown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) Shutdown(
 	ctx context.Context,
 	observer IStorageShutdownObserver,
@@ -488,7 +488,7 @@ func (p *StorageManagerProxy) Shutdown(
 
 // MountObb invokes mountObb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) MountObb(
 	ctx context.Context,
 	rawPath string,
@@ -597,7 +597,7 @@ func (p *StorageManagerProxy) MountObb(
 
 // UnmountObb invokes unmountObb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) UnmountObb(
 	ctx context.Context,
 	rawPath string,
@@ -696,7 +696,7 @@ func (p *StorageManagerProxy) UnmountObb(
 
 // IsObbMounted invokes isObbMounted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) IsObbMounted(
 	ctx context.Context,
 	rawPath string,
@@ -776,7 +776,7 @@ func (p *StorageManagerProxy) IsObbMounted(
 
 // GetMountedObbPath invokes getMountedObbPath on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetMountedObbPath(
 	ctx context.Context,
 	rawPath string,
@@ -856,7 +856,7 @@ func (p *StorageManagerProxy) GetMountedObbPath(
 
 // GetVolumeList invokes getVolumeList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetVolumeList(
 	ctx context.Context,
 	flags int32,
@@ -961,7 +961,7 @@ func (p *StorageManagerProxy) GetVolumeList(
 
 // Mkdirs invokes mkdirs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) Mkdirs(
 	ctx context.Context,
 	callingPkg string,
@@ -1040,7 +1040,7 @@ func (p *StorageManagerProxy) Mkdirs(
 
 // LastMaintenance invokes lastMaintenance on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) LastMaintenance(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1116,7 +1116,7 @@ func (p *StorageManagerProxy) LastMaintenance(
 
 // RunMaintenance invokes runMaintenance on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) RunMaintenance(
 	ctx context.Context,
 ) (_err error) {
@@ -1187,7 +1187,7 @@ func (p *StorageManagerProxy) RunMaintenance(
 
 // GetDisks invokes getDisks on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetDisks(
 	ctx context.Context,
 ) (_result []DiskInfo, _err error) {
@@ -1281,7 +1281,7 @@ func (p *StorageManagerProxy) GetDisks(
 
 // GetVolumes invokes getVolumes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetVolumes(
 	ctx context.Context,
 	flags int32,
@@ -1379,7 +1379,7 @@ func (p *StorageManagerProxy) GetVolumes(
 
 // GetVolumeRecords invokes getVolumeRecords on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetVolumeRecords(
 	ctx context.Context,
 	flags int32,
@@ -1477,7 +1477,7 @@ func (p *StorageManagerProxy) GetVolumeRecords(
 
 // Mount invokes mount on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) Mount(
 	ctx context.Context,
 	volId string,
@@ -1552,7 +1552,7 @@ func (p *StorageManagerProxy) Mount(
 
 // Unmount invokes unmount on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) Unmount(
 	ctx context.Context,
 	volId string,
@@ -1627,7 +1627,7 @@ func (p *StorageManagerProxy) Unmount(
 
 // Format invokes format on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) Format(
 	ctx context.Context,
 	volId string,
@@ -1702,7 +1702,7 @@ func (p *StorageManagerProxy) Format(
 
 // PartitionPublic invokes partitionPublic on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) PartitionPublic(
 	ctx context.Context,
 	diskId string,
@@ -1777,7 +1777,7 @@ func (p *StorageManagerProxy) PartitionPublic(
 
 // PartitionPrivate invokes partitionPrivate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) PartitionPrivate(
 	ctx context.Context,
 	diskId string,
@@ -1852,7 +1852,7 @@ func (p *StorageManagerProxy) PartitionPrivate(
 
 // PartitionMixed invokes partitionMixed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) PartitionMixed(
 	ctx context.Context,
 	diskId string,
@@ -1931,7 +1931,7 @@ func (p *StorageManagerProxy) PartitionMixed(
 
 // SetVolumeNickname invokes setVolumeNickname on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) SetVolumeNickname(
 	ctx context.Context,
 	fsUuid string,
@@ -2010,7 +2010,7 @@ func (p *StorageManagerProxy) SetVolumeNickname(
 
 // SetVolumeUserFlags invokes setVolumeUserFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) SetVolumeUserFlags(
 	ctx context.Context,
 	fsUuid string,
@@ -2093,7 +2093,7 @@ func (p *StorageManagerProxy) SetVolumeUserFlags(
 
 // ForgetVolume invokes forgetVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) ForgetVolume(
 	ctx context.Context,
 	fsUuid string,
@@ -2168,7 +2168,7 @@ func (p *StorageManagerProxy) ForgetVolume(
 
 // ForgetAllVolumes invokes forgetAllVolumes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) ForgetAllVolumes(
 	ctx context.Context,
 ) (_err error) {
@@ -2239,7 +2239,7 @@ func (p *StorageManagerProxy) ForgetAllVolumes(
 
 // GetPrimaryStorageUuid invokes getPrimaryStorageUuid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetPrimaryStorageUuid(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2315,7 +2315,7 @@ func (p *StorageManagerProxy) GetPrimaryStorageUuid(
 
 // SetPrimaryStorageUuid invokes setPrimaryStorageUuid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 	ctx context.Context,
 	volumeUuid string,
@@ -2406,7 +2406,7 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 
 // Benchmark invokes benchmark on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) Benchmark(
 	ctx context.Context,
 	volId string,
@@ -2497,7 +2497,7 @@ func (p *StorageManagerProxy) Benchmark(
 
 // SetDebugFlags invokes setDebugFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) SetDebugFlags(
 	ctx context.Context,
 	flags int32,
@@ -2576,7 +2576,7 @@ func (p *StorageManagerProxy) SetDebugFlags(
 
 // CreateUserStorageKeys invokes createUserStorageKeys on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) CreateUserStorageKeys(
 	ctx context.Context,
 	ephemeral bool,
@@ -2655,7 +2655,7 @@ func (p *StorageManagerProxy) CreateUserStorageKeys(
 
 // DestroyUserStorageKeys invokes destroyUserStorageKeys on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) DestroyUserStorageKeys(
 	ctx context.Context,
 ) (_err error) {
@@ -2730,7 +2730,7 @@ func (p *StorageManagerProxy) DestroyUserStorageKeys(
 
 // UnlockCeStorage invokes unlockCeStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) UnlockCeStorage(
 	ctx context.Context,
 	secret []byte,
@@ -2809,7 +2809,7 @@ func (p *StorageManagerProxy) UnlockCeStorage(
 
 // LockCeStorage invokes lockCeStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) LockCeStorage(
 	ctx context.Context,
 ) (_err error) {
@@ -2884,7 +2884,7 @@ func (p *StorageManagerProxy) LockCeStorage(
 
 // IsCeStorageUnlocked invokes isCeStorageUnlocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) IsCeStorageUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2964,7 +2964,7 @@ func (p *StorageManagerProxy) IsCeStorageUnlocked(
 
 // PrepareUserStorage invokes prepareUserStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) PrepareUserStorage(
 	ctx context.Context,
 	volumeUuid string,
@@ -3047,7 +3047,7 @@ func (p *StorageManagerProxy) PrepareUserStorage(
 
 // DestroyUserStorage invokes destroyUserStorage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) DestroyUserStorage(
 	ctx context.Context,
 	volumeUuid string,
@@ -3130,7 +3130,7 @@ func (p *StorageManagerProxy) DestroyUserStorage(
 
 // SetCeStorageProtection invokes setCeStorageProtection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) SetCeStorageProtection(
 	ctx context.Context,
 	secret []byte,
@@ -3209,7 +3209,7 @@ func (p *StorageManagerProxy) SetCeStorageProtection(
 
 // Fstrim invokes fstrim on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) Fstrim(
 	ctx context.Context,
 	flags int32,
@@ -3300,7 +3300,7 @@ func (p *StorageManagerProxy) Fstrim(
 
 // MountProxyFileDescriptorBridge invokes mountProxyFileDescriptorBridge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) MountProxyFileDescriptorBridge(
 	ctx context.Context,
 ) (_result os.AppFuseMount, _err error) {
@@ -3388,6 +3388,9 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 	fileId int32,
 	mode int32,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageManager, MethodIStorageManagerOpenProxyFileDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageManager+"."+MethodIStorageManagerOpenProxyFileDescriptor, _err)
@@ -3459,8 +3462,7 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -3469,7 +3471,7 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 
 // GetCacheQuotaBytes invokes getCacheQuotaBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetCacheQuotaBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -3553,7 +3555,7 @@ func (p *StorageManagerProxy) GetCacheQuotaBytes(
 
 // GetCacheSizeBytes invokes getCacheSizeBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetCacheSizeBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -3637,7 +3639,7 @@ func (p *StorageManagerProxy) GetCacheSizeBytes(
 
 // GetAllocatableBytes invokes getAllocatableBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetAllocatableBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -3725,7 +3727,7 @@ func (p *StorageManagerProxy) GetAllocatableBytes(
 
 // AllocateBytes invokes allocateBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) AllocateBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -3812,7 +3814,7 @@ func (p *StorageManagerProxy) AllocateBytes(
 
 // RunIdleMaintenance invokes runIdleMaintenance on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) RunIdleMaintenance(
 	ctx context.Context,
 ) (_err error) {
@@ -3883,7 +3885,7 @@ func (p *StorageManagerProxy) RunIdleMaintenance(
 
 // AbortIdleMaintenance invokes abortIdleMaintenance on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) AbortIdleMaintenance(
 	ctx context.Context,
 ) (_err error) {
@@ -3954,7 +3956,7 @@ func (p *StorageManagerProxy) AbortIdleMaintenance(
 
 // CommitChanges invokes commitChanges on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) CommitChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -4025,7 +4027,7 @@ func (p *StorageManagerProxy) CommitChanges(
 
 // SupportsCheckpoint invokes supportsCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) SupportsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4101,7 +4103,7 @@ func (p *StorageManagerProxy) SupportsCheckpoint(
 
 // StartCheckpoint invokes startCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) StartCheckpoint(
 	ctx context.Context,
 	numTries int32,
@@ -4176,7 +4178,7 @@ func (p *StorageManagerProxy) StartCheckpoint(
 
 // NeedsCheckpoint invokes needsCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) NeedsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4252,7 +4254,7 @@ func (p *StorageManagerProxy) NeedsCheckpoint(
 
 // AbortChanges invokes abortChanges on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) AbortChanges(
 	ctx context.Context,
 	message string,
@@ -4331,7 +4333,7 @@ func (p *StorageManagerProxy) AbortChanges(
 
 // FixupAppDir invokes fixupAppDir on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) FixupAppDir(
 	ctx context.Context,
 	path string,
@@ -4406,7 +4408,7 @@ func (p *StorageManagerProxy) FixupAppDir(
 
 // DisableAppDataIsolation invokes disableAppDataIsolation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) DisableAppDataIsolation(
 	ctx context.Context,
 	pkgName string,
@@ -4489,7 +4491,7 @@ func (p *StorageManagerProxy) DisableAppDataIsolation(
 
 // GetManageSpaceActivityIntent invokes getManageSpaceActivityIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 	ctx context.Context,
 	packageName string,
@@ -4586,7 +4588,7 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 
 // NotifyAppIoBlocked invokes notifyAppIoBlocked on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) NotifyAppIoBlocked(
 	ctx context.Context,
 	volumeUuid string,
@@ -4673,7 +4675,7 @@ func (p *StorageManagerProxy) NotifyAppIoBlocked(
 
 // NotifyAppIoResumed invokes notifyAppIoResumed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) NotifyAppIoResumed(
 	ctx context.Context,
 	volumeUuid string,
@@ -4760,7 +4762,7 @@ func (p *StorageManagerProxy) NotifyAppIoResumed(
 
 // GetExternalStorageMountMode invokes getExternalStorageMountMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetExternalStorageMountMode(
 	ctx context.Context,
 	uid int32,
@@ -4844,7 +4846,7 @@ func (p *StorageManagerProxy) GetExternalStorageMountMode(
 
 // IsAppIoBlocked invokes isAppIoBlocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) IsAppIoBlocked(
 	ctx context.Context,
 	volumeUuid string,
@@ -4936,7 +4938,7 @@ func (p *StorageManagerProxy) IsAppIoBlocked(
 
 // SetCloudMediaProvider invokes setCloudMediaProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) SetCloudMediaProvider(
 	ctx context.Context,
 	authority string,
@@ -5011,7 +5013,7 @@ func (p *StorageManagerProxy) SetCloudMediaProvider(
 
 // GetCloudMediaProvider invokes getCloudMediaProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetCloudMediaProvider(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -5087,7 +5089,7 @@ func (p *StorageManagerProxy) GetCloudMediaProvider(
 
 // GetInternalStorageBlockDeviceSize invokes getInternalStorageBlockDeviceSize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetInternalStorageBlockDeviceSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -5163,7 +5165,7 @@ func (p *StorageManagerProxy) GetInternalStorageBlockDeviceSize(
 
 // GetInternalStorageRemainingLifetime invokes getInternalStorageRemainingLifetime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageManagerProxy) GetInternalStorageRemainingLifetime(
 	ctx context.Context,
 ) (_result int32, _err error) {

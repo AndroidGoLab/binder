@@ -47,7 +47,7 @@ var _ IFontManager = (*FontManagerProxy)(nil)
 
 // GetFontConfig invokes getFontConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FontManagerProxy) GetFontConfig(
 	ctx context.Context,
 ) (_result text.FontConfig, _err error) {
@@ -128,7 +128,7 @@ func (p *FontManagerProxy) GetFontConfig(
 
 // UpdateFontFamily invokes updateFontFamily on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FontManagerProxy) UpdateFontFamily(
 	ctx context.Context,
 	request []graphicsFonts.FontUpdateRequest,

@@ -1061,7 +1061,7 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 
 // MirrorSurfaceControl invokes mirrorSurfaceControl on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WallpaperEngineProxy) MirrorSurfaceControl(
 	ctx context.Context,
 ) (_result view.SurfaceControl, _err error) {

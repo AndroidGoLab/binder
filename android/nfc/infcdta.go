@@ -60,7 +60,7 @@ var _ INfcDta = (*NfcDtaProxy)(nil)
 
 // EnableDta invokes enableDta on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcDtaProxy) EnableDta(
 	ctx context.Context,
 ) (_err error) {
@@ -131,7 +131,7 @@ func (p *NfcDtaProxy) EnableDta(
 
 // DisableDta invokes disableDta on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcDtaProxy) DisableDta(
 	ctx context.Context,
 ) (_err error) {
@@ -202,7 +202,7 @@ func (p *NfcDtaProxy) DisableDta(
 
 // EnableServer invokes enableServer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcDtaProxy) EnableServer(
 	ctx context.Context,
 	serviceName string,
@@ -298,7 +298,7 @@ func (p *NfcDtaProxy) EnableServer(
 
 // DisableServer invokes disableServer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcDtaProxy) DisableServer(
 	ctx context.Context,
 ) (_err error) {
@@ -369,7 +369,7 @@ func (p *NfcDtaProxy) DisableServer(
 
 // EnableClient invokes enableClient on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcDtaProxy) EnableClient(
 	ctx context.Context,
 	serviceName string,
@@ -461,7 +461,7 @@ func (p *NfcDtaProxy) EnableClient(
 
 // DisableClient invokes disableClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcDtaProxy) DisableClient(
 	ctx context.Context,
 ) (_err error) {
@@ -532,7 +532,7 @@ func (p *NfcDtaProxy) DisableClient(
 
 // RegisterMessageService invokes registerMessageService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcDtaProxy) RegisterMessageService(
 	ctx context.Context,
 	msgServiceName string,

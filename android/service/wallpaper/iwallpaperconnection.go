@@ -56,7 +56,7 @@ var _ IWallpaperConnection = (*WallpaperConnectionProxy)(nil)
 
 // AttachEngine invokes attachEngine on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WallpaperConnectionProxy) AttachEngine(
 	ctx context.Context,
 	engine IWallpaperEngine,
@@ -147,7 +147,7 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 
 // EngineShown invokes engineShown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WallpaperConnectionProxy) EngineShown(
 	ctx context.Context,
 	engine IWallpaperEngine,
@@ -239,6 +239,9 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 	ctx context.Context,
 	name string,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionSetWallpaper)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWallpaperConnection+"."+MethodIWallpaperConnectionSetWallpaper, _err)
@@ -304,8 +307,7 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -314,7 +316,7 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 
 // OnWallpaperColorsChanged invokes onWallpaperColorsChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 	ctx context.Context,
 	colors app.WallpaperColors,
@@ -399,7 +401,7 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 
 // OnLocalWallpaperColorsChanged invokes onLocalWallpaperColorsChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 	ctx context.Context,
 	area graphics.RectF,

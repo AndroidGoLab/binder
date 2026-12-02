@@ -45,7 +45,7 @@ var _ IUpdateLock = (*UpdateLockProxy)(nil)
 
 // AcquireUpdateLock invokes acquireUpdateLock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UpdateLockProxy) AcquireUpdateLock(
 	ctx context.Context,
 	token binder.IBinder,
@@ -136,7 +136,7 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 
 // ReleaseUpdateLock invokes releaseUpdateLock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UpdateLockProxy) ReleaseUpdateLock(
 	ctx context.Context,
 	token binder.IBinder,

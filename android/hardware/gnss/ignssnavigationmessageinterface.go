@@ -45,7 +45,7 @@ var _ IGnssNavigationMessageInterface = (*GnssNavigationMessageInterfaceProxy)(n
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssNavigationMessageCallback,
@@ -132,7 +132,7 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssNavigationMessageInterfaceProxy) Close(
 	ctx context.Context,
 ) (_err error) {

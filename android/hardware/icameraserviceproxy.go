@@ -184,7 +184,7 @@ func (p *CameraServiceProxyProxy) NotifyCameraState(
 
 // GetRotateAndCropOverride invokes getRotateAndCropOverride on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxyProxy) GetRotateAndCropOverride(
 	ctx context.Context,
 	packageName string,
@@ -272,7 +272,7 @@ func (p *CameraServiceProxyProxy) GetRotateAndCropOverride(
 
 // GetAutoframingOverride invokes getAutoframingOverride on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxyProxy) GetAutoframingOverride(
 	ctx context.Context,
 	packageName string,
@@ -352,7 +352,7 @@ func (p *CameraServiceProxyProxy) GetAutoframingOverride(
 
 // IsCameraDisabled invokes isCameraDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxyProxy) IsCameraDisabled(
 	ctx context.Context,
 ) (_result bool, _err error) {

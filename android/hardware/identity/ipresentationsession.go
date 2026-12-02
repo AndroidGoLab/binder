@@ -54,7 +54,7 @@ var _ IPresentationSession = (*PresentationSessionProxy)(nil)
 
 // GetEphemeralKeyPair invokes getEphemeralKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -130,7 +130,7 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 
 // GetAuthChallenge invokes getAuthChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresentationSessionProxy) GetAuthChallenge(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -206,7 +206,7 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 
 // SetReaderEphemeralPublicKey invokes setReaderEphemeralPublicKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	ctx context.Context,
 	publicKey []byte,
@@ -289,7 +289,7 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 
 // SetSessionTranscript invokes setSessionTranscript on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresentationSessionProxy) SetSessionTranscript(
 	ctx context.Context,
 	sessionTranscript []byte,
@@ -372,7 +372,7 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 
 // GetCredential invokes getCredential on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresentationSessionProxy) GetCredential(
 	ctx context.Context,
 	credentialData []byte,

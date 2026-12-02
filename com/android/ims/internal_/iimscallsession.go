@@ -150,7 +150,7 @@ var _ IImsCallSession = (*ImsCallSessionProxy)(nil)
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -221,7 +221,7 @@ func (p *ImsCallSessionProxy) Close(
 
 // GetCallId invokes getCallId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) GetCallId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -297,7 +297,7 @@ func (p *ImsCallSessionProxy) GetCallId(
 
 // GetCallProfile invokes getCallProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) GetCallProfile(
 	ctx context.Context,
 ) (_result ims.ImsCallProfile, _err error) {
@@ -378,7 +378,7 @@ func (p *ImsCallSessionProxy) GetCallProfile(
 
 // GetLocalCallProfile invokes getLocalCallProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) GetLocalCallProfile(
 	ctx context.Context,
 ) (_result ims.ImsCallProfile, _err error) {
@@ -459,7 +459,7 @@ func (p *ImsCallSessionProxy) GetLocalCallProfile(
 
 // GetRemoteCallProfile invokes getRemoteCallProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) GetRemoteCallProfile(
 	ctx context.Context,
 ) (_result ims.ImsCallProfile, _err error) {
@@ -540,7 +540,7 @@ func (p *ImsCallSessionProxy) GetRemoteCallProfile(
 
 // GetProperty invokes getProperty on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) GetProperty(
 	ctx context.Context,
 	name string,
@@ -620,7 +620,7 @@ func (p *ImsCallSessionProxy) GetProperty(
 
 // GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) GetState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -696,7 +696,7 @@ func (p *ImsCallSessionProxy) GetState(
 
 // IsInCall invokes isInCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) IsInCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -772,7 +772,7 @@ func (p *ImsCallSessionProxy) IsInCall(
 
 // SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) SetListener(
 	ctx context.Context,
 	listener types.IImsCallSessionListener,
@@ -859,7 +859,7 @@ func (p *ImsCallSessionProxy) SetListener(
 
 // SetMute invokes setMute on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) SetMute(
 	ctx context.Context,
 	muted bool,
@@ -934,7 +934,7 @@ func (p *ImsCallSessionProxy) SetMute(
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Start(
 	ctx context.Context,
 	callee string,
@@ -1019,7 +1019,7 @@ func (p *ImsCallSessionProxy) Start(
 
 // StartConference invokes startConference on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) StartConference(
 	ctx context.Context,
 	participants []string,
@@ -1118,7 +1118,7 @@ func (p *ImsCallSessionProxy) StartConference(
 
 // Accept invokes accept on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Accept(
 	ctx context.Context,
 	callType int32,
@@ -1203,7 +1203,7 @@ func (p *ImsCallSessionProxy) Accept(
 
 // Deflect invokes deflect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Deflect(
 	ctx context.Context,
 	deflectNumber string,
@@ -1278,7 +1278,7 @@ func (p *ImsCallSessionProxy) Deflect(
 
 // Reject invokes reject on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Reject(
 	ctx context.Context,
 	reason int32,
@@ -1353,7 +1353,7 @@ func (p *ImsCallSessionProxy) Reject(
 
 // Transfer invokes transfer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Transfer(
 	ctx context.Context,
 	number string,
@@ -1432,7 +1432,7 @@ func (p *ImsCallSessionProxy) Transfer(
 
 // ConsultativeTransfer invokes consultativeTransfer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) ConsultativeTransfer(
 	ctx context.Context,
 	transferToSession IImsCallSession,
@@ -1519,7 +1519,7 @@ func (p *ImsCallSessionProxy) ConsultativeTransfer(
 
 // Terminate invokes terminate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Terminate(
 	ctx context.Context,
 	reason int32,
@@ -1594,7 +1594,7 @@ func (p *ImsCallSessionProxy) Terminate(
 
 // Hold invokes hold on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Hold(
 	ctx context.Context,
 	profile ims.ImsStreamMediaProfile,
@@ -1675,7 +1675,7 @@ func (p *ImsCallSessionProxy) Hold(
 
 // Resume invokes resume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Resume(
 	ctx context.Context,
 	profile ims.ImsStreamMediaProfile,
@@ -1756,7 +1756,7 @@ func (p *ImsCallSessionProxy) Resume(
 
 // Merge invokes merge on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Merge(
 	ctx context.Context,
 ) (_err error) {
@@ -1827,7 +1827,7 @@ func (p *ImsCallSessionProxy) Merge(
 
 // Update invokes update on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) Update(
 	ctx context.Context,
 	callType int32,
@@ -1912,7 +1912,7 @@ func (p *ImsCallSessionProxy) Update(
 
 // ExtendToConference invokes extendToConference on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) ExtendToConference(
 	ctx context.Context,
 	participants []string,
@@ -2001,7 +2001,7 @@ func (p *ImsCallSessionProxy) ExtendToConference(
 
 // InviteParticipants invokes inviteParticipants on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) InviteParticipants(
 	ctx context.Context,
 	participants []string,
@@ -2090,7 +2090,7 @@ func (p *ImsCallSessionProxy) InviteParticipants(
 
 // RemoveParticipants invokes removeParticipants on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) RemoveParticipants(
 	ctx context.Context,
 	participants []string,
@@ -2179,7 +2179,7 @@ func (p *ImsCallSessionProxy) RemoveParticipants(
 
 // SendDtmf invokes sendDtmf on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) SendDtmf(
 	ctx context.Context,
 	c uint16,
@@ -2264,7 +2264,7 @@ func (p *ImsCallSessionProxy) SendDtmf(
 
 // StartDtmf invokes startDtmf on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) StartDtmf(
 	ctx context.Context,
 	c uint16,
@@ -2339,7 +2339,7 @@ func (p *ImsCallSessionProxy) StartDtmf(
 
 // StopDtmf invokes stopDtmf on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) StopDtmf(
 	ctx context.Context,
 ) (_err error) {
@@ -2410,7 +2410,7 @@ func (p *ImsCallSessionProxy) StopDtmf(
 
 // SendUssd invokes sendUssd on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) SendUssd(
 	ctx context.Context,
 	ussdMessage string,
@@ -2485,7 +2485,7 @@ func (p *ImsCallSessionProxy) SendUssd(
 
 // GetVideoCallProvider invokes getVideoCallProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) GetVideoCallProvider(
 	ctx context.Context,
 ) (_result IImsVideoCallProvider, _err error) {
@@ -2572,7 +2572,7 @@ func (p *ImsCallSessionProxy) GetVideoCallProvider(
 
 // IsMultiparty invokes isMultiparty on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) IsMultiparty(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2648,7 +2648,7 @@ func (p *ImsCallSessionProxy) IsMultiparty(
 
 // SendRttModifyRequest invokes sendRttModifyRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) SendRttModifyRequest(
 	ctx context.Context,
 	toProfile ims.ImsCallProfile,
@@ -2729,7 +2729,7 @@ func (p *ImsCallSessionProxy) SendRttModifyRequest(
 
 // SendRttModifyResponse invokes sendRttModifyResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) SendRttModifyResponse(
 	ctx context.Context,
 	status bool,
@@ -2804,7 +2804,7 @@ func (p *ImsCallSessionProxy) SendRttModifyResponse(
 
 // SendRttMessage invokes sendRttMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) SendRttMessage(
 	ctx context.Context,
 	rttMessage string,
@@ -2879,7 +2879,7 @@ func (p *ImsCallSessionProxy) SendRttMessage(
 
 // SendRtpHeaderExtensions invokes sendRtpHeaderExtensions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) SendRtpHeaderExtensions(
 	ctx context.Context,
 	extensions []ims.RtpHeaderExtension,
@@ -2974,7 +2974,7 @@ func (p *ImsCallSessionProxy) SendRtpHeaderExtensions(
 
 // CallSessionNotifyAnbr invokes callSessionNotifyAnbr on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsCallSessionProxy) CallSessionNotifyAnbr(
 	ctx context.Context,
 	mediaType int32,

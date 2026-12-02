@@ -87,7 +87,7 @@ var _ IAidlTest = (*AidlTestProxy)(nil)
 
 // IntMethod invokes intMethod on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) IntMethod(
 	ctx context.Context,
 	a int32,
@@ -167,7 +167,7 @@ func (p *AidlTestProxy) IntMethod(
 
 // ParcelableIn invokes parcelableIn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) ParcelableIn(
 	ctx context.Context,
 	p_ AidlTestTestParcelable,
@@ -258,7 +258,7 @@ func (p *AidlTestProxy) ParcelableIn(
 
 // ParcelableOut invokes parcelableOut on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) ParcelableOut(
 	ctx context.Context,
 ) (_result AidlTestTestParcelable, _outP_ AidlTestTestParcelable, _err error) {
@@ -370,7 +370,7 @@ func (p *AidlTestProxy) ParcelableOut(
 
 // ParcelableInOut invokes parcelableInOut on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) ParcelableInOut(
 	ctx context.Context,
 	p_ AidlTestTestParcelable,
@@ -492,7 +492,7 @@ func (p *AidlTestProxy) ParcelableInOut(
 
 // ListParcelableLonger invokes listParcelableLonger on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) ListParcelableLonger(
 	ctx context.Context,
 	list []AidlTestTestParcelable,
@@ -650,7 +650,7 @@ func (p *AidlTestProxy) ListParcelableLonger(
 
 // ListParcelableShorter invokes listParcelableShorter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) ListParcelableShorter(
 	ctx context.Context,
 	list []AidlTestTestParcelable,
@@ -803,7 +803,7 @@ func (p *AidlTestProxy) ListParcelableShorter(
 
 // BooleanArray invokes booleanArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) BooleanArray(
 	ctx context.Context,
 	a0 []bool,
@@ -1014,7 +1014,7 @@ func (p *AidlTestProxy) BooleanArray(
 
 // CharArray invokes charArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) CharArray(
 	ctx context.Context,
 	a0 []uint16,
@@ -1230,7 +1230,7 @@ func (p *AidlTestProxy) CharArray(
 
 // IntArray invokes intArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) IntArray(
 	ctx context.Context,
 	a0 []int32,
@@ -1441,7 +1441,7 @@ func (p *AidlTestProxy) IntArray(
 
 // LongArray invokes longArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) LongArray(
 	ctx context.Context,
 	a0 []int64,
@@ -1652,7 +1652,7 @@ func (p *AidlTestProxy) LongArray(
 
 // FloatArray invokes floatArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) FloatArray(
 	ctx context.Context,
 	a0 []float32,
@@ -1863,7 +1863,7 @@ func (p *AidlTestProxy) FloatArray(
 
 // DoubleArray invokes doubleArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) DoubleArray(
 	ctx context.Context,
 	a0 []float64,
@@ -2074,7 +2074,7 @@ func (p *AidlTestProxy) DoubleArray(
 
 // StringArray invokes stringArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) StringArray(
 	ctx context.Context,
 	a0 []string,
@@ -2285,7 +2285,7 @@ func (p *AidlTestProxy) StringArray(
 
 // ParcelableArray invokes parcelableArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) ParcelableArray(
 	ctx context.Context,
 	a0 []AidlTestTestParcelable,
@@ -2521,7 +2521,7 @@ func (p *AidlTestProxy) ParcelableArray(
 
 // VoidSecurityException invokes voidSecurityException on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) VoidSecurityException(
 	ctx context.Context,
 ) (_err error) {
@@ -2592,7 +2592,7 @@ func (p *AidlTestProxy) VoidSecurityException(
 
 // IntSecurityException invokes intSecurityException on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AidlTestProxy) IntSecurityException(
 	ctx context.Context,
 ) (_result int32, _err error) {

@@ -70,7 +70,7 @@ var _ IJobCallback = (*JobCallbackProxy)(nil)
 
 // AcknowledgeGetTransferredDownloadBytesMessage invokes acknowledgeGetTransferredDownloadBytesMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	ctx context.Context,
 	jobId int32,
@@ -153,7 +153,7 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 
 // AcknowledgeGetTransferredUploadBytesMessage invokes acknowledgeGetTransferredUploadBytesMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	ctx context.Context,
 	jobId int32,
@@ -236,7 +236,7 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 
 // AcknowledgeStartMessage invokes acknowledgeStartMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	ctx context.Context,
 	jobId int32,
@@ -315,7 +315,7 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 
 // AcknowledgeStopMessage invokes acknowledgeStopMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	ctx context.Context,
 	jobId int32,
@@ -394,7 +394,7 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 
 // DequeueWork invokes dequeueWork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) DequeueWork(
 	ctx context.Context,
 	jobId int32,
@@ -487,7 +487,7 @@ func (p *JobCallbackProxy) DequeueWork(
 
 // CompleteWork invokes completeWork on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) CompleteWork(
 	ctx context.Context,
 	jobId int32,
@@ -571,7 +571,7 @@ func (p *JobCallbackProxy) CompleteWork(
 
 // JobFinished invokes jobFinished on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) JobFinished(
 	ctx context.Context,
 	jobId int32,
@@ -650,7 +650,7 @@ func (p *JobCallbackProxy) JobFinished(
 
 // UpdateEstimatedNetworkBytes invokes updateEstimatedNetworkBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	ctx context.Context,
 	jobId int32,
@@ -751,7 +751,7 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 
 // UpdateTransferredNetworkBytes invokes updateTransferredNetworkBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	ctx context.Context,
 	jobId int32,
@@ -852,7 +852,7 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 
 // SetNotification invokes setNotification on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *JobCallbackProxy) SetNotification(
 	ctx context.Context,
 	jobId int32,

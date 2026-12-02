@@ -78,7 +78,7 @@ var _ IFrontend = (*FrontendProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) SetCallback(
 	ctx context.Context,
 	callback IFrontendCallback,
@@ -165,7 +165,7 @@ func (p *FrontendProxy) SetCallback(
 
 // Tune invokes tune on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) Tune(
 	ctx context.Context,
 	settings FrontendSettings,
@@ -246,7 +246,7 @@ func (p *FrontendProxy) Tune(
 
 // StopTune invokes stopTune on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) StopTune(
 	ctx context.Context,
 ) (_err error) {
@@ -317,7 +317,7 @@ func (p *FrontendProxy) StopTune(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -388,7 +388,7 @@ func (p *FrontendProxy) Close(
 
 // Scan invokes scan on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) Scan(
 	ctx context.Context,
 	settings FrontendSettings,
@@ -473,7 +473,7 @@ func (p *FrontendProxy) Scan(
 
 // StopScan invokes stopScan on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) StopScan(
 	ctx context.Context,
 ) (_err error) {
@@ -544,7 +544,7 @@ func (p *FrontendProxy) StopScan(
 
 // GetStatus invokes getStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) GetStatus(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,
@@ -652,7 +652,7 @@ func (p *FrontendProxy) GetStatus(
 
 // SetLnb invokes setLnb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) SetLnb(
 	ctx context.Context,
 	lnbId int32,
@@ -727,7 +727,7 @@ func (p *FrontendProxy) SetLnb(
 
 // LinkCiCam invokes linkCiCam on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) LinkCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -807,7 +807,7 @@ func (p *FrontendProxy) LinkCiCam(
 
 // UnlinkCiCam invokes unlinkCiCam on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) UnlinkCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -882,7 +882,7 @@ func (p *FrontendProxy) UnlinkCiCam(
 
 // GetHardwareInfo invokes getHardwareInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -958,7 +958,7 @@ func (p *FrontendProxy) GetHardwareInfo(
 
 // RemoveOutputPid invokes removeOutputPid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) RemoveOutputPid(
 	ctx context.Context,
 	pid int32,
@@ -1033,7 +1033,7 @@ func (p *FrontendProxy) RemoveOutputPid(
 
 // GetFrontendStatusReadiness invokes getFrontendStatusReadiness on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FrontendProxy) GetFrontendStatusReadiness(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,

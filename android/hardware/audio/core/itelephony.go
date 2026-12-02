@@ -49,7 +49,7 @@ var _ ITelephony = (*TelephonyProxy)(nil)
 
 // GetSupportedAudioModes invokes getSupportedAudioModes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyProxy) GetSupportedAudioModes(
 	ctx context.Context,
 ) (_result []common.AudioMode, _err error) {
@@ -139,7 +139,7 @@ func (p *TelephonyProxy) GetSupportedAudioModes(
 
 // SwitchAudioMode invokes switchAudioMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyProxy) SwitchAudioMode(
 	ctx context.Context,
 	mode common.AudioMode,
@@ -214,7 +214,7 @@ func (p *TelephonyProxy) SwitchAudioMode(
 
 // SetTelecomConfig invokes setTelecomConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyProxy) SetTelecomConfig(
 	ctx context.Context,
 	config ITelephonyTelecomConfig,

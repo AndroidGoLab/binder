@@ -1241,7 +1241,7 @@ var _ IDevicePolicyManager = (*DevicePolicyManagerProxy)(nil)
 
 // SetPasswordQuality invokes setPasswordQuality on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1330,7 +1330,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 
 // GetPasswordQuality invokes getPasswordQuality on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1424,7 +1424,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 
 // SetPasswordMinimumLength invokes setPasswordMinimumLength on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1513,7 +1513,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 
 // GetPasswordMinimumLength invokes getPasswordMinimumLength on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1607,7 +1607,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 
 // SetPasswordMinimumUpperCase invokes setPasswordMinimumUpperCase on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1696,7 +1696,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 
 // GetPasswordMinimumUpperCase invokes getPasswordMinimumUpperCase on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1790,7 +1790,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 
 // SetPasswordMinimumLowerCase invokes setPasswordMinimumLowerCase on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1879,7 +1879,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 
 // GetPasswordMinimumLowerCase invokes getPasswordMinimumLowerCase on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1973,7 +1973,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 
 // SetPasswordMinimumLetters invokes setPasswordMinimumLetters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2062,7 +2062,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 
 // GetPasswordMinimumLetters invokes getPasswordMinimumLetters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2156,7 +2156,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 
 // SetPasswordMinimumNumeric invokes setPasswordMinimumNumeric on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2245,7 +2245,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 
 // GetPasswordMinimumNumeric invokes getPasswordMinimumNumeric on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2339,7 +2339,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 
 // SetPasswordMinimumSymbols invokes setPasswordMinimumSymbols on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2428,7 +2428,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 
 // GetPasswordMinimumSymbols invokes getPasswordMinimumSymbols on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2522,7 +2522,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 
 // SetPasswordMinimumNonLetter invokes setPasswordMinimumNonLetter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2611,7 +2611,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 
 // GetPasswordMinimumNonLetter invokes getPasswordMinimumNonLetter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2705,7 +2705,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 
 // GetPasswordMinimumMetrics invokes getPasswordMinimumMetrics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 	ctx context.Context,
 	deviceWideOnly bool,
@@ -2794,7 +2794,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 
 // SetPasswordHistoryLength invokes setPasswordHistoryLength on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2883,7 +2883,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 
 // GetPasswordHistoryLength invokes getPasswordHistoryLength on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2977,7 +2977,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 
 // SetPasswordExpirationTimeout invokes setPasswordExpirationTimeout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 	ctx context.Context,
 	who content.ComponentName,
@@ -3070,7 +3070,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 
 // GetPasswordExpirationTimeout invokes getPasswordExpirationTimeout on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 	ctx context.Context,
 	who content.ComponentName,
@@ -3164,7 +3164,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 
 // GetPasswordExpiration invokes getPasswordExpiration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 	ctx context.Context,
 	who content.ComponentName,
@@ -3258,7 +3258,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 
 // IsActivePasswordSufficient invokes isActivePasswordSufficient on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 	ctx context.Context,
 	callerPackageName string,
@@ -3346,7 +3346,7 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 
 // IsActivePasswordSufficientForDeviceRequirement invokes isActivePasswordSufficientForDeviceRequirement on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsActivePasswordSufficientForDeviceRequirement(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3422,7 +3422,7 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficientForDeviceRequiremen
 
 // IsPasswordSufficientAfterProfileUnification invokes isPasswordSufficientAfterProfileUnification on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 	ctx context.Context,
 	profileUser int32,
@@ -3506,7 +3506,7 @@ func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 
 // GetPasswordComplexity invokes getPasswordComplexity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPasswordComplexity(
 	ctx context.Context,
 	parent bool,
@@ -3586,7 +3586,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordComplexity(
 
 // SetRequiredPasswordComplexity invokes setRequiredPasswordComplexity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetRequiredPasswordComplexity(
 	ctx context.Context,
 	callerPackageName string,
@@ -3669,7 +3669,7 @@ func (p *DevicePolicyManagerProxy) SetRequiredPasswordComplexity(
 
 // GetRequiredPasswordComplexity invokes getRequiredPasswordComplexity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetRequiredPasswordComplexity(
 	ctx context.Context,
 	callerPackageName string,
@@ -3753,7 +3753,7 @@ func (p *DevicePolicyManagerProxy) GetRequiredPasswordComplexity(
 
 // GetAggregatedPasswordComplexityForUser invokes getAggregatedPasswordComplexityForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 	ctx context.Context,
 	deviceWideOnly bool,
@@ -3837,7 +3837,7 @@ func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 
 // IsUsingUnifiedPassword invokes isUsingUnifiedPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -3923,7 +3923,7 @@ func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 
 // GetCurrentFailedPasswordAttempts invokes getCurrentFailedPasswordAttempts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 	ctx context.Context,
 	callerPackageName string,
@@ -4011,7 +4011,7 @@ func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 
 // GetProfileWithMinimumFailedPasswordsForWipe invokes getProfileWithMinimumFailedPasswordsForWipe on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 	ctx context.Context,
 	parent bool,
@@ -4095,7 +4095,7 @@ func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 
 // SetMaximumFailedPasswordsForWipe invokes setMaximumFailedPasswordsForWipe on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -4188,7 +4188,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 
 // GetMaximumFailedPasswordsForWipe invokes getMaximumFailedPasswordsForWipe on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -4282,7 +4282,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 
 // ResetPassword invokes resetPassword on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ResetPassword(
 	ctx context.Context,
 	password string,
@@ -4366,7 +4366,7 @@ func (p *DevicePolicyManagerProxy) ResetPassword(
 
 // SetMaximumTimeToLock invokes setMaximumTimeToLock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 	ctx context.Context,
 	who content.ComponentName,
@@ -4459,7 +4459,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 
 // GetMaximumTimeToLock invokes getMaximumTimeToLock on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 	ctx context.Context,
 	who content.ComponentName,
@@ -4553,7 +4553,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 
 // SetRequiredStrongAuthTimeout invokes setRequiredStrongAuthTimeout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 	ctx context.Context,
 	who content.ComponentName,
@@ -4646,7 +4646,7 @@ func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 
 // GetRequiredStrongAuthTimeout invokes getRequiredStrongAuthTimeout on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 	ctx context.Context,
 	who content.ComponentName,
@@ -4740,7 +4740,7 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 
 // LockNow invokes lockNow on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) LockNow(
 	ctx context.Context,
 	flags int32,
@@ -4823,7 +4823,7 @@ func (p *DevicePolicyManagerProxy) LockNow(
 
 // WipeDataWithReason invokes wipeDataWithReason on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) WipeDataWithReason(
 	ctx context.Context,
 	callerPackageName string,
@@ -4914,7 +4914,7 @@ func (p *DevicePolicyManagerProxy) WipeDataWithReason(
 
 // SetFactoryResetProtectionPolicy invokes setFactoryResetProtectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5009,7 +5009,7 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 
 // GetFactoryResetProtectionPolicy invokes getFactoryResetProtectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5100,7 +5100,7 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 
 // IsFactoryResetProtectionPolicySupported invokes isFactoryResetProtectionPolicySupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsFactoryResetProtectionPolicySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5176,7 +5176,7 @@ func (p *DevicePolicyManagerProxy) IsFactoryResetProtectionPolicySupported(
 
 // SendLostModeLocationUpdate invokes sendLostModeLocationUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 	ctx context.Context,
 	future infra.AndroidFuture,
@@ -5257,7 +5257,7 @@ func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 
 // SetGlobalProxy invokes setGlobalProxy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -5356,7 +5356,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 
 // GetGlobalProxyAdmin invokes getGlobalProxyAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -5441,7 +5441,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 
 // SetRecommendedGlobalProxy invokes setRecommendedGlobalProxy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -5537,7 +5537,7 @@ func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 
 // SetStorageEncryption invokes setStorageEncryption on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5627,7 +5627,7 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 
 // GetStorageEncryption invokes getStorageEncryption on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5717,7 +5717,7 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 
 // GetStorageEncryptionStatus invokes getStorageEncryptionStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 	ctx context.Context,
 	callerPackage string,
@@ -5801,7 +5801,7 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 
 // RequestBugreport invokes requestBugreport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) RequestBugreport(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5887,7 +5887,7 @@ func (p *DevicePolicyManagerProxy) RequestBugreport(
 
 // SetCameraDisabled invokes setCameraDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5980,7 +5980,7 @@ func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 
 // GetCameraDisabled invokes getCameraDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6078,7 +6078,7 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 
 // SetScreenCaptureDisabled invokes setScreenCaptureDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6171,7 +6171,7 @@ func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 
 // GetScreenCaptureDisabled invokes getScreenCaptureDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6265,7 +6265,7 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 
 // SetNearbyNotificationStreamingPolicy invokes setNearbyNotificationStreamingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetNearbyNotificationStreamingPolicy(
 	ctx context.Context,
 	policy int32,
@@ -6340,7 +6340,7 @@ func (p *DevicePolicyManagerProxy) SetNearbyNotificationStreamingPolicy(
 
 // GetNearbyNotificationStreamingPolicy invokes getNearbyNotificationStreamingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6420,7 +6420,7 @@ func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 
 // SetNearbyAppStreamingPolicy invokes setNearbyAppStreamingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetNearbyAppStreamingPolicy(
 	ctx context.Context,
 	policy int32,
@@ -6495,7 +6495,7 @@ func (p *DevicePolicyManagerProxy) SetNearbyAppStreamingPolicy(
 
 // GetNearbyAppStreamingPolicy invokes getNearbyAppStreamingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6575,7 +6575,7 @@ func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 
 // SetKeyguardDisabledFeatures invokes setKeyguardDisabledFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6668,7 +6668,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 
 // GetKeyguardDisabledFeatures invokes getKeyguardDisabledFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6762,7 +6762,7 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 
 // SetActiveAdmin invokes setActiveAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -6851,7 +6851,7 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 
 // IsAdminActive invokes isAdminActive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsAdminActive(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -6941,7 +6941,7 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 
 // GetActiveAdmins invokes getActiveAdmins on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
@@ -7039,7 +7039,7 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 
 // PackageHasActiveAdmins invokes packageHasActiveAdmins on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 	ctx context.Context,
 	packageName string,
@@ -7123,7 +7123,7 @@ func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 
 // GetRemoveWarning invokes getRemoveWarning on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -7226,7 +7226,7 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 
 // RemoveActiveAdmin invokes removeActiveAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -7311,7 +7311,7 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 
 // ForceRemoveActiveAdmin invokes forceRemoveActiveAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -7396,7 +7396,7 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 
 // HasGrantedPolicy invokes hasGrantedPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -7490,7 +7490,7 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 
 // ReportPasswordChanged invokes reportPasswordChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 	ctx context.Context,
 	metrics PasswordMetrics,
@@ -7575,7 +7575,7 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 
 // ReportFailedPasswordAttempt invokes reportFailedPasswordAttempt on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ReportFailedPasswordAttempt(
 	ctx context.Context,
 	parent bool,
@@ -7654,7 +7654,7 @@ func (p *DevicePolicyManagerProxy) ReportFailedPasswordAttempt(
 
 // ReportSuccessfulPasswordAttempt invokes reportSuccessfulPasswordAttempt on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ReportSuccessfulPasswordAttempt(
 	ctx context.Context,
 ) (_err error) {
@@ -7729,7 +7729,7 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulPasswordAttempt(
 
 // ReportFailedBiometricAttempt invokes reportFailedBiometricAttempt on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ReportFailedBiometricAttempt(
 	ctx context.Context,
 ) (_err error) {
@@ -7804,7 +7804,7 @@ func (p *DevicePolicyManagerProxy) ReportFailedBiometricAttempt(
 
 // ReportSuccessfulBiometricAttempt invokes reportSuccessfulBiometricAttempt on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ReportSuccessfulBiometricAttempt(
 	ctx context.Context,
 ) (_err error) {
@@ -7879,7 +7879,7 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulBiometricAttempt(
 
 // ReportKeyguardDismissed invokes reportKeyguardDismissed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ReportKeyguardDismissed(
 	ctx context.Context,
 ) (_err error) {
@@ -7954,7 +7954,7 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardDismissed(
 
 // ReportKeyguardSecured invokes reportKeyguardSecured on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ReportKeyguardSecured(
 	ctx context.Context,
 ) (_err error) {
@@ -8029,7 +8029,7 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardSecured(
 
 // SetDeviceOwner invokes setDeviceOwner on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 	ctx context.Context,
 	who content.ComponentName,
@@ -8123,7 +8123,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 
 // GetDeviceOwnerComponent invokes getDeviceOwnerComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 	ctx context.Context,
 	callingUserOnly bool,
@@ -8208,7 +8208,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 
 // GetDeviceOwnerComponentOnUser invokes getDeviceOwnerComponentOnUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -8293,7 +8293,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 
 // HasDeviceOwner invokes hasDeviceOwner on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) HasDeviceOwner(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8369,7 +8369,7 @@ func (p *DevicePolicyManagerProxy) HasDeviceOwner(
 
 // GetDeviceOwnerName invokes getDeviceOwnerName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -8445,7 +8445,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerName(
 
 // ClearDeviceOwner invokes clearDeviceOwner on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ClearDeviceOwner(
 	ctx context.Context,
 	packageName string,
@@ -8520,7 +8520,7 @@ func (p *DevicePolicyManagerProxy) ClearDeviceOwner(
 
 // GetDeviceOwnerUserId invokes getDeviceOwnerUserId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -8596,7 +8596,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerUserId(
 
 // SetProfileOwner invokes setProfileOwner on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetProfileOwner(
 	ctx context.Context,
 	who content.ComponentName,
@@ -8686,7 +8686,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 
 // GetProfileOwnerAsUser invokes getProfileOwnerAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -8771,7 +8771,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 
 // GetProfileOwnerOrDeviceOwnerSupervisionComponent invokes getProfileOwnerOrDeviceOwnerSupervisionComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionComponent(
 	ctx context.Context,
 	userHandle os.UserHandle,
@@ -8862,7 +8862,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 
 // IsSupervisionComponent invokes isSupervisionComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 	ctx context.Context,
 	who content.ComponentName,
@@ -8948,7 +8948,7 @@ func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 
 // GetProfileOwnerName invokes getProfileOwnerName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -9028,7 +9028,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 
 // SetProfileEnabled invokes setProfileEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -9109,7 +9109,7 @@ func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 
 // SetProfileName invokes setProfileName on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetProfileName(
 	ctx context.Context,
 	who content.ComponentName,
@@ -9194,7 +9194,7 @@ func (p *DevicePolicyManagerProxy) SetProfileName(
 
 // ClearProfileOwner invokes clearProfileOwner on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 	ctx context.Context,
 	who content.ComponentName,
@@ -9275,7 +9275,7 @@ func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 
 // HasUserSetupCompleted invokes hasUserSetupCompleted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) HasUserSetupCompleted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -9351,7 +9351,7 @@ func (p *DevicePolicyManagerProxy) HasUserSetupCompleted(
 
 // IsOrganizationOwnedDeviceWithManagedProfile invokes isOrganizationOwnedDeviceWithManagedProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsOrganizationOwnedDeviceWithManagedProfile(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -9427,7 +9427,7 @@ func (p *DevicePolicyManagerProxy) IsOrganizationOwnedDeviceWithManagedProfile(
 
 // CheckDeviceIdentifierAccess invokes checkDeviceIdentifierAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) CheckDeviceIdentifierAccess(
 	ctx context.Context,
 	packageName string,
@@ -9515,7 +9515,7 @@ func (p *DevicePolicyManagerProxy) CheckDeviceIdentifierAccess(
 
 // SetDeviceOwnerLockScreenInfo invokes setDeviceOwnerLockScreenInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 	ctx context.Context,
 	who content.ComponentName,
@@ -9608,7 +9608,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 
 // GetDeviceOwnerLockScreenInfo invokes getDeviceOwnerLockScreenInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -9692,7 +9692,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 
 // SetPackagesSuspended invokes setPackagesSuspended on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -9817,7 +9817,7 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 
 // IsPackageSuspended invokes isPackageSuspended on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -9911,7 +9911,7 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 
 // ListPolicyExemptApps invokes listPolicyExemptApps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -10000,7 +10000,7 @@ func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 
 // InstallCaCert invokes installCaCert on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) InstallCaCert(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -10094,7 +10094,7 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 
 // UninstallCaCerts invokes uninstallCaCerts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -10197,7 +10197,7 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 
 // EnforceCanManageCaCerts invokes enforceCanManageCaCerts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -10282,7 +10282,7 @@ func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 
 // ApproveCaCert invokes approveCaCert on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ApproveCaCert(
 	ctx context.Context,
 	alias string,
@@ -10370,7 +10370,7 @@ func (p *DevicePolicyManagerProxy) ApproveCaCert(
 
 // IsCaCertApproved invokes isCaCertApproved on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 	ctx context.Context,
 	alias string,
@@ -10454,7 +10454,7 @@ func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 
 // InstallKeyPair invokes installKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) InstallKeyPair(
 	ctx context.Context,
 	who content.ComponentName,
@@ -10568,7 +10568,7 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 
 // RemoveKeyPair invokes removeKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 	ctx context.Context,
 	who content.ComponentName,
@@ -10662,7 +10662,7 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 
 // HasKeyPair invokes hasKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) HasKeyPair(
 	ctx context.Context,
 	callerPackage string,
@@ -10746,7 +10746,7 @@ func (p *DevicePolicyManagerProxy) HasKeyPair(
 
 // GenerateKeyPair invokes generateKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	ctx context.Context,
 	who content.ComponentName,
@@ -10885,7 +10885,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 
 // SetKeyPairCertificate invokes setKeyPairCertificate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 	ctx context.Context,
 	who content.ComponentName,
@@ -10991,7 +10991,7 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 
 // ChoosePrivateKeyAlias invokes choosePrivateKeyAlias on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 	ctx context.Context,
 	uid int32,
@@ -11096,7 +11096,7 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 
 // SetDelegatedScopes invokes setDelegatedScopes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11199,7 +11199,7 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 
 // GetDelegatedScopes invokes getDelegatedScopes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11302,7 +11302,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 
 // GetDelegatePackages invokes getDelegatePackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11405,7 +11405,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 
 // SetCertInstallerPackage invokes setCertInstallerPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11490,7 +11490,7 @@ func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 
 // GetCertInstallerPackage invokes getCertInstallerPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11576,7 +11576,7 @@ func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 
 // SetAlwaysOnVpnPackage invokes setAlwaysOnVpnPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11688,7 +11688,7 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 
 // GetAlwaysOnVpnPackage invokes getAlwaysOnVpnPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11774,7 +11774,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 
 // GetAlwaysOnVpnPackageForUser invokes getAlwaysOnVpnPackageForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -11854,7 +11854,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 
 // IsAlwaysOnVpnLockdownEnabled invokes isAlwaysOnVpnLockdownEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11940,7 +11940,7 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 
 // IsAlwaysOnVpnLockdownEnabledForUser invokes isAlwaysOnVpnLockdownEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -12020,7 +12020,7 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 
 // GetAlwaysOnVpnLockdownAllowlist invokes getAlwaysOnVpnLockdownAllowlist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 	ctx context.Context,
 	who content.ComponentName,
@@ -12119,7 +12119,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 
 // AddPersistentPreferredActivity invokes addPersistentPreferredActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12224,7 +12224,7 @@ func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 
 // ClearPackagePersistentPreferredActivities invokes clearPackagePersistentPreferredActivities on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12313,7 +12313,7 @@ func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 
 // SetDefaultSmsApplication invokes setDefaultSmsApplication on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12406,7 +12406,7 @@ func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 
 // SetDefaultDialerApplication invokes setDefaultDialerApplication on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetDefaultDialerApplication(
 	ctx context.Context,
 	packageName string,
@@ -12481,7 +12481,7 @@ func (p *DevicePolicyManagerProxy) SetDefaultDialerApplication(
 
 // SetApplicationRestrictions invokes setApplicationRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 	ctx context.Context,
 	who content.ComponentName,
@@ -12588,7 +12588,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 
 // GetApplicationRestrictions invokes getApplicationRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 	ctx context.Context,
 	who content.ComponentName,
@@ -12695,7 +12695,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 
 // SetApplicationRestrictionsManagingPackage invokes setApplicationRestrictionsManagingPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12785,7 +12785,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 
 // GetApplicationRestrictionsManagingPackage invokes getApplicationRestrictionsManagingPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12871,7 +12871,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 
 // IsCallerApplicationRestrictionsManagingPackage invokes isCallerApplicationRestrictionsManagingPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsCallerApplicationRestrictionsManagingPackage(
 	ctx context.Context,
 	callerPackage string,
@@ -12951,7 +12951,7 @@ func (p *DevicePolicyManagerProxy) IsCallerApplicationRestrictionsManagingPackag
 
 // SetRestrictionsProvider invokes setRestrictionsProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 	ctx context.Context,
 	who content.ComponentName,
@@ -13042,7 +13042,7 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 
 // GetRestrictionsProvider invokes getRestrictionsProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -13127,7 +13127,7 @@ func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 
 // SetUserRestriction invokes setUserRestriction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetUserRestriction(
 	ctx context.Context,
 	who content.ComponentName,
@@ -13224,7 +13224,7 @@ func (p *DevicePolicyManagerProxy) SetUserRestriction(
 
 // SetUserRestrictionGlobally invokes setUserRestrictionGlobally on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetUserRestrictionGlobally(
 	ctx context.Context,
 	callerPackage string,
@@ -13303,7 +13303,7 @@ func (p *DevicePolicyManagerProxy) SetUserRestrictionGlobally(
 
 // GetUserRestrictions invokes getUserRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 	ctx context.Context,
 	who content.ComponentName,
@@ -13410,7 +13410,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 
 // GetUserRestrictionsGlobally invokes getUserRestrictionsGlobally on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 	ctx context.Context,
 	callerPackage string,
@@ -13503,7 +13503,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 
 // AddCrossProfileIntentFilter invokes addCrossProfileIntentFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -13602,7 +13602,7 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 
 // ClearCrossProfileIntentFilters invokes clearCrossProfileIntentFilters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -13687,7 +13687,7 @@ func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 
 // SetPermittedAccessibilityServices invokes setPermittedAccessibilityServices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -13791,7 +13791,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 
 // GetPermittedAccessibilityServices invokes getPermittedAccessibilityServices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -13890,7 +13890,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 
 // GetPermittedAccessibilityServicesForUser invokes getPermittedAccessibilityServicesForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -13983,7 +13983,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 
 // IsAccessibilityServicePermittedByAdmin invokes isAccessibilityServicePermittedByAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14077,7 +14077,7 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 
 // SetPermittedInputMethods invokes setPermittedInputMethods on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14189,7 +14189,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 
 // GetPermittedInputMethods invokes getPermittedInputMethods on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14296,7 +14296,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 
 // GetPermittedInputMethodsAsUser invokes getPermittedInputMethodsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -14389,7 +14389,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 
 // IsInputMethodPermittedByAdmin invokes isInputMethodPermittedByAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14487,7 +14487,7 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 
 // SetPermittedCrossProfileNotificationListeners invokes setPermittedCrossProfileNotificationListeners on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14591,7 +14591,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 
 // GetPermittedCrossProfileNotificationListeners invokes getPermittedCrossProfileNotificationListeners on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14690,7 +14690,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 
 // IsNotificationListenerServicePermitted invokes isNotificationListenerServicePermitted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 	ctx context.Context,
 	packageName string,
@@ -14774,7 +14774,7 @@ func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 
 // CreateAdminSupportIntent invokes createAdminSupportIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 	ctx context.Context,
 	restriction string,
@@ -14867,7 +14867,7 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 
 // GetEnforcingAdminAndUserDetails invokes getEnforcingAdminAndUserDetails on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 	ctx context.Context,
 	restriction string,
@@ -14964,7 +14964,7 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 
 // GetEnforcingAdminsForRestriction invokes getEnforcingAdminsForRestriction on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 	ctx context.Context,
 	restriction string,
@@ -15066,7 +15066,7 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 
 // SetApplicationHidden invokes setApplicationHidden on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -15168,7 +15168,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 
 // IsApplicationHidden invokes isApplicationHidden on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -15266,7 +15266,7 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 
 // CreateAndManageUser invokes createAndManageUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15385,7 +15385,7 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 
 // RemoveUser invokes removeUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) RemoveUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15481,7 +15481,7 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 
 // SwitchUser invokes switchUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SwitchUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15577,7 +15577,7 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 
 // StartUserInBackground invokes startUserInBackground on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) StartUserInBackground(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15673,7 +15673,7 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 
 // StopUser invokes stopUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) StopUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15769,7 +15769,7 @@ func (p *DevicePolicyManagerProxy) StopUser(
 
 // LogoutUser invokes logoutUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) LogoutUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15855,7 +15855,7 @@ func (p *DevicePolicyManagerProxy) LogoutUser(
 
 // LogoutUserInternal invokes logoutUserInternal on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) LogoutUserInternal(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -15931,7 +15931,7 @@ func (p *DevicePolicyManagerProxy) LogoutUserInternal(
 
 // GetLogoutUserId invokes getLogoutUserId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetLogoutUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -16007,7 +16007,7 @@ func (p *DevicePolicyManagerProxy) GetLogoutUserId(
 
 // GetSecondaryUsers invokes getSecondaryUsers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 	ctx context.Context,
 	who content.ComponentName,
@@ -16111,7 +16111,7 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 
 // AcknowledgeNewUserDisclaimer invokes acknowledgeNewUserDisclaimer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) AcknowledgeNewUserDisclaimer(
 	ctx context.Context,
 ) (_err error) {
@@ -16186,7 +16186,7 @@ func (p *DevicePolicyManagerProxy) AcknowledgeNewUserDisclaimer(
 
 // IsNewUserDisclaimerAcknowledged invokes isNewUserDisclaimerAcknowledged on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -16266,7 +16266,7 @@ func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 
 // EnableSystemApp invokes enableSystemApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) EnableSystemApp(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -16355,7 +16355,7 @@ func (p *DevicePolicyManagerProxy) EnableSystemApp(
 
 // EnableSystemAppWithIntent invokes enableSystemAppWithIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -16463,7 +16463,7 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 
 // InstallExistingPackage invokes installExistingPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -16557,7 +16557,7 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 
 // SetAccountManagementDisabled invokes setAccountManagementDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -16654,7 +16654,7 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 
 // GetAccountTypesWithManagementDisabled invokes getAccountTypesWithManagementDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 	ctx context.Context,
 	callerPackageName string,
@@ -16747,7 +16747,7 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 
 // GetAccountTypesWithManagementDisabledAsUser invokes getAccountTypesWithManagementDisabledAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 	ctx context.Context,
 	callerPackageName string,
@@ -16848,7 +16848,7 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 
 // SetSecondaryLockscreenEnabled invokes setSecondaryLockscreenEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -16933,7 +16933,7 @@ func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 
 // IsSecondaryLockscreenEnabled invokes isSecondaryLockscreenEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 	ctx context.Context,
 	userHandle os.UserHandle,
@@ -17019,7 +17019,7 @@ func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 
 // SetPreferentialNetworkServiceConfigs invokes setPreferentialNetworkServiceConfigs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 	ctx context.Context,
 	preferentialNetworkServiceConfigs []PreferentialNetworkServiceConfig,
@@ -17114,7 +17114,7 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 
 // GetPreferentialNetworkServiceConfigs invokes getPreferentialNetworkServiceConfigs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 	ctx context.Context,
 ) (_result []PreferentialNetworkServiceConfig, _err error) {
@@ -17208,7 +17208,7 @@ func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 
 // SetLockTaskPackages invokes setLockTaskPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17311,7 +17311,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 
 // GetLockTaskPackages invokes getLockTaskPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17414,7 +17414,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 
 // IsLockTaskPermitted invokes isLockTaskPermitted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsLockTaskPermitted(
 	ctx context.Context,
 	pkg string,
@@ -17494,7 +17494,7 @@ func (p *DevicePolicyManagerProxy) IsLockTaskPermitted(
 
 // SetLockTaskFeatures invokes setLockTaskFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17583,7 +17583,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 
 // GetLockTaskFeatures invokes getLockTaskFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17673,7 +17673,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 
 // SetGlobalSetting invokes setGlobalSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17762,7 +17762,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 
 // SetSystemSetting invokes setSystemSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetSystemSetting(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17851,7 +17851,7 @@ func (p *DevicePolicyManagerProxy) SetSystemSetting(
 
 // SetSecureSetting invokes setSecureSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetSecureSetting(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17940,7 +17940,7 @@ func (p *DevicePolicyManagerProxy) SetSecureSetting(
 
 // SetConfiguredNetworksLockdownState invokes setConfiguredNetworksLockdownState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18029,7 +18029,7 @@ func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 
 // HasLockdownAdminConfiguredNetworks invokes hasLockdownAdminConfiguredNetworks on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18115,7 +18115,7 @@ func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 
 // SetLocationEnabled invokes setLocationEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18200,7 +18200,7 @@ func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 
 // SetTime invokes setTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetTime(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18294,7 +18294,7 @@ func (p *DevicePolicyManagerProxy) SetTime(
 
 // SetTimeZone invokes setTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetTimeZone(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18388,7 +18388,7 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 
 // SetMasterVolumeMuted invokes setMasterVolumeMuted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -18473,7 +18473,7 @@ func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 
 // IsMasterVolumeMuted invokes isMasterVolumeMuted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -18559,7 +18559,7 @@ func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 
 // NotifyLockTaskModeChanged invokes notifyLockTaskModeChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) NotifyLockTaskModeChanged(
 	ctx context.Context,
 	isEnabled bool,
@@ -18642,7 +18642,7 @@ func (p *DevicePolicyManagerProxy) NotifyLockTaskModeChanged(
 
 // SetUninstallBlocked invokes setUninstallBlocked on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -18735,7 +18735,7 @@ func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 
 // IsUninstallBlocked invokes isUninstallBlocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsUninstallBlocked(
 	ctx context.Context,
 	packageName string,
@@ -18815,7 +18815,7 @@ func (p *DevicePolicyManagerProxy) IsUninstallBlocked(
 
 // SetCrossProfileCallerIdDisabled invokes setCrossProfileCallerIdDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18900,7 +18900,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 
 // GetCrossProfileCallerIdDisabled invokes getCrossProfileCallerIdDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18986,7 +18986,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 
 // GetCrossProfileCallerIdDisabledForUser invokes getCrossProfileCallerIdDisabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -19066,7 +19066,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 
 // SetCrossProfileContactsSearchDisabled invokes setCrossProfileContactsSearchDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -19151,7 +19151,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 
 // GetCrossProfileContactsSearchDisabled invokes getCrossProfileContactsSearchDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -19237,7 +19237,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 
 // GetCrossProfileContactsSearchDisabledForUser invokes getCrossProfileContactsSearchDisabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -19317,7 +19317,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 
 // StartManagedQuickContact invokes startManagedQuickContact on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 	ctx context.Context,
 	lookupKey string,
@@ -19422,7 +19422,7 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 
 // SetManagedProfileCallerIdAccessPolicy invokes setManagedProfileCallerIdAccessPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 	ctx context.Context,
 	policy PackagePolicy,
@@ -19503,7 +19503,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 
 // GetManagedProfileCallerIdAccessPolicy invokes getManagedProfileCallerIdAccessPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 	ctx context.Context,
 ) (_result PackagePolicy, _err error) {
@@ -19584,7 +19584,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 
 // HasManagedProfileCallerIdAccess invokes hasManagedProfileCallerIdAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 	ctx context.Context,
 	packageName string,
@@ -19668,7 +19668,7 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 
 // SetCredentialManagerPolicy invokes setCredentialManagerPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 	ctx context.Context,
 	policy PackagePolicy,
@@ -19749,7 +19749,7 @@ func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 
 // GetCredentialManagerPolicy invokes getCredentialManagerPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 	ctx context.Context,
 ) (_result PackagePolicy, _err error) {
@@ -19834,7 +19834,7 @@ func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 
 // SetManagedProfileContactsAccessPolicy invokes setManagedProfileContactsAccessPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 	ctx context.Context,
 	policy PackagePolicy,
@@ -19915,7 +19915,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 
 // GetManagedProfileContactsAccessPolicy invokes getManagedProfileContactsAccessPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 	ctx context.Context,
 ) (_result PackagePolicy, _err error) {
@@ -19996,7 +19996,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 
 // HasManagedProfileContactsAccess invokes hasManagedProfileContactsAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 	ctx context.Context,
 	packageName string,
@@ -20080,7 +20080,7 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 
 // SetBluetoothContactSharingDisabled invokes setBluetoothContactSharingDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -20165,7 +20165,7 @@ func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 
 // GetBluetoothContactSharingDisabled invokes getBluetoothContactSharingDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -20251,7 +20251,7 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 
 // GetBluetoothContactSharingDisabledForUser invokes getBluetoothContactSharingDisabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -20331,7 +20331,7 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 
 // SetTrustAgentConfiguration invokes setTrustAgentConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20440,7 +20440,7 @@ func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 
 // GetTrustAgentConfiguration invokes getTrustAgentConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20562,7 +20562,7 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 
 // AddCrossProfileWidgetProvider invokes addCrossProfileWidgetProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20656,7 +20656,7 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 
 // RemoveCrossProfileWidgetProvider invokes removeCrossProfileWidgetProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20750,7 +20750,7 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 
 // GetCrossProfileWidgetProviders invokes getCrossProfileWidgetProviders on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20853,7 +20853,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 
 // SetAutoTimeRequired invokes setAutoTimeRequired on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 	ctx context.Context,
 	who content.ComponentName,
@@ -20938,7 +20938,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 
 // GetAutoTimeRequired invokes getAutoTimeRequired on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAutoTimeRequired(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -21014,7 +21014,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeRequired(
 
 // SetAutoTimeEnabled invokes setAutoTimeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21103,7 +21103,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 
 // GetAutoTimeEnabled invokes getAutoTimeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21193,7 +21193,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 
 // SetAutoTimeZoneEnabled invokes setAutoTimeZoneEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21282,7 +21282,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 
 // GetAutoTimeZoneEnabled invokes getAutoTimeZoneEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21372,7 +21372,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 
 // SetForceEphemeralUsers invokes setForceEphemeralUsers on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21457,7 +21457,7 @@ func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 
 // GetForceEphemeralUsers invokes getForceEphemeralUsers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21543,7 +21543,7 @@ func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 
 // IsRemovingAdmin invokes isRemovingAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 	ctx context.Context,
 	adminReceiver content.ComponentName,
@@ -21633,7 +21633,7 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 
 // SetUserIcon invokes setUserIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetUserIcon(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -21721,7 +21721,7 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 
 // SetSystemUpdatePolicy invokes setSystemUpdatePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21816,7 +21816,7 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 
 // GetSystemUpdatePolicy invokes getSystemUpdatePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 	ctx context.Context,
 ) (_result SystemUpdatePolicy, _err error) {
@@ -21897,7 +21897,7 @@ func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 
 // ClearSystemUpdatePolicyFreezePeriodRecord invokes clearSystemUpdatePolicyFreezePeriodRecord on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ClearSystemUpdatePolicyFreezePeriodRecord(
 	ctx context.Context,
 ) (_err error) {
@@ -21968,7 +21968,7 @@ func (p *DevicePolicyManagerProxy) ClearSystemUpdatePolicyFreezePeriodRecord(
 
 // SetKeyguardDisabled invokes setKeyguardDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22058,7 +22058,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 
 // SetStatusBarDisabled invokes setStatusBarDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -22152,7 +22152,7 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 
 // IsStatusBarDisabled invokes isStatusBarDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsStatusBarDisabled(
 	ctx context.Context,
 	callerPackage string,
@@ -22232,7 +22232,7 @@ func (p *DevicePolicyManagerProxy) IsStatusBarDisabled(
 
 // GetDoNotAskCredentialsOnBoot invokes getDoNotAskCredentialsOnBoot on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDoNotAskCredentialsOnBoot(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -22308,7 +22308,7 @@ func (p *DevicePolicyManagerProxy) GetDoNotAskCredentialsOnBoot(
 
 // NotifyPendingSystemUpdate invokes notifyPendingSystemUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 	ctx context.Context,
 	info SystemUpdateInfo,
@@ -22389,7 +22389,7 @@ func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 
 // GetPendingSystemUpdate invokes getPendingSystemUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22484,7 +22484,7 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 
 // SetPermissionPolicy invokes setPermissionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22573,7 +22573,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 
 // GetPermissionPolicy invokes getPermissionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22659,7 +22659,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 
 // SetPermissionGrantState invokes setPermissionGrantState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22774,7 +22774,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 
 // GetPermissionGrantState invokes getPermissionGrantState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22872,7 +22872,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 
 // IsProvisioningAllowed invokes isProvisioningAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsProvisioningAllowed(
 	ctx context.Context,
 	action string,
@@ -22956,7 +22956,7 @@ func (p *DevicePolicyManagerProxy) IsProvisioningAllowed(
 
 // CheckProvisioningPrecondition invokes checkProvisioningPrecondition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) CheckProvisioningPrecondition(
 	ctx context.Context,
 	action string,
@@ -23040,7 +23040,7 @@ func (p *DevicePolicyManagerProxy) CheckProvisioningPrecondition(
 
 // SetKeepUninstalledPackages invokes setKeepUninstalledPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23143,7 +23143,7 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 
 // GetKeepUninstalledPackages invokes getKeepUninstalledPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23246,7 +23246,7 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 
 // IsManagedProfile invokes isManagedProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsManagedProfile(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23332,7 +23332,7 @@ func (p *DevicePolicyManagerProxy) IsManagedProfile(
 
 // GetWifiMacAddress invokes getWifiMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23422,7 +23422,7 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 
 // Reboot invokes reboot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) Reboot(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23503,7 +23503,7 @@ func (p *DevicePolicyManagerProxy) Reboot(
 
 // SetShortSupportMessage invokes setShortSupportMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23600,7 +23600,7 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 
 // GetShortSupportMessage invokes getShortSupportMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23698,7 +23698,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 
 // SetLongSupportMessage invokes setLongSupportMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23791,7 +23791,7 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 
 // GetLongSupportMessage invokes getLongSupportMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23885,7 +23885,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 
 // GetShortSupportMessageForUser invokes getShortSupportMessageForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23983,7 +23983,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 
 // GetLongSupportMessageForUser invokes getLongSupportMessageForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24081,7 +24081,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 
 // SetOrganizationColor invokes setOrganizationColor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24166,7 +24166,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 
 // SetOrganizationColorForUser invokes setOrganizationColorForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetOrganizationColorForUser(
 	ctx context.Context,
 	color int32,
@@ -24245,7 +24245,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColorForUser(
 
 // ClearOrganizationIdForUser invokes clearOrganizationIdForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ClearOrganizationIdForUser(
 	ctx context.Context,
 ) (_err error) {
@@ -24320,7 +24320,7 @@ func (p *DevicePolicyManagerProxy) ClearOrganizationIdForUser(
 
 // GetOrganizationColor invokes getOrganizationColor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24406,7 +24406,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 
 // GetOrganizationColorForUser invokes getOrganizationColorForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -24486,7 +24486,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 
 // SetOrganizationName invokes setOrganizationName on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetOrganizationName(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24583,7 +24583,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 
 // GetOrganizationName invokes getOrganizationName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetOrganizationName(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24681,7 +24681,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 
 // GetDeviceOwnerOrganizationName invokes getDeviceOwnerOrganizationName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -24765,7 +24765,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 
 // GetOrganizationNameForUser invokes getOrganizationNameForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -24853,7 +24853,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 
 // GetUserProvisioningState invokes getUserProvisioningState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -24933,7 +24933,7 @@ func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 
 // SetUserProvisioningState invokes setUserProvisioningState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetUserProvisioningState(
 	ctx context.Context,
 	state int32,
@@ -25012,7 +25012,7 @@ func (p *DevicePolicyManagerProxy) SetUserProvisioningState(
 
 // SetAffiliationIds invokes setAffiliationIds on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25111,7 +25111,7 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 
 // GetAffiliationIds invokes getAffiliationIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25210,7 +25210,7 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 
 // IsCallingUserAffiliated invokes isCallingUserAffiliated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsCallingUserAffiliated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -25286,7 +25286,7 @@ func (p *DevicePolicyManagerProxy) IsCallingUserAffiliated(
 
 // IsAffiliatedUser invokes isAffiliatedUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -25366,7 +25366,7 @@ func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 
 // SetSecurityLoggingEnabled invokes setSecurityLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25455,7 +25455,7 @@ func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 
 // IsSecurityLoggingEnabled invokes isSecurityLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25545,7 +25545,7 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 
 // RetrieveSecurityLogs invokes retrieveSecurityLogs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25640,7 +25640,7 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 
 // RetrievePreRebootSecurityLogs invokes retrievePreRebootSecurityLogs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25735,7 +25735,7 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 
 // ForceNetworkLogs invokes forceNetworkLogs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ForceNetworkLogs(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -25811,7 +25811,7 @@ func (p *DevicePolicyManagerProxy) ForceNetworkLogs(
 
 // ForceSecurityLogs invokes forceSecurityLogs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ForceSecurityLogs(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -25887,7 +25887,7 @@ func (p *DevicePolicyManagerProxy) ForceSecurityLogs(
 
 // SetAuditLogEnabled invokes setAuditLogEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetAuditLogEnabled(
 	ctx context.Context,
 	callerPackage string,
@@ -25966,7 +25966,7 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEnabled(
 
 // IsAuditLogEnabled invokes isAuditLogEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsAuditLogEnabled(
 	ctx context.Context,
 	callerPackage string,
@@ -26046,7 +26046,7 @@ func (p *DevicePolicyManagerProxy) IsAuditLogEnabled(
 
 // SetAuditLogEventsCallback invokes setAuditLogEventsCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 	ctx context.Context,
 	callerPackage string,
@@ -26137,7 +26137,7 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 
 // IsUninstallInQueue invokes isUninstallInQueue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsUninstallInQueue(
 	ctx context.Context,
 	packageName string,
@@ -26217,7 +26217,7 @@ func (p *DevicePolicyManagerProxy) IsUninstallInQueue(
 
 // UninstallPackageWithActiveAdmins invokes uninstallPackageWithActiveAdmins on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) UninstallPackageWithActiveAdmins(
 	ctx context.Context,
 	packageName string,
@@ -26292,7 +26292,7 @@ func (p *DevicePolicyManagerProxy) UninstallPackageWithActiveAdmins(
 
 // IsDeviceProvisioned invokes isDeviceProvisioned on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsDeviceProvisioned(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -26368,7 +26368,7 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioned(
 
 // IsDeviceProvisioningConfigApplied invokes isDeviceProvisioningConfigApplied on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsDeviceProvisioningConfigApplied(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -26444,7 +26444,7 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioningConfigApplied(
 
 // SetDeviceProvisioningConfigApplied invokes setDeviceProvisioningConfigApplied on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetDeviceProvisioningConfigApplied(
 	ctx context.Context,
 ) (_err error) {
@@ -26515,7 +26515,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceProvisioningConfigApplied(
 
 // ForceUpdateUserSetupComplete invokes forceUpdateUserSetupComplete on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ForceUpdateUserSetupComplete(
 	ctx context.Context,
 ) (_err error) {
@@ -26590,7 +26590,7 @@ func (p *DevicePolicyManagerProxy) ForceUpdateUserSetupComplete(
 
 // SetBackupServiceEnabled invokes setBackupServiceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -26675,7 +26675,7 @@ func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 
 // IsBackupServiceEnabled invokes isBackupServiceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -26761,7 +26761,7 @@ func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 
 // SetNetworkLoggingEnabled invokes setNetworkLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -26850,7 +26850,7 @@ func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 
 // IsNetworkLoggingEnabled invokes isNetworkLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -26940,7 +26940,7 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 
 // RetrieveNetworkLogs invokes retrieveNetworkLogs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27052,7 +27052,7 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 
 // BindDeviceAdminServiceAsUser invokes bindDeviceAdminServiceAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27188,7 +27188,7 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 
 // GetBindDeviceAdminTargetUsers invokes getBindDeviceAdminTargetUsers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27292,7 +27292,7 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 
 // IsEphemeralUser invokes isEphemeralUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27378,7 +27378,7 @@ func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 
 // GetLastSecurityLogRetrievalTime invokes getLastSecurityLogRetrievalTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetLastSecurityLogRetrievalTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -27454,7 +27454,7 @@ func (p *DevicePolicyManagerProxy) GetLastSecurityLogRetrievalTime(
 
 // GetLastBugReportRequestTime invokes getLastBugReportRequestTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetLastBugReportRequestTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -27530,7 +27530,7 @@ func (p *DevicePolicyManagerProxy) GetLastBugReportRequestTime(
 
 // GetLastNetworkLogRetrievalTime invokes getLastNetworkLogRetrievalTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetLastNetworkLogRetrievalTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -27606,7 +27606,7 @@ func (p *DevicePolicyManagerProxy) GetLastNetworkLogRetrievalTime(
 
 // SetResetPasswordToken invokes setResetPasswordToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27700,7 +27700,7 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 
 // ClearResetPasswordToken invokes clearResetPasswordToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27790,7 +27790,7 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 
 // IsResetPasswordTokenActive invokes isResetPasswordTokenActive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27880,7 +27880,7 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 
 // ResetPasswordWithToken invokes resetPasswordWithToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27982,7 +27982,7 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 
 // IsCurrentInputMethodSetByOwner invokes isCurrentInputMethodSetByOwner on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsCurrentInputMethodSetByOwner(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -28058,7 +28058,7 @@ func (p *DevicePolicyManagerProxy) IsCurrentInputMethodSetByOwner(
 
 // GetOwnerInstalledCaCerts invokes getOwnerInstalledCaCerts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 	ctx context.Context,
 	user os.UserHandle,
@@ -28149,7 +28149,7 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 
 // ClearApplicationUserData invokes clearApplicationUserData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28250,7 +28250,7 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 
 // SetLogoutEnabled invokes setLogoutEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28335,7 +28335,7 @@ func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 
 // IsLogoutEnabled invokes isLogoutEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsLogoutEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -28411,7 +28411,7 @@ func (p *DevicePolicyManagerProxy) IsLogoutEnabled(
 
 // GetDisallowedSystemApps invokes getDisallowedSystemApps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28518,7 +28518,7 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 
 // TransferOwnership invokes transferOwnership on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) TransferOwnership(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28619,7 +28619,7 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 
 // GetTransferOwnershipBundle invokes getTransferOwnershipBundle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 	ctx context.Context,
 ) (_result os.PersistableBundle, _err error) {
@@ -28700,7 +28700,7 @@ func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 
 // SetStartUserSessionMessage invokes setStartUserSessionMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28793,7 +28793,7 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 
 // SetEndUserSessionMessage invokes setEndUserSessionMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28886,7 +28886,7 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 
 // GetStartUserSessionMessage invokes getStartUserSessionMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28980,7 +28980,7 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 
 // GetEndUserSessionMessage invokes getEndUserSessionMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29074,7 +29074,7 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 
 // SetMeteredDataDisabledPackages invokes setMeteredDataDisabledPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29191,7 +29191,7 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 
 // GetMeteredDataDisabledPackages invokes getMeteredDataDisabledPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29290,7 +29290,7 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 
 // AddOverrideApn invokes addOverrideApn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) AddOverrideApn(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29386,7 +29386,7 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 
 // UpdateOverrideApn invokes updateOverrideApn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29486,7 +29486,7 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 
 // RemoveOverrideApn invokes removeOverrideApn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29576,7 +29576,7 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 
 // GetOverrideApns invokes getOverrideApns on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetOverrideApns(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29680,7 +29680,7 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 
 // SetOverrideApnsEnabled invokes setOverrideApnsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29765,7 +29765,7 @@ func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 
 // IsOverrideApnEnabled invokes isOverrideApnEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29851,7 +29851,7 @@ func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 
 // IsMeteredDataDisabledPackageForUser invokes isMeteredDataDisabledPackageForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29945,7 +29945,7 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 
 // SetGlobalPrivateDns invokes setGlobalPrivateDns on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30039,7 +30039,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 
 // GetGlobalPrivateDnsMode invokes getGlobalPrivateDnsMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30125,7 +30125,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 
 // GetGlobalPrivateDnsHost invokes getGlobalPrivateDnsHost on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30211,7 +30211,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 
 // SetProfileOwnerOnOrganizationOwnedDevice invokes setProfileOwnerOnOrganizationOwnedDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 	ctx context.Context,
 	who content.ComponentName,
@@ -30300,7 +30300,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 
 // InstallUpdateFromFile invokes installUpdateFromFile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30405,7 +30405,7 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 
 // SetCrossProfileCalendarPackages invokes setCrossProfileCalendarPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30504,7 +30504,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 
 // GetCrossProfileCalendarPackages invokes getCrossProfileCalendarPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30603,7 +30603,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 
 // IsPackageAllowedToAccessCalendarForUser invokes isPackageAllowedToAccessCalendarForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 	ctx context.Context,
 	packageName string,
@@ -30687,7 +30687,7 @@ func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 
 // GetCrossProfileCalendarPackagesForUser invokes getCrossProfileCalendarPackagesForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -30780,7 +30780,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 
 // SetCrossProfilePackages invokes setCrossProfilePackages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30879,7 +30879,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 
 // GetCrossProfilePackages invokes getCrossProfilePackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30978,7 +30978,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 
 // GetAllCrossProfilePackages invokes getAllCrossProfilePackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -31071,7 +31071,7 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 
 // GetDefaultCrossProfilePackages invokes getDefaultCrossProfilePackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -31160,7 +31160,7 @@ func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 
 // IsManagedKiosk invokes isManagedKiosk on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsManagedKiosk(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -31236,7 +31236,7 @@ func (p *DevicePolicyManagerProxy) IsManagedKiosk(
 
 // IsUnattendedManagedKiosk invokes isUnattendedManagedKiosk on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsUnattendedManagedKiosk(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -31312,7 +31312,7 @@ func (p *DevicePolicyManagerProxy) IsUnattendedManagedKiosk(
 
 // StartViewCalendarEventInManagedProfile invokes startViewCalendarEventInManagedProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 	ctx context.Context,
 	packageName string,
@@ -31412,7 +31412,7 @@ func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 
 // SetKeyGrantForApp invokes setKeyGrantForApp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -31514,7 +31514,7 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 
 // GetKeyPairGrants invokes getKeyPairGrants on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 	ctx context.Context,
 	callerPackage string,
@@ -31603,7 +31603,7 @@ func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 
 // SetKeyGrantToWifiAuth invokes setKeyGrantToWifiAuth on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetKeyGrantToWifiAuth(
 	ctx context.Context,
 	callerPackage string,
@@ -31691,7 +31691,7 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantToWifiAuth(
 
 // IsKeyPairGrantedToWifiAuth invokes isKeyPairGrantedToWifiAuth on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsKeyPairGrantedToWifiAuth(
 	ctx context.Context,
 	callerPackage string,
@@ -31775,7 +31775,7 @@ func (p *DevicePolicyManagerProxy) IsKeyPairGrantedToWifiAuth(
 
 // SetUserControlDisabledPackages invokes setUserControlDisabledPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -31878,7 +31878,7 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 
 // GetUserControlDisabledPackages invokes getUserControlDisabledPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -31981,7 +31981,7 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 
 // SetCommonCriteriaModeEnabled invokes setCommonCriteriaModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32070,7 +32070,7 @@ func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 
 // IsCommonCriteriaModeEnabled invokes isCommonCriteriaModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32156,7 +32156,7 @@ func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 
 // GetPersonalAppsSuspendedReasons invokes getPersonalAppsSuspendedReasons on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32242,7 +32242,7 @@ func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 
 // SetPersonalAppsSuspended invokes setPersonalAppsSuspended on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32327,7 +32327,7 @@ func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 
 // GetManagedProfileMaximumTimeOff invokes getManagedProfileMaximumTimeOff on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32413,7 +32413,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 
 // SetManagedProfileMaximumTimeOff invokes setManagedProfileMaximumTimeOff on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32498,7 +32498,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 
 // AcknowledgeDeviceCompliant invokes acknowledgeDeviceCompliant on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) AcknowledgeDeviceCompliant(
 	ctx context.Context,
 ) (_err error) {
@@ -32569,7 +32569,7 @@ func (p *DevicePolicyManagerProxy) AcknowledgeDeviceCompliant(
 
 // IsComplianceAcknowledgementRequired invokes isComplianceAcknowledgementRequired on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsComplianceAcknowledgementRequired(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -32645,7 +32645,7 @@ func (p *DevicePolicyManagerProxy) IsComplianceAcknowledgementRequired(
 
 // CanProfileOwnerResetPasswordWhenLocked invokes canProfileOwnerResetPasswordWhenLocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -32725,7 +32725,7 @@ func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 
 // SetNextOperationSafety invokes setNextOperationSafety on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetNextOperationSafety(
 	ctx context.Context,
 	operation int32,
@@ -32804,7 +32804,7 @@ func (p *DevicePolicyManagerProxy) SetNextOperationSafety(
 
 // IsSafeOperation invokes isSafeOperation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsSafeOperation(
 	ctx context.Context,
 	reason int32,
@@ -32884,7 +32884,7 @@ func (p *DevicePolicyManagerProxy) IsSafeOperation(
 
 // GetEnrollmentSpecificId invokes getEnrollmentSpecificId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetEnrollmentSpecificId(
 	ctx context.Context,
 	callerPackage string,
@@ -32964,7 +32964,7 @@ func (p *DevicePolicyManagerProxy) GetEnrollmentSpecificId(
 
 // SetOrganizationIdForUser invokes setOrganizationIdForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetOrganizationIdForUser(
 	ctx context.Context,
 	callerPackage string,
@@ -33047,7 +33047,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationIdForUser(
 
 // CreateAndProvisionManagedProfile invokes createAndProvisionManagedProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 	ctx context.Context,
 	provisioningParams ManagedProfileProvisioningParams,
@@ -33142,7 +33142,7 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 
 // ProvisionFullyManagedDevice invokes provisionFullyManagedDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 	ctx context.Context,
 	provisioningParams FullyManagedDeviceProvisioningParams,
@@ -33227,7 +33227,7 @@ func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 
 // FinalizeWorkProfileProvisioning invokes finalizeWorkProfileProvisioning on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 	ctx context.Context,
 	managedProfileUser os.UserHandle,
@@ -33318,7 +33318,7 @@ func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 
 // SetDeviceOwnerType invokes setDeviceOwnerType on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -33403,7 +33403,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 
 // GetDeviceOwnerType invokes getDeviceOwnerType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -33489,7 +33489,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 
 // ResetDefaultCrossProfileIntentFilters invokes resetDefaultCrossProfileIntentFilters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ResetDefaultCrossProfileIntentFilters(
 	ctx context.Context,
 ) (_err error) {
@@ -33564,7 +33564,7 @@ func (p *DevicePolicyManagerProxy) ResetDefaultCrossProfileIntentFilters(
 
 // CanAdminGrantSensorsPermissions invokes canAdminGrantSensorsPermissions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) CanAdminGrantSensorsPermissions(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -33640,7 +33640,7 @@ func (p *DevicePolicyManagerProxy) CanAdminGrantSensorsPermissions(
 
 // SetUsbDataSignalingEnabled invokes setUsbDataSignalingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetUsbDataSignalingEnabled(
 	ctx context.Context,
 	callerPackage string,
@@ -33719,7 +33719,7 @@ func (p *DevicePolicyManagerProxy) SetUsbDataSignalingEnabled(
 
 // IsUsbDataSignalingEnabled invokes isUsbDataSignalingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsUsbDataSignalingEnabled(
 	ctx context.Context,
 	callerPackage string,
@@ -33799,7 +33799,7 @@ func (p *DevicePolicyManagerProxy) IsUsbDataSignalingEnabled(
 
 // CanUsbDataSignalingBeDisabled invokes canUsbDataSignalingBeDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) CanUsbDataSignalingBeDisabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -33875,7 +33875,7 @@ func (p *DevicePolicyManagerProxy) CanUsbDataSignalingBeDisabled(
 
 // SetMinimumRequiredWifiSecurityLevel invokes setMinimumRequiredWifiSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetMinimumRequiredWifiSecurityLevel(
 	ctx context.Context,
 	callerPackageName string,
@@ -33954,7 +33954,7 @@ func (p *DevicePolicyManagerProxy) SetMinimumRequiredWifiSecurityLevel(
 
 // GetMinimumRequiredWifiSecurityLevel invokes getMinimumRequiredWifiSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetMinimumRequiredWifiSecurityLevel(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -34030,7 +34030,7 @@ func (p *DevicePolicyManagerProxy) GetMinimumRequiredWifiSecurityLevel(
 
 // SetWifiSsidPolicy invokes setWifiSsidPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 	ctx context.Context,
 	callerPackageName string,
@@ -34115,7 +34115,7 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 
 // GetWifiSsidPolicy invokes getWifiSsidPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 	ctx context.Context,
 	callerPackageName string,
@@ -34200,7 +34200,7 @@ func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 
 // IsTheftDetectionTriggered invokes isTheftDetectionTriggered on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 	ctx context.Context,
 	callerPackageName string,
@@ -34280,7 +34280,7 @@ func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 
 // ListForegroundAffiliatedUsers invokes listForegroundAffiliatedUsers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 	ctx context.Context,
 ) (_result []os.UserHandle, _err error) {
@@ -34374,7 +34374,7 @@ func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 
 // SetDrawables invokes setDrawables on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetDrawables(
 	ctx context.Context,
 	drawables []DevicePolicyDrawableResource,
@@ -34469,7 +34469,7 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 
 // ResetDrawables invokes resetDrawables on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ResetDrawables(
 	ctx context.Context,
 	drawableIds []string,
@@ -34558,7 +34558,7 @@ func (p *DevicePolicyManagerProxy) ResetDrawables(
 
 // GetDrawable invokes getDrawable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDrawable(
 	ctx context.Context,
 	drawableId string,
@@ -34651,7 +34651,7 @@ func (p *DevicePolicyManagerProxy) GetDrawable(
 
 // IsDpcDownloaded invokes isDpcDownloaded on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsDpcDownloaded(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -34727,7 +34727,7 @@ func (p *DevicePolicyManagerProxy) IsDpcDownloaded(
 
 // SetDpcDownloaded invokes setDpcDownloaded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetDpcDownloaded(
 	ctx context.Context,
 	downloaded bool,
@@ -34802,7 +34802,7 @@ func (p *DevicePolicyManagerProxy) SetDpcDownloaded(
 
 // SetStrings invokes setStrings on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetStrings(
 	ctx context.Context,
 	strings []DevicePolicyStringResource,
@@ -34897,7 +34897,7 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 
 // ResetStrings invokes resetStrings on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ResetStrings(
 	ctx context.Context,
 	stringIds []string,
@@ -34986,7 +34986,7 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 
 // GetString invokes getString on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetString(
 	ctx context.Context,
 	stringId string,
@@ -35071,7 +35071,7 @@ func (p *DevicePolicyManagerProxy) GetString(
 
 // ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState invokes resetShouldAllowBypassingDevicePolicyManagementRoleQualificationState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState(
 	ctx context.Context,
 ) (_err error) {
@@ -35142,7 +35142,7 @@ func (p *DevicePolicyManagerProxy) ResetShouldAllowBypassingDevicePolicyManageme
 
 // ShouldAllowBypassingDevicePolicyManagementRoleQualification invokes shouldAllowBypassingDevicePolicyManagementRoleQualification on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) ShouldAllowBypassingDevicePolicyManagementRoleQualification(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -35218,7 +35218,7 @@ func (p *DevicePolicyManagerProxy) ShouldAllowBypassingDevicePolicyManagementRol
 
 // GetPolicyManagedProfiles invokes getPolicyManagedProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 	ctx context.Context,
 	userHandle os.UserHandle,
@@ -35322,7 +35322,7 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 
 // SetApplicationExemptions invokes setApplicationExemptions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 	ctx context.Context,
 	callerPackage string,
@@ -35419,7 +35419,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 
 // GetApplicationExemptions invokes getApplicationExemptions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 	ctx context.Context,
 	packageName string,
@@ -35512,7 +35512,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 
 // SetMtePolicy invokes setMtePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetMtePolicy(
 	ctx context.Context,
 	flag int32,
@@ -35591,7 +35591,7 @@ func (p *DevicePolicyManagerProxy) SetMtePolicy(
 
 // GetMtePolicy invokes getMtePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetMtePolicy(
 	ctx context.Context,
 	callerPackageName string,
@@ -35671,7 +35671,7 @@ func (p *DevicePolicyManagerProxy) GetMtePolicy(
 
 // SetManagedSubscriptionsPolicy invokes setManagedSubscriptionsPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 	ctx context.Context,
 	policy ManagedSubscriptionsPolicy,
@@ -35752,7 +35752,7 @@ func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 
 // GetManagedSubscriptionsPolicy invokes getManagedSubscriptionsPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 	ctx context.Context,
 ) (_result ManagedSubscriptionsPolicy, _err error) {
@@ -35833,7 +35833,7 @@ func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 
 // GetDevicePolicyState invokes getDevicePolicyState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 	ctx context.Context,
 ) (_result DevicePolicyState, _err error) {
@@ -35914,7 +35914,7 @@ func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 
 // TriggerDevicePolicyEngineMigration invokes triggerDevicePolicyEngineMigration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) TriggerDevicePolicyEngineMigration(
 	ctx context.Context,
 	forceMigration bool,
@@ -35994,7 +35994,7 @@ func (p *DevicePolicyManagerProxy) TriggerDevicePolicyEngineMigration(
 
 // IsDeviceFinanced invokes isDeviceFinanced on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) IsDeviceFinanced(
 	ctx context.Context,
 	callerPackageName string,
@@ -36074,7 +36074,7 @@ func (p *DevicePolicyManagerProxy) IsDeviceFinanced(
 
 // GetFinancedDeviceKioskRoleHolder invokes getFinancedDeviceKioskRoleHolder on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetFinancedDeviceKioskRoleHolder(
 	ctx context.Context,
 	callerPackageName string,
@@ -36154,7 +36154,7 @@ func (p *DevicePolicyManagerProxy) GetFinancedDeviceKioskRoleHolder(
 
 // CalculateHasIncompatibleAccounts invokes calculateHasIncompatibleAccounts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) CalculateHasIncompatibleAccounts(
 	ctx context.Context,
 ) (_err error) {
@@ -36225,7 +36225,7 @@ func (p *DevicePolicyManagerProxy) CalculateHasIncompatibleAccounts(
 
 // SetContentProtectionPolicy invokes setContentProtectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -36314,7 +36314,7 @@ func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 
 // GetContentProtectionPolicy invokes getContentProtectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -36404,7 +36404,7 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 
 // GetSubscriptionIds invokes getSubscriptionIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 	ctx context.Context,
 	callerPackageName string,
@@ -36497,7 +36497,7 @@ func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 
 // SetMaxPolicyStorageLimit invokes setMaxPolicyStorageLimit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) SetMaxPolicyStorageLimit(
 	ctx context.Context,
 	packageName string,
@@ -36576,7 +36576,7 @@ func (p *DevicePolicyManagerProxy) SetMaxPolicyStorageLimit(
 
 // GetMaxPolicyStorageLimit invokes getMaxPolicyStorageLimit on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DevicePolicyManagerProxy) GetMaxPolicyStorageLimit(
 	ctx context.Context,
 	packageName string,

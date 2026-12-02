@@ -45,7 +45,7 @@ var _ IGnssAntennaInfo = (*GnssAntennaInfoProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssAntennaInfoProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssAntennaInfoCallback,
@@ -132,7 +132,7 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssAntennaInfoProxy) Close(
 	ctx context.Context,
 ) (_err error) {

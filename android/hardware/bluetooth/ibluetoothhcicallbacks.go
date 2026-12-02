@@ -54,7 +54,7 @@ var _ IBluetoothHciCallbacks = (*BluetoothHciCallbacksProxy)(nil)
 
 // AclDataReceived invokes aclDataReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHciCallbacksProxy) AclDataReceived(
 	ctx context.Context,
 	data []byte,
@@ -137,7 +137,7 @@ func (p *BluetoothHciCallbacksProxy) AclDataReceived(
 
 // HciEventReceived invokes hciEventReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHciCallbacksProxy) HciEventReceived(
 	ctx context.Context,
 	event []byte,
@@ -220,7 +220,7 @@ func (p *BluetoothHciCallbacksProxy) HciEventReceived(
 
 // InitializationComplete invokes initializationComplete on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHciCallbacksProxy) InitializationComplete(
 	ctx context.Context,
 	status Status,
@@ -295,7 +295,7 @@ func (p *BluetoothHciCallbacksProxy) InitializationComplete(
 
 // IsoDataReceived invokes isoDataReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHciCallbacksProxy) IsoDataReceived(
 	ctx context.Context,
 	data []byte,
@@ -378,7 +378,7 @@ func (p *BluetoothHciCallbacksProxy) IsoDataReceived(
 
 // ScoDataReceived invokes scoDataReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHciCallbacksProxy) ScoDataReceived(
 	ctx context.Context,
 	data []byte,

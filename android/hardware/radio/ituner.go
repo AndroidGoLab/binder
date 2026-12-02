@@ -100,7 +100,7 @@ var _ ITuner = (*TunerProxy)(nil)
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -171,7 +171,7 @@ func (p *TunerProxy) Close(
 
 // IsClosed invokes isClosed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) IsClosed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -247,7 +247,7 @@ func (p *TunerProxy) IsClosed(
 
 // SetConfiguration invokes setConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) SetConfiguration(
 	ctx context.Context,
 	config RadioManagerBandConfig,
@@ -328,7 +328,7 @@ func (p *TunerProxy) SetConfiguration(
 
 // GetConfiguration invokes getConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetConfiguration(
 	ctx context.Context,
 ) (_result RadioManagerBandConfig, _err error) {
@@ -409,7 +409,7 @@ func (p *TunerProxy) GetConfiguration(
 
 // SetMuted invokes setMuted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) SetMuted(
 	ctx context.Context,
 	mute bool,
@@ -484,7 +484,7 @@ func (p *TunerProxy) SetMuted(
 
 // IsMuted invokes isMuted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) IsMuted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -560,7 +560,7 @@ func (p *TunerProxy) IsMuted(
 
 // Step invokes step on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) Step(
 	ctx context.Context,
 	directionDown bool,
@@ -639,7 +639,7 @@ func (p *TunerProxy) Step(
 
 // Seek invokes seek on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) Seek(
 	ctx context.Context,
 	directionDown bool,
@@ -718,7 +718,7 @@ func (p *TunerProxy) Seek(
 
 // Tune invokes tune on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) Tune(
 	ctx context.Context,
 	selector ProgramSelector,
@@ -799,7 +799,7 @@ func (p *TunerProxy) Tune(
 
 // Cancel invokes cancel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {
@@ -870,7 +870,7 @@ func (p *TunerProxy) Cancel(
 
 // CancelAnnouncement invokes cancelAnnouncement on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) CancelAnnouncement(
 	ctx context.Context,
 ) (_err error) {
@@ -941,7 +941,7 @@ func (p *TunerProxy) CancelAnnouncement(
 
 // GetImage invokes getImage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetImage(
 	ctx context.Context,
 	id int32,
@@ -1020,7 +1020,7 @@ func (p *TunerProxy) GetImage(
 
 // StartBackgroundScan invokes startBackgroundScan on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) StartBackgroundScan(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1096,7 +1096,7 @@ func (p *TunerProxy) StartBackgroundScan(
 
 // StartProgramListUpdates invokes startProgramListUpdates on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) StartProgramListUpdates(
 	ctx context.Context,
 	filter ProgramListFilter,
@@ -1177,7 +1177,7 @@ func (p *TunerProxy) StartProgramListUpdates(
 
 // StopProgramListUpdates invokes stopProgramListUpdates on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) StopProgramListUpdates(
 	ctx context.Context,
 ) (_err error) {
@@ -1248,7 +1248,7 @@ func (p *TunerProxy) StopProgramListUpdates(
 
 // IsConfigFlagSupported invokes isConfigFlagSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) IsConfigFlagSupported(
 	ctx context.Context,
 	flag int32,
@@ -1328,7 +1328,7 @@ func (p *TunerProxy) IsConfigFlagSupported(
 
 // IsConfigFlagSet invokes isConfigFlagSet on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) IsConfigFlagSet(
 	ctx context.Context,
 	flag int32,
@@ -1408,7 +1408,7 @@ func (p *TunerProxy) IsConfigFlagSet(
 
 // SetConfigFlag invokes setConfigFlag on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) SetConfigFlag(
 	ctx context.Context,
 	flag int32,
@@ -1487,7 +1487,7 @@ func (p *TunerProxy) SetConfigFlag(
 
 // SetParameters invokes setParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) SetParameters(
 	ctx context.Context,
 	parameters map[string]string,
@@ -1599,7 +1599,7 @@ func (p *TunerProxy) SetParameters(
 
 // GetParameters invokes getParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerProxy) GetParameters(
 	ctx context.Context,
 	keys []string,

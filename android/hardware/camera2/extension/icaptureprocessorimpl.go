@@ -55,7 +55,7 @@ var _ ICaptureProcessorImpl = (*CaptureProcessorImplProxy)(nil)
 
 // OnOutputSurface invokes onOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureProcessorImplProxy) OnOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -140,7 +140,7 @@ func (p *CaptureProcessorImplProxy) OnOutputSurface(
 
 // OnPostviewOutputSurface invokes onPostviewOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureProcessorImplProxy) OnPostviewOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -221,7 +221,7 @@ func (p *CaptureProcessorImplProxy) OnPostviewOutputSurface(
 
 // OnResolutionUpdate invokes onResolutionUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 	ctx context.Context,
 	size Size,
@@ -312,7 +312,7 @@ func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 
 // OnImageFormatUpdate invokes onImageFormatUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureProcessorImplProxy) OnImageFormatUpdate(
 	ctx context.Context,
 	imageFormat int32,
@@ -387,7 +387,7 @@ func (p *CaptureProcessorImplProxy) OnImageFormatUpdate(
 
 // Process invokes process on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CaptureProcessorImplProxy) Process(
 	ctx context.Context,
 	capturelist []CaptureBundle,

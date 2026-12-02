@@ -96,7 +96,7 @@ var _ INfcTag = (*NfcTagProxy)(nil)
 
 // Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) Connect(
 	ctx context.Context,
 	nativeHandle int32,
@@ -180,7 +180,7 @@ func (p *NfcTagProxy) Connect(
 
 // Reconnect invokes reconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) Reconnect(
 	ctx context.Context,
 	nativeHandle int32,
@@ -260,7 +260,7 @@ func (p *NfcTagProxy) Reconnect(
 
 // GetTechList invokes getTechList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) GetTechList(
 	ctx context.Context,
 	nativeHandle int32,
@@ -353,7 +353,7 @@ func (p *NfcTagProxy) GetTechList(
 
 // IsNdef invokes isNdef on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) IsNdef(
 	ctx context.Context,
 	nativeHandle int32,
@@ -433,7 +433,7 @@ func (p *NfcTagProxy) IsNdef(
 
 // IsPresent invokes isPresent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) IsPresent(
 	ctx context.Context,
 	nativeHandle int32,
@@ -513,7 +513,7 @@ func (p *NfcTagProxy) IsPresent(
 
 // Transceive invokes transceive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) Transceive(
 	ctx context.Context,
 	nativeHandle int32,
@@ -606,7 +606,7 @@ func (p *NfcTagProxy) Transceive(
 
 // NdefRead invokes ndefRead on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) NdefRead(
 	ctx context.Context,
 	nativeHandle int32,
@@ -691,7 +691,7 @@ func (p *NfcTagProxy) NdefRead(
 
 // NdefWrite invokes ndefWrite on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) NdefWrite(
 	ctx context.Context,
 	nativeHandle int32,
@@ -781,7 +781,7 @@ func (p *NfcTagProxy) NdefWrite(
 
 // NdefMakeReadOnly invokes ndefMakeReadOnly on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) NdefMakeReadOnly(
 	ctx context.Context,
 	nativeHandle int32,
@@ -861,7 +861,7 @@ func (p *NfcTagProxy) NdefMakeReadOnly(
 
 // NdefIsWritable invokes ndefIsWritable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) NdefIsWritable(
 	ctx context.Context,
 	nativeHandle int32,
@@ -941,7 +941,7 @@ func (p *NfcTagProxy) NdefIsWritable(
 
 // FormatNdef invokes formatNdef on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) FormatNdef(
 	ctx context.Context,
 	nativeHandle int32,
@@ -1025,7 +1025,7 @@ func (p *NfcTagProxy) FormatNdef(
 
 // Rediscover invokes rediscover on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) Rediscover(
 	ctx context.Context,
 	nativehandle int32,
@@ -1118,7 +1118,7 @@ func (p *NfcTagProxy) Rediscover(
 
 // SetTimeout invokes setTimeout on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) SetTimeout(
 	ctx context.Context,
 	technology int32,
@@ -1202,7 +1202,7 @@ func (p *NfcTagProxy) SetTimeout(
 
 // GetTimeout invokes getTimeout on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) GetTimeout(
 	ctx context.Context,
 	technology int32,
@@ -1282,7 +1282,7 @@ func (p *NfcTagProxy) GetTimeout(
 
 // ResetTimeouts invokes resetTimeouts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) ResetTimeouts(
 	ctx context.Context,
 ) (_err error) {
@@ -1353,7 +1353,7 @@ func (p *NfcTagProxy) ResetTimeouts(
 
 // CanMakeReadOnly invokes canMakeReadOnly on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) CanMakeReadOnly(
 	ctx context.Context,
 	ndefType int32,
@@ -1433,7 +1433,7 @@ func (p *NfcTagProxy) CanMakeReadOnly(
 
 // GetMaxTransceiveLength invokes getMaxTransceiveLength on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) GetMaxTransceiveLength(
 	ctx context.Context,
 	technology int32,
@@ -1513,7 +1513,7 @@ func (p *NfcTagProxy) GetMaxTransceiveLength(
 
 // GetExtendedLengthApdusSupported invokes getExtendedLengthApdusSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) GetExtendedLengthApdusSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1589,7 +1589,7 @@ func (p *NfcTagProxy) GetExtendedLengthApdusSupported(
 
 // IsTagUpToDate invokes isTagUpToDate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcTagProxy) IsTagUpToDate(
 	ctx context.Context,
 	cookie int64,

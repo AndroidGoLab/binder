@@ -67,7 +67,7 @@ var _ IContextHubCallback = (*ContextHubCallbackProxy)(nil)
 
 // HandleNanoappInfo invokes handleNanoappInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubCallbackProxy) HandleNanoappInfo(
 	ctx context.Context,
 	appInfo []NanoappInfo,
@@ -158,7 +158,7 @@ func (p *ContextHubCallbackProxy) HandleNanoappInfo(
 
 // HandleContextHubMessage invokes handleContextHubMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubCallbackProxy) HandleContextHubMessage(
 	ctx context.Context,
 	msg ContextHubMessage,
@@ -253,7 +253,7 @@ func (p *ContextHubCallbackProxy) HandleContextHubMessage(
 
 // HandleContextHubAsyncEvent invokes handleContextHubAsyncEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubCallbackProxy) HandleContextHubAsyncEvent(
 	ctx context.Context,
 	evt AsyncEventType,
@@ -328,7 +328,7 @@ func (p *ContextHubCallbackProxy) HandleContextHubAsyncEvent(
 
 // HandleTransactionResult invokes handleTransactionResult on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubCallbackProxy) HandleTransactionResult(
 	ctx context.Context,
 	transactionId int32,
@@ -407,7 +407,7 @@ func (p *ContextHubCallbackProxy) HandleTransactionResult(
 
 // HandleNanSessionRequest invokes handleNanSessionRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubCallbackProxy) HandleNanSessionRequest(
 	ctx context.Context,
 	request NanSessionRequest,
@@ -488,7 +488,7 @@ func (p *ContextHubCallbackProxy) HandleNanSessionRequest(
 
 // HandleMessageDeliveryStatus invokes handleMessageDeliveryStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubCallbackProxy) HandleMessageDeliveryStatus(
 	ctx context.Context,
 	hostEndpointId uint16,
@@ -573,7 +573,7 @@ func (p *ContextHubCallbackProxy) HandleMessageDeliveryStatus(
 
 // GetUuid invokes getUuid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubCallbackProxy) GetUuid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -649,7 +649,7 @@ func (p *ContextHubCallbackProxy) GetUuid(
 
 // GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ContextHubCallbackProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {

@@ -67,7 +67,7 @@ var _ IKeystoreService = (*KeystoreServiceProxy)(nil)
 
 // GetSecurityLevel invokes getSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreServiceProxy) GetSecurityLevel(
 	ctx context.Context,
 	securityLevel keymint.SecurityLevel,
@@ -158,7 +158,7 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 
 // GetKeyEntry invokes getKeyEntry on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreServiceProxy) GetKeyEntry(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -257,7 +257,7 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 
 // UpdateSubcomponent invokes updateSubcomponent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreServiceProxy) UpdateSubcomponent(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -346,7 +346,7 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 
 // ListEntries invokes listEntries on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreServiceProxy) ListEntries(
 	ctx context.Context,
 	domain Domain,
@@ -448,7 +448,7 @@ func (p *KeystoreServiceProxy) ListEntries(
 
 // DeleteKey invokes deleteKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreServiceProxy) DeleteKey(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -529,7 +529,7 @@ func (p *KeystoreServiceProxy) DeleteKey(
 
 // Grant invokes grant on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreServiceProxy) Grant(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -628,7 +628,7 @@ func (p *KeystoreServiceProxy) Grant(
 
 // Ungrant invokes ungrant on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreServiceProxy) Ungrant(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -713,7 +713,7 @@ func (p *KeystoreServiceProxy) Ungrant(
 
 // GetNumberOfEntries invokes getNumberOfEntries on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreServiceProxy) GetNumberOfEntries(
 	ctx context.Context,
 	domain Domain,
@@ -797,7 +797,7 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 
 // ListEntriesBatched invokes listEntriesBatched on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeystoreServiceProxy) ListEntriesBatched(
 	ctx context.Context,
 	domain Domain,

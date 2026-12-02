@@ -57,7 +57,7 @@ var _ ISearchUiManager = (*SearchUiManagerProxy)(nil)
 
 // CreateSearchSession invokes createSearchSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchUiManagerProxy) CreateSearchSession(
 	ctx context.Context,
 	context_ SearchContext,
@@ -164,7 +164,7 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 
 // Query invokes query on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchUiManagerProxy) Query(
 	ctx context.Context,
 	sessionId SearchSessionId,
@@ -271,7 +271,7 @@ func (p *SearchUiManagerProxy) Query(
 
 // NotifyEvent invokes notifyEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchUiManagerProxy) NotifyEvent(
 	ctx context.Context,
 	sessionId SearchSessionId,
@@ -372,7 +372,7 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 
 // RegisterEmptyQueryResultUpdateCallback invokes registerEmptyQueryResultUpdateCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId SearchSessionId,
@@ -469,7 +469,7 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 
 // UnregisterEmptyQueryResultUpdateCallback invokes unregisterEmptyQueryResultUpdateCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId SearchSessionId,
@@ -566,7 +566,7 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 
 // DestroySearchSession invokes destroySearchSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchUiManagerProxy) DestroySearchSession(
 	ctx context.Context,
 	sessionId SearchSessionId,

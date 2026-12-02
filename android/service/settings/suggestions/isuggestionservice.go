@@ -48,7 +48,7 @@ var _ ISuggestionService = (*SuggestionServiceProxy)(nil)
 
 // GetSuggestions invokes getSuggestions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuggestionServiceProxy) GetSuggestions(
 	ctx context.Context,
 ) (_result []Suggestion, _err error) {
@@ -150,7 +150,7 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 
 // DismissSuggestion invokes dismissSuggestion on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuggestionServiceProxy) DismissSuggestion(
 	ctx context.Context,
 	suggestion Suggestion,
@@ -239,7 +239,7 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 
 // LaunchSuggestion invokes launchSuggestion on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuggestionServiceProxy) LaunchSuggestion(
 	ctx context.Context,
 	suggestion Suggestion,

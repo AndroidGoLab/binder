@@ -82,7 +82,7 @@ var _ IMbmsDownloadService = (*MbmsDownloadServiceProxy)(nil)
 
 // Initialize invokes initialize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) Initialize(
 	ctx context.Context,
 	subId int32,
@@ -178,7 +178,7 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 
 // RequestUpdateFileServices invokes requestUpdateFileServices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	ctx context.Context,
 	subId int32,
@@ -276,7 +276,7 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 
 // SetTempFileRootDirectory invokes setTempFileRootDirectory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 	ctx context.Context,
 	subId int32,
@@ -360,7 +360,7 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 
 // AddServiceAnnouncement invokes addServiceAnnouncement on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	ctx context.Context,
 	subId int32,
@@ -444,7 +444,7 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 
 // Download invokes download on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) Download(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -530,7 +530,7 @@ func (p *MbmsDownloadServiceProxy) Download(
 
 // AddStatusListener invokes addStatusListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) AddStatusListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -632,7 +632,7 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 
 // RemoveStatusListener invokes removeStatusListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -734,7 +734,7 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 
 // AddProgressListener invokes addProgressListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) AddProgressListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -836,7 +836,7 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 
 // RemoveProgressListener invokes removeProgressListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -938,7 +938,7 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 
 // ListPendingDownloads invokes listPendingDownloads on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 	ctx context.Context,
 	subscriptionId int32,
@@ -1036,7 +1036,7 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 
 // CancelDownload invokes cancelDownload on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) CancelDownload(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -1122,7 +1122,7 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 
 // RequestDownloadState invokes requestDownloadState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -1226,7 +1226,7 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 
 // ResetDownloadKnowledge invokes resetDownloadKnowledge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -1312,7 +1312,7 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 
 // Dispose invokes dispose on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsDownloadServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,

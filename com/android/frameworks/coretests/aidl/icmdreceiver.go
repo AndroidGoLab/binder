@@ -48,7 +48,7 @@ var _ ICmdReceiver = (*CmdReceiverProxy)(nil)
 
 // DoSomeWork invokes doSomeWork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CmdReceiverProxy) DoSomeWork(
 	ctx context.Context,
 	durationMs int32,
@@ -123,7 +123,7 @@ func (p *CmdReceiverProxy) DoSomeWork(
 
 // ShowApplicationOverlay invokes showApplicationOverlay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CmdReceiverProxy) ShowApplicationOverlay(
 	ctx context.Context,
 ) (_err error) {
@@ -194,7 +194,7 @@ func (p *CmdReceiverProxy) ShowApplicationOverlay(
 
 // FinishHost invokes finishHost on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CmdReceiverProxy) FinishHost(
 	ctx context.Context,
 ) (_err error) {

@@ -195,7 +195,7 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 
 // GetRecentTasks invokes getRecentTasks on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentTasksProxy) GetRecentTasks(
 	ctx context.Context,
 	maxNum int32,
@@ -291,7 +291,7 @@ func (p *RecentTasksProxy) GetRecentTasks(
 
 // GetRunningTasks invokes getRunningTasks on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecentTasksProxy) GetRunningTasks(
 	ctx context.Context,
 	maxNum int32,

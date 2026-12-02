@@ -103,7 +103,7 @@ var _ IUiAutomationConnection = (*UiAutomationConnectionProxy)(nil)
 
 // Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) Connect(
 	ctx context.Context,
 	client types.IAccessibilityServiceClient,
@@ -194,7 +194,7 @@ func (p *UiAutomationConnectionProxy) Connect(
 
 // Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -265,7 +265,7 @@ func (p *UiAutomationConnectionProxy) Disconnect(
 
 // InjectInputEvent invokes injectInputEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	ctx context.Context,
 	event view.InputEvent,
@@ -359,7 +359,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 
 // InjectInputEventToInputFilter invokes injectInputEventToInputFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	ctx context.Context,
 	event view.InputEvent,
@@ -440,7 +440,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 
 // SyncInputTransactions invokes syncInputTransactions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	ctx context.Context,
 	waitForAnimations bool,
@@ -515,7 +515,7 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 
 // SetRotation invokes setRotation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) SetRotation(
 	ctx context.Context,
 	rotation int32,
@@ -595,7 +595,7 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 
 // TakeScreenshot invokes takeScreenshot on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	ctx context.Context,
 	crop graphics.Rect,
@@ -691,7 +691,7 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 
 // TakeSurfaceControlScreenshot invokes takeSurfaceControlScreenshot on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	ctx context.Context,
 	surfaceControl view.SurfaceControl,
@@ -787,7 +787,7 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 
 // ClearWindowContentFrameStats invokes clearWindowContentFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
@@ -867,7 +867,7 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 
 // GetWindowContentFrameStats invokes getWindowContentFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
@@ -952,7 +952,7 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 
 // ClearWindowAnimationFrameStats invokes clearWindowAnimationFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	ctx context.Context,
 ) (_err error) {
@@ -1023,7 +1023,7 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 
 // GetWindowAnimationFrameStats invokes getWindowAnimationFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	ctx context.Context,
 ) (_result view.WindowAnimationFrameStats, _err error) {
@@ -1104,7 +1104,7 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 
 // ExecuteShellCommand invokes executeShellCommand on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	ctx context.Context,
 	command string,
@@ -1187,7 +1187,7 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 
 // GrantRuntimePermission invokes grantRuntimePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1270,7 +1270,7 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 
 // RevokeRuntimePermission invokes revokeRuntimePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1353,7 +1353,7 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 
 // AdoptShellPermissionIdentity invokes adoptShellPermissionIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	ctx context.Context,
 	uid int32,
@@ -1446,7 +1446,7 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 
 // DropShellPermissionIdentity invokes dropShellPermissionIdentity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	ctx context.Context,
 ) (_err error) {
@@ -1577,7 +1577,7 @@ func (p *UiAutomationConnectionProxy) Shutdown(
 
 // ExecuteShellCommandWithStderr invokes executeShellCommandWithStderr on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	ctx context.Context,
 	command string,
@@ -1664,7 +1664,7 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 
 // GetAdoptedShellPermissions invokes getAdoptedShellPermissions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 	ctx context.Context,
 ) (_result []string, _err error) {

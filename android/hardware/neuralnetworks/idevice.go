@@ -78,7 +78,7 @@ var _ IDevice = (*DeviceProxy)(nil)
 
 // Allocate invokes allocate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) Allocate(
 	ctx context.Context,
 	desc BufferDesc,
@@ -237,7 +237,7 @@ func (p *DeviceProxy) Allocate(
 
 // GetCapabilities invokes getCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result Capabilities, _err error) {
@@ -318,7 +318,7 @@ func (p *DeviceProxy) GetCapabilities(
 
 // GetNumberOfCacheFilesNeeded invokes getNumberOfCacheFilesNeeded on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	ctx context.Context,
 ) (_result NumberOfCacheFiles, _err error) {
@@ -399,7 +399,7 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 
 // GetSupportedExtensions invokes getSupportedExtensions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) GetSupportedExtensions(
 	ctx context.Context,
 ) (_result []Extension, _err error) {
@@ -493,7 +493,7 @@ func (p *DeviceProxy) GetSupportedExtensions(
 
 // GetSupportedOperations invokes getSupportedOperations on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) GetSupportedOperations(
 	ctx context.Context,
 	model Model,
@@ -592,7 +592,7 @@ func (p *DeviceProxy) GetSupportedOperations(
 
 // GetType invokes getType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) GetType(
 	ctx context.Context,
 ) (_result DeviceType, _err error) {
@@ -669,7 +669,7 @@ func (p *DeviceProxy) GetType(
 
 // GetVersionString invokes getVersionString on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) GetVersionString(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -745,7 +745,7 @@ func (p *DeviceProxy) GetVersionString(
 
 // PrepareModel invokes prepareModel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) PrepareModel(
 	ctx context.Context,
 	model Model,
@@ -894,7 +894,7 @@ func (p *DeviceProxy) PrepareModel(
 
 // PrepareModelFromCache invokes prepareModelFromCache on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) PrepareModelFromCache(
 	ctx context.Context,
 	deadlineNs int64,
@@ -1025,7 +1025,7 @@ func (p *DeviceProxy) PrepareModelFromCache(
 
 // PrepareModelWithConfig invokes prepareModelWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DeviceProxy) PrepareModelWithConfig(
 	ctx context.Context,
 	model Model,

@@ -82,7 +82,7 @@ var _ IMms = (*MmsProxy)(nil)
 
 // SendMessage invokes sendMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) SendMessage(
 	ctx context.Context,
 	subId int32,
@@ -211,7 +211,7 @@ func (p *MmsProxy) SendMessage(
 
 // DownloadMessage invokes downloadMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) DownloadMessage(
 	ctx context.Context,
 	subId int32,
@@ -340,7 +340,7 @@ func (p *MmsProxy) DownloadMessage(
 
 // ImportTextMessage invokes importTextMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) ImportTextMessage(
 	ctx context.Context,
 	callingPkg string,
@@ -457,7 +457,7 @@ func (p *MmsProxy) ImportTextMessage(
 
 // ImportMultimediaMessage invokes importMultimediaMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) ImportMultimediaMessage(
 	ctx context.Context,
 	callingPkg string,
@@ -576,7 +576,7 @@ func (p *MmsProxy) ImportMultimediaMessage(
 
 // DeleteStoredMessage invokes deleteStoredMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) DeleteStoredMessage(
 	ctx context.Context,
 	callingPkg string,
@@ -674,7 +674,7 @@ func (p *MmsProxy) DeleteStoredMessage(
 
 // DeleteStoredConversation invokes deleteStoredConversation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) DeleteStoredConversation(
 	ctx context.Context,
 	callingPkg string,
@@ -758,7 +758,7 @@ func (p *MmsProxy) DeleteStoredConversation(
 
 // UpdateStoredMessageStatus invokes updateStoredMessageStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) UpdateStoredMessageStatus(
 	ctx context.Context,
 	callingPkg string,
@@ -866,7 +866,7 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 
 // ArchiveStoredConversation invokes archiveStoredConversation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) ArchiveStoredConversation(
 	ctx context.Context,
 	callingPkg string,
@@ -954,7 +954,7 @@ func (p *MmsProxy) ArchiveStoredConversation(
 
 // AddTextMessageDraft invokes addTextMessageDraft on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) AddTextMessageDraft(
 	ctx context.Context,
 	callingPkg string,
@@ -1055,7 +1055,7 @@ func (p *MmsProxy) AddTextMessageDraft(
 
 // AddMultimediaMessageDraft invokes addMultimediaMessageDraft on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) AddMultimediaMessageDraft(
 	ctx context.Context,
 	callingPkg string,
@@ -1158,7 +1158,7 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 
 // SendStoredMessage invokes sendStoredMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) SendStoredMessage(
 	ctx context.Context,
 	subId int32,
@@ -1275,7 +1275,7 @@ func (p *MmsProxy) SendStoredMessage(
 
 // SetAutoPersisting invokes setAutoPersisting on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) SetAutoPersisting(
 	ctx context.Context,
 	callingPkg string,
@@ -1354,7 +1354,7 @@ func (p *MmsProxy) SetAutoPersisting(
 
 // GetAutoPersisting invokes getAutoPersisting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MmsProxy) GetAutoPersisting(
 	ctx context.Context,
 ) (_result bool, _err error) {

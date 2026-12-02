@@ -59,7 +59,7 @@ var _ IGatekeeper = (*GatekeeperProxy)(nil)
 
 // DeleteAllUsers invokes deleteAllUsers on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GatekeeperProxy) DeleteAllUsers(
 	ctx context.Context,
 ) (_err error) {
@@ -130,7 +130,7 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 
 // DeleteUser invokes deleteUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GatekeeperProxy) DeleteUser(
 	ctx context.Context,
 	uid int32,
@@ -205,7 +205,7 @@ func (p *GatekeeperProxy) DeleteUser(
 
 // Enroll invokes enroll on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GatekeeperProxy) Enroll(
 	ctx context.Context,
 	uid int32,
@@ -326,7 +326,7 @@ func (p *GatekeeperProxy) Enroll(
 
 // Verify invokes verify on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GatekeeperProxy) Verify(
 	ctx context.Context,
 	uid int32,

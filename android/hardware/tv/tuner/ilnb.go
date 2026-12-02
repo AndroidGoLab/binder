@@ -57,7 +57,7 @@ var _ ILnb = (*LnbProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LnbProxy) SetCallback(
 	ctx context.Context,
 	callback ILnbCallback,
@@ -144,7 +144,7 @@ func (p *LnbProxy) SetCallback(
 
 // SetVoltage invokes setVoltage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LnbProxy) SetVoltage(
 	ctx context.Context,
 	voltage LnbVoltage,
@@ -219,7 +219,7 @@ func (p *LnbProxy) SetVoltage(
 
 // SetTone invokes setTone on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LnbProxy) SetTone(
 	ctx context.Context,
 	tone LnbTone,
@@ -294,7 +294,7 @@ func (p *LnbProxy) SetTone(
 
 // SetSatellitePosition invokes setSatellitePosition on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LnbProxy) SetSatellitePosition(
 	ctx context.Context,
 	position LnbPosition,
@@ -369,7 +369,7 @@ func (p *LnbProxy) SetSatellitePosition(
 
 // SendDiseqcMessage invokes sendDiseqcMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LnbProxy) SendDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
@@ -452,7 +452,7 @@ func (p *LnbProxy) SendDiseqcMessage(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LnbProxy) Close(
 	ctx context.Context,
 ) (_err error) {

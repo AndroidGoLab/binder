@@ -81,7 +81,7 @@ var _ IEthernetManager = (*EthernetManagerProxy)(nil)
 
 // GetAvailableInterfaces invokes getAvailableInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -170,7 +170,7 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 
 // GetConfiguration invokes getConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) GetConfiguration(
 	ctx context.Context,
 	iface string,
@@ -255,7 +255,7 @@ func (p *EthernetManagerProxy) GetConfiguration(
 
 // SetConfiguration invokes setConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) SetConfiguration(
 	ctx context.Context,
 	iface string,
@@ -337,7 +337,7 @@ func (p *EthernetManagerProxy) SetConfiguration(
 
 // IsAvailable invokes isAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) IsAvailable(
 	ctx context.Context,
 	iface string,
@@ -417,7 +417,7 @@ func (p *EthernetManagerProxy) IsAvailable(
 
 // AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) AddListener(
 	ctx context.Context,
 	listener IEthernetServiceListener,
@@ -504,7 +504,7 @@ func (p *EthernetManagerProxy) AddListener(
 
 // RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) RemoveListener(
 	ctx context.Context,
 	listener IEthernetServiceListener,
@@ -591,7 +591,7 @@ func (p *EthernetManagerProxy) RemoveListener(
 
 // SetIncludeTestInterfaces invokes setIncludeTestInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 	ctx context.Context,
 	include bool,
@@ -666,7 +666,7 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 
 // RequestTetheredInterface invokes requestTetheredInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) RequestTetheredInterface(
 	ctx context.Context,
 	callback ITetheredInterfaceCallback,
@@ -753,7 +753,7 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 
 // ReleaseTetheredInterface invokes releaseTetheredInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 	ctx context.Context,
 	callback ITetheredInterfaceCallback,
@@ -840,7 +840,7 @@ func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 
 // UpdateConfiguration invokes updateConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) UpdateConfiguration(
 	ctx context.Context,
 	iface string,
@@ -938,7 +938,7 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 
 // EnableInterface invokes enableInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) EnableInterface(
 	ctx context.Context,
 	iface string,
@@ -1029,7 +1029,7 @@ func (p *EthernetManagerProxy) EnableInterface(
 
 // DisableInterface invokes disableInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) DisableInterface(
 	ctx context.Context,
 	iface string,
@@ -1120,7 +1120,7 @@ func (p *EthernetManagerProxy) DisableInterface(
 
 // SetEthernetEnabled invokes setEthernetEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) SetEthernetEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1195,7 +1195,7 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 
 // GetInterfaceList invokes getInterfaceList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EthernetManagerProxy) GetInterfaceList(
 	ctx context.Context,
 ) (_result []string, _err error) {

@@ -65,7 +65,7 @@ var _ IRollbackManager = (*RollbackManagerProxy)(nil)
 
 // GetAvailableRollbacks invokes getAvailableRollbacks on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -146,7 +146,7 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 
 // GetRecentlyCommittedRollbacks invokes getRecentlyCommittedRollbacks on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -227,7 +227,7 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 
 // CommitRollback invokes commitRollback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) CommitRollback(
 	ctx context.Context,
 	rollbackId int32,
@@ -334,7 +334,7 @@ func (p *RollbackManagerProxy) CommitRollback(
 
 // SnapshotAndRestoreUserData invokes snapshotAndRestoreUserData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	ctx context.Context,
 	packageName string,
@@ -443,7 +443,7 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 
 // ReloadPersistedData invokes reloadPersistedData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) ReloadPersistedData(
 	ctx context.Context,
 ) (_err error) {
@@ -514,7 +514,7 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 
 // ExpireRollbackForPackage invokes expireRollbackForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	ctx context.Context,
 	packageName string,
@@ -589,7 +589,7 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 
 // NotifyStagedSession invokes notifyStagedSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) NotifyStagedSession(
 	ctx context.Context,
 	sessionId int32,
@@ -669,7 +669,7 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 
 // BlockRollbackManager invokes blockRollbackManager on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RollbackManagerProxy) BlockRollbackManager(
 	ctx context.Context,
 	millis int64,

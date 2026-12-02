@@ -42,7 +42,7 @@ var _ IInputSink = (*InputSinkProxy)(nil)
 
 // Queue invokes queue on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputSinkProxy) Queue(
 	ctx context.Context,
 	workBundle WorkBundle,

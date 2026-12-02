@@ -57,7 +57,7 @@ var _ IAudioRecord = (*AudioRecordProxy)(nil)
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioRecordProxy) Start(
 	ctx context.Context,
 	event int32,
@@ -136,7 +136,7 @@ func (p *AudioRecordProxy) Start(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioRecordProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -207,7 +207,7 @@ func (p *AudioRecordProxy) Stop(
 
 // GetActiveMicrophones invokes getActiveMicrophones on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioRecordProxy) GetActiveMicrophones(
 	ctx context.Context,
 	activeMicrophonesLen int,
@@ -330,7 +330,7 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 
 // SetPreferredMicrophoneDirection invokes setPreferredMicrophoneDirection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
 	ctx context.Context,
 	direction int32,
@@ -405,7 +405,7 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
 
 // SetPreferredMicrophoneFieldDimension invokes setPreferredMicrophoneFieldDimension on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioRecordProxy) SetPreferredMicrophoneFieldDimension(
 	ctx context.Context,
 	zoom float32,
@@ -480,7 +480,7 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneFieldDimension(
 
 // ShareAudioHistory invokes shareAudioHistory on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioRecordProxy) ShareAudioHistory(
 	ctx context.Context,
 	sharedAudioPackageName string,

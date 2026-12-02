@@ -48,7 +48,7 @@ var _ IRadioService = (*RadioServiceProxy)(nil)
 
 // ListModules invokes listModules on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RadioServiceProxy) ListModules(
 	ctx context.Context,
 ) (_result []RadioManagerModuleProperties, _err error) {
@@ -142,7 +142,7 @@ func (p *RadioServiceProxy) ListModules(
 
 // OpenTuner invokes openTuner on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RadioServiceProxy) OpenTuner(
 	ctx context.Context,
 	moduleId int32,
@@ -255,7 +255,7 @@ func (p *RadioServiceProxy) OpenTuner(
 
 // AddAnnouncementListener invokes addAnnouncementListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RadioServiceProxy) AddAnnouncementListener(
 	ctx context.Context,
 	enabledTypes []int32,

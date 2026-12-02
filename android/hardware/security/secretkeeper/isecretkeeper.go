@@ -58,7 +58,7 @@ var _ ISecretkeeper = (*SecretkeeperProxy)(nil)
 
 // GetAuthGraphKe invokes getAuthGraphKe on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecretkeeperProxy) GetAuthGraphKe(
 	ctx context.Context,
 ) (_result authgraph.IAuthGraphKeyExchange, _err error) {
@@ -145,7 +145,7 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 
 // ProcessSecretManagementRequest invokes processSecretManagementRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	ctx context.Context,
 	request []byte,
@@ -233,7 +233,7 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 
 // DeleteIds invokes deleteIds on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecretkeeperProxy) DeleteIds(
 	ctx context.Context,
 	ids []SecretId,
@@ -324,7 +324,7 @@ func (p *SecretkeeperProxy) DeleteIds(
 
 // DeleteAll invokes deleteAll on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecretkeeperProxy) DeleteAll(
 	ctx context.Context,
 ) (_err error) {

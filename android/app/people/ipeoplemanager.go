@@ -76,7 +76,7 @@ var _ IPeopleManager = (*PeopleManagerProxy)(nil)
 
 // GetConversation invokes getConversation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) GetConversation(
 	ctx context.Context,
 	packageName string,
@@ -177,7 +177,7 @@ func (p *PeopleManagerProxy) GetConversation(
 
 // GetRecentConversations invokes getRecentConversations on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) GetRecentConversations(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -258,7 +258,7 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 
 // RemoveRecentConversation invokes removeRecentConversation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) RemoveRecentConversation(
 	ctx context.Context,
 	packageName string,
@@ -341,7 +341,7 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 
 // RemoveAllRecentConversations invokes removeAllRecentConversations on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	ctx context.Context,
 ) (_err error) {
@@ -412,7 +412,7 @@ func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 
 // IsConversation invokes isConversation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) IsConversation(
 	ctx context.Context,
 	packageName string,
@@ -500,7 +500,7 @@ func (p *PeopleManagerProxy) IsConversation(
 
 // GetLastInteraction invokes getLastInteraction on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) GetLastInteraction(
 	ctx context.Context,
 	packageName string,
@@ -588,7 +588,7 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 
 // AddOrUpdateStatus invokes addOrUpdateStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	ctx context.Context,
 	packageName string,
@@ -681,7 +681,7 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 
 // ClearStatus invokes clearStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) ClearStatus(
 	ctx context.Context,
 	packageName string,
@@ -768,7 +768,7 @@ func (p *PeopleManagerProxy) ClearStatus(
 
 // ClearStatuses invokes clearStatuses on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) ClearStatuses(
 	ctx context.Context,
 	packageName string,
@@ -851,7 +851,7 @@ func (p *PeopleManagerProxy) ClearStatuses(
 
 // GetStatuses invokes getStatuses on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) GetStatuses(
 	ctx context.Context,
 	packageName string,
@@ -944,7 +944,7 @@ func (p *PeopleManagerProxy) GetStatuses(
 
 // RegisterConversationListener invokes registerConversationListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) RegisterConversationListener(
 	ctx context.Context,
 	packageName string,
@@ -1043,7 +1043,7 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 
 // UnregisterConversationListener invokes unregisterConversationListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PeopleManagerProxy) UnregisterConversationListener(
 	ctx context.Context,
 	callback IConversationListener,

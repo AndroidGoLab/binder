@@ -45,7 +45,7 @@ var _ IConnection = (*ConnectionProxy)(nil)
 
 // Fetch invokes fetch on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectionProxy) Fetch(
 	ctx context.Context,
 	fetchInfos []IConnectionFetchInfo,
@@ -159,7 +159,7 @@ func (p *ConnectionProxy) Fetch(
 
 // Sync invokes sync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ConnectionProxy) Sync(
 	ctx context.Context,
 ) (_err error) {

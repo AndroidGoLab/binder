@@ -64,7 +64,7 @@ var _ IOccupantAwareness = (*OccupantAwarenessProxy)(nil)
 
 // StartDetection invokes startDetection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OccupantAwarenessProxy) StartDetection(
 	ctx context.Context,
 ) (_result OccupantAwarenessStatus, _err error) {
@@ -141,7 +141,7 @@ func (p *OccupantAwarenessProxy) StartDetection(
 
 // StopDetection invokes stopDetection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OccupantAwarenessProxy) StopDetection(
 	ctx context.Context,
 ) (_result OccupantAwarenessStatus, _err error) {
@@ -218,7 +218,7 @@ func (p *OccupantAwarenessProxy) StopDetection(
 
 // GetCapabilityForRole invokes getCapabilityForRole on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 	ctx context.Context,
 	occupantRole Role,
@@ -298,7 +298,7 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 
 // GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OccupantAwarenessProxy) GetState(
 	ctx context.Context,
 	occupantRole Role,
@@ -383,7 +383,7 @@ func (p *OccupantAwarenessProxy) GetState(
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OccupantAwarenessProxy) SetCallback(
 	ctx context.Context,
 	callback IOccupantAwarenessClientCallback,
@@ -470,7 +470,7 @@ func (p *OccupantAwarenessProxy) SetCallback(
 
 // GetLatestDetection invokes getLatestDetection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OccupantAwarenessProxy) GetLatestDetection(
 	ctx context.Context,
 ) (_outDetections OccupantDetections, _err error) {

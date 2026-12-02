@@ -54,7 +54,7 @@ var _ IBpcTestServiceCmdService = (*BpcTestServiceCmdServiceProxy)(nil)
 
 // ForceGc invokes forceGc on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	ctx context.Context,
 ) (_err error) {
@@ -125,7 +125,7 @@ func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 
 // GetBinderProxyCount invokes getBinderProxyCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	ctx context.Context,
 	uid int32,
@@ -205,7 +205,7 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 
 // SetBinderProxyWatermarks invokes setBinderProxyWatermarks on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 	ctx context.Context,
 	high int32,
@@ -284,7 +284,7 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 
 // EnableBinderProxyLimit invokes enableBinderProxyLimit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	ctx context.Context,
 	enable bool,
@@ -359,7 +359,7 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 
 // SetBinderProxyCountCallback invokes setBinderProxyCountCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 	ctx context.Context,
 	observer IBpcCallbackObserver,

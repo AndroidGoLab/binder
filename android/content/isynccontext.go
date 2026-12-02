@@ -45,7 +45,7 @@ var _ ISyncContext = (*SyncContextProxy)(nil)
 
 // SendHeartbeat invokes sendHeartbeat on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SyncContextProxy) SendHeartbeat(
 	ctx context.Context,
 ) (_err error) {
@@ -116,7 +116,7 @@ func (p *SyncContextProxy) SendHeartbeat(
 
 // OnFinished invokes onFinished on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SyncContextProxy) OnFinished(
 	ctx context.Context,
 	result SyncResult,

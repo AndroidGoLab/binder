@@ -48,7 +48,7 @@ var _ IWindowId = (*WindowIdProxy)(nil)
 
 // RegisterFocusObserver invokes registerFocusObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowIdProxy) RegisterFocusObserver(
 	ctx context.Context,
 	observer IWindowFocusObserver,
@@ -135,7 +135,7 @@ func (p *WindowIdProxy) RegisterFocusObserver(
 
 // UnregisterFocusObserver invokes unregisterFocusObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowIdProxy) UnregisterFocusObserver(
 	ctx context.Context,
 	observer IWindowFocusObserver,
@@ -222,7 +222,7 @@ func (p *WindowIdProxy) UnregisterFocusObserver(
 
 // IsFocused invokes isFocused on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowIdProxy) IsFocused(
 	ctx context.Context,
 ) (_result bool, _err error) {

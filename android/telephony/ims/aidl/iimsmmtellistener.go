@@ -69,7 +69,7 @@ var _ IImsMmTelListener = (*ImsMmTelListenerProxy)(nil)
 
 // OnIncomingCall invokes onIncomingCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelListenerProxy) OnIncomingCall(
 	ctx context.Context,
 	c internal.IImsCallSession,
@@ -178,7 +178,7 @@ func (p *ImsMmTelListenerProxy) OnIncomingCall(
 
 // OnRejectedCall invokes onRejectedCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelListenerProxy) OnRejectedCall(
 	ctx context.Context,
 	callProfile ims.ImsCallProfile,

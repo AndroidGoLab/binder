@@ -161,7 +161,7 @@ var _ IBluetoothLeAudio = (*BluetoothLeAudioProxy)(nil)
 
 // Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -265,7 +265,7 @@ func (p *BluetoothLeAudioProxy) Connect(
 
 // Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -369,7 +369,7 @@ func (p *BluetoothLeAudioProxy) Disconnect(
 
 // GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -481,7 +481,7 @@ func (p *BluetoothLeAudioProxy) GetConnectedDevices(
 
 // GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -611,7 +611,7 @@ func (p *BluetoothLeAudioProxy) GetDevicesMatchingConnectionStates(
 
 // GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -715,7 +715,7 @@ func (p *BluetoothLeAudioProxy) GetConnectionState(
 
 // SetActiveDevice invokes setActiveDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) SetActiveDevice(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -819,7 +819,7 @@ func (p *BluetoothLeAudioProxy) SetActiveDevice(
 
 // GetActiveDevices invokes getActiveDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetActiveDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -931,7 +931,7 @@ func (p *BluetoothLeAudioProxy) GetActiveDevices(
 
 // SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1039,7 +1039,7 @@ func (p *BluetoothLeAudioProxy) SetConnectionPolicy(
 
 // GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1143,7 +1143,7 @@ func (p *BluetoothLeAudioProxy) GetConnectionPolicy(
 
 // GetConnectedGroupLeadDevice invokes getConnectedGroupLeadDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetConnectedGroupLeadDevice(
 	ctx context.Context,
 	groupId int32,
@@ -1246,7 +1246,7 @@ func (p *BluetoothLeAudioProxy) GetConnectedGroupLeadDevice(
 
 // GetCodecStatus invokes getCodecStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetCodecStatus(
 	ctx context.Context,
 	groupId int32,
@@ -1349,7 +1349,7 @@ func (p *BluetoothLeAudioProxy) GetCodecStatus(
 
 // SetCodecConfigPreference invokes setCodecConfigPreference on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) SetCodecConfigPreference(
 	ctx context.Context,
 	groupId int32,
@@ -1462,7 +1462,7 @@ func (p *BluetoothLeAudioProxy) SetCodecConfigPreference(
 
 // SetBroadcastToUnicastFallbackGroup invokes setBroadcastToUnicastFallbackGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) SetBroadcastToUnicastFallbackGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1555,7 +1555,7 @@ func (p *BluetoothLeAudioProxy) SetBroadcastToUnicastFallbackGroup(
 
 // GetBroadcastToUnicastFallbackGroup invokes getBroadcastToUnicastFallbackGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetBroadcastToUnicastFallbackGroup(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1805,7 +1805,7 @@ func (p *BluetoothLeAudioProxy) UnregisterCallback(
 
 // SetCcidInformation invokes setCcidInformation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) SetCcidInformation(
 	ctx context.Context,
 	userUuid os.ParcelUuid,
@@ -1912,7 +1912,7 @@ func (p *BluetoothLeAudioProxy) SetCcidInformation(
 
 // SetInCall invokes setInCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) SetInCall(
 	ctx context.Context,
 	inCall bool,
@@ -2005,7 +2005,7 @@ func (p *BluetoothLeAudioProxy) SetInCall(
 
 // SetInactiveForHfpHandover invokes setInactiveForHfpHandover on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) SetInactiveForHfpHandover(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2104,7 +2104,7 @@ func (p *BluetoothLeAudioProxy) SetInactiveForHfpHandover(
 
 // GetGroupId invokes getGroupId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetGroupId(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2282,7 +2282,7 @@ func (p *BluetoothLeAudioProxy) SetVolume(
 
 // GroupAddNode invokes groupAddNode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GroupAddNode(
 	ctx context.Context,
 	group_id int32,
@@ -2390,7 +2390,7 @@ func (p *BluetoothLeAudioProxy) GroupAddNode(
 
 // GroupRemoveNode invokes groupRemoveNode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GroupRemoveNode(
 	ctx context.Context,
 	group_id int32,
@@ -2498,7 +2498,7 @@ func (p *BluetoothLeAudioProxy) GroupRemoveNode(
 
 // GetAudioLocation invokes getAudioLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetAudioLocation(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2602,7 +2602,7 @@ func (p *BluetoothLeAudioProxy) GetAudioLocation(
 
 // IsInbandRingtoneEnabled invokes isInbandRingtoneEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) IsInbandRingtoneEnabled(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2700,7 +2700,7 @@ func (p *BluetoothLeAudioProxy) IsInbandRingtoneEnabled(
 
 // RegisterLeBroadcastCallback invokes registerLeBroadcastCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) RegisterLeBroadcastCallback(
 	ctx context.Context,
 	callback IBluetoothLeBroadcastCallback,
@@ -2797,7 +2797,7 @@ func (p *BluetoothLeAudioProxy) RegisterLeBroadcastCallback(
 
 // UnregisterLeBroadcastCallback invokes unregisterLeBroadcastCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) UnregisterLeBroadcastCallback(
 	ctx context.Context,
 	callback IBluetoothLeBroadcastCallback,
@@ -2894,7 +2894,7 @@ func (p *BluetoothLeAudioProxy) UnregisterLeBroadcastCallback(
 
 // StartBroadcast invokes startBroadcast on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) StartBroadcast(
 	ctx context.Context,
 	broadcastSettings BluetoothLeBroadcastSettings,
@@ -2993,7 +2993,7 @@ func (p *BluetoothLeAudioProxy) StartBroadcast(
 
 // StopBroadcast invokes stopBroadcast on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) StopBroadcast(
 	ctx context.Context,
 	broadcastId int32,
@@ -3086,7 +3086,7 @@ func (p *BluetoothLeAudioProxy) StopBroadcast(
 
 // UpdateBroadcast invokes updateBroadcast on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) UpdateBroadcast(
 	ctx context.Context,
 	broadcastId int32,
@@ -3189,7 +3189,7 @@ func (p *BluetoothLeAudioProxy) UpdateBroadcast(
 
 // IsPlaying invokes isPlaying on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) IsPlaying(
 	ctx context.Context,
 	broadcastId int32,
@@ -3287,7 +3287,7 @@ func (p *BluetoothLeAudioProxy) IsPlaying(
 
 // GetAllBroadcastMetadata invokes getAllBroadcastMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetAllBroadcastMetadata(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -3399,7 +3399,7 @@ func (p *BluetoothLeAudioProxy) GetAllBroadcastMetadata(
 
 // GetMaximumNumberOfBroadcasts invokes getMaximumNumberOfBroadcasts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetMaximumNumberOfBroadcasts(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -3493,7 +3493,7 @@ func (p *BluetoothLeAudioProxy) GetMaximumNumberOfBroadcasts(
 
 // GetMaximumStreamsPerBroadcast invokes getMaximumStreamsPerBroadcast on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetMaximumStreamsPerBroadcast(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -3587,7 +3587,7 @@ func (p *BluetoothLeAudioProxy) GetMaximumStreamsPerBroadcast(
 
 // GetMaximumSubgroupsPerBroadcast invokes getMaximumSubgroupsPerBroadcast on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) GetMaximumSubgroupsPerBroadcast(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -3681,7 +3681,7 @@ func (p *BluetoothLeAudioProxy) GetMaximumSubgroupsPerBroadcast(
 
 // IsBroadcastActive invokes isBroadcastActive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeAudioProxy) IsBroadcastActive(
 	ctx context.Context,
 	attributionSource content.AttributionSource,

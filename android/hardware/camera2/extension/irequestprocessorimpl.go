@@ -57,7 +57,7 @@ var _ IRequestProcessorImpl = (*RequestProcessorImplProxy)(nil)
 
 // SetImageProcessor invokes setImageProcessor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestProcessorImplProxy) SetImageProcessor(
 	ctx context.Context,
 	outputConfigId OutputConfigId,
@@ -154,7 +154,7 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 
 // Submit invokes submit on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestProcessorImplProxy) Submit(
 	ctx context.Context,
 	request Request,
@@ -256,7 +256,7 @@ func (p *RequestProcessorImplProxy) Submit(
 
 // SubmitBurst invokes submitBurst on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestProcessorImplProxy) SubmitBurst(
 	ctx context.Context,
 	requests []Request,
@@ -372,7 +372,7 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 
 // SetRepeating invokes setRepeating on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestProcessorImplProxy) SetRepeating(
 	ctx context.Context,
 	request Request,
@@ -474,7 +474,7 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 
 // AbortCaptures invokes abortCaptures on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestProcessorImplProxy) AbortCaptures(
 	ctx context.Context,
 ) (_err error) {
@@ -545,7 +545,7 @@ func (p *RequestProcessorImplProxy) AbortCaptures(
 
 // StopRepeating invokes stopRepeating on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RequestProcessorImplProxy) StopRepeating(
 	ctx context.Context,
 ) (_err error) {

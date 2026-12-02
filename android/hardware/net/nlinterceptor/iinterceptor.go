@@ -51,7 +51,7 @@ var _ IInterceptor = (*InterceptorProxy)(nil)
 
 // CreateSocket invokes createSocket on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InterceptorProxy) CreateSocket(
 	ctx context.Context,
 	nlFamily int32,
@@ -144,7 +144,7 @@ func (p *InterceptorProxy) CreateSocket(
 
 // CloseSocket invokes closeSocket on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InterceptorProxy) CloseSocket(
 	ctx context.Context,
 	handle InterceptedSocket,
@@ -225,7 +225,7 @@ func (p *InterceptorProxy) CloseSocket(
 
 // SubscribeGroup invokes subscribeGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InterceptorProxy) SubscribeGroup(
 	ctx context.Context,
 	handle InterceptedSocket,
@@ -310,7 +310,7 @@ func (p *InterceptorProxy) SubscribeGroup(
 
 // UnsubscribeGroup invokes unsubscribeGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InterceptorProxy) UnsubscribeGroup(
 	ctx context.Context,
 	handle InterceptedSocket,

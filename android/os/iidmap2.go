@@ -69,7 +69,7 @@ var _ IIdmap2 = (*Idmap2Proxy)(nil)
 
 // GetIdmapPath invokes getIdmapPath on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) GetIdmapPath(
 	ctx context.Context,
 	overlayApkPath string,
@@ -153,7 +153,7 @@ func (p *Idmap2Proxy) GetIdmapPath(
 
 // RemoveIdmap invokes removeIdmap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) RemoveIdmap(
 	ctx context.Context,
 	overlayApkPath string,
@@ -237,7 +237,7 @@ func (p *Idmap2Proxy) RemoveIdmap(
 
 // VerifyIdmap invokes verifyIdmap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) VerifyIdmap(
 	ctx context.Context,
 	targetApkPath string,
@@ -337,7 +337,7 @@ func (p *Idmap2Proxy) VerifyIdmap(
 
 // CreateIdmap invokes createIdmap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) CreateIdmap(
 	ctx context.Context,
 	targetApkPath string,
@@ -437,7 +437,7 @@ func (p *Idmap2Proxy) CreateIdmap(
 
 // CreateFabricatedOverlay invokes createFabricatedOverlay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	ctx context.Context,
 	overlay FabricatedOverlayInternal,
@@ -528,7 +528,7 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 
 // DeleteFabricatedOverlay invokes deleteFabricatedOverlay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	ctx context.Context,
 	path string,
@@ -608,7 +608,7 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 
 // AcquireFabricatedOverlayIterator invokes acquireFabricatedOverlayIterator on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -684,7 +684,7 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 
 // ReleaseFabricatedOverlayIterator invokes releaseFabricatedOverlayIterator on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	ctx context.Context,
 	iteratorId int32,
@@ -759,7 +759,7 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 
 // NextFabricatedOverlayInfos invokes nextFabricatedOverlayInfos on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	ctx context.Context,
 	iteratorId int32,
@@ -857,7 +857,7 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 
 // DumpIdmap invokes dumpIdmap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *Idmap2Proxy) DumpIdmap(
 	ctx context.Context,
 	overlayApkPath string,

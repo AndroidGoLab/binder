@@ -70,7 +70,7 @@ var _ ISoundTriggerModule = (*SoundTriggerModuleProxy)(nil)
 
 // LoadModel invokes loadModel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) LoadModel(
 	ctx context.Context,
 	model soundtrigger.SoundModel,
@@ -156,7 +156,7 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 
 // LoadPhraseModel invokes loadPhraseModel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	ctx context.Context,
 	model soundtrigger.PhraseSoundModel,
@@ -242,7 +242,7 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 
 // UnloadModel invokes unloadModel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) UnloadModel(
 	ctx context.Context,
 	modelHandle int32,
@@ -317,7 +317,7 @@ func (p *SoundTriggerModuleProxy) UnloadModel(
 
 // StartRecognition invokes startRecognition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) StartRecognition(
 	ctx context.Context,
 	modelHandle int32,
@@ -416,7 +416,7 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 
 // StopRecognition invokes stopRecognition on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) StopRecognition(
 	ctx context.Context,
 	modelHandle int32,
@@ -491,7 +491,7 @@ func (p *SoundTriggerModuleProxy) StopRecognition(
 
 // ForceRecognitionEvent invokes forceRecognitionEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 	ctx context.Context,
 	modelHandle int32,
@@ -566,7 +566,7 @@ func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 
 // SetModelParameter invokes setModelParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) SetModelParameter(
 	ctx context.Context,
 	modelHandle int32,
@@ -649,7 +649,7 @@ func (p *SoundTriggerModuleProxy) SetModelParameter(
 
 // GetModelParameter invokes getModelParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) GetModelParameter(
 	ctx context.Context,
 	modelHandle int32,
@@ -733,7 +733,7 @@ func (p *SoundTriggerModuleProxy) GetModelParameter(
 
 // QueryModelParameterSupport invokes queryModelParameterSupport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 	ctx context.Context,
 	modelHandle int32,
@@ -822,7 +822,7 @@ func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 
 // Detach invokes detach on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SoundTriggerModuleProxy) Detach(
 	ctx context.Context,
 ) (_err error) {

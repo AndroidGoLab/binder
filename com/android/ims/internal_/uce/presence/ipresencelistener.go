@@ -67,7 +67,7 @@ var _ IPresenceListener = (*PresenceListenerProxy)(nil)
 
 // GetVersionCb invokes getVersionCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceListenerProxy) GetVersionCb(
 	ctx context.Context,
 	version string,
@@ -142,7 +142,7 @@ func (p *PresenceListenerProxy) GetVersionCb(
 
 // ServiceAvailable invokes serviceAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceListenerProxy) ServiceAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -223,7 +223,7 @@ func (p *PresenceListenerProxy) ServiceAvailable(
 
 // ServiceUnAvailable invokes serviceUnAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceListenerProxy) ServiceUnAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -304,7 +304,7 @@ func (p *PresenceListenerProxy) ServiceUnAvailable(
 
 // PublishTriggering invokes publishTriggering on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceListenerProxy) PublishTriggering(
 	ctx context.Context,
 	publishTrigger PresPublishTriggerType,
@@ -385,7 +385,7 @@ func (p *PresenceListenerProxy) PublishTriggering(
 
 // CmdStatus invokes cmdStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceListenerProxy) CmdStatus(
 	ctx context.Context,
 	cmdStatus PresCmdStatus,
@@ -466,7 +466,7 @@ func (p *PresenceListenerProxy) CmdStatus(
 
 // SipResponseReceived invokes sipResponseReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceListenerProxy) SipResponseReceived(
 	ctx context.Context,
 	sipResponse PresSipResponse,
@@ -547,7 +547,7 @@ func (p *PresenceListenerProxy) SipResponseReceived(
 
 // CapInfoReceived invokes capInfoReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceListenerProxy) CapInfoReceived(
 	ctx context.Context,
 	presentityURI string,
@@ -646,7 +646,7 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 
 // ListCapInfoReceived invokes listCapInfoReceived on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceListenerProxy) ListCapInfoReceived(
 	ctx context.Context,
 	rlmiInfo PresRlmiInfo,
@@ -751,7 +751,7 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 
 // UnpublishMessageSent invokes unpublishMessageSent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceListenerProxy) UnpublishMessageSent(
 	ctx context.Context,
 ) (_err error) {

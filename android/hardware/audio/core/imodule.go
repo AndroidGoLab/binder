@@ -170,7 +170,7 @@ var _ IModule = (*ModuleProxy)(nil)
 
 // SetModuleDebug invokes setModuleDebug on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) SetModuleDebug(
 	ctx context.Context,
 	debug ModuleDebug,
@@ -251,7 +251,7 @@ func (p *ModuleProxy) SetModuleDebug(
 
 // GetTelephony invokes getTelephony on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetTelephony(
 	ctx context.Context,
 ) (_result ITelephony, _err error) {
@@ -338,7 +338,7 @@ func (p *ModuleProxy) GetTelephony(
 
 // GetBluetooth invokes getBluetooth on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetBluetooth(
 	ctx context.Context,
 ) (_result IBluetooth, _err error) {
@@ -425,7 +425,7 @@ func (p *ModuleProxy) GetBluetooth(
 
 // GetBluetoothA2dp invokes getBluetoothA2dp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetBluetoothA2dp(
 	ctx context.Context,
 ) (_result IBluetoothA2dp, _err error) {
@@ -512,7 +512,7 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 
 // GetBluetoothLe invokes getBluetoothLe on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetBluetoothLe(
 	ctx context.Context,
 ) (_result IBluetoothLe, _err error) {
@@ -599,7 +599,7 @@ func (p *ModuleProxy) GetBluetoothLe(
 
 // ConnectExternalDevice invokes connectExternalDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) ConnectExternalDevice(
 	ctx context.Context,
 	templateIdAndAdditionalData common.AudioPort,
@@ -690,7 +690,7 @@ func (p *ModuleProxy) ConnectExternalDevice(
 
 // DisconnectExternalDevice invokes disconnectExternalDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) DisconnectExternalDevice(
 	ctx context.Context,
 	portId int32,
@@ -765,7 +765,7 @@ func (p *ModuleProxy) DisconnectExternalDevice(
 
 // GetAudioPatches invokes getAudioPatches on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioPatches(
 	ctx context.Context,
 ) (_result []AudioPatch, _err error) {
@@ -859,7 +859,7 @@ func (p *ModuleProxy) GetAudioPatches(
 
 // GetAudioPort invokes getAudioPort on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioPort(
 	ctx context.Context,
 	portId int32,
@@ -944,7 +944,7 @@ func (p *ModuleProxy) GetAudioPort(
 
 // GetAudioPortConfigs invokes getAudioPortConfigs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioPortConfigs(
 	ctx context.Context,
 ) (_result []common.AudioPortConfig, _err error) {
@@ -1038,7 +1038,7 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 
 // GetAudioPorts invokes getAudioPorts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioPorts(
 	ctx context.Context,
 ) (_result []common.AudioPort, _err error) {
@@ -1132,7 +1132,7 @@ func (p *ModuleProxy) GetAudioPorts(
 
 // GetAudioRoutes invokes getAudioRoutes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioRoutes(
 	ctx context.Context,
 ) (_result []AudioRoute, _err error) {
@@ -1226,7 +1226,7 @@ func (p *ModuleProxy) GetAudioRoutes(
 
 // GetAudioRoutesForAudioPort invokes getAudioRoutesForAudioPort on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 	ctx context.Context,
 	portId int32,
@@ -1324,7 +1324,7 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 
 // OpenInputStream invokes openInputStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) OpenInputStream(
 	ctx context.Context,
 	args IModuleOpenInputStreamArguments,
@@ -1423,7 +1423,7 @@ func (p *ModuleProxy) OpenInputStream(
 
 // OpenOutputStream invokes openOutputStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) OpenOutputStream(
 	ctx context.Context,
 	args IModuleOpenOutputStreamArguments,
@@ -1522,7 +1522,7 @@ func (p *ModuleProxy) OpenOutputStream(
 
 // GetSupportedPlaybackRateFactors invokes getSupportedPlaybackRateFactors on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 	ctx context.Context,
 ) (_result IModuleSupportedPlaybackRateFactors, _err error) {
@@ -1603,7 +1603,7 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 
 // SetAudioPatch invokes setAudioPatch on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) SetAudioPatch(
 	ctx context.Context,
 	requested AudioPatch,
@@ -1694,7 +1694,7 @@ func (p *ModuleProxy) SetAudioPatch(
 
 // SetAudioPortConfig invokes setAudioPortConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) SetAudioPortConfig(
 	ctx context.Context,
 	requested common.AudioPortConfig,
@@ -1811,7 +1811,7 @@ func (p *ModuleProxy) SetAudioPortConfig(
 
 // ResetAudioPatch invokes resetAudioPatch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) ResetAudioPatch(
 	ctx context.Context,
 	patchId int32,
@@ -1886,7 +1886,7 @@ func (p *ModuleProxy) ResetAudioPatch(
 
 // ResetAudioPortConfig invokes resetAudioPortConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) ResetAudioPortConfig(
 	ctx context.Context,
 	portConfigId int32,
@@ -1961,7 +1961,7 @@ func (p *ModuleProxy) ResetAudioPortConfig(
 
 // GetMasterMute invokes getMasterMute on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetMasterMute(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2037,7 +2037,7 @@ func (p *ModuleProxy) GetMasterMute(
 
 // SetMasterMute invokes setMasterMute on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) SetMasterMute(
 	ctx context.Context,
 	mute bool,
@@ -2112,7 +2112,7 @@ func (p *ModuleProxy) SetMasterMute(
 
 // GetMasterVolume invokes getMasterVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetMasterVolume(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -2188,7 +2188,7 @@ func (p *ModuleProxy) GetMasterVolume(
 
 // SetMasterVolume invokes setMasterVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) SetMasterVolume(
 	ctx context.Context,
 	volume float32,
@@ -2263,7 +2263,7 @@ func (p *ModuleProxy) SetMasterVolume(
 
 // GetMicMute invokes getMicMute on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetMicMute(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2339,7 +2339,7 @@ func (p *ModuleProxy) GetMicMute(
 
 // SetMicMute invokes setMicMute on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) SetMicMute(
 	ctx context.Context,
 	mute bool,
@@ -2414,7 +2414,7 @@ func (p *ModuleProxy) SetMicMute(
 
 // GetMicrophones invokes getMicrophones on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetMicrophones(
 	ctx context.Context,
 ) (_result []common.MicrophoneInfo, _err error) {
@@ -2508,7 +2508,7 @@ func (p *ModuleProxy) GetMicrophones(
 
 // UpdateAudioMode invokes updateAudioMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) UpdateAudioMode(
 	ctx context.Context,
 	mode common.AudioMode,
@@ -2583,7 +2583,7 @@ func (p *ModuleProxy) UpdateAudioMode(
 
 // UpdateScreenRotation invokes updateScreenRotation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) UpdateScreenRotation(
 	ctx context.Context,
 	rotation IModuleScreenRotation,
@@ -2658,7 +2658,7 @@ func (p *ModuleProxy) UpdateScreenRotation(
 
 // UpdateScreenState invokes updateScreenState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) UpdateScreenState(
 	ctx context.Context,
 	isTurnedOn bool,
@@ -2733,7 +2733,7 @@ func (p *ModuleProxy) UpdateScreenState(
 
 // GetSoundDose invokes getSoundDose on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetSoundDose(
 	ctx context.Context,
 ) (_result sounddose.ISoundDose, _err error) {
@@ -2820,7 +2820,7 @@ func (p *ModuleProxy) GetSoundDose(
 
 // GenerateHwAvSyncId invokes generateHwAvSyncId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GenerateHwAvSyncId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2896,7 +2896,7 @@ func (p *ModuleProxy) GenerateHwAvSyncId(
 
 // GetVendorParameters invokes getVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetVendorParameters(
 	ctx context.Context,
 	ids []string,
@@ -3004,7 +3004,7 @@ func (p *ModuleProxy) GetVendorParameters(
 
 // SetVendorParameters invokes setVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) SetVendorParameters(
 	ctx context.Context,
 	parameters []VendorParameter,
@@ -3099,7 +3099,7 @@ func (p *ModuleProxy) SetVendorParameters(
 
 // AddDeviceEffect invokes addDeviceEffect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) AddDeviceEffect(
 	ctx context.Context,
 	portConfigId int32,
@@ -3190,7 +3190,7 @@ func (p *ModuleProxy) AddDeviceEffect(
 
 // RemoveDeviceEffect invokes removeDeviceEffect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) RemoveDeviceEffect(
 	ctx context.Context,
 	portConfigId int32,
@@ -3281,7 +3281,7 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 
 // GetMmapPolicyInfos invokes getMmapPolicyInfos on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetMmapPolicyInfos(
 	ctx context.Context,
 	mmapPolicyType common.AudioMMapPolicyType,
@@ -3379,7 +3379,7 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 
 // SupportsVariableLatency invokes supportsVariableLatency on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) SupportsVariableLatency(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3455,7 +3455,7 @@ func (p *ModuleProxy) SupportsVariableLatency(
 
 // GetAAudioMixerBurstCount invokes getAAudioMixerBurstCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAAudioMixerBurstCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3531,7 +3531,7 @@ func (p *ModuleProxy) GetAAudioMixerBurstCount(
 
 // GetAAudioHardwareBurstMinUsec invokes getAAudioHardwareBurstMinUsec on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3607,7 +3607,7 @@ func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 
 // PrepareToDisconnectExternalDevice invokes prepareToDisconnectExternalDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ModuleProxy) PrepareToDisconnectExternalDevice(
 	ctx context.Context,
 	portId int32,

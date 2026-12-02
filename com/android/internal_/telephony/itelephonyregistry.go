@@ -204,7 +204,7 @@ var _ ITelephonyRegistry = (*TelephonyRegistryProxy)(nil)
 
 // AddOnSubscriptionsChangedListener invokes addOnSubscriptionsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 	ctx context.Context,
 	pkg string,
@@ -299,7 +299,7 @@ func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 
 // AddOnOpportunisticSubscriptionsChangedListener invokes addOnOpportunisticSubscriptionsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 	ctx context.Context,
 	pkg string,
@@ -394,7 +394,7 @@ func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 
 // RemoveOnSubscriptionsChangedListener invokes removeOnSubscriptionsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) RemoveOnSubscriptionsChangedListener(
 	ctx context.Context,
 	pkg string,
@@ -485,7 +485,7 @@ func (p *TelephonyRegistryProxy) RemoveOnSubscriptionsChangedListener(
 
 // ListenWithEventList invokes listenWithEventList on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) ListenWithEventList(
 	ctx context.Context,
 	renounceFineLocationAccess bool,
@@ -614,7 +614,7 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 
 // NotifyCallStateForAllSubs invokes notifyCallStateForAllSubs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCallStateForAllSubs(
 	ctx context.Context,
 	state int32,
@@ -693,7 +693,7 @@ func (p *TelephonyRegistryProxy) NotifyCallStateForAllSubs(
 
 // NotifyCallState invokes notifyCallState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCallState(
 	ctx context.Context,
 	phoneId int32,
@@ -780,7 +780,7 @@ func (p *TelephonyRegistryProxy) NotifyCallState(
 
 // NotifyServiceStateForPhoneId invokes notifyServiceStateForPhoneId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -869,7 +869,7 @@ func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 
 // NotifySignalStrengthForPhoneId invokes notifySignalStrengthForPhoneId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -958,7 +958,7 @@ func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 
 // NotifyMessageWaitingChangedForPhoneId invokes notifyMessageWaitingChangedForPhoneId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyMessageWaitingChangedForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -1041,7 +1041,7 @@ func (p *TelephonyRegistryProxy) NotifyMessageWaitingChangedForPhoneId(
 
 // NotifyCallForwardingChanged invokes notifyCallForwardingChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCallForwardingChanged(
 	ctx context.Context,
 	cfi bool,
@@ -1116,7 +1116,7 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChanged(
 
 // NotifyCallForwardingChangedForSubscriber invokes notifyCallForwardingChangedForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCallForwardingChangedForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1195,7 +1195,7 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChangedForSubscriber(
 
 // NotifyDataActivityForSubscriber invokes notifyDataActivityForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1274,7 +1274,7 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriber(
 
 // NotifyDataActivityForSubscriberWithSlot invokes notifyDataActivityForSubscriberWithSlot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriberWithSlot(
 	ctx context.Context,
 	phoneId int32,
@@ -1357,7 +1357,7 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriberWithSlot(
 
 // NotifyDataConnectionForSubscriber invokes notifyDataConnectionForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 	ctx context.Context,
 	phoneId int32,
@@ -1446,7 +1446,7 @@ func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 
 // NotifyCellLocationForSubscriber invokes notifyCellLocationForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1531,7 +1531,7 @@ func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 
 // NotifyCellInfo invokes notifyCellInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCellInfo(
 	ctx context.Context,
 	cellInfo []androidTelephony.CellInfo,
@@ -1626,7 +1626,7 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 
 // NotifyPreciseCallState invokes notifyPreciseCallState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 	ctx context.Context,
 	phoneId int32,
@@ -1777,7 +1777,7 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 
 // NotifyDisconnectCause invokes notifyDisconnectCause on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyDisconnectCause(
 	ctx context.Context,
 	phoneId int32,
@@ -1864,7 +1864,7 @@ func (p *TelephonyRegistryProxy) NotifyDisconnectCause(
 
 // NotifyCellInfoForSubscriber invokes notifyCellInfoForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1963,7 +1963,7 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 
 // NotifySrvccStateChanged invokes notifySrvccStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifySrvccStateChanged(
 	ctx context.Context,
 	subId int32,
@@ -2042,7 +2042,7 @@ func (p *TelephonyRegistryProxy) NotifySrvccStateChanged(
 
 // NotifySimActivationStateChangedForPhoneId invokes notifySimActivationStateChangedForPhoneId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifySimActivationStateChangedForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -2129,7 +2129,7 @@ func (p *TelephonyRegistryProxy) NotifySimActivationStateChangedForPhoneId(
 
 // NotifyOemHookRawEventForSubscriber invokes notifyOemHookRawEventForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 	ctx context.Context,
 	phoneId int32,
@@ -2212,7 +2212,7 @@ func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 
 // NotifySubscriptionInfoChanged invokes notifySubscriptionInfoChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifySubscriptionInfoChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -2283,7 +2283,7 @@ func (p *TelephonyRegistryProxy) NotifySubscriptionInfoChanged(
 
 // NotifyOpportunisticSubscriptionInfoChanged invokes notifyOpportunisticSubscriptionInfoChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyOpportunisticSubscriptionInfoChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -2354,7 +2354,7 @@ func (p *TelephonyRegistryProxy) NotifyOpportunisticSubscriptionInfoChanged(
 
 // NotifyCarrierNetworkChange invokes notifyCarrierNetworkChange on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChange(
 	ctx context.Context,
 	active bool,
@@ -2429,7 +2429,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChange(
 
 // NotifyCarrierNetworkChangeWithSubId invokes notifyCarrierNetworkChangeWithSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChangeWithSubId(
 	ctx context.Context,
 	subId int32,
@@ -2508,7 +2508,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChangeWithSubId(
 
 // NotifyUserMobileDataStateChangedForPhoneId invokes notifyUserMobileDataStateChangedForPhoneId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyUserMobileDataStateChangedForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -2591,7 +2591,7 @@ func (p *TelephonyRegistryProxy) NotifyUserMobileDataStateChangedForPhoneId(
 
 // NotifyDisplayInfoChanged invokes notifyDisplayInfoChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 	ctx context.Context,
 	slotIndex int32,
@@ -2680,7 +2680,7 @@ func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 
 // NotifyPhoneCapabilityChanged invokes notifyPhoneCapabilityChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyPhoneCapabilityChanged(
 	ctx context.Context,
 	capability androidTelephony.PhoneCapability,
@@ -2761,7 +2761,7 @@ func (p *TelephonyRegistryProxy) NotifyPhoneCapabilityChanged(
 
 // NotifyActiveDataSubIdChanged invokes notifyActiveDataSubIdChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyActiveDataSubIdChanged(
 	ctx context.Context,
 	activeDataSubId int32,
@@ -2836,7 +2836,7 @@ func (p *TelephonyRegistryProxy) NotifyActiveDataSubIdChanged(
 
 // NotifyRadioPowerStateChanged invokes notifyRadioPowerStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyRadioPowerStateChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -2919,7 +2919,7 @@ func (p *TelephonyRegistryProxy) NotifyRadioPowerStateChanged(
 
 // NotifyEmergencyNumberList invokes notifyEmergencyNumberList on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyEmergencyNumberList(
 	ctx context.Context,
 	phoneId int32,
@@ -2998,7 +2998,7 @@ func (p *TelephonyRegistryProxy) NotifyEmergencyNumberList(
 
 // NotifyOutgoingEmergencyCall invokes notifyOutgoingEmergencyCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 	ctx context.Context,
 	phoneId int32,
@@ -3087,7 +3087,7 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 
 // NotifyOutgoingEmergencySms invokes notifyOutgoingEmergencySms on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 	ctx context.Context,
 	phoneId int32,
@@ -3176,7 +3176,7 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 
 // NotifyCallQualityChanged invokes notifyCallQualityChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 	ctx context.Context,
 	callQuality androidTelephony.CallQuality,
@@ -3269,7 +3269,7 @@ func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 
 // NotifyMediaQualityStatusChanged invokes notifyMediaQualityStatusChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -3358,7 +3358,7 @@ func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 
 // NotifyImsDisconnectCause invokes notifyImsDisconnectCause on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 	ctx context.Context,
 	subId int32,
@@ -3443,7 +3443,7 @@ func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 
 // NotifyRegistrationFailed invokes notifyRegistrationFailed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 	ctx context.Context,
 	slotIndex int32,
@@ -3548,7 +3548,7 @@ func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 
 // NotifyBarringInfoChanged invokes notifyBarringInfoChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 	ctx context.Context,
 	slotIndex int32,
@@ -3637,7 +3637,7 @@ func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 
 // NotifyPhysicalChannelConfigForSubscriber invokes notifyPhysicalChannelConfigForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 	ctx context.Context,
 	phoneId int32,
@@ -3740,7 +3740,7 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 
 // NotifyDataEnabled invokes notifyDataEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyDataEnabled(
 	ctx context.Context,
 	phoneId int32,
@@ -3827,7 +3827,7 @@ func (p *TelephonyRegistryProxy) NotifyDataEnabled(
 
 // NotifyAllowedNetworkTypesChanged invokes notifyAllowedNetworkTypesChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyAllowedNetworkTypesChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -3914,7 +3914,7 @@ func (p *TelephonyRegistryProxy) NotifyAllowedNetworkTypesChanged(
 
 // NotifyLinkCapacityEstimateChanged invokes notifyLinkCapacityEstimateChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -4017,7 +4017,7 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 
 // NotifySimultaneousCellularCallingSubscriptionsChanged invokes notifySimultaneousCellularCallingSubscriptionsChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsChanged(
 	ctx context.Context,
 	subIds []int32,
@@ -4106,7 +4106,7 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 
 // AddCarrierPrivilegesCallback invokes addCarrierPrivilegesCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 	ctx context.Context,
 	phoneId int32,
@@ -4205,7 +4205,7 @@ func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 
 // RemoveCarrierPrivilegesCallback invokes removeCarrierPrivilegesCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) RemoveCarrierPrivilegesCallback(
 	ctx context.Context,
 	callback ICarrierPrivilegesCallback,
@@ -4296,7 +4296,7 @@ func (p *TelephonyRegistryProxy) RemoveCarrierPrivilegesCallback(
 
 // NotifyCarrierPrivilegesChanged invokes notifyCarrierPrivilegesChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -4407,7 +4407,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 
 // NotifyCarrierServiceChanged invokes notifyCarrierServiceChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCarrierServiceChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -4490,7 +4490,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierServiceChanged(
 
 // AddCarrierConfigChangeListener invokes addCarrierConfigChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 	ctx context.Context,
 	listener ICarrierConfigChangeListener,
@@ -4585,7 +4585,7 @@ func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 
 // RemoveCarrierConfigChangeListener invokes removeCarrierConfigChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) RemoveCarrierConfigChangeListener(
 	ctx context.Context,
 	listener ICarrierConfigChangeListener,
@@ -4676,7 +4676,7 @@ func (p *TelephonyRegistryProxy) RemoveCarrierConfigChangeListener(
 
 // NotifyCarrierConfigChanged invokes notifyCarrierConfigChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCarrierConfigChanged(
 	ctx context.Context,
 	phoneId int32,
@@ -4763,7 +4763,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierConfigChanged(
 
 // NotifyCallbackModeStarted invokes notifyCallbackModeStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCallbackModeStarted(
 	ctx context.Context,
 	phoneId int32,
@@ -4846,7 +4846,7 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStarted(
 
 // NotifyCallbackModeStopped invokes notifyCallbackModeStopped on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCallbackModeStopped(
 	ctx context.Context,
 	phoneId int32,
@@ -4933,7 +4933,7 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStopped(
 
 // NotifyCarrierRoamingNtnModeChanged invokes notifyCarrierRoamingNtnModeChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelephonyRegistryProxy) NotifyCarrierRoamingNtnModeChanged(
 	ctx context.Context,
 	subId int32,

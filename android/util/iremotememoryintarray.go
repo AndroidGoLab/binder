@@ -66,7 +66,7 @@ var _ IRemoteMemoryIntArray = (*RemoteMemoryIntArrayProxy)(nil)
 
 // PeekInstance invokes peekInstance on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 	ctx context.Context,
 ) (_result MemoryIntArray, _err error) {
@@ -147,7 +147,7 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 
 // Create invokes create on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) Create(
 	ctx context.Context,
 	size int32,
@@ -222,7 +222,7 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 
 // IsWritable invokes isWritable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) IsWritable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -298,7 +298,7 @@ func (p *RemoteMemoryIntArrayProxy) IsWritable(
 
 // Get invokes get on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) Get(
 	ctx context.Context,
 	index int32,
@@ -378,7 +378,7 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 
 // Set invokes set on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) Set(
 	ctx context.Context,
 	index int32,
@@ -457,7 +457,7 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 
 // Size invokes size on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) Size(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -533,7 +533,7 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -604,7 +604,7 @@ func (p *RemoteMemoryIntArrayProxy) Close(
 
 // IsClosed invokes isClosed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) IsClosed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -680,7 +680,7 @@ func (p *RemoteMemoryIntArrayProxy) IsClosed(
 
 // AccessLastElementInRemoteProcess invokes accessLastElementInRemoteProcess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 	ctx context.Context,
 	array MemoryIntArray,

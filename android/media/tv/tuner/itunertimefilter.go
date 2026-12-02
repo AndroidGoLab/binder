@@ -54,7 +54,7 @@ var _ ITunerTimeFilter = (*TunerTimeFilterProxy)(nil)
 
 // SetTimeStamp invokes setTimeStamp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerTimeFilterProxy) SetTimeStamp(
 	ctx context.Context,
 	timeStamp int64,
@@ -129,7 +129,7 @@ func (p *TunerTimeFilterProxy) SetTimeStamp(
 
 // ClearTimeStamp invokes clearTimeStamp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerTimeFilterProxy) ClearTimeStamp(
 	ctx context.Context,
 ) (_err error) {
@@ -200,7 +200,7 @@ func (p *TunerTimeFilterProxy) ClearTimeStamp(
 
 // GetSourceTime invokes getSourceTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerTimeFilterProxy) GetSourceTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -276,7 +276,7 @@ func (p *TunerTimeFilterProxy) GetSourceTime(
 
 // GetTimeStamp invokes getTimeStamp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerTimeFilterProxy) GetTimeStamp(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -352,7 +352,7 @@ func (p *TunerTimeFilterProxy) GetTimeStamp(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerTimeFilterProxy) Close(
 	ctx context.Context,
 ) (_err error) {

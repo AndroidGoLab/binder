@@ -54,7 +54,7 @@ var _ IDisplayEventConnection = (*DisplayEventConnectionProxy)(nil)
 
 // StealReceiveChannel invokes stealReceiveChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	ctx context.Context,
 ) (_outOutChannel BitTube, _err error) {
@@ -156,7 +156,7 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 
 // SetVsyncRate invokes setVsyncRate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	ctx context.Context,
 	count int32,
@@ -291,7 +291,7 @@ func (p *DisplayEventConnectionProxy) RequestNextVsync(
 
 // GetLatestVsyncEventData invokes getLatestVsyncEventData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	ctx context.Context,
 ) (_result ParcelableVsyncEventData, _err error) {
@@ -372,7 +372,7 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 
 // GetSchedulingPolicy invokes getSchedulingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 	ctx context.Context,
 ) (_result SchedulingPolicy, _err error) {

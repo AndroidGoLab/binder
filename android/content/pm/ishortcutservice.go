@@ -113,7 +113,7 @@ var _ IShortcutService = (*ShortcutServiceProxy)(nil)
 
 // SetDynamicShortcuts invokes setDynamicShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -207,7 +207,7 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 
 // AddDynamicShortcuts invokes addDynamicShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -301,7 +301,7 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 
 // RemoveDynamicShortcuts invokes removeDynamicShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -398,7 +398,7 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 
 // RemoveAllDynamicShortcuts invokes removeAllDynamicShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -477,7 +477,7 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 
 // UpdateShortcuts invokes updateShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) UpdateShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -571,7 +571,7 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 
 // RequestPinShortcut invokes requestPinShortcut on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) RequestPinShortcut(
 	ctx context.Context,
 	packageName string,
@@ -688,7 +688,7 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 
 // CreateShortcutResultIntent invokes createShortcutResultIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 	ctx context.Context,
 	packageName string,
@@ -795,7 +795,7 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 
 // DisableShortcuts invokes disableShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) DisableShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -908,7 +908,7 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 
 // EnableShortcuts invokes enableShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) EnableShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -1005,7 +1005,7 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 
 // GetMaxShortcutCountPerActivity invokes getMaxShortcutCountPerActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 	ctx context.Context,
 	packageName string,
@@ -1089,7 +1089,7 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 
 // GetRemainingCallCount invokes getRemainingCallCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) GetRemainingCallCount(
 	ctx context.Context,
 	packageName string,
@@ -1173,7 +1173,7 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 
 // GetRateLimitResetTime invokes getRateLimitResetTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 	ctx context.Context,
 	packageName string,
@@ -1257,7 +1257,7 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 
 // GetIconMaxDimensions invokes getIconMaxDimensions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 	ctx context.Context,
 	packageName string,
@@ -1341,7 +1341,7 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 
 // ReportShortcutUsed invokes reportShortcutUsed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) ReportShortcutUsed(
 	ctx context.Context,
 	packageName string,
@@ -1424,7 +1424,7 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 
 // ResetThrottling invokes resetThrottling on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) ResetThrottling(
 	ctx context.Context,
 ) (_err error) {
@@ -1563,7 +1563,7 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 
 // GetBackupPayload invokes getBackupPayload on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
@@ -1643,7 +1643,7 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 
 // ApplyRestore invokes applyRestore on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) ApplyRestore(
 	ctx context.Context,
 	payload []byte,
@@ -1722,7 +1722,7 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 
 // IsRequestPinItemSupported invokes isRequestPinItemSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 	ctx context.Context,
 	user int32,
@@ -1806,7 +1806,7 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 
 // GetShareTargets invokes getShareTargets on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) GetShareTargets(
 	ctx context.Context,
 	packageName string,
@@ -1905,7 +1905,7 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 
 // HasShareTargets invokes hasShareTargets on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) HasShareTargets(
 	ctx context.Context,
 	packageName string,
@@ -1993,7 +1993,7 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 
 // RemoveLongLivedShortcuts invokes removeLongLivedShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -2090,7 +2090,7 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 
 // GetShortcuts invokes getShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) GetShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -2183,7 +2183,7 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 
 // PushDynamicShortcut invokes pushDynamicShortcut on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ShortcutServiceProxy) PushDynamicShortcut(
 	ctx context.Context,
 	packageName string,

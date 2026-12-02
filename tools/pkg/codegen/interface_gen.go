@@ -1372,7 +1372,7 @@ func writeProxyMethod(
 	// Out and inout values are named results; an inout result starts as its
 	// input, so the request and the reply use the same variable.
 	params, resultList := methodGoShape(m, typeRef, opts)
-	writeProxyMethodDoc(f, goName, m, isOneway, len(resultList) != 0)
+	writeProxyMethodDoc(f, goName, m, isOneway)
 	f.P("func (p *%s) %s(", proxyName, goName)
 	f.P("\tctx context.Context,")
 	for _, param := range params {
@@ -1381,6 +1381,9 @@ func writeProxyMethod(
 	// Name the results so deferred cleanup can preserve or augment the returned error.
 	f.P(") (%s) {", namedResults(resultList))
 	results := newProxyResults(resultList)
+	if !isOneway && scalarReplyFDReader(m.ReturnType) != "" {
+		writeReplyFDSlot(f, "_result", false)
+	}
 	nameMap := disambiguateParams(regularParams)
 	valueMap := make(map[*parser.ParamDecl]string, len(nameMap))
 	outLen := make(map[*parser.ParamDecl]string)
@@ -1390,9 +1393,15 @@ func writeProxyMethod(
 		case parser.DirectionOut:
 			valueMap[param] = outResultName(name)
 			outLen[param] = outLengthName(name)
+			if !isOneway && scalarReplyFDReader(param.Type) != "" {
+				writeReplyFDSlot(f, valueMap[param], false)
+			}
 		case parser.DirectionInOut:
 			valueMap[param] = outResultName(name)
 			f.P("\t%s = %s", outResultName(name), name)
+			if !isOneway && scalarReplyFDReader(param.Type) != "" {
+				writeReplyFDSlot(f, valueMap[param], true)
+			}
 		default:
 			valueMap[param] = name
 		}
@@ -1579,7 +1588,6 @@ func writeProxyMethodDoc(
 	goName string,
 	m *parser.MethodDecl,
 	oneway bool,
-	hasResults bool,
 ) {
 	if oneway {
 		f.P("// %s invokes %s on the Binder endpoint without a service reply.", goName, m.MethodName)
@@ -1590,44 +1598,66 @@ func writeProxyMethodDoc(
 
 	f.P("// %s invokes %s on the Binder endpoint and processes its reply.", goName, m.MethodName)
 	f.P("//")
-	switch {
-	case hasDirectReplyFD(m):
+	if hasDirectReplyFD(m) {
 		f.P("// Example: close any valid descriptor returned by a successful call when finished using it.")
-	case hasResults:
-		f.P("// Example: check the call error before using a returned value.")
-	default:
-		f.P("// Example: check the reply status before starting work that depends on the call succeeding.")
+		return
 	}
+	f.P("// Example: check the returned error before proceeding with work that depends on the reply.")
 }
 
 // hasDirectReplyFD reports whether the method directly returns an AIDL file descriptor.
 //
 // Example: distinguish a raw FileDescriptor result from an ordinary int32 result.
 func hasDirectReplyFD(m *parser.MethodDecl) bool {
-	if isDirectFileDescriptor(m.ReturnType) {
+	if scalarReplyFDReader(m.ReturnType) != "" {
 		return true
 	}
 	for _, param := range m.Params {
-		if isOutOrInOut(param) && isDirectFileDescriptor(param.Type) {
+		if isOutOrInOut(param) && scalarReplyFDReader(param.Type) != "" {
 			return true
 		}
 	}
 	return false
 }
 
-// isDirectFileDescriptor recognizes scalar built-in descriptor types, not nested or vendor-defined types.
+// scalarReplyFDReader selects the provisional reader from the scalar wire codec.
 //
 // Example: a parcelable named vendor.FileDescriptor is not itself a transferred raw descriptor.
-func isDirectFileDescriptor(ts *parser.TypeSpecifier) bool {
+func scalarReplyFDReader(ts *parser.TypeSpecifier) string {
 	if ts == nil || ts.IsArray {
-		return false
+		return ""
 	}
-	switch typeIdentityName(ts) {
-	case "FileDescriptor", "ParcelFileDescriptor":
-		return true
-	default:
-		return false
+	return MarshalForType(ts).ScalarReplyFDReader
+}
+
+// writeReplyFDSlot emits a provisional descriptor and a deferred commit or rollback.
+//
+// Example: keep an inout input unchanged if the field is omitted or reply decoding fails.
+func writeReplyFDSlot(
+	f *GoFile,
+	result string,
+	inout bool,
+) {
+	f.AddImport("github.com/AndroidGoLab/binder/parcel", "")
+	if !inout {
+		f.P("\t%s = parcel.AbsentFileDescriptor", result)
 	}
+	f.P("\tvar _replyFD%s parcel.ReplyFileDescriptor", result)
+	f.P("\tdefer _replyFD%s.Finalize(&%s, &_err)", result, result)
+}
+
+// readReplyFD emits the selected codec's acquisition into the result's provisional slot.
+//
+// Example: mapped and compiled out-field decoders use the same slot ownership rule.
+func readReplyFD(
+	f *GoFile,
+	reader string,
+	result string,
+	results proxyResults,
+) {
+	f.P("\tif _err = _replyFD%s.%s(_reply); _err != nil {", result, reader)
+	f.P("\t\t%s", results.errReturn())
+	f.P("\t}")
 }
 
 // hasOutParams reports whether m has an out or inout parameter.
@@ -1944,6 +1974,10 @@ func readReturnValue(
 	typeRef *TypeRefResolver,
 	results proxyResults,
 ) {
+	if reader := scalarReplyFDReader(retType); reader != "" {
+		readReplyFD(f, reader, "_result", results)
+		return
+	}
 	if emitIncompleteRead(f, retType, opts, typeRef, "_result", "_reply", "\t", string(results), "parcel.ErrIncompleteResult", false) {
 		return
 	}
@@ -2147,6 +2181,10 @@ func readOutParam(
 	outArrayIdx *int,
 ) {
 	varName := paramGoName(param, nameMap)
+	if reader := scalarReplyFDReader(param.Type); reader != "" {
+		readReplyFD(f, reader, varName, results)
+		return
+	}
 	if emitIncompleteRead(f, param.Type, opts, typeRef, varName, "_reply", "\t", string(results), "parcel.ErrIncompleteCodec", false) {
 		return
 	}

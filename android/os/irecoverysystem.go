@@ -70,7 +70,7 @@ var _ IRecoverySystem = (*RecoverySystemProxy)(nil)
 
 // AllocateSpaceForUpdate invokes allocateSpaceForUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	ctx context.Context,
 	packageFilePath string,
@@ -150,7 +150,7 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 
 // Uncrypt invokes uncrypt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) Uncrypt(
 	ctx context.Context,
 	packageFile string,
@@ -246,7 +246,7 @@ func (p *RecoverySystemProxy) Uncrypt(
 
 // SetupBcb invokes setupBcb on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) SetupBcb(
 	ctx context.Context,
 	command string,
@@ -326,7 +326,7 @@ func (p *RecoverySystemProxy) SetupBcb(
 
 // ClearBcb invokes clearBcb on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) ClearBcb(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -402,7 +402,7 @@ func (p *RecoverySystemProxy) ClearBcb(
 
 // RebootRecoveryWithCommand invokes rebootRecoveryWithCommand on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 	ctx context.Context,
 	command string,
@@ -477,7 +477,7 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 
 // RequestLskf invokes requestLskf on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) RequestLskf(
 	ctx context.Context,
 	packageName string,
@@ -575,7 +575,7 @@ func (p *RecoverySystemProxy) RequestLskf(
 
 // ClearLskf invokes clearLskf on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) ClearLskf(
 	ctx context.Context,
 	packageName string,
@@ -655,7 +655,7 @@ func (p *RecoverySystemProxy) ClearLskf(
 
 // IsLskfCaptured invokes isLskfCaptured on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) IsLskfCaptured(
 	ctx context.Context,
 	packageName string,
@@ -735,7 +735,7 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 
 // RebootWithLskfAssumeSlotSwitch invokes rebootWithLskfAssumeSlotSwitch on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	ctx context.Context,
 	packageName string,
@@ -819,7 +819,7 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 
 // RebootWithLskf invokes rebootWithLskf on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RecoverySystemProxy) RebootWithLskf(
 	ctx context.Context,
 	packageName string,

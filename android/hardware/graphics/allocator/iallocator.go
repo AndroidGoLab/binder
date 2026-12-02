@@ -51,7 +51,7 @@ var _ IAllocator = (*AllocatorProxy)(nil)
 
 // Allocate invokes allocate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AllocatorProxy) Allocate(
 	ctx context.Context,
 	descriptor []byte,
@@ -148,7 +148,7 @@ func (p *AllocatorProxy) Allocate(
 
 // Allocate2 invokes allocate2 on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AllocatorProxy) Allocate2(
 	ctx context.Context,
 	descriptor BufferDescriptorInfo,
@@ -243,7 +243,7 @@ func (p *AllocatorProxy) Allocate2(
 
 // IsSupported invokes isSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AllocatorProxy) IsSupported(
 	ctx context.Context,
 	descriptor BufferDescriptorInfo,
@@ -329,7 +329,7 @@ func (p *AllocatorProxy) IsSupported(
 
 // GetIMapperLibrarySuffix invokes getIMapperLibrarySuffix on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 	ctx context.Context,
 ) (_result string, _err error) {

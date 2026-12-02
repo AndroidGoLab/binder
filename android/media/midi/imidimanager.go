@@ -80,7 +80,7 @@ var _ IMidiManager = (*MidiManagerProxy)(nil)
 
 // GetDevices invokes getDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) GetDevices(
 	ctx context.Context,
 ) (_result []MidiDeviceInfo, _err error) {
@@ -174,7 +174,7 @@ func (p *MidiManagerProxy) GetDevices(
 
 // GetDevicesForTransport invokes getDevicesForTransport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) GetDevicesForTransport(
 	ctx context.Context,
 	transport int32,
@@ -272,7 +272,7 @@ func (p *MidiManagerProxy) GetDevicesForTransport(
 
 // RegisterListener invokes registerListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) RegisterListener(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -367,7 +367,7 @@ func (p *MidiManagerProxy) RegisterListener(
 
 // UnregisterListener invokes unregisterListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) UnregisterListener(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -462,7 +462,7 @@ func (p *MidiManagerProxy) UnregisterListener(
 
 // OpenDevice invokes openDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) OpenDevice(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -567,7 +567,7 @@ func (p *MidiManagerProxy) OpenDevice(
 
 // OpenBluetoothDevice invokes openBluetoothDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) OpenBluetoothDevice(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -672,7 +672,7 @@ func (p *MidiManagerProxy) OpenBluetoothDevice(
 
 // CloseDevice invokes closeDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) CloseDevice(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -767,7 +767,7 @@ func (p *MidiManagerProxy) CloseDevice(
 
 // RegisterDeviceServer invokes registerDeviceServer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) RegisterDeviceServer(
 	ctx context.Context,
 	server IMidiDeviceServer,
@@ -926,7 +926,7 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 
 // UnregisterDeviceServer invokes unregisterDeviceServer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) UnregisterDeviceServer(
 	ctx context.Context,
 	server IMidiDeviceServer,
@@ -1013,7 +1013,7 @@ func (p *MidiManagerProxy) UnregisterDeviceServer(
 
 // GetServiceDeviceInfo invokes getServiceDeviceInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) GetServiceDeviceInfo(
 	ctx context.Context,
 	packageName string,
@@ -1102,7 +1102,7 @@ func (p *MidiManagerProxy) GetServiceDeviceInfo(
 
 // GetDeviceStatus invokes getDeviceStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) GetDeviceStatus(
 	ctx context.Context,
 	deviceInfo MidiDeviceInfo,
@@ -1193,7 +1193,7 @@ func (p *MidiManagerProxy) GetDeviceStatus(
 
 // SetDeviceStatus invokes setDeviceStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) SetDeviceStatus(
 	ctx context.Context,
 	server IMidiDeviceServer,
@@ -1290,7 +1290,7 @@ func (p *MidiManagerProxy) SetDeviceStatus(
 
 // UpdateTotalBytes invokes updateTotalBytes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MidiManagerProxy) UpdateTotalBytes(
 	ctx context.Context,
 	server IMidiDeviceServer,

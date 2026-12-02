@@ -67,7 +67,7 @@ var _ ITimeZoneDetectorService = (*TimeZoneDetectorServiceProxy)(nil)
 
 // GetCapabilitiesAndConfig invokes getCapabilitiesAndConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	ctx context.Context,
 ) (_result time.TimeZoneCapabilitiesAndConfig, _err error) {
@@ -148,7 +148,7 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 
 // AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) AddListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
@@ -235,7 +235,7 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 
 // RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
@@ -322,7 +322,7 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 
 // UpdateConfiguration invokes updateConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	ctx context.Context,
 	configuration time.TimeZoneConfiguration,
@@ -408,7 +408,7 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 
 // GetTimeZoneState invokes getTimeZoneState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	ctx context.Context,
 ) (_result time.TimeZoneState, _err error) {
@@ -489,7 +489,7 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 
 // ConfirmTimeZone invokes confirmTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	ctx context.Context,
 	timeZoneId string,
@@ -569,7 +569,7 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 
 // SetManualTimeZone invokes setManualTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
@@ -655,7 +655,7 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 
 // SuggestManualTimeZone invokes suggestManualTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
@@ -741,7 +741,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 
 // SuggestTelephonyTimeZone invokes suggestTelephonyTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion TelephonyTimeZoneSuggestion,

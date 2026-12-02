@@ -72,7 +72,7 @@ var _ IAAudioService = (*AAudioServiceProxy)(nil)
 
 // RegisterClient invokes registerClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) RegisterClient(
 	ctx context.Context,
 	client IAAudioClient,
@@ -159,7 +159,7 @@ func (p *AAudioServiceProxy) RegisterClient(
 
 // OpenStream invokes openStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) OpenStream(
 	ctx context.Context,
 	request StreamRequest,
@@ -284,7 +284,7 @@ func (p *AAudioServiceProxy) OpenStream(
 
 // CloseStream invokes closeStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) CloseStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -364,7 +364,7 @@ func (p *AAudioServiceProxy) CloseStream(
 
 // GetStreamDescription invokes getStreamDescription on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) GetStreamDescription(
 	ctx context.Context,
 	streamHandle int32,
@@ -475,7 +475,7 @@ func (p *AAudioServiceProxy) GetStreamDescription(
 
 // StartStream invokes startStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) StartStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -555,7 +555,7 @@ func (p *AAudioServiceProxy) StartStream(
 
 // PauseStream invokes pauseStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) PauseStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -635,7 +635,7 @@ func (p *AAudioServiceProxy) PauseStream(
 
 // StopStream invokes stopStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) StopStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -715,7 +715,7 @@ func (p *AAudioServiceProxy) StopStream(
 
 // FlushStream invokes flushStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) FlushStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -795,7 +795,7 @@ func (p *AAudioServiceProxy) FlushStream(
 
 // RegisterAudioThread invokes registerAudioThread on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) RegisterAudioThread(
 	ctx context.Context,
 	streamHandle int32,
@@ -883,7 +883,7 @@ func (p *AAudioServiceProxy) RegisterAudioThread(
 
 // UnregisterAudioThread invokes unregisterAudioThread on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) UnregisterAudioThread(
 	ctx context.Context,
 	streamHandle int32,
@@ -967,7 +967,7 @@ func (p *AAudioServiceProxy) UnregisterAudioThread(
 
 // ExitStandby invokes exitStandby on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AAudioServiceProxy) ExitStandby(
 	ctx context.Context,
 	streamHandle int32,

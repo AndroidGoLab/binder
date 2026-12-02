@@ -54,7 +54,7 @@ var _ IMediaCasService = (*MediaCasServiceProxy)(nil)
 
 // CreateDescrambler invokes createDescrambler on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCasServiceProxy) CreateDescrambler(
 	ctx context.Context,
 	CA_system_id int32,
@@ -145,7 +145,7 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 
 // CreatePlugin invokes createPlugin on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCasServiceProxy) CreatePlugin(
 	ctx context.Context,
 	CA_system_id int32,
@@ -244,7 +244,7 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 
 // EnumeratePlugins invokes enumeratePlugins on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCasServiceProxy) EnumeratePlugins(
 	ctx context.Context,
 ) (_result []AidlCasPluginDescriptor, _err error) {
@@ -338,7 +338,7 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 
 // IsDescramblerSupported invokes isDescramblerSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCasServiceProxy) IsDescramblerSupported(
 	ctx context.Context,
 	CA_system_id int32,
@@ -418,7 +418,7 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 
 // IsSystemIdSupported invokes isSystemIdSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaCasServiceProxy) IsSystemIdSupported(
 	ctx context.Context,
 	CA_system_id int32,

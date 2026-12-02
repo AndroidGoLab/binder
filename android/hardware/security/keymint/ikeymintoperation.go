@@ -52,7 +52,7 @@ var _ IKeyMintOperation = (*KeyMintOperationProxy)(nil)
 
 // UpdateAad invokes updateAad on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintOperationProxy) UpdateAad(
 	ctx context.Context,
 	input []byte,
@@ -171,7 +171,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 
 // Update invokes update on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintOperationProxy) Update(
 	ctx context.Context,
 	input []byte,
@@ -295,7 +295,7 @@ func (p *KeyMintOperationProxy) Update(
 
 // Finish invokes finish on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintOperationProxy) Finish(
 	ctx context.Context,
 	input []byte,
@@ -419,7 +419,7 @@ func (p *KeyMintOperationProxy) Finish(
 
 // Abort invokes abort on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *KeyMintOperationProxy) Abort(
 	ctx context.Context,
 ) (_err error) {

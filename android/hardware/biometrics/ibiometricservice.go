@@ -90,7 +90,7 @@ var _ IBiometricService = (*BiometricServiceProxy)(nil)
 
 // CreateTestSession invokes createTestSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) CreateTestSession(
 	ctx context.Context,
 	sensorId int32,
@@ -193,7 +193,7 @@ func (p *BiometricServiceProxy) CreateTestSession(
 
 // GetSensorProperties invokes getSensorProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) GetSensorProperties(
 	ctx context.Context,
 ) (_result []SensorPropertiesInternal, _err error) {
@@ -291,7 +291,7 @@ func (p *BiometricServiceProxy) GetSensorProperties(
 
 // Authenticate invokes authenticate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) Authenticate(
 	ctx context.Context,
 	token binder.IBinder,
@@ -412,7 +412,7 @@ func (p *BiometricServiceProxy) Authenticate(
 
 // CancelAuthentication invokes cancelAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) CancelAuthentication(
 	ctx context.Context,
 	token binder.IBinder,
@@ -507,7 +507,7 @@ func (p *BiometricServiceProxy) CancelAuthentication(
 
 // CanAuthenticate invokes canAuthenticate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) CanAuthenticate(
 	ctx context.Context,
 	authenticators int32,
@@ -597,7 +597,7 @@ func (p *BiometricServiceProxy) CanAuthenticate(
 
 // GetLastAuthenticationTime invokes getLastAuthenticationTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) GetLastAuthenticationTime(
 	ctx context.Context,
 	authenticators int32,
@@ -681,7 +681,7 @@ func (p *BiometricServiceProxy) GetLastAuthenticationTime(
 
 // HasEnrolledBiometrics invokes hasEnrolledBiometrics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) HasEnrolledBiometrics(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -764,7 +764,7 @@ func (p *BiometricServiceProxy) HasEnrolledBiometrics(
 
 // RegisterAuthenticator invokes registerAuthenticator on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) RegisterAuthenticator(
 	ctx context.Context,
 	id int32,
@@ -863,7 +863,7 @@ func (p *BiometricServiceProxy) RegisterAuthenticator(
 
 // RegisterEnabledOnKeyguardCallback invokes registerEnabledOnKeyguardCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) RegisterEnabledOnKeyguardCallback(
 	ctx context.Context,
 	callback IBiometricEnabledOnKeyguardCallback,
@@ -950,7 +950,7 @@ func (p *BiometricServiceProxy) RegisterEnabledOnKeyguardCallback(
 
 // OnReadyForAuthentication invokes onReadyForAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) OnReadyForAuthentication(
 	ctx context.Context,
 	requestId int64,
@@ -1029,7 +1029,7 @@ func (p *BiometricServiceProxy) OnReadyForAuthentication(
 
 // InvalidateAuthenticatorIds invokes invalidateAuthenticatorIds on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) InvalidateAuthenticatorIds(
 	ctx context.Context,
 	fromSensorId int32,
@@ -1124,7 +1124,7 @@ func (p *BiometricServiceProxy) InvalidateAuthenticatorIds(
 
 // GetAuthenticatorIds invokes getAuthenticatorIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) GetAuthenticatorIds(
 	ctx context.Context,
 ) (_result []int64, _err error) {
@@ -1217,7 +1217,7 @@ func (p *BiometricServiceProxy) GetAuthenticatorIds(
 
 // ResetLockoutTimeBound invokes resetLockoutTimeBound on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) ResetLockoutTimeBound(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1319,7 +1319,7 @@ func (p *BiometricServiceProxy) ResetLockoutTimeBound(
 
 // ResetLockout invokes resetLockout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) ResetLockout(
 	ctx context.Context,
 	hardwareAuthToken []byte,
@@ -1398,7 +1398,7 @@ func (p *BiometricServiceProxy) ResetLockout(
 
 // GetCurrentStrength invokes getCurrentStrength on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) GetCurrentStrength(
 	ctx context.Context,
 	sensorId int32,
@@ -1478,7 +1478,7 @@ func (p *BiometricServiceProxy) GetCurrentStrength(
 
 // GetCurrentModality invokes getCurrentModality on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) GetCurrentModality(
 	ctx context.Context,
 	authenticators int32,
@@ -1568,7 +1568,7 @@ func (p *BiometricServiceProxy) GetCurrentModality(
 
 // GetSupportedModalities invokes getSupportedModalities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BiometricServiceProxy) GetSupportedModalities(
 	ctx context.Context,
 	authenticators int32,

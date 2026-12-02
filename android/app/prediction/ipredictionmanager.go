@@ -68,7 +68,7 @@ var _ IPredictionManager = (*PredictionManagerProxy)(nil)
 
 // CreatePredictionSession invokes createPredictionSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PredictionManagerProxy) CreatePredictionSession(
 	ctx context.Context,
 	context_ AppPredictionContext,
@@ -175,7 +175,7 @@ func (p *PredictionManagerProxy) CreatePredictionSession(
 
 // NotifyAppTargetEvent invokes notifyAppTargetEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -266,7 +266,7 @@ func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 
 // NotifyLaunchLocationShown invokes notifyLaunchLocationShown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -361,7 +361,7 @@ func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 
 // SortAppTargets invokes sortAppTargets on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PredictionManagerProxy) SortAppTargets(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -468,7 +468,7 @@ func (p *PredictionManagerProxy) SortAppTargets(
 
 // RegisterPredictionUpdates invokes registerPredictionUpdates on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -565,7 +565,7 @@ func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 
 // UnregisterPredictionUpdates invokes unregisterPredictionUpdates on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -662,7 +662,7 @@ func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 
 // RequestPredictionUpdate invokes requestPredictionUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PredictionManagerProxy) RequestPredictionUpdate(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -743,7 +743,7 @@ func (p *PredictionManagerProxy) RequestPredictionUpdate(
 
 // OnDestroyPredictionSession invokes onDestroyPredictionSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -824,7 +824,7 @@ func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 
 // RequestServiceFeatures invokes requestServiceFeatures on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PredictionManagerProxy) RequestServiceFeatures(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,

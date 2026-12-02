@@ -79,7 +79,7 @@ var _ IBluetoothHidDevice = (*BluetoothHidDeviceProxy)(nil)
 
 // RegisterApp invokes registerApp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) RegisterApp(
 	ctx context.Context,
 	sdp BluetoothHidDeviceAppSdpSettings,
@@ -211,7 +211,7 @@ func (p *BluetoothHidDeviceProxy) RegisterApp(
 
 // UnregisterApp invokes unregisterApp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) UnregisterApp(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -305,7 +305,7 @@ func (p *BluetoothHidDeviceProxy) UnregisterApp(
 
 // SendReport invokes sendReport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) SendReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -417,7 +417,7 @@ func (p *BluetoothHidDeviceProxy) SendReport(
 
 // ReplyReport invokes replyReport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) ReplyReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -533,7 +533,7 @@ func (p *BluetoothHidDeviceProxy) ReplyReport(
 
 // ReportError invokes reportError on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) ReportError(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -641,7 +641,7 @@ func (p *BluetoothHidDeviceProxy) ReportError(
 
 // Unplug invokes unplug on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) Unplug(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -745,7 +745,7 @@ func (p *BluetoothHidDeviceProxy) Unplug(
 
 // Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -849,7 +849,7 @@ func (p *BluetoothHidDeviceProxy) Connect(
 
 // Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -953,7 +953,7 @@ func (p *BluetoothHidDeviceProxy) Disconnect(
 
 // GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1065,7 +1065,7 @@ func (p *BluetoothHidDeviceProxy) GetConnectedDevices(
 
 // GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -1195,7 +1195,7 @@ func (p *BluetoothHidDeviceProxy) GetDevicesMatchingConnectionStates(
 
 // GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1299,7 +1299,7 @@ func (p *BluetoothHidDeviceProxy) GetConnectionState(
 
 // GetUserAppName invokes getUserAppName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) GetUserAppName(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1393,7 +1393,7 @@ func (p *BluetoothHidDeviceProxy) GetUserAppName(
 
 // SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHidDeviceProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,

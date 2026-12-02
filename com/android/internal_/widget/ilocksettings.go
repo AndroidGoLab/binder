@@ -213,7 +213,7 @@ var _ ILockSettings = (*LockSettingsProxy)(nil)
 
 // SetBoolean invokes setBoolean on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SetBoolean(
 	ctx context.Context,
 	key string,
@@ -296,7 +296,7 @@ func (p *LockSettingsProxy) SetBoolean(
 
 // SetLong invokes setLong on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SetLong(
 	ctx context.Context,
 	key string,
@@ -379,7 +379,7 @@ func (p *LockSettingsProxy) SetLong(
 
 // SetString invokes setString on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SetString(
 	ctx context.Context,
 	key string,
@@ -462,7 +462,7 @@ func (p *LockSettingsProxy) SetString(
 
 // GetBoolean invokes getBoolean on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetBoolean(
 	ctx context.Context,
 	key string,
@@ -550,7 +550,7 @@ func (p *LockSettingsProxy) GetBoolean(
 
 // GetLong invokes getLong on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetLong(
 	ctx context.Context,
 	key string,
@@ -638,7 +638,7 @@ func (p *LockSettingsProxy) GetLong(
 
 // GetString invokes getString on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetString(
 	ctx context.Context,
 	key string,
@@ -726,7 +726,7 @@ func (p *LockSettingsProxy) GetString(
 
 // SetLockCredential invokes setLockCredential on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SetLockCredential(
 	ctx context.Context,
 	credential LockscreenCredential,
@@ -826,7 +826,7 @@ func (p *LockSettingsProxy) SetLockCredential(
 
 // ResetKeyStore invokes resetKeyStore on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) ResetKeyStore(
 	ctx context.Context,
 ) (_err error) {
@@ -901,7 +901,7 @@ func (p *LockSettingsProxy) ResetKeyStore(
 
 // CheckCredential invokes checkCredential on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) CheckCredential(
 	ctx context.Context,
 	credential LockscreenCredential,
@@ -1012,7 +1012,7 @@ func (p *LockSettingsProxy) CheckCredential(
 
 // VerifyCredential invokes verifyCredential on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) VerifyCredential(
 	ctx context.Context,
 	credential LockscreenCredential,
@@ -1111,7 +1111,7 @@ func (p *LockSettingsProxy) VerifyCredential(
 
 // VerifyTiedProfileChallenge invokes verifyTiedProfileChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 	ctx context.Context,
 	credential LockscreenCredential,
@@ -1210,7 +1210,7 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 
 // VerifyGatekeeperPasswordHandle invokes verifyGatekeeperPasswordHandle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 	ctx context.Context,
 	gatekeeperPasswordHandle int64,
@@ -1303,7 +1303,7 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 
 // RemoveGatekeeperPasswordHandle invokes removeGatekeeperPasswordHandle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 	ctx context.Context,
 	gatekeeperPasswordHandle int64,
@@ -1378,7 +1378,7 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 
 // GetCredentialType invokes getCredentialType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetCredentialType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1458,7 +1458,7 @@ func (p *LockSettingsProxy) GetCredentialType(
 
 // GetPinLength invokes getPinLength on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetPinLength(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1538,7 +1538,7 @@ func (p *LockSettingsProxy) GetPinLength(
 
 // RefreshStoredPinLength invokes refreshStoredPinLength on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) RefreshStoredPinLength(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1618,7 +1618,7 @@ func (p *LockSettingsProxy) RefreshStoredPinLength(
 
 // GetHashFactor invokes getHashFactor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetHashFactor(
 	ctx context.Context,
 	currentCredential LockscreenCredential,
@@ -1708,7 +1708,7 @@ func (p *LockSettingsProxy) GetHashFactor(
 
 // SetSeparateProfileChallengeEnabled invokes setSeparateProfileChallengeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1797,7 +1797,7 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 
 // GetSeparateProfileChallengeEnabled invokes getSeparateProfileChallengeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1877,7 +1877,7 @@ func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 
 // RegisterStrongAuthTracker invokes registerStrongAuthTracker on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 	ctx context.Context,
 	tracker trust.IStrongAuthTracker,
@@ -1964,7 +1964,7 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 
 // UnregisterStrongAuthTracker invokes unregisterStrongAuthTracker on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 	ctx context.Context,
 	tracker trust.IStrongAuthTracker,
@@ -2051,7 +2051,7 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 
 // RequireStrongAuth invokes requireStrongAuth on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) RequireStrongAuth(
 	ctx context.Context,
 	strongAuthReason int32,
@@ -2130,7 +2130,7 @@ func (p *LockSettingsProxy) RequireStrongAuth(
 
 // ReportSuccessfulBiometricUnlock invokes reportSuccessfulBiometricUnlock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 	ctx context.Context,
 	isStrongBiometric bool,
@@ -2209,7 +2209,7 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 
 // ScheduleNonStrongBiometricIdleTimeout invokes scheduleNonStrongBiometricIdleTimeout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 	ctx context.Context,
 ) (_err error) {
@@ -2284,7 +2284,7 @@ func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 
 // SystemReady invokes systemReady on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SystemReady(
 	ctx context.Context,
 ) (_err error) {
@@ -2355,7 +2355,7 @@ func (p *LockSettingsProxy) SystemReady(
 
 // UserPresent invokes userPresent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) UserPresent(
 	ctx context.Context,
 ) (_err error) {
@@ -2430,7 +2430,7 @@ func (p *LockSettingsProxy) UserPresent(
 
 // GetStrongAuthForUser invokes getStrongAuthForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetStrongAuthForUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2510,7 +2510,7 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 
 // HasPendingEscrowToken invokes hasPendingEscrowToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) HasPendingEscrowToken(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2590,7 +2590,7 @@ func (p *LockSettingsProxy) HasPendingEscrowToken(
 
 // InitRecoveryServiceWithSigFile invokes initRecoveryServiceWithSigFile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 	ctx context.Context,
 	rootCertificateAlias string,
@@ -2673,7 +2673,7 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 
 // GetKeyChainSnapshot invokes getKeyChainSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetKeyChainSnapshot(
 	ctx context.Context,
 ) (_result recovery.KeyChainSnapshot, _err error) {
@@ -2754,7 +2754,7 @@ func (p *LockSettingsProxy) GetKeyChainSnapshot(
 
 // GenerateKey invokes generateKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GenerateKey(
 	ctx context.Context,
 	alias string,
@@ -2834,7 +2834,7 @@ func (p *LockSettingsProxy) GenerateKey(
 
 // GenerateKeyWithMetadata invokes generateKeyWithMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 	ctx context.Context,
 	alias string,
@@ -2918,7 +2918,7 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 
 // ImportKey invokes importKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) ImportKey(
 	ctx context.Context,
 	alias string,
@@ -3002,7 +3002,7 @@ func (p *LockSettingsProxy) ImportKey(
 
 // ImportKeyWithMetadata invokes importKeyWithMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) ImportKeyWithMetadata(
 	ctx context.Context,
 	alias string,
@@ -3090,7 +3090,7 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 
 // GetKey invokes getKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetKey(
 	ctx context.Context,
 	alias string,
@@ -3170,7 +3170,7 @@ func (p *LockSettingsProxy) GetKey(
 
 // RemoveKey invokes removeKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) RemoveKey(
 	ctx context.Context,
 	alias string,
@@ -3245,7 +3245,7 @@ func (p *LockSettingsProxy) RemoveKey(
 
 // SetSnapshotCreatedPendingIntent invokes setSnapshotCreatedPendingIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 	ctx context.Context,
 	intent app.PendingIntent,
@@ -3334,7 +3334,7 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 
 // SetServerParams invokes setServerParams on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SetServerParams(
 	ctx context.Context,
 	serverParams []byte,
@@ -3409,7 +3409,7 @@ func (p *LockSettingsProxy) SetServerParams(
 
 // SetRecoveryStatus invokes setRecoveryStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SetRecoveryStatus(
 	ctx context.Context,
 	alias string,
@@ -3488,7 +3488,7 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 
 // GetRecoveryStatus invokes getRecoveryStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetRecoveryStatus(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -3580,7 +3580,7 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 
 // SetRecoverySecretTypes invokes setRecoverySecretTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) SetRecoverySecretTypes(
 	ctx context.Context,
 	secretTypes []int32,
@@ -3669,7 +3669,7 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 
 // GetRecoverySecretTypes invokes getRecoverySecretTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) GetRecoverySecretTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -3758,7 +3758,7 @@ func (p *LockSettingsProxy) GetRecoverySecretTypes(
 
 // StartRecoverySessionWithCertPath invokes startRecoverySessionWithCertPath on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 	ctx context.Context,
 	sessionId string,
@@ -3884,7 +3884,7 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 
 // RecoverKeyChainSnapshot invokes recoverKeyChainSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 	ctx context.Context,
 	sessionId string,
@@ -4008,7 +4008,7 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 
 // CloseSession invokes closeSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) CloseSession(
 	ctx context.Context,
 	sessionId string,
@@ -4083,7 +4083,7 @@ func (p *LockSettingsProxy) CloseSession(
 
 // StartRemoteLockscreenValidation invokes startRemoteLockscreenValidation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 	ctx context.Context,
 ) (_result app.RemoteLockscreenValidationSession, _err error) {
@@ -4164,7 +4164,7 @@ func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 
 // ValidateRemoteLockscreen invokes validateRemoteLockscreen on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 	ctx context.Context,
 	encryptedCredential []byte,
@@ -4249,7 +4249,7 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 
 // HasSecureLockScreen invokes hasSecureLockScreen on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) HasSecureLockScreen(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4325,7 +4325,7 @@ func (p *LockSettingsProxy) HasSecureLockScreen(
 
 // TryUnlockWithCachedUnifiedChallenge invokes tryUnlockWithCachedUnifiedChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4405,7 +4405,7 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 
 // RemoveCachedUnifiedChallenge invokes removeCachedUnifiedChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 	ctx context.Context,
 ) (_err error) {
@@ -4480,7 +4480,7 @@ func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 
 // RegisterWeakEscrowTokenRemovedListener invokes registerWeakEscrowTokenRemovedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 	ctx context.Context,
 	listener IWeakEscrowTokenRemovedListener,
@@ -4572,7 +4572,7 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 
 // UnregisterWeakEscrowTokenRemovedListener invokes unregisterWeakEscrowTokenRemovedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 	ctx context.Context,
 	listener IWeakEscrowTokenRemovedListener,
@@ -4664,7 +4664,7 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 
 // AddWeakEscrowToken invokes addWeakEscrowToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) AddWeakEscrowToken(
 	ctx context.Context,
 	token []byte,
@@ -4764,7 +4764,7 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 
 // RemoveWeakEscrowToken invokes removeWeakEscrowToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 	ctx context.Context,
 	handle int64,
@@ -4848,7 +4848,7 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 
 // IsWeakEscrowTokenActive invokes isWeakEscrowTokenActive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 	ctx context.Context,
 	handle int64,
@@ -4932,7 +4932,7 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 
 // IsWeakEscrowTokenValid invokes isWeakEscrowTokenValid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 	ctx context.Context,
 	handle int64,
@@ -5020,7 +5020,7 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 
 // UnlockUserKeyIfUnsecured invokes unlockUserKeyIfUnsecured on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LockSettingsProxy) UnlockUserKeyIfUnsecured(
 	ctx context.Context,
 ) (_err error) {

@@ -66,7 +66,7 @@ var _ ISensorManager = (*SensorManagerProxy)(nil)
 
 // CreateAshmemDirectChannel invokes createAshmemDirectChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 	ctx context.Context,
 	mem common.Ashmem,
@@ -167,7 +167,7 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 
 // CreateEventQueue invokes createEventQueue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorManagerProxy) CreateEventQueue(
 	ctx context.Context,
 	callback IEventQueueCallback,
@@ -262,7 +262,7 @@ func (p *SensorManagerProxy) CreateEventQueue(
 
 // CreateGrallocDirectChannel invokes createGrallocDirectChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 	ctx context.Context,
 	buffer int32,
@@ -357,7 +357,7 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 
 // GetDefaultSensor invokes getDefaultSensor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorManagerProxy) GetDefaultSensor(
 	ctx context.Context,
 	type_ sensors.SensorType,
@@ -442,7 +442,7 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 
 // GetSensorList invokes getSensorList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorManagerProxy) GetSensorList(
 	ctx context.Context,
 ) (_result []sensors.SensorInfo, _err error) {

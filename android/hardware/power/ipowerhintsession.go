@@ -454,7 +454,7 @@ func (p *PowerHintSessionProxy) SendHint(
 
 // SetThreads invokes setThreads on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerHintSessionProxy) SetThreads(
 	ctx context.Context,
 	threadIds []int32,
@@ -607,7 +607,7 @@ func (p *PowerHintSessionProxy) SetMode(
 
 // GetSessionConfig invokes getSessionConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerHintSessionProxy) GetSessionConfig(
 	ctx context.Context,
 ) (_result SessionConfig, _err error) {

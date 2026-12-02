@@ -45,7 +45,7 @@ var _ ISchedulingPolicyService = (*SchedulingPolicyServiceProxy)(nil)
 
 // RequestPriority invokes requestPriority on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SchedulingPolicyServiceProxy) RequestPriority(
 	ctx context.Context,
 	pid int32,
@@ -137,7 +137,7 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 
 // RequestCpusetBoost invokes requestCpusetBoost on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 	ctx context.Context,
 	enable bool,

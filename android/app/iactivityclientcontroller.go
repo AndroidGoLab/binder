@@ -478,7 +478,7 @@ func (p *ActivityClientControllerProxy) ActivityRefreshed(
 
 // ActivityTopResumedStateLost invokes activityTopResumedStateLost on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) ActivityTopResumedStateLost(
 	ctx context.Context,
 ) (_err error) {
@@ -549,7 +549,7 @@ func (p *ActivityClientControllerProxy) ActivityTopResumedStateLost(
 
 // ActivityPaused invokes activityPaused on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) ActivityPaused(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1010,7 +1010,7 @@ func (p *ActivityClientControllerProxy) ReportSizeConfigurations(
 
 // MoveActivityTaskToBack invokes moveActivityTaskToBack on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) MoveActivityTaskToBack(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1106,7 +1106,7 @@ func (p *ActivityClientControllerProxy) MoveActivityTaskToBack(
 
 // ShouldUpRecreateTask invokes shouldUpRecreateTask on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) ShouldUpRecreateTask(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1202,7 +1202,7 @@ func (p *ActivityClientControllerProxy) ShouldUpRecreateTask(
 
 // NavigateUpTo invokes navigateUpTo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) NavigateUpTo(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1322,7 +1322,7 @@ func (p *ActivityClientControllerProxy) NavigateUpTo(
 
 // ReleaseActivityInstance invokes releaseActivityInstance on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) ReleaseActivityInstance(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1414,7 +1414,7 @@ func (p *ActivityClientControllerProxy) ReleaseActivityInstance(
 
 // FinishActivity invokes finishActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) FinishActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1524,7 +1524,7 @@ func (p *ActivityClientControllerProxy) FinishActivity(
 
 // FinishActivityAffinity invokes finishActivityAffinity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) FinishActivityAffinity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1616,7 +1616,7 @@ func (p *ActivityClientControllerProxy) FinishActivityAffinity(
 
 // FinishSubActivity invokes finishSubActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) FinishSubActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1711,7 +1711,7 @@ func (p *ActivityClientControllerProxy) FinishSubActivity(
 
 // SetForceSendResultForMediaProjection invokes setForceSendResultForMediaProjection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) SetForceSendResultForMediaProjection(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1798,7 +1798,7 @@ func (p *ActivityClientControllerProxy) SetForceSendResultForMediaProjection(
 
 // IsTopOfTask invokes isTopOfTask on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) IsTopOfTask(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1890,7 +1890,7 @@ func (p *ActivityClientControllerProxy) IsTopOfTask(
 
 // WillActivityBeVisible invokes willActivityBeVisible on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) WillActivityBeVisible(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1982,7 +1982,7 @@ func (p *ActivityClientControllerProxy) WillActivityBeVisible(
 
 // GetDisplayId invokes getDisplayId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetDisplayId(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -2074,7 +2074,7 @@ func (p *ActivityClientControllerProxy) GetDisplayId(
 
 // GetTaskForActivity invokes getTaskForActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetTaskForActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2170,7 +2170,7 @@ func (p *ActivityClientControllerProxy) GetTaskForActivity(
 
 // GetTaskConfiguration invokes getTaskConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetTaskConfiguration(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -2267,7 +2267,7 @@ func (p *ActivityClientControllerProxy) GetTaskConfiguration(
 
 // GetActivityTokenBelow invokes getActivityTokenBelow on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetActivityTokenBelow(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2360,7 +2360,7 @@ func (p *ActivityClientControllerProxy) GetActivityTokenBelow(
 
 // GetCallingActivity invokes getCallingActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetCallingActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2457,7 +2457,7 @@ func (p *ActivityClientControllerProxy) GetCallingActivity(
 
 // GetCallingPackage invokes getCallingPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetCallingPackage(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2549,7 +2549,7 @@ func (p *ActivityClientControllerProxy) GetCallingPackage(
 
 // GetLaunchedFromUid invokes getLaunchedFromUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetLaunchedFromUid(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2641,7 +2641,7 @@ func (p *ActivityClientControllerProxy) GetLaunchedFromUid(
 
 // GetActivityCallerUid invokes getActivityCallerUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetActivityCallerUid(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -2741,7 +2741,7 @@ func (p *ActivityClientControllerProxy) GetActivityCallerUid(
 
 // GetLaunchedFromPackage invokes getLaunchedFromPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetLaunchedFromPackage(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2833,7 +2833,7 @@ func (p *ActivityClientControllerProxy) GetLaunchedFromPackage(
 
 // GetActivityCallerPackage invokes getActivityCallerPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetActivityCallerPackage(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -2933,7 +2933,7 @@ func (p *ActivityClientControllerProxy) GetActivityCallerPackage(
 
 // CheckActivityCallerContentUriPermission invokes checkActivityCallerContentUriPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) CheckActivityCallerContentUriPermission(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -3051,7 +3051,7 @@ func (p *ActivityClientControllerProxy) CheckActivityCallerContentUriPermission(
 
 // SetRequestedOrientation invokes setRequestedOrientation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) SetRequestedOrientation(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3142,7 +3142,7 @@ func (p *ActivityClientControllerProxy) SetRequestedOrientation(
 
 // GetRequestedOrientation invokes getRequestedOrientation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) GetRequestedOrientation(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3234,7 +3234,7 @@ func (p *ActivityClientControllerProxy) GetRequestedOrientation(
 
 // ConvertFromTranslucent invokes convertFromTranslucent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) ConvertFromTranslucent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3326,7 +3326,7 @@ func (p *ActivityClientControllerProxy) ConvertFromTranslucent(
 
 // ConvertToTranslucent invokes convertToTranslucent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) ConvertToTranslucent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3428,7 +3428,7 @@ func (p *ActivityClientControllerProxy) ConvertToTranslucent(
 
 // IsImmersive invokes isImmersive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) IsImmersive(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3520,7 +3520,7 @@ func (p *ActivityClientControllerProxy) IsImmersive(
 
 // SetImmersive invokes setImmersive on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) SetImmersive(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3611,7 +3611,7 @@ func (p *ActivityClientControllerProxy) SetImmersive(
 
 // EnterPictureInPictureMode invokes enterPictureInPictureMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) EnterPictureInPictureMode(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3713,7 +3713,7 @@ func (p *ActivityClientControllerProxy) EnterPictureInPictureMode(
 
 // SetPictureInPictureParams invokes setPictureInPictureParams on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) SetPictureInPictureParams(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3882,7 +3882,7 @@ func (p *ActivityClientControllerProxy) SetShouldDockBigOverlays(
 
 // ToggleFreeformWindowingMode invokes toggleFreeformWindowingMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) ToggleFreeformWindowingMode(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4253,7 +4253,7 @@ func (p *ActivityClientControllerProxy) ShowLockTaskEscapeMessage(
 
 // SetTaskDescription invokes setTaskDescription on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) SetTaskDescription(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4350,7 +4350,7 @@ func (p *ActivityClientControllerProxy) SetTaskDescription(
 
 // ShowAssistFromActivity invokes showAssistFromActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) ShowAssistFromActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4452,7 +4452,7 @@ func (p *ActivityClientControllerProxy) ShowAssistFromActivity(
 
 // IsRootVoiceInteraction invokes isRootVoiceInteraction on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) IsRootVoiceInteraction(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4544,7 +4544,7 @@ func (p *ActivityClientControllerProxy) IsRootVoiceInteraction(
 
 // StartLocalVoiceInteraction invokes startLocalVoiceInteraction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) StartLocalVoiceInteraction(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4641,7 +4641,7 @@ func (p *ActivityClientControllerProxy) StartLocalVoiceInteraction(
 
 // StopLocalVoiceInteraction invokes stopLocalVoiceInteraction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) StopLocalVoiceInteraction(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4872,7 +4872,7 @@ func (p *ActivityClientControllerProxy) SetInheritShowWhenLocked(
 
 // SetTurnScreenOn invokes setTurnScreenOn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) SetTurnScreenOn(
 	ctx context.Context,
 	token binder.IBinder,
@@ -5263,7 +5263,7 @@ func (p *ActivityClientControllerProxy) ClearOverrideActivityTransition(
 
 // OverridePendingTransition invokes overridePendingTransition on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) OverridePendingTransition(
 	ctx context.Context,
 	token binder.IBinder,
@@ -5366,7 +5366,7 @@ func (p *ActivityClientControllerProxy) OverridePendingTransition(
 
 // SetVrMode invokes setVrMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) SetVrMode(
 	ctx context.Context,
 	token binder.IBinder,
@@ -5544,7 +5544,7 @@ func (p *ActivityClientControllerProxy) SetRecentsScreenshotEnabled(
 
 // InvalidateHomeTaskSnapshot invokes invalidateHomeTaskSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) InvalidateHomeTaskSnapshot(
 	ctx context.Context,
 	homeToken binder.IBinder,
@@ -5631,7 +5631,7 @@ func (p *ActivityClientControllerProxy) InvalidateHomeTaskSnapshot(
 
 // DismissKeyguard invokes dismissKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) DismissKeyguard(
 	ctx context.Context,
 	token binder.IBinder,
@@ -5730,7 +5730,7 @@ func (p *ActivityClientControllerProxy) DismissKeyguard(
 
 // RegisterRemoteAnimations invokes registerRemoteAnimations on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) RegisterRemoteAnimations(
 	ctx context.Context,
 	token binder.IBinder,
@@ -5827,7 +5827,7 @@ func (p *ActivityClientControllerProxy) RegisterRemoteAnimations(
 
 // UnregisterRemoteAnimations invokes unregisterRemoteAnimations on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) UnregisterRemoteAnimations(
 	ctx context.Context,
 	token binder.IBinder,
@@ -6142,7 +6142,7 @@ func (p *ActivityClientControllerProxy) RequestCompatCameraControl(
 
 // EnableTaskLocaleOverride invokes enableTaskLocaleOverride on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) EnableTaskLocaleOverride(
 	ctx context.Context,
 	token binder.IBinder,
@@ -6229,7 +6229,7 @@ func (p *ActivityClientControllerProxy) EnableTaskLocaleOverride(
 
 // IsRequestedToLaunchInTaskFragment invokes isRequestedToLaunchInTaskFragment on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ActivityClientControllerProxy) IsRequestedToLaunchInTaskFragment(
 	ctx context.Context,
 	activityToken binder.IBinder,

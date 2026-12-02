@@ -79,7 +79,7 @@ var _ IMediaMetricsManager = (*MediaMetricsManagerProxy)(nil)
 
 // ReportPlaybackMetrics invokes reportPlaybackMetrics on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 	ctx context.Context,
 	sessionId string,
@@ -168,7 +168,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 
 // GetPlaybackSessionId invokes getPlaybackSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -248,7 +248,7 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 
 // GetRecordingSessionId invokes getRecordingSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -328,7 +328,7 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 
 // ReportNetworkEvent invokes reportNetworkEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 	ctx context.Context,
 	sessionId string,
@@ -417,7 +417,7 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 
 // ReportPlaybackErrorEvent invokes reportPlaybackErrorEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 	ctx context.Context,
 	sessionId string,
@@ -506,7 +506,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 
 // ReportPlaybackStateEvent invokes reportPlaybackStateEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 	ctx context.Context,
 	sessionId string,
@@ -595,7 +595,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 
 // ReportTrackChangeEvent invokes reportTrackChangeEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 	ctx context.Context,
 	sessionId string,
@@ -684,7 +684,7 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 
 // ReportEditingEndedEvent invokes reportEditingEndedEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 	ctx context.Context,
 	sessionId string,
@@ -773,7 +773,7 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 
 // GetTranscodingSessionId invokes getTranscodingSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -853,7 +853,7 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 
 // GetEditingSessionId invokes getEditingSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -933,7 +933,7 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 
 // GetBundleSessionId invokes getBundleSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1013,7 +1013,7 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 
 // ReportBundleMetrics invokes reportBundleMetrics on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 	ctx context.Context,
 	sessionId string,
@@ -1102,7 +1102,7 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 
 // ReleaseSessionId invokes releaseSessionId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 	ctx context.Context,
 	sessionId string,

@@ -60,7 +60,7 @@ var _ IRoutingCoordinator = (*RoutingCoordinatorProxy)(nil)
 
 // AddRoute invokes addRoute on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RoutingCoordinatorProxy) AddRoute(
 	ctx context.Context,
 	netId int32,
@@ -142,7 +142,7 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 
 // RemoveRoute invokes removeRoute on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RoutingCoordinatorProxy) RemoveRoute(
 	ctx context.Context,
 	netId int32,
@@ -224,7 +224,7 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 
 // UpdateRoute invokes updateRoute on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RoutingCoordinatorProxy) UpdateRoute(
 	ctx context.Context,
 	netId int32,
@@ -306,7 +306,7 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 
 // AddInterfaceToNetwork invokes addInterfaceToNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 	ctx context.Context,
 	netId int32,
@@ -385,7 +385,7 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 
 // RemoveInterfaceFromNetwork invokes removeInterfaceFromNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 	ctx context.Context,
 	netId int32,
@@ -464,7 +464,7 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 
 // AddInterfaceForward invokes addInterfaceForward on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 	ctx context.Context,
 	fromIface string,
@@ -543,7 +543,7 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 
 // RemoveInterfaceForward invokes removeInterfaceForward on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 	ctx context.Context,
 	fromIface string,

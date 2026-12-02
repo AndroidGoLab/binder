@@ -66,7 +66,7 @@ var _ ILegacyPermissionManager = (*LegacyPermissionManagerProxy)(nil)
 
 // CheckDeviceIdentifierAccess invokes checkDeviceIdentifierAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 	ctx context.Context,
 	packageName string,
@@ -162,7 +162,7 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 
 // CheckPhoneNumberAccess invokes checkPhoneNumberAccess on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 	ctx context.Context,
 	packageName string,
@@ -258,7 +258,7 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 
 // GrantDefaultPermissionsToEnabledCarrierApps invokes grantDefaultPermissionsToEnabledCarrierApps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierApps(
 	ctx context.Context,
 	packageNames []string,
@@ -351,7 +351,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 
 // GrantDefaultPermissionsToEnabledImsServices invokes grantDefaultPermissionsToEnabledImsServices on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServices(
 	ctx context.Context,
 	packageNames []string,
@@ -444,7 +444,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 
 // GrantDefaultPermissionsToEnabledTelephonyDataServices invokes grantDefaultPermissionsToEnabledTelephonyDataServices on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephonyDataServices(
 	ctx context.Context,
 	packageNames []string,
@@ -537,7 +537,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 
 // RevokeDefaultPermissionsFromDisabledTelephonyDataServices invokes revokeDefaultPermissionsFromDisabledTelephonyDataServices on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelephonyDataServices(
 	ctx context.Context,
 	packageNames []string,
@@ -630,7 +630,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 
 // GrantDefaultPermissionsToActiveLuiApp invokes grantDefaultPermissionsToActiveLuiApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 	ctx context.Context,
 	packageName string,
@@ -709,7 +709,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 
 // RevokeDefaultPermissionsFromLuiApps invokes revokeDefaultPermissionsFromLuiApps on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 	ctx context.Context,
 	packageNames []string,
@@ -802,7 +802,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 
 // GrantDefaultPermissionsToCarrierServiceApp invokes grantDefaultPermissionsToCarrierServiceApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceApp(
 	ctx context.Context,
 	packageName string,

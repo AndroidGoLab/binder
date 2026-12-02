@@ -386,7 +386,7 @@ func (p *TvInputServiceProxy) CreateRecordingSession(
 
 // GetAvailableExtensionInterfaceNames invokes getAvailableExtensionInterfaceNames on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -475,7 +475,7 @@ func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 
 // GetExtensionInterface invokes getExtensionInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputServiceProxy) GetExtensionInterface(
 	ctx context.Context,
 	name string,
@@ -564,7 +564,7 @@ func (p *TvInputServiceProxy) GetExtensionInterface(
 
 // GetExtensionInterfacePermission invokes getExtensionInterfacePermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TvInputServiceProxy) GetExtensionInterfacePermission(
 	ctx context.Context,
 	name string,

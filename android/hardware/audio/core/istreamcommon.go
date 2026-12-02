@@ -61,7 +61,7 @@ var _ IStreamCommon = (*StreamCommonProxy)(nil)
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamCommonProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -132,7 +132,7 @@ func (p *StreamCommonProxy) Close(
 
 // PrepareToClose invokes prepareToClose on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamCommonProxy) PrepareToClose(
 	ctx context.Context,
 ) (_err error) {
@@ -203,7 +203,7 @@ func (p *StreamCommonProxy) PrepareToClose(
 
 // UpdateHwAvSyncId invokes updateHwAvSyncId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	ctx context.Context,
 	hwAvSyncId int32,
@@ -278,7 +278,7 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 
 // GetVendorParameters invokes getVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamCommonProxy) GetVendorParameters(
 	ctx context.Context,
 	ids []string,
@@ -386,7 +386,7 @@ func (p *StreamCommonProxy) GetVendorParameters(
 
 // SetVendorParameters invokes setVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamCommonProxy) SetVendorParameters(
 	ctx context.Context,
 	parameters []VendorParameter,
@@ -481,7 +481,7 @@ func (p *StreamCommonProxy) SetVendorParameters(
 
 // AddEffect invokes addEffect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamCommonProxy) AddEffect(
 	ctx context.Context,
 	effect audioEffect.IEffect,
@@ -568,7 +568,7 @@ func (p *StreamCommonProxy) AddEffect(
 
 // RemoveEffect invokes removeEffect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamCommonProxy) RemoveEffect(
 	ctx context.Context,
 	effect audioEffect.IEffect,

@@ -53,7 +53,7 @@ var _ IAttachEmbeddedWindow = (*AttachEmbeddedWindowProxy)(nil)
 
 // AttachEmbedded invokes attachEmbedded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	ctx context.Context,
 	hostToken binder.IBinder,
@@ -156,7 +156,7 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 
 // Relayout invokes relayout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AttachEmbeddedWindowProxy) Relayout(
 	ctx context.Context,
 	lp view.WindowManagerLayoutParams,

@@ -161,7 +161,7 @@ var _ IVirtualDevice = (*VirtualDeviceProxy)(nil)
 
 // GetAssociationId invokes getAssociationId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) GetAssociationId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -237,7 +237,7 @@ func (p *VirtualDeviceProxy) GetAssociationId(
 
 // GetDeviceId invokes getDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) GetDeviceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -313,7 +313,7 @@ func (p *VirtualDeviceProxy) GetDeviceId(
 
 // GetPersistentDeviceId invokes getPersistentDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) GetPersistentDeviceId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -389,7 +389,7 @@ func (p *VirtualDeviceProxy) GetPersistentDeviceId(
 
 // GetDisplayIds invokes getDisplayIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) GetDisplayIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -478,7 +478,7 @@ func (p *VirtualDeviceProxy) GetDisplayIds(
 
 // GetDevicePolicy invokes getDevicePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) GetDevicePolicy(
 	ctx context.Context,
 	policyType int32,
@@ -558,7 +558,7 @@ func (p *VirtualDeviceProxy) GetDevicePolicy(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -629,7 +629,7 @@ func (p *VirtualDeviceProxy) Close(
 
 // SetDevicePolicy invokes setDevicePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SetDevicePolicy(
 	ctx context.Context,
 	policyType int32,
@@ -708,7 +708,7 @@ func (p *VirtualDeviceProxy) SetDevicePolicy(
 
 // AddActivityPolicyExemption invokes addActivityPolicyExemption on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) AddActivityPolicyExemption(
 	ctx context.Context,
 	exemption content.ComponentName,
@@ -789,7 +789,7 @@ func (p *VirtualDeviceProxy) AddActivityPolicyExemption(
 
 // RemoveActivityPolicyExemption invokes removeActivityPolicyExemption on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) RemoveActivityPolicyExemption(
 	ctx context.Context,
 	exemption content.ComponentName,
@@ -870,7 +870,7 @@ func (p *VirtualDeviceProxy) RemoveActivityPolicyExemption(
 
 // OnAudioSessionStarting invokes onAudioSessionStarting on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 	ctx context.Context,
 	displayId int32,
@@ -969,7 +969,7 @@ func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 
 // OnAudioSessionEnded invokes onAudioSessionEnded on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) OnAudioSessionEnded(
 	ctx context.Context,
 ) (_err error) {
@@ -1040,7 +1040,7 @@ func (p *VirtualDeviceProxy) OnAudioSessionEnded(
 
 // CreateVirtualDpad invokes createVirtualDpad on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) CreateVirtualDpad(
 	ctx context.Context,
 	config input.VirtualDpadConfig,
@@ -1137,7 +1137,7 @@ func (p *VirtualDeviceProxy) CreateVirtualDpad(
 
 // CreateVirtualKeyboard invokes createVirtualKeyboard on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) CreateVirtualKeyboard(
 	ctx context.Context,
 	config input.VirtualKeyboardConfig,
@@ -1234,7 +1234,7 @@ func (p *VirtualDeviceProxy) CreateVirtualKeyboard(
 
 // CreateVirtualMouse invokes createVirtualMouse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) CreateVirtualMouse(
 	ctx context.Context,
 	config input.VirtualMouseConfig,
@@ -1331,7 +1331,7 @@ func (p *VirtualDeviceProxy) CreateVirtualMouse(
 
 // CreateVirtualTouchscreen invokes createVirtualTouchscreen on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) CreateVirtualTouchscreen(
 	ctx context.Context,
 	config input.VirtualTouchscreenConfig,
@@ -1428,7 +1428,7 @@ func (p *VirtualDeviceProxy) CreateVirtualTouchscreen(
 
 // CreateVirtualNavigationTouchpad invokes createVirtualNavigationTouchpad on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) CreateVirtualNavigationTouchpad(
 	ctx context.Context,
 	config input.VirtualNavigationTouchpadConfig,
@@ -1525,7 +1525,7 @@ func (p *VirtualDeviceProxy) CreateVirtualNavigationTouchpad(
 
 // CreateVirtualStylus invokes createVirtualStylus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) CreateVirtualStylus(
 	ctx context.Context,
 	config input.VirtualStylusConfig,
@@ -1622,7 +1622,7 @@ func (p *VirtualDeviceProxy) CreateVirtualStylus(
 
 // UnregisterInputDevice invokes unregisterInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) UnregisterInputDevice(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1709,7 +1709,7 @@ func (p *VirtualDeviceProxy) UnregisterInputDevice(
 
 // GetInputDeviceId invokes getInputDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) GetInputDeviceId(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1801,7 +1801,7 @@ func (p *VirtualDeviceProxy) GetInputDeviceId(
 
 // SendDpadKeyEvent invokes sendDpadKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SendDpadKeyEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1903,7 +1903,7 @@ func (p *VirtualDeviceProxy) SendDpadKeyEvent(
 
 // SendKeyEvent invokes sendKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SendKeyEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2005,7 +2005,7 @@ func (p *VirtualDeviceProxy) SendKeyEvent(
 
 // SendButtonEvent invokes sendButtonEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SendButtonEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2107,7 +2107,7 @@ func (p *VirtualDeviceProxy) SendButtonEvent(
 
 // SendRelativeEvent invokes sendRelativeEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SendRelativeEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2209,7 +2209,7 @@ func (p *VirtualDeviceProxy) SendRelativeEvent(
 
 // SendScrollEvent invokes sendScrollEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SendScrollEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2311,7 +2311,7 @@ func (p *VirtualDeviceProxy) SendScrollEvent(
 
 // SendTouchEvent invokes sendTouchEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SendTouchEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2413,7 +2413,7 @@ func (p *VirtualDeviceProxy) SendTouchEvent(
 
 // SendStylusMotionEvent invokes sendStylusMotionEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SendStylusMotionEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2515,7 +2515,7 @@ func (p *VirtualDeviceProxy) SendStylusMotionEvent(
 
 // SendStylusButtonEvent invokes sendStylusButtonEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2617,7 +2617,7 @@ func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 
 // GetVirtualSensorList invokes getVirtualSensorList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) GetVirtualSensorList(
 	ctx context.Context,
 ) (_result []sensor.VirtualSensor, _err error) {
@@ -2719,7 +2719,7 @@ func (p *VirtualDeviceProxy) GetVirtualSensorList(
 
 // SendSensorEvent invokes sendSensorEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SendSensorEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2821,7 +2821,7 @@ func (p *VirtualDeviceProxy) SendSensorEvent(
 
 // LaunchPendingIntent invokes launchPendingIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) LaunchPendingIntent(
 	ctx context.Context,
 	displayId int32,
@@ -2924,7 +2924,7 @@ func (p *VirtualDeviceProxy) LaunchPendingIntent(
 
 // GetCursorPosition invokes getCursorPosition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) GetCursorPosition(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3021,7 +3021,7 @@ func (p *VirtualDeviceProxy) GetCursorPosition(
 
 // SetShowPointerIcon invokes setShowPointerIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SetShowPointerIcon(
 	ctx context.Context,
 	showPointerIcon bool,
@@ -3096,7 +3096,7 @@ func (p *VirtualDeviceProxy) SetShowPointerIcon(
 
 // SetDisplayImePolicy invokes setDisplayImePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) SetDisplayImePolicy(
 	ctx context.Context,
 	displayId int32,
@@ -3175,7 +3175,7 @@ func (p *VirtualDeviceProxy) SetDisplayImePolicy(
 
 // RegisterIntentInterceptor invokes registerIntentInterceptor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) RegisterIntentInterceptor(
 	ctx context.Context,
 	intentInterceptor IVirtualDeviceIntentInterceptor,
@@ -3272,7 +3272,7 @@ func (p *VirtualDeviceProxy) RegisterIntentInterceptor(
 
 // UnregisterIntentInterceptor invokes unregisterIntentInterceptor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) UnregisterIntentInterceptor(
 	ctx context.Context,
 	intentInterceptor IVirtualDeviceIntentInterceptor,
@@ -3359,7 +3359,7 @@ func (p *VirtualDeviceProxy) UnregisterIntentInterceptor(
 
 // RegisterVirtualCamera invokes registerVirtualCamera on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) RegisterVirtualCamera(
 	ctx context.Context,
 	camera virtualCamera.VirtualCameraConfig,
@@ -3440,7 +3440,7 @@ func (p *VirtualDeviceProxy) RegisterVirtualCamera(
 
 // UnregisterVirtualCamera invokes unregisterVirtualCamera on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) UnregisterVirtualCamera(
 	ctx context.Context,
 	camera virtualCamera.VirtualCameraConfig,
@@ -3521,7 +3521,7 @@ func (p *VirtualDeviceProxy) UnregisterVirtualCamera(
 
 // GetVirtualCameraId invokes getVirtualCameraId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualDeviceProxy) GetVirtualCameraId(
 	ctx context.Context,
 	camera virtualCamera.VirtualCameraConfig,

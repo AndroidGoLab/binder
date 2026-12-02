@@ -228,7 +228,7 @@ var _ ILocationManager = (*LocationManagerProxy)(nil)
 
 // GetLastLocation invokes getLastLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetLastLocation(
 	ctx context.Context,
 	provider string,
@@ -331,7 +331,7 @@ func (p *LocationManagerProxy) GetLastLocation(
 
 // GetCurrentLocation invokes getCurrentLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetCurrentLocation(
 	ctx context.Context,
 	provider string,
@@ -452,7 +452,7 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 
 // RegisterLocationListener invokes registerLocationListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RegisterLocationListener(
 	ctx context.Context,
 	provider string,
@@ -565,7 +565,7 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 
 // UnregisterLocationListener invokes unregisterLocationListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) UnregisterLocationListener(
 	ctx context.Context,
 	listener ILocationListener,
@@ -652,7 +652,7 @@ func (p *LocationManagerProxy) UnregisterLocationListener(
 
 // RegisterLocationPendingIntent invokes registerLocationPendingIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 	ctx context.Context,
 	provider string,
@@ -763,7 +763,7 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 
 // UnregisterLocationPendingIntent invokes unregisterLocationPendingIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
@@ -852,7 +852,7 @@ func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 
 // InjectLocation invokes injectLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) InjectLocation(
 	ctx context.Context,
 	location Location,
@@ -933,7 +933,7 @@ func (p *LocationManagerProxy) InjectLocation(
 
 // RequestListenerFlush invokes requestListenerFlush on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RequestListenerFlush(
 	ctx context.Context,
 	provider string,
@@ -1028,7 +1028,7 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 
 // RequestPendingIntentFlush invokes requestPendingIntentFlush on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RequestPendingIntentFlush(
 	ctx context.Context,
 	provider string,
@@ -1125,7 +1125,7 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 
 // RequestGeofence invokes requestGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RequestGeofence(
 	ctx context.Context,
 	geofence Geofence,
@@ -1232,7 +1232,7 @@ func (p *LocationManagerProxy) RequestGeofence(
 
 // RemoveGeofence invokes removeGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RemoveGeofence(
 	ctx context.Context,
 	intent app.PendingIntent,
@@ -1321,7 +1321,7 @@ func (p *LocationManagerProxy) RemoveGeofence(
 
 // IsGeocodeAvailable invokes isGeocodeAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) IsGeocodeAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1397,7 +1397,7 @@ func (p *LocationManagerProxy) IsGeocodeAvailable(
 
 // ReverseGeocode invokes reverseGeocode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) ReverseGeocode(
 	ctx context.Context,
 	request locationProvider.ReverseGeocodeRequest,
@@ -1494,7 +1494,7 @@ func (p *LocationManagerProxy) ReverseGeocode(
 
 // ForwardGeocode invokes forwardGeocode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) ForwardGeocode(
 	ctx context.Context,
 	request locationProvider.ForwardGeocodeRequest,
@@ -1591,7 +1591,7 @@ func (p *LocationManagerProxy) ForwardGeocode(
 
 // GetGnssCapabilities invokes getGnssCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetGnssCapabilities(
 	ctx context.Context,
 ) (_result GnssCapabilities, _err error) {
@@ -1672,7 +1672,7 @@ func (p *LocationManagerProxy) GetGnssCapabilities(
 
 // GetGnssYearOfHardware invokes getGnssYearOfHardware on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetGnssYearOfHardware(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1748,7 +1748,7 @@ func (p *LocationManagerProxy) GetGnssYearOfHardware(
 
 // GetGnssHardwareModelName invokes getGnssHardwareModelName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetGnssHardwareModelName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1824,7 +1824,7 @@ func (p *LocationManagerProxy) GetGnssHardwareModelName(
 
 // GetGnssAntennaInfos invokes getGnssAntennaInfos on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetGnssAntennaInfos(
 	ctx context.Context,
 ) (_result []GnssAntennaInfo, _err error) {
@@ -1918,7 +1918,7 @@ func (p *LocationManagerProxy) GetGnssAntennaInfos(
 
 // RegisterGnssStatusCallback invokes registerGnssStatusCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 	ctx context.Context,
 	callback IGnssStatusListener,
@@ -2017,7 +2017,7 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 
 // UnregisterGnssStatusCallback invokes unregisterGnssStatusCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 	ctx context.Context,
 	callback IGnssStatusListener,
@@ -2104,7 +2104,7 @@ func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 
 // RegisterGnssNmeaCallback invokes registerGnssNmeaCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 	ctx context.Context,
 	callback IGnssNmeaListener,
@@ -2203,7 +2203,7 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 
 // UnregisterGnssNmeaCallback invokes unregisterGnssNmeaCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 	ctx context.Context,
 	callback IGnssNmeaListener,
@@ -2290,7 +2290,7 @@ func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 
 // AddGnssMeasurementsListener invokes addGnssMeasurementsListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 	ctx context.Context,
 	request GnssMeasurementRequest,
@@ -2399,7 +2399,7 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 
 // RemoveGnssMeasurementsListener invokes removeGnssMeasurementsListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 	ctx context.Context,
 	listener IGnssMeasurementsListener,
@@ -2486,7 +2486,7 @@ func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 
 // InjectGnssMeasurementCorrections invokes injectGnssMeasurementCorrections on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) InjectGnssMeasurementCorrections(
 	ctx context.Context,
 	corrections GnssMeasurementCorrections,
@@ -2567,7 +2567,7 @@ func (p *LocationManagerProxy) InjectGnssMeasurementCorrections(
 
 // AddGnssNavigationMessageListener invokes addGnssNavigationMessageListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 	ctx context.Context,
 	listener IGnssNavigationMessageListener,
@@ -2666,7 +2666,7 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 
 // RemoveGnssNavigationMessageListener invokes removeGnssNavigationMessageListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 	ctx context.Context,
 	listener IGnssNavigationMessageListener,
@@ -2753,7 +2753,7 @@ func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 
 // AddGnssAntennaInfoListener invokes addGnssAntennaInfoListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 	ctx context.Context,
 	listener IGnssAntennaInfoListener,
@@ -2852,7 +2852,7 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 
 // RemoveGnssAntennaInfoListener invokes removeGnssAntennaInfoListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 	ctx context.Context,
 	listener IGnssAntennaInfoListener,
@@ -2939,7 +2939,7 @@ func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 
 // AddProviderRequestListener invokes addProviderRequestListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) AddProviderRequestListener(
 	ctx context.Context,
 	listener locationProvider.IProviderRequestListener,
@@ -3026,7 +3026,7 @@ func (p *LocationManagerProxy) AddProviderRequestListener(
 
 // RemoveProviderRequestListener invokes removeProviderRequestListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RemoveProviderRequestListener(
 	ctx context.Context,
 	listener locationProvider.IProviderRequestListener,
@@ -3113,7 +3113,7 @@ func (p *LocationManagerProxy) RemoveProviderRequestListener(
 
 // GetGnssBatchSize invokes getGnssBatchSize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetGnssBatchSize(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3189,7 +3189,7 @@ func (p *LocationManagerProxy) GetGnssBatchSize(
 
 // StartGnssBatch invokes startGnssBatch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) StartGnssBatch(
 	ctx context.Context,
 	periodNanos int64,
@@ -3292,7 +3292,7 @@ func (p *LocationManagerProxy) StartGnssBatch(
 
 // FlushGnssBatch invokes flushGnssBatch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) FlushGnssBatch(
 	ctx context.Context,
 ) (_err error) {
@@ -3363,7 +3363,7 @@ func (p *LocationManagerProxy) FlushGnssBatch(
 
 // StopGnssBatch invokes stopGnssBatch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) StopGnssBatch(
 	ctx context.Context,
 ) (_err error) {
@@ -3434,7 +3434,7 @@ func (p *LocationManagerProxy) StopGnssBatch(
 
 // HasProvider invokes hasProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) HasProvider(
 	ctx context.Context,
 	provider string,
@@ -3514,7 +3514,7 @@ func (p *LocationManagerProxy) HasProvider(
 
 // GetAllProviders invokes getAllProviders on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetAllProviders(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -3603,7 +3603,7 @@ func (p *LocationManagerProxy) GetAllProviders(
 
 // GetProviders invokes getProviders on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetProviders(
 	ctx context.Context,
 	criteria Criteria,
@@ -3706,7 +3706,7 @@ func (p *LocationManagerProxy) GetProviders(
 
 // GetBestProvider invokes getBestProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetBestProvider(
 	ctx context.Context,
 	criteria Criteria,
@@ -3796,7 +3796,7 @@ func (p *LocationManagerProxy) GetBestProvider(
 
 // GetProviderProperties invokes getProviderProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetProviderProperties(
 	ctx context.Context,
 	provider string,
@@ -3881,7 +3881,7 @@ func (p *LocationManagerProxy) GetProviderProperties(
 
 // IsProviderPackage invokes isProviderPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) IsProviderPackage(
 	ctx context.Context,
 	provider string,
@@ -3969,7 +3969,7 @@ func (p *LocationManagerProxy) IsProviderPackage(
 
 // GetProviderPackages invokes getProviderPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetProviderPackages(
 	ctx context.Context,
 	provider string,
@@ -4062,7 +4062,7 @@ func (p *LocationManagerProxy) GetProviderPackages(
 
 // SetExtraLocationControllerPackage invokes setExtraLocationControllerPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) SetExtraLocationControllerPackage(
 	ctx context.Context,
 	packageName string,
@@ -4137,7 +4137,7 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackage(
 
 // GetExtraLocationControllerPackage invokes getExtraLocationControllerPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetExtraLocationControllerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -4213,7 +4213,7 @@ func (p *LocationManagerProxy) GetExtraLocationControllerPackage(
 
 // SetExtraLocationControllerPackageEnabled invokes setExtraLocationControllerPackageEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) SetExtraLocationControllerPackageEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -4288,7 +4288,7 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackageEnabled(
 
 // IsExtraLocationControllerPackageEnabled invokes isExtraLocationControllerPackageEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) IsExtraLocationControllerPackageEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4364,7 +4364,7 @@ func (p *LocationManagerProxy) IsExtraLocationControllerPackageEnabled(
 
 // IsProviderEnabledForUser invokes isProviderEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) IsProviderEnabledForUser(
 	ctx context.Context,
 	provider string,
@@ -4448,7 +4448,7 @@ func (p *LocationManagerProxy) IsProviderEnabledForUser(
 
 // IsLocationEnabledForUser invokes isLocationEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) IsLocationEnabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4528,7 +4528,7 @@ func (p *LocationManagerProxy) IsLocationEnabledForUser(
 
 // SetLocationEnabledForUser invokes setLocationEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) SetLocationEnabledForUser(
 	ctx context.Context,
 	enabled bool,
@@ -4607,7 +4607,7 @@ func (p *LocationManagerProxy) SetLocationEnabledForUser(
 
 // IsAdasGnssLocationEnabledForUser invokes isAdasGnssLocationEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4687,7 +4687,7 @@ func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 
 // SetAdasGnssLocationEnabledForUser invokes setAdasGnssLocationEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) SetAdasGnssLocationEnabledForUser(
 	ctx context.Context,
 	enabled bool,
@@ -4766,7 +4766,7 @@ func (p *LocationManagerProxy) SetAdasGnssLocationEnabledForUser(
 
 // IsAutomotiveGnssSuspended invokes isAutomotiveGnssSuspended on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) IsAutomotiveGnssSuspended(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4842,7 +4842,7 @@ func (p *LocationManagerProxy) IsAutomotiveGnssSuspended(
 
 // SetAutomotiveGnssSuspended invokes setAutomotiveGnssSuspended on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) SetAutomotiveGnssSuspended(
 	ctx context.Context,
 	suspended bool,
@@ -4917,7 +4917,7 @@ func (p *LocationManagerProxy) SetAutomotiveGnssSuspended(
 
 // AddTestProvider invokes addTestProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) AddTestProvider(
 	ctx context.Context,
 	name string,
@@ -5028,7 +5028,7 @@ func (p *LocationManagerProxy) AddTestProvider(
 
 // RemoveTestProvider invokes removeTestProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) RemoveTestProvider(
 	ctx context.Context,
 	provider string,
@@ -5111,7 +5111,7 @@ func (p *LocationManagerProxy) RemoveTestProvider(
 
 // SetTestProviderLocation invokes setTestProviderLocation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) SetTestProviderLocation(
 	ctx context.Context,
 	provider string,
@@ -5204,7 +5204,7 @@ func (p *LocationManagerProxy) SetTestProviderLocation(
 
 // SetTestProviderEnabled invokes setTestProviderEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) SetTestProviderEnabled(
 	ctx context.Context,
 	provider string,
@@ -5291,7 +5291,7 @@ func (p *LocationManagerProxy) SetTestProviderEnabled(
 
 // GetGnssTimeMillis invokes getGnssTimeMillis on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetGnssTimeMillis(
 	ctx context.Context,
 ) (_result LocationTime, _err error) {
@@ -5372,7 +5372,7 @@ func (p *LocationManagerProxy) GetGnssTimeMillis(
 
 // SendExtraCommand invokes sendExtraCommand on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) SendExtraCommand(
 	ctx context.Context,
 	provider string,
@@ -5500,7 +5500,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 
 // GetBackgroundThrottlingWhitelist invokes getBackgroundThrottlingWhitelist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -5589,7 +5589,7 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 
 // GetIgnoreSettingsAllowlist invokes getIgnoreSettingsAllowlist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 	ctx context.Context,
 ) (_result os.PackageTagsList, _err error) {
@@ -5670,7 +5670,7 @@ func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 
 // GetAdasAllowlist invokes getAdasAllowlist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocationManagerProxy) GetAdasAllowlist(
 	ctx context.Context,
 ) (_result os.PackageTagsList, _err error) {

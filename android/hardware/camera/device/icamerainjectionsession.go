@@ -45,7 +45,7 @@ var _ ICameraInjectionSession = (*CameraInjectionSessionProxy)(nil)
 
 // ConfigureInjectionStreams invokes configureInjectionStreams on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 	ctx context.Context,
 	requestedConfiguration StreamConfiguration,
@@ -136,7 +136,7 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 
 // GetCameraDeviceSession invokes getCameraDeviceSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 	ctx context.Context,
 ) (_result ICameraDeviceSession, _err error) {

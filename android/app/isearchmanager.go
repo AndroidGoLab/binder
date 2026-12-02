@@ -60,7 +60,7 @@ var _ ISearchManager = (*SearchManagerProxy)(nil)
 
 // GetSearchableInfo invokes getSearchableInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) GetSearchableInfo(
 	ctx context.Context,
 	launchActivity content.ComponentName,
@@ -151,7 +151,7 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 
 // GetSearchablesInGlobalSearch invokes getSearchablesInGlobalSearch on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	ctx context.Context,
 ) (_result []SearchableInfo, _err error) {
@@ -245,7 +245,7 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 
 // GetGlobalSearchActivities invokes getGlobalSearchActivities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	ctx context.Context,
 ) (_result []types.ResolveInfo, _err error) {
@@ -347,7 +347,7 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 
 // GetGlobalSearchActivity invokes getGlobalSearchActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -428,7 +428,7 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 
 // GetWebSearchActivity invokes getWebSearchActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) GetWebSearchActivity(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -509,7 +509,7 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 
 // LaunchAssist invokes launchAssist on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SearchManagerProxy) LaunchAssist(
 	ctx context.Context,
 	args os.Bundle,

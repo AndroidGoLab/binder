@@ -56,7 +56,7 @@ var _ IPinItemRequest = (*PinItemRequestProxy)(nil)
 
 // IsValid invokes isValid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PinItemRequestProxy) IsValid(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -132,7 +132,7 @@ func (p *PinItemRequestProxy) IsValid(
 
 // Accept invokes accept on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PinItemRequestProxy) Accept(
 	ctx context.Context,
 	options os.Bundle,
@@ -226,7 +226,7 @@ func (p *PinItemRequestProxy) Accept(
 
 // GetShortcutInfo invokes getShortcutInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PinItemRequestProxy) GetShortcutInfo(
 	ctx context.Context,
 ) (_result ShortcutInfo, _err error) {
@@ -307,7 +307,7 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 
 // GetAppWidgetProviderInfo invokes getAppWidgetProviderInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	ctx context.Context,
 ) (_result appwidget.AppWidgetProviderInfo, _err error) {
@@ -388,7 +388,7 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 
 // GetExtras invokes getExtras on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PinItemRequestProxy) GetExtras(
 	ctx context.Context,
 ) (_result os.Bundle, _err error) {

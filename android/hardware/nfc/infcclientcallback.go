@@ -45,7 +45,7 @@ var _ INfcClientCallback = (*NfcClientCallbackProxy)(nil)
 
 // SendData invokes sendData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcClientCallbackProxy) SendData(
 	ctx context.Context,
 	data []byte,
@@ -128,7 +128,7 @@ func (p *NfcClientCallbackProxy) SendData(
 
 // SendEvent invokes sendEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NfcClientCallbackProxy) SendEvent(
 	ctx context.Context,
 	event NfcEvent,

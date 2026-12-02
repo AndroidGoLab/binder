@@ -45,7 +45,7 @@ var _ IRebootEscrow = (*RebootEscrowProxy)(nil)
 
 // StoreKey invokes storeKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RebootEscrowProxy) StoreKey(
 	ctx context.Context,
 	kek []byte,
@@ -128,7 +128,7 @@ func (p *RebootEscrowProxy) StoreKey(
 
 // RetrieveKey invokes retrieveKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *RebootEscrowProxy) RetrieveKey(
 	ctx context.Context,
 ) (_result []byte, _err error) {

@@ -79,7 +79,7 @@ var _ IComponent = (*ComponentProxy)(nil)
 
 // ConfigureVideoTunnel invokes configureVideoTunnel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) ConfigureVideoTunnel(
 	ctx context.Context,
 	avSyncHwId int32,
@@ -164,7 +164,7 @@ func (p *ComponentProxy) ConfigureVideoTunnel(
 
 // CreateBlockPool invokes createBlockPool on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) CreateBlockPool(
 	ctx context.Context,
 	allocator IComponentBlockPoolAllocator,
@@ -263,7 +263,7 @@ func (p *ComponentProxy) CreateBlockPool(
 
 // DestroyBlockPool invokes destroyBlockPool on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) DestroyBlockPool(
 	ctx context.Context,
 	blockPoolId int64,
@@ -338,7 +338,7 @@ func (p *ComponentProxy) DestroyBlockPool(
 
 // Drain invokes drain on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) Drain(
 	ctx context.Context,
 	withEos bool,
@@ -413,7 +413,7 @@ func (p *ComponentProxy) Drain(
 
 // Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) Flush(
 	ctx context.Context,
 ) (_result WorkBundle, _err error) {
@@ -494,7 +494,7 @@ func (p *ComponentProxy) Flush(
 
 // GetInterface invokes getInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) GetInterface(
 	ctx context.Context,
 ) (_result IComponentInterface, _err error) {
@@ -581,7 +581,7 @@ func (p *ComponentProxy) GetInterface(
 
 // Queue invokes queue on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) Queue(
 	ctx context.Context,
 	workBundle WorkBundle,
@@ -662,7 +662,7 @@ func (p *ComponentProxy) Queue(
 
 // Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -733,7 +733,7 @@ func (p *ComponentProxy) Release(
 
 // Reset invokes reset on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
@@ -804,7 +804,7 @@ func (p *ComponentProxy) Reset(
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -875,7 +875,7 @@ func (p *ComponentProxy) Start(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -946,7 +946,7 @@ func (p *ComponentProxy) Stop(
 
 // ConnectToInputSurface invokes connectToInputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) ConnectToInputSurface(
 	ctx context.Context,
 	inputSurface IInputSurface,
@@ -1041,7 +1041,7 @@ func (p *ComponentProxy) ConnectToInputSurface(
 
 // AsInputSink invokes asInputSink on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComponentProxy) AsInputSink(
 	ctx context.Context,
 ) (_result IInputSink, _err error) {

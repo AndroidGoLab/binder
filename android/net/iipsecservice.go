@@ -87,7 +87,7 @@ var _ IIpSecService = (*IpSecServiceProxy)(nil)
 
 // AllocateSecurityParameterIndex invokes allocateSecurityParameterIndex on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	ctx context.Context,
 	destinationAddress string,
@@ -192,7 +192,7 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 
 // ReleaseSecurityParameterIndex invokes releaseSecurityParameterIndex on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	ctx context.Context,
 	resourceId int32,
@@ -267,7 +267,7 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 
 // OpenUdpEncapsulationSocket invokes openUdpEncapsulationSocket on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	ctx context.Context,
 	port int32,
@@ -368,7 +368,7 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 
 // CloseUdpEncapsulationSocket invokes closeUdpEncapsulationSocket on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	ctx context.Context,
 	resourceId int32,
@@ -443,7 +443,7 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 
 // CreateTunnelInterface invokes createTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) CreateTunnelInterface(
 	ctx context.Context,
 	localAddr string,
@@ -562,7 +562,7 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 
 // AddAddressToTunnelInterface invokes addAddressToTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -648,7 +648,7 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 
 // RemoveAddressFromTunnelInterface invokes removeAddressFromTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -734,7 +734,7 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 
 // SetNetworkForTunnelInterface invokes setNetworkForTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -823,7 +823,7 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 
 // DeleteTunnelInterface invokes deleteTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	ctx context.Context,
 	resourceId int32,
@@ -902,7 +902,7 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 
 // CreateTransform invokes createTransform on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) CreateTransform(
 	ctx context.Context,
 	c *IpSecConfig,
@@ -1010,7 +1010,7 @@ func (p *IpSecServiceProxy) CreateTransform(
 
 // MigrateTransform invokes migrateTransform on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) MigrateTransform(
 	ctx context.Context,
 	transformId int32,
@@ -1097,7 +1097,7 @@ func (p *IpSecServiceProxy) MigrateTransform(
 
 // DeleteTransform invokes deleteTransform on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) DeleteTransform(
 	ctx context.Context,
 	transformId int32,
@@ -1172,7 +1172,7 @@ func (p *IpSecServiceProxy) DeleteTransform(
 
 // GetTransformState invokes getTransformState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) GetTransformState(
 	ctx context.Context,
 	transformId int32,
@@ -1257,7 +1257,7 @@ func (p *IpSecServiceProxy) GetTransformState(
 
 // ApplyTransportModeTransform invokes applyTransportModeTransform on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	ctx context.Context,
 	socket int32,
@@ -1340,7 +1340,7 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 
 // ApplyTunnelModeTransform invokes applyTunnelModeTransform on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -1427,7 +1427,7 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 
 // RemoveTransportModeTransforms invokes removeTransportModeTransforms on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 	ctx context.Context,
 	socket int32,

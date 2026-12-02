@@ -55,7 +55,7 @@ var _ IFieldClassificationCallback = (*FieldClassificationCallbackProxy)(nil)
 
 // OnCancellable invokes onCancellable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FieldClassificationCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -142,7 +142,7 @@ func (p *FieldClassificationCallbackProxy) OnCancellable(
 
 // OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FieldClassificationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	response FieldClassificationResponse,
@@ -223,7 +223,7 @@ func (p *FieldClassificationCallbackProxy) OnSuccess(
 
 // OnFailure invokes onFailure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FieldClassificationCallbackProxy) OnFailure(
 	ctx context.Context,
 ) (_err error) {
@@ -294,7 +294,7 @@ func (p *FieldClassificationCallbackProxy) OnFailure(
 
 // IsCompleted invokes isCompleted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FieldClassificationCallbackProxy) IsCompleted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -370,7 +370,7 @@ func (p *FieldClassificationCallbackProxy) IsCompleted(
 
 // Cancel invokes cancel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FieldClassificationCallbackProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {

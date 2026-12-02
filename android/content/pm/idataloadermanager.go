@@ -48,7 +48,7 @@ var _ IDataLoaderManager = (*DataLoaderManagerProxy)(nil)
 
 // BindToDataLoader invokes bindToDataLoader on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DataLoaderManagerProxy) BindToDataLoader(
 	ctx context.Context,
 	id int32,
@@ -158,7 +158,7 @@ func (p *DataLoaderManagerProxy) BindToDataLoader(
 
 // GetDataLoader invokes getDataLoader on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DataLoaderManagerProxy) GetDataLoader(
 	ctx context.Context,
 	dataLoaderId int32,
@@ -249,7 +249,7 @@ func (p *DataLoaderManagerProxy) GetDataLoader(
 
 // UnbindFromDataLoader invokes unbindFromDataLoader on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DataLoaderManagerProxy) UnbindFromDataLoader(
 	ctx context.Context,
 	dataLoaderId int32,

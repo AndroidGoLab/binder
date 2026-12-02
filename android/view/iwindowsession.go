@@ -173,7 +173,7 @@ var _ IWindowSession = (*WindowSessionProxy)(nil)
 
 // AddToDisplay invokes addToDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) AddToDisplay(
 	ctx context.Context,
 	window IWindow,
@@ -431,7 +431,7 @@ func (p *WindowSessionProxy) AddToDisplay(
 
 // AddToDisplayAsUser invokes addToDisplayAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) AddToDisplayAsUser(
 	ctx context.Context,
 	window IWindow,
@@ -693,7 +693,7 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 
 // AddToDisplayWithoutInputChannel invokes addToDisplayWithoutInputChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	ctx context.Context,
 	window IWindow,
@@ -899,7 +899,7 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 
 // Remove invokes remove on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) Remove(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -986,7 +986,7 @@ func (p *WindowSessionProxy) Remove(
 
 // Relayout invokes relayout on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) Relayout(
 	ctx context.Context,
 	window IWindow,
@@ -1365,7 +1365,7 @@ func (p *WindowSessionProxy) RelayoutAsync(
 
 // OutOfMemory invokes outOfMemory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) OutOfMemory(
 	ctx context.Context,
 	window IWindow,
@@ -1641,7 +1641,7 @@ func (p *WindowSessionProxy) FinishDrawing(
 
 // PerformHapticFeedback invokes performHapticFeedback on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) PerformHapticFeedback(
 	ctx context.Context,
 	effectId int32,
@@ -1801,7 +1801,7 @@ func (p *WindowSessionProxy) PerformHapticFeedbackAsync(
 
 // PerformDrag invokes performDrag on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) PerformDrag(
 	ctx context.Context,
 	window IWindow,
@@ -1946,7 +1946,7 @@ func (p *WindowSessionProxy) PerformDrag(
 
 // DropForAccessibility invokes dropForAccessibility on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) DropForAccessibility(
 	ctx context.Context,
 	window IWindow,
@@ -2952,7 +2952,7 @@ func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 
 // GetWindowId invokes getWindowId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) GetWindowId(
 	ctx context.Context,
 	window binder.IBinder,
@@ -3047,7 +3047,7 @@ func (p *WindowSessionProxy) GetWindowId(
 
 // PokeDrawLock invokes pokeDrawLock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) PokeDrawLock(
 	ctx context.Context,
 	window binder.IBinder,
@@ -3134,7 +3134,7 @@ func (p *WindowSessionProxy) PokeDrawLock(
 
 // StartMovingTask invokes startMovingTask on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) StartMovingTask(
 	ctx context.Context,
 	window IWindow,
@@ -3800,7 +3800,7 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 
 // GrantInputChannel invokes grantInputChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) GrantInputChannel(
 	ctx context.Context,
 	displayId int32,
@@ -4092,7 +4092,7 @@ func (p *WindowSessionProxy) UpdateInputChannel(
 
 // GrantEmbeddedWindowFocus invokes grantEmbeddedWindowFocus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 	ctx context.Context,
 	window IWindow,
@@ -4363,7 +4363,7 @@ func (p *WindowSessionProxy) SetOnBackInvokedCallbackInfo(
 
 // ClearTouchableRegion invokes clearTouchableRegion on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) ClearTouchableRegion(
 	ctx context.Context,
 	window IWindow,
@@ -4450,7 +4450,7 @@ func (p *WindowSessionProxy) ClearTouchableRegion(
 
 // CancelDraw invokes cancelDraw on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) CancelDraw(
 	ctx context.Context,
 	window IWindow,
@@ -4542,7 +4542,7 @@ func (p *WindowSessionProxy) CancelDraw(
 
 // MoveFocusToAdjacentWindow invokes moveFocusToAdjacentWindow on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WindowSessionProxy) MoveFocusToAdjacentWindow(
 	ctx context.Context,
 	fromWindow IWindow,

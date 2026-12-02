@@ -47,7 +47,7 @@ var _ IInstrumentationWatcher = (*InstrumentationWatcherProxy)(nil)
 
 // InstrumentationStatus invokes instrumentationStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 	ctx context.Context,
 	name content.ComponentName,
@@ -150,7 +150,7 @@ func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 
 // InstrumentationFinished invokes instrumentationFinished on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstrumentationWatcherProxy) InstrumentationFinished(
 	ctx context.Context,
 	name content.ComponentName,

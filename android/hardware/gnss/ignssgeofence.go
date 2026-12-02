@@ -54,7 +54,7 @@ var _ IGnssGeofence = (*GnssGeofenceProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssGeofenceProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssGeofenceCallback,
@@ -141,7 +141,7 @@ func (p *GnssGeofenceProxy) SetCallback(
 
 // AddGeofence invokes addGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssGeofenceProxy) AddGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -244,7 +244,7 @@ func (p *GnssGeofenceProxy) AddGeofence(
 
 // PauseGeofence invokes pauseGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssGeofenceProxy) PauseGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -319,7 +319,7 @@ func (p *GnssGeofenceProxy) PauseGeofence(
 
 // ResumeGeofence invokes resumeGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssGeofenceProxy) ResumeGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -398,7 +398,7 @@ func (p *GnssGeofenceProxy) ResumeGeofence(
 
 // RemoveGeofence invokes removeGeofence on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssGeofenceProxy) RemoveGeofence(
 	ctx context.Context,
 	geofenceId int32,

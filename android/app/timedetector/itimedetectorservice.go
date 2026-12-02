@@ -73,7 +73,7 @@ var _ ITimeDetectorService = (*TimeDetectorServiceProxy)(nil)
 
 // GetCapabilitiesAndConfig invokes getCapabilitiesAndConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) GetCapabilitiesAndConfig(
 	ctx context.Context,
 ) (_result appTime.TimeCapabilitiesAndConfig, _err error) {
@@ -154,7 +154,7 @@ func (p *TimeDetectorServiceProxy) GetCapabilitiesAndConfig(
 
 // AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) AddListener(
 	ctx context.Context,
 	listener appTime.ITimeDetectorListener,
@@ -241,7 +241,7 @@ func (p *TimeDetectorServiceProxy) AddListener(
 
 // RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener appTime.ITimeDetectorListener,
@@ -328,7 +328,7 @@ func (p *TimeDetectorServiceProxy) RemoveListener(
 
 // UpdateConfiguration invokes updateConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 	ctx context.Context,
 	timeConfiguration appTime.TimeConfiguration,
@@ -414,7 +414,7 @@ func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 
 // GetTimeState invokes getTimeState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) GetTimeState(
 	ctx context.Context,
 ) (_result appTime.TimeState, _err error) {
@@ -495,7 +495,7 @@ func (p *TimeDetectorServiceProxy) GetTimeState(
 
 // ConfirmTime invokes confirmTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) ConfirmTime(
 	ctx context.Context,
 	time appTime.UnixEpochTime,
@@ -581,7 +581,7 @@ func (p *TimeDetectorServiceProxy) ConfirmTime(
 
 // SetManualTime invokes setManualTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) SetManualTime(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeSuggestion,
@@ -667,7 +667,7 @@ func (p *TimeDetectorServiceProxy) SetManualTime(
 
 // SuggestExternalTime invokes suggestExternalTime on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 	ctx context.Context,
 	timeSuggestion appTime.ExternalTimeSuggestion,
@@ -748,7 +748,7 @@ func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 
 // SuggestManualTime invokes suggestManualTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) SuggestManualTime(
 	ctx context.Context,
 	timeSuggestion ManualTimeSuggestion,
@@ -834,7 +834,7 @@ func (p *TimeDetectorServiceProxy) SuggestManualTime(
 
 // SuggestTelephonyTime invokes suggestTelephonyTime on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 	ctx context.Context,
 	timeSuggestion TelephonyTimeSuggestion,
@@ -915,7 +915,7 @@ func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 
 // LatestNetworkTime invokes latestNetworkTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TimeDetectorServiceProxy) LatestNetworkTime(
 	ctx context.Context,
 ) (_result appTime.UnixEpochTime, _err error) {

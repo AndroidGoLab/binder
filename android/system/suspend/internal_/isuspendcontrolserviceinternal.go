@@ -54,7 +54,7 @@ var _ ISuspendControlServiceInternal = (*SuspendControlServiceInternalProxy)(nil
 
 // EnableAutosuspend invokes enableAutosuspend on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	ctx context.Context,
 	token binder.IBinder,
@@ -146,7 +146,7 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 
 // ForceSuspend invokes forceSuspend on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -222,7 +222,7 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 
 // GetWakeLockStats invokes getWakeLockStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	ctx context.Context,
 ) (_result []WakeLockInfo, _err error) {
@@ -316,7 +316,7 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 
 // GetWakeupStats invokes getWakeupStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	ctx context.Context,
 ) (_result []WakeupInfo, _err error) {
@@ -410,7 +410,7 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 
 // GetSuspendStats invokes getSuspendStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 	ctx context.Context,
 ) (_result SuspendInfo, _err error) {

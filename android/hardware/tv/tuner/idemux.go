@@ -66,7 +66,7 @@ var _ IDemux = (*DemuxProxy)(nil)
 
 // SetFrontendDataSource invokes setFrontendDataSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) SetFrontendDataSource(
 	ctx context.Context,
 	frontendId int32,
@@ -141,7 +141,7 @@ func (p *DemuxProxy) SetFrontendDataSource(
 
 // OpenFilter invokes openFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) OpenFilter(
 	ctx context.Context,
 	type_ DemuxFilterType,
@@ -250,7 +250,7 @@ func (p *DemuxProxy) OpenFilter(
 
 // OpenTimeFilter invokes openTimeFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) OpenTimeFilter(
 	ctx context.Context,
 ) (_result ITimeFilter, _err error) {
@@ -337,7 +337,7 @@ func (p *DemuxProxy) OpenTimeFilter(
 
 // GetAvSyncHwId invokes getAvSyncHwId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) GetAvSyncHwId(
 	ctx context.Context,
 	filter IFilter,
@@ -429,7 +429,7 @@ func (p *DemuxProxy) GetAvSyncHwId(
 
 // GetAvSyncTime invokes getAvSyncTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) GetAvSyncTime(
 	ctx context.Context,
 	avSyncHwId int32,
@@ -509,7 +509,7 @@ func (p *DemuxProxy) GetAvSyncTime(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -580,7 +580,7 @@ func (p *DemuxProxy) Close(
 
 // OpenDvr invokes openDvr on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) OpenDvr(
 	ctx context.Context,
 	type_ DvrType,
@@ -683,7 +683,7 @@ func (p *DemuxProxy) OpenDvr(
 
 // ConnectCiCam invokes connectCiCam on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) ConnectCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -758,7 +758,7 @@ func (p *DemuxProxy) ConnectCiCam(
 
 // DisconnectCiCam invokes disconnectCiCam on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DemuxProxy) DisconnectCiCam(
 	ctx context.Context,
 ) (_err error) {

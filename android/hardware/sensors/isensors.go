@@ -89,7 +89,7 @@ var _ ISensors = (*SensorsProxy)(nil)
 
 // Activate invokes activate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) Activate(
 	ctx context.Context,
 	sensorHandle int32,
@@ -168,7 +168,7 @@ func (p *SensorsProxy) Activate(
 
 // Batch invokes batch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) Batch(
 	ctx context.Context,
 	sensorHandle int32,
@@ -251,7 +251,7 @@ func (p *SensorsProxy) Batch(
 
 // ConfigDirectReport invokes configDirectReport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) ConfigDirectReport(
 	ctx context.Context,
 	sensorHandle int32,
@@ -339,7 +339,7 @@ func (p *SensorsProxy) ConfigDirectReport(
 
 // Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) Flush(
 	ctx context.Context,
 	sensorHandle int32,
@@ -414,7 +414,7 @@ func (p *SensorsProxy) Flush(
 
 // GetSensorsList invokes getSensorsList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) GetSensorsList(
 	ctx context.Context,
 ) (_result []SensorInfo, _err error) {
@@ -508,7 +508,7 @@ func (p *SensorsProxy) GetSensorsList(
 
 // Initialize invokes initialize on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) Initialize(
 	ctx context.Context,
 	eventQueueDescriptor fmq.MQDescriptor,
@@ -615,7 +615,7 @@ func (p *SensorsProxy) Initialize(
 
 // InjectSensorData invokes injectSensorData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) InjectSensorData(
 	ctx context.Context,
 	event Event,
@@ -696,7 +696,7 @@ func (p *SensorsProxy) InjectSensorData(
 
 // RegisterDirectChannel invokes registerDirectChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) RegisterDirectChannel(
 	ctx context.Context,
 	mem ISensorsSharedMemInfo,
@@ -782,7 +782,7 @@ func (p *SensorsProxy) RegisterDirectChannel(
 
 // SetOperationMode invokes setOperationMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) SetOperationMode(
 	ctx context.Context,
 	mode ISensorsOperationMode,
@@ -857,7 +857,7 @@ func (p *SensorsProxy) SetOperationMode(
 
 // UnregisterDirectChannel invokes unregisterDirectChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorsProxy) UnregisterDirectChannel(
 	ctx context.Context,
 	channelHandle int32,

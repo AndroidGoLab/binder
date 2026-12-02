@@ -72,6 +72,9 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 	flag int32,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocket)
 	if _err != nil {
@@ -186,8 +189,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -211,6 +213,9 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 	maximumPacketSize int32,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocketWithOffload)
 	if _err != nil {
@@ -340,8 +345,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -360,6 +364,9 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 	flag int32,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannel)
 	if _err != nil {
@@ -468,8 +475,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -493,6 +499,9 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 	maximumPacketSize int32,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannelWithOffload)
 	if _err != nil {
@@ -616,8 +625,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -626,7 +634,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 
 // RequestMaximumTxDataLength invokes requestMaximumTxDataLength on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -725,7 +733,7 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 
 // GetL2capLocalChannelId invokes getL2capLocalChannelId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 	ctx context.Context,
 	connectionUuid os.ParcelUuid,
@@ -829,7 +837,7 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 
 // GetL2capRemoteChannelId invokes getL2capRemoteChannelId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 	ctx context.Context,
 	connectionUuid os.ParcelUuid,

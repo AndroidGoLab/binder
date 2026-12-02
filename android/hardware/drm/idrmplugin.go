@@ -156,7 +156,7 @@ var _ IDrmPlugin = (*DrmPluginProxy)(nil)
 
 // CloseSession invokes closeSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) CloseSession(
 	ctx context.Context,
 	sessionId []byte,
@@ -239,7 +239,7 @@ func (p *DrmPluginProxy) CloseSession(
 
 // Decrypt invokes decrypt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) Decrypt(
 	ctx context.Context,
 	sessionId []byte,
@@ -363,7 +363,7 @@ func (p *DrmPluginProxy) Decrypt(
 
 // Encrypt invokes encrypt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) Encrypt(
 	ctx context.Context,
 	sessionId []byte,
@@ -487,7 +487,7 @@ func (p *DrmPluginProxy) Encrypt(
 
 // GetHdcpLevels invokes getHdcpLevels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetHdcpLevels(
 	ctx context.Context,
 ) (_result HdcpLevels, _err error) {
@@ -568,7 +568,7 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 
 // GetKeyRequest invokes getKeyRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetKeyRequest(
 	ctx context.Context,
 	scope []byte,
@@ -701,7 +701,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 
 // GetLogMessages invokes getLogMessages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetLogMessages(
 	ctx context.Context,
 ) (_result []LogMessage, _err error) {
@@ -795,7 +795,7 @@ func (p *DrmPluginProxy) GetLogMessages(
 
 // GetMetrics invokes getMetrics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetMetrics(
 	ctx context.Context,
 ) (_result []DrmMetricGroup, _err error) {
@@ -889,7 +889,7 @@ func (p *DrmPluginProxy) GetMetrics(
 
 // GetNumberOfSessions invokes getNumberOfSessions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetNumberOfSessions(
 	ctx context.Context,
 ) (_result NumberOfSessions, _err error) {
@@ -970,7 +970,7 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 
 // GetOfflineLicenseKeySetIds invokes getOfflineLicenseKeySetIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	ctx context.Context,
 ) (_result []KeySetId, _err error) {
@@ -1064,7 +1064,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 
 // GetOfflineLicenseState invokes getOfflineLicenseState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetOfflineLicenseState(
 	ctx context.Context,
 	keySetId KeySetId,
@@ -1151,7 +1151,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 
 // GetPropertyByteArray invokes getPropertyByteArray on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetPropertyByteArray(
 	ctx context.Context,
 	propertyName string,
@@ -1231,7 +1231,7 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 
 // GetPropertyString invokes getPropertyString on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetPropertyString(
 	ctx context.Context,
 	propertyName string,
@@ -1311,7 +1311,7 @@ func (p *DrmPluginProxy) GetPropertyString(
 
 // GetProvisionRequest invokes getProvisionRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetProvisionRequest(
 	ctx context.Context,
 	certificateType string,
@@ -1400,7 +1400,7 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 
 // GetSecureStop invokes getSecureStop on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
@@ -1491,7 +1491,7 @@ func (p *DrmPluginProxy) GetSecureStop(
 
 // GetSecureStopIds invokes getSecureStopIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetSecureStopIds(
 	ctx context.Context,
 ) (_result []SecureStopId, _err error) {
@@ -1585,7 +1585,7 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 
 // GetSecureStops invokes getSecureStops on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetSecureStops(
 	ctx context.Context,
 ) (_result []SecureStop, _err error) {
@@ -1679,7 +1679,7 @@ func (p *DrmPluginProxy) GetSecureStops(
 
 // GetSecurityLevel invokes getSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) GetSecurityLevel(
 	ctx context.Context,
 	sessionId []byte,
@@ -1768,7 +1768,7 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 
 // OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) OpenSession(
 	ctx context.Context,
 	securityLevel SecurityLevel,
@@ -1848,7 +1848,7 @@ func (p *DrmPluginProxy) OpenSession(
 
 // ProvideKeyResponse invokes provideKeyResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) ProvideKeyResponse(
 	ctx context.Context,
 	scope []byte,
@@ -1953,7 +1953,7 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 
 // ProvideProvisionResponse invokes provideProvisionResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) ProvideProvisionResponse(
 	ctx context.Context,
 	response []byte,
@@ -2046,7 +2046,7 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 
 // QueryKeyStatus invokes queryKeyStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) QueryKeyStatus(
 	ctx context.Context,
 	sessionId []byte,
@@ -2152,7 +2152,7 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 
 // ReleaseAllSecureStops invokes releaseAllSecureStops on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	ctx context.Context,
 ) (_err error) {
@@ -2223,7 +2223,7 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 
 // ReleaseSecureStop invokes releaseSecureStop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) ReleaseSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
@@ -2304,7 +2304,7 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 
 // ReleaseSecureStops invokes releaseSecureStops on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) ReleaseSecureStops(
 	ctx context.Context,
 	ssRelease OpaqueData,
@@ -2385,7 +2385,7 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 
 // RemoveAllSecureStops invokes removeAllSecureStops on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) RemoveAllSecureStops(
 	ctx context.Context,
 ) (_err error) {
@@ -2456,7 +2456,7 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 
 // RemoveKeys invokes removeKeys on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) RemoveKeys(
 	ctx context.Context,
 	sessionId []byte,
@@ -2539,7 +2539,7 @@ func (p *DrmPluginProxy) RemoveKeys(
 
 // RemoveOfflineLicense invokes removeOfflineLicense on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) RemoveOfflineLicense(
 	ctx context.Context,
 	keySetId KeySetId,
@@ -2620,7 +2620,7 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 
 // RemoveSecureStop invokes removeSecureStop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) RemoveSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
@@ -2701,7 +2701,7 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 
 // RequiresSecureDecoder invokes requiresSecureDecoder on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) RequiresSecureDecoder(
 	ctx context.Context,
 	mime string,
@@ -2785,7 +2785,7 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 
 // RestoreKeys invokes restoreKeys on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) RestoreKeys(
 	ctx context.Context,
 	sessionId []byte,
@@ -2878,7 +2878,7 @@ func (p *DrmPluginProxy) RestoreKeys(
 
 // SetCipherAlgorithm invokes setCipherAlgorithm on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) SetCipherAlgorithm(
 	ctx context.Context,
 	sessionId []byte,
@@ -2965,7 +2965,7 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 
 // SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) SetListener(
 	ctx context.Context,
 	listener IDrmPluginListener,
@@ -3052,7 +3052,7 @@ func (p *DrmPluginProxy) SetListener(
 
 // SetMacAlgorithm invokes setMacAlgorithm on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) SetMacAlgorithm(
 	ctx context.Context,
 	sessionId []byte,
@@ -3139,7 +3139,7 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 
 // SetPlaybackId invokes setPlaybackId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) SetPlaybackId(
 	ctx context.Context,
 	sessionId []byte,
@@ -3226,7 +3226,7 @@ func (p *DrmPluginProxy) SetPlaybackId(
 
 // SetPropertyByteArray invokes setPropertyByteArray on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) SetPropertyByteArray(
 	ctx context.Context,
 	propertyName string,
@@ -3313,7 +3313,7 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 
 // SetPropertyString invokes setPropertyString on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) SetPropertyString(
 	ctx context.Context,
 	propertyName string,
@@ -3392,7 +3392,7 @@ func (p *DrmPluginProxy) SetPropertyString(
 
 // Sign invokes sign on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) Sign(
 	ctx context.Context,
 	sessionId []byte,
@@ -3504,7 +3504,7 @@ func (p *DrmPluginProxy) Sign(
 
 // SignRSA invokes signRSA on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) SignRSA(
 	ctx context.Context,
 	sessionId []byte,
@@ -3620,7 +3620,7 @@ func (p *DrmPluginProxy) SignRSA(
 
 // Verify invokes verify on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmPluginProxy) Verify(
 	ctx context.Context,
 	sessionId []byte,

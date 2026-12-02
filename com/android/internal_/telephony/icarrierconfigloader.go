@@ -61,7 +61,7 @@ var _ ICarrierConfigLoader = (*CarrierConfigLoaderProxy)(nil)
 
 // GetConfigForSubId invokes getConfigForSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	ctx context.Context,
 	subId int32,
@@ -150,7 +150,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 
 // GetConfigForSubIdWithFeature invokes getConfigForSubIdWithFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
@@ -242,7 +242,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 
 // OverrideConfig invokes overrideConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	ctx context.Context,
 	subId int32,
@@ -331,7 +331,7 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 
 // NotifyConfigChangedForSubId invokes notifyConfigChangedForSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	ctx context.Context,
 	subId int32,
@@ -406,7 +406,7 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 
 // UpdateConfigForPhoneId invokes updateConfigForPhoneId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -485,7 +485,7 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 
 // GetDefaultCarrierServicePackageName invokes getDefaultCarrierServicePackageName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -561,7 +561,7 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 
 // GetConfigSubsetForSubIdWithFeature invokes getConfigSubsetForSubIdWithFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,

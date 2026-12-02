@@ -71,7 +71,7 @@ var _ ITaskOrganizerController = (*TaskOrganizerControllerProxy)(nil)
 
 // RegisterTaskOrganizer invokes registerTaskOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	ctx context.Context,
 	organizer ITaskOrganizer,
@@ -168,7 +168,7 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 
 // UnregisterTaskOrganizer invokes unregisterTaskOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	ctx context.Context,
 	organizer ITaskOrganizer,
@@ -255,7 +255,7 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 
 // CreateRootTask invokes createRootTask on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	ctx context.Context,
 	displayId int32,
@@ -354,7 +354,7 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 
 // DeleteRootTask invokes deleteRootTask on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -448,7 +448,7 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 
 // GetChildTasks invokes getChildTasks on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	ctx context.Context,
 	parent WindowContainerToken,
@@ -578,7 +578,7 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 
 // GetRootTasks invokes getRootTasks on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	ctx context.Context,
 	displayId int32,
@@ -694,7 +694,7 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 
 // GetImeTarget invokes getImeTarget on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	ctx context.Context,
 	display int32,
@@ -787,7 +787,7 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 
 // SetInterceptBackPressedOnTaskRoot invokes setInterceptBackPressedOnTaskRoot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -880,7 +880,7 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 
 // RestartTaskTopActivityProcessIfVisible invokes restartTaskTopActivityProcessIfVisible on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -969,7 +969,7 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 
 // UpdateCameraCompatControlState invokes updateCameraCompatControlState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 	ctx context.Context,
 	task WindowContainerToken,

@@ -46,7 +46,7 @@ var _ ICrossUserContentService = (*CrossUserContentServiceProxy)(nil)
 
 // UpdateContent invokes updateContent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossUserContentServiceProxy) UpdateContent(
 	ctx context.Context,
 	uri net.Uri,
@@ -143,7 +143,7 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 
 // NotifyForUriAsUser invokes notifyForUriAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 	ctx context.Context,
 	uri net.Uri,

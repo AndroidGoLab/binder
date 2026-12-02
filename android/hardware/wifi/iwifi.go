@@ -57,7 +57,7 @@ var _ IWifi = (*WifiProxy)(nil)
 
 // GetChip invokes getChip on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiProxy) GetChip(
 	ctx context.Context,
 	chipId int32,
@@ -148,7 +148,7 @@ func (p *WifiProxy) GetChip(
 
 // GetChipIds invokes getChipIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiProxy) GetChipIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -237,7 +237,7 @@ func (p *WifiProxy) GetChipIds(
 
 // IsStarted invokes isStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiProxy) IsStarted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -313,7 +313,7 @@ func (p *WifiProxy) IsStarted(
 
 // RegisterEventCallback invokes registerEventCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiEventCallback,
@@ -400,7 +400,7 @@ func (p *WifiProxy) RegisterEventCallback(
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -471,7 +471,7 @@ func (p *WifiProxy) Start(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WifiProxy) Stop(
 	ctx context.Context,
 ) (_err error) {

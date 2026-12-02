@@ -57,7 +57,7 @@ var _ IPowerStats = (*PowerStatsProxy)(nil)
 
 // GetPowerEntityInfo invokes getPowerEntityInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerStatsProxy) GetPowerEntityInfo(
 	ctx context.Context,
 ) (_result []PowerEntity, _err error) {
@@ -151,7 +151,7 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 
 // GetStateResidency invokes getStateResidency on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerStatsProxy) GetStateResidency(
 	ctx context.Context,
 	powerEntityIds []int32,
@@ -259,7 +259,7 @@ func (p *PowerStatsProxy) GetStateResidency(
 
 // GetEnergyConsumerInfo invokes getEnergyConsumerInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	ctx context.Context,
 ) (_result []EnergyConsumer, _err error) {
@@ -353,7 +353,7 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 
 // GetEnergyConsumed invokes getEnergyConsumed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerStatsProxy) GetEnergyConsumed(
 	ctx context.Context,
 	energyConsumerIds []int32,
@@ -461,7 +461,7 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 
 // GetEnergyMeterInfo invokes getEnergyMeterInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	ctx context.Context,
 ) (_result []Channel, _err error) {
@@ -555,7 +555,7 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 
 // ReadEnergyMeter invokes readEnergyMeter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PowerStatsProxy) ReadEnergyMeter(
 	ctx context.Context,
 	channelIds []int32,

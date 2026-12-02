@@ -45,7 +45,7 @@ var _ ISerialManager = (*SerialManagerProxy)(nil)
 
 // GetSerialPorts invokes getSerialPorts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SerialManagerProxy) GetSerialPorts(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -139,6 +139,9 @@ func (p *SerialManagerProxy) OpenSerialPort(
 	ctx context.Context,
 	name string,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISerialManager, MethodISerialManagerOpenSerialPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, _err)
@@ -204,8 +207,7 @@ func (p *SerialManagerProxy) OpenSerialPort(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 

@@ -43,7 +43,7 @@ var _ IApnSourceService = (*ApnSourceServiceProxy)(nil)
 
 // GetApns invokes getApns on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ApnSourceServiceProxy) GetApns(
 	ctx context.Context,
 	subId int32,

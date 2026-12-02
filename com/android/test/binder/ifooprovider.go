@@ -48,7 +48,7 @@ var _ IFooProvider = (*FooProviderProxy)(nil)
 
 // CreateFoo invokes createFoo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FooProviderProxy) CreateFoo(
 	ctx context.Context,
 ) (_result IFoo, _err error) {
@@ -135,7 +135,7 @@ func (p *FooProviderProxy) CreateFoo(
 
 // IsFooGarbageCollected invokes isFooGarbageCollected on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FooProviderProxy) IsFooGarbageCollected(
 	ctx context.Context,
 ) (_result bool, _err error) {

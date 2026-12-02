@@ -58,7 +58,7 @@ var _ IVirtualTouchpadService = (*VirtualTouchpadServiceProxy)(nil)
 
 // Attach invokes attach on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualTouchpadServiceProxy) Attach(
 	ctx context.Context,
 ) (_err error) {
@@ -129,7 +129,7 @@ func (p *VirtualTouchpadServiceProxy) Attach(
 
 // Detach invokes detach on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualTouchpadServiceProxy) Detach(
 	ctx context.Context,
 ) (_err error) {
@@ -200,7 +200,7 @@ func (p *VirtualTouchpadServiceProxy) Detach(
 
 // Touch invokes touch on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualTouchpadServiceProxy) Touch(
 	ctx context.Context,
 	touchpad int32,
@@ -287,7 +287,7 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 
 // ButtonState invokes buttonState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualTouchpadServiceProxy) ButtonState(
 	ctx context.Context,
 	touchpad int32,
@@ -366,7 +366,7 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 
 // Scroll invokes scroll on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VirtualTouchpadServiceProxy) Scroll(
 	ctx context.Context,
 	touchpad int32,

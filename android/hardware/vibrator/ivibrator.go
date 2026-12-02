@@ -125,7 +125,7 @@ var _ IVibrator = (*VibratorProxy)(nil)
 
 // GetCapabilities invokes getCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -201,7 +201,7 @@ func (p *VibratorProxy) GetCapabilities(
 
 // Off invokes off on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) Off(
 	ctx context.Context,
 ) (_err error) {
@@ -272,7 +272,7 @@ func (p *VibratorProxy) Off(
 
 // On invokes on on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) On(
 	ctx context.Context,
 	timeoutMs int32,
@@ -363,7 +363,7 @@ func (p *VibratorProxy) On(
 
 // Perform invokes perform on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) Perform(
 	ctx context.Context,
 	effect Effect,
@@ -463,7 +463,7 @@ func (p *VibratorProxy) Perform(
 
 // GetSupportedEffects invokes getSupportedEffects on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetSupportedEffects(
 	ctx context.Context,
 ) (_result []Effect, _err error) {
@@ -553,7 +553,7 @@ func (p *VibratorProxy) GetSupportedEffects(
 
 // SetAmplitude invokes setAmplitude on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) SetAmplitude(
 	ctx context.Context,
 	amplitude float32,
@@ -628,7 +628,7 @@ func (p *VibratorProxy) SetAmplitude(
 
 // SetExternalControl invokes setExternalControl on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) SetExternalControl(
 	ctx context.Context,
 	enabled bool,
@@ -703,7 +703,7 @@ func (p *VibratorProxy) SetExternalControl(
 
 // GetCompositionDelayMax invokes getCompositionDelayMax on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetCompositionDelayMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -779,7 +779,7 @@ func (p *VibratorProxy) GetCompositionDelayMax(
 
 // GetCompositionSizeMax invokes getCompositionSizeMax on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetCompositionSizeMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -855,7 +855,7 @@ func (p *VibratorProxy) GetCompositionSizeMax(
 
 // GetSupportedPrimitives invokes getSupportedPrimitives on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetSupportedPrimitives(
 	ctx context.Context,
 ) (_result []CompositePrimitive, _err error) {
@@ -945,7 +945,7 @@ func (p *VibratorProxy) GetSupportedPrimitives(
 
 // GetPrimitiveDuration invokes getPrimitiveDuration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetPrimitiveDuration(
 	ctx context.Context,
 	primitive CompositePrimitive,
@@ -1025,7 +1025,7 @@ func (p *VibratorProxy) GetPrimitiveDuration(
 
 // Compose invokes compose on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) Compose(
 	ctx context.Context,
 	composite []CompositeEffect,
@@ -1132,7 +1132,7 @@ func (p *VibratorProxy) Compose(
 
 // GetSupportedAlwaysOnEffects invokes getSupportedAlwaysOnEffects on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 	ctx context.Context,
 ) (_result []Effect, _err error) {
@@ -1222,7 +1222,7 @@ func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 
 // AlwaysOnEnable invokes alwaysOnEnable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) AlwaysOnEnable(
 	ctx context.Context,
 	id int32,
@@ -1305,7 +1305,7 @@ func (p *VibratorProxy) AlwaysOnEnable(
 
 // AlwaysOnDisable invokes alwaysOnDisable on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) AlwaysOnDisable(
 	ctx context.Context,
 	id int32,
@@ -1380,7 +1380,7 @@ func (p *VibratorProxy) AlwaysOnDisable(
 
 // GetResonantFrequency invokes getResonantFrequency on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetResonantFrequency(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1456,7 +1456,7 @@ func (p *VibratorProxy) GetResonantFrequency(
 
 // GetQFactor invokes getQFactor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetQFactor(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1532,7 +1532,7 @@ func (p *VibratorProxy) GetQFactor(
 
 // GetFrequencyResolution invokes getFrequencyResolution on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetFrequencyResolution(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1608,7 +1608,7 @@ func (p *VibratorProxy) GetFrequencyResolution(
 
 // GetFrequencyMinimum invokes getFrequencyMinimum on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetFrequencyMinimum(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1684,7 +1684,7 @@ func (p *VibratorProxy) GetFrequencyMinimum(
 
 // GetBandwidthAmplitudeMap invokes getBandwidthAmplitudeMap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -1773,7 +1773,7 @@ func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 
 // GetPwlePrimitiveDurationMax invokes getPwlePrimitiveDurationMax on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetPwlePrimitiveDurationMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1849,7 +1849,7 @@ func (p *VibratorProxy) GetPwlePrimitiveDurationMax(
 
 // GetPwleCompositionSizeMax invokes getPwleCompositionSizeMax on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetPwleCompositionSizeMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1925,7 +1925,7 @@ func (p *VibratorProxy) GetPwleCompositionSizeMax(
 
 // GetSupportedBraking invokes getSupportedBraking on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) GetSupportedBraking(
 	ctx context.Context,
 ) (_result []Braking, _err error) {
@@ -2015,7 +2015,7 @@ func (p *VibratorProxy) GetSupportedBraking(
 
 // ComposePwle invokes composePwle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VibratorProxy) ComposePwle(
 	ctx context.Context,
 	composite []PrimitivePwle,

@@ -96,7 +96,7 @@ var _ ITunerFilter = (*TunerFilterProxy)(nil)
 
 // GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -172,7 +172,7 @@ func (p *TunerFilterProxy) GetId(
 
 // GetId64Bit invokes getId64Bit on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) GetId64Bit(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -248,7 +248,7 @@ func (p *TunerFilterProxy) GetId64Bit(
 
 // GetQueueDesc invokes getQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) GetQueueDesc(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
@@ -329,7 +329,7 @@ func (p *TunerFilterProxy) GetQueueDesc(
 
 // Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) Configure(
 	ctx context.Context,
 	settings tvTuner.DemuxFilterSettings,
@@ -410,7 +410,7 @@ func (p *TunerFilterProxy) Configure(
 
 // ConfigureMonitorEvent invokes configureMonitorEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) ConfigureMonitorEvent(
 	ctx context.Context,
 	monitorEventTypes int32,
@@ -485,7 +485,7 @@ func (p *TunerFilterProxy) ConfigureMonitorEvent(
 
 // ConfigureIpFilterContextId invokes configureIpFilterContextId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) ConfigureIpFilterContextId(
 	ctx context.Context,
 	cid int32,
@@ -560,7 +560,7 @@ func (p *TunerFilterProxy) ConfigureIpFilterContextId(
 
 // ConfigureAvStreamType invokes configureAvStreamType on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) ConfigureAvStreamType(
 	ctx context.Context,
 	avStreamType tvTuner.AvStreamType,
@@ -641,7 +641,7 @@ func (p *TunerFilterProxy) ConfigureAvStreamType(
 
 // GetAvSharedHandle invokes getAvSharedHandle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) GetAvSharedHandle(
 	ctx context.Context,
 ) (_result int64, _outAvMemory common.NativeHandle, _err error) {
@@ -748,7 +748,7 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 
 // ReleaseAvHandle invokes releaseAvHandle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) ReleaseAvHandle(
 	ctx context.Context,
 	handle common.NativeHandle,
@@ -833,7 +833,7 @@ func (p *TunerFilterProxy) ReleaseAvHandle(
 
 // SetDataSource invokes setDataSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) SetDataSource(
 	ctx context.Context,
 	filter ITunerFilter,
@@ -920,7 +920,7 @@ func (p *TunerFilterProxy) SetDataSource(
 
 // Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -991,7 +991,7 @@ func (p *TunerFilterProxy) Start(
 
 // Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -1062,7 +1062,7 @@ func (p *TunerFilterProxy) Stop(
 
 // Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -1133,7 +1133,7 @@ func (p *TunerFilterProxy) Flush(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -1204,7 +1204,7 @@ func (p *TunerFilterProxy) Close(
 
 // AcquireSharedFilterToken invokes acquireSharedFilterToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) AcquireSharedFilterToken(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1280,7 +1280,7 @@ func (p *TunerFilterProxy) AcquireSharedFilterToken(
 
 // FreeSharedFilterToken invokes freeSharedFilterToken on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) FreeSharedFilterToken(
 	ctx context.Context,
 	filterToken string,
@@ -1355,7 +1355,7 @@ func (p *TunerFilterProxy) FreeSharedFilterToken(
 
 // GetFilterType invokes getFilterType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) GetFilterType(
 	ctx context.Context,
 ) (_result tvTuner.DemuxFilterType, _err error) {
@@ -1436,7 +1436,7 @@ func (p *TunerFilterProxy) GetFilterType(
 
 // SetDelayHint invokes setDelayHint on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFilterProxy) SetDelayHint(
 	ctx context.Context,
 	hint tvTuner.FilterDelayHint,

@@ -266,7 +266,7 @@ var _ ITelecomService = (*TelecomServiceProxy)(nil)
 
 // ShowInCallScreen invokes showInCallScreen on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) ShowInCallScreen(
 	ctx context.Context,
 	showDialpad bool,
@@ -348,7 +348,7 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 
 // GetDefaultOutgoingPhoneAccount invokes getDefaultOutgoingPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	ctx context.Context,
 	uriScheme string,
@@ -440,7 +440,7 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 
 // GetUserSelectedOutgoingPhoneAccount invokes getUserSelectedOutgoingPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	ctx context.Context,
 ) (_result androidTelecom.PhoneAccountHandle, _err error) {
@@ -525,7 +525,7 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 
 // SetUserSelectedOutgoingPhoneAccount invokes setUserSelectedOutgoingPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
@@ -606,7 +606,7 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 
 // GetCallCapablePhoneAccounts invokes getCallCapablePhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	ctx context.Context,
 	includeDisabledAccounts bool,
@@ -702,7 +702,7 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 
 // GetSelfManagedPhoneAccounts invokes getSelfManagedPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -790,7 +790,7 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 
 // GetOwnSelfManagedPhoneAccounts invokes getOwnSelfManagedPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -878,7 +878,7 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 
 // GetPhoneAccountsSupportingScheme invokes getPhoneAccountsSupportingScheme on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	ctx context.Context,
 	uriScheme string,
@@ -967,7 +967,7 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 
 // GetPhoneAccountsForPackage invokes getPhoneAccountsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 	ctx context.Context,
 	packageName string,
@@ -1052,7 +1052,7 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 
 // GetPhoneAccount invokes getPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
@@ -1147,7 +1147,7 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 
 // GetRegisteredPhoneAccounts invokes getRegisteredPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1235,7 +1235,7 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 
 // GetAllPhoneAccountsCount invokes getAllPhoneAccountsCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1311,7 +1311,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 
 // GetAllPhoneAccounts invokes getAllPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1392,7 +1392,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 
 // GetAllPhoneAccountHandles invokes getAllPhoneAccountHandles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1473,7 +1473,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 
 // GetSimCallManager invokes getSimCallManager on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetSimCallManager(
 	ctx context.Context,
 	subId int32,
@@ -1562,7 +1562,7 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 
 // GetSimCallManagerForUser invokes getSimCallManagerForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	ctx context.Context,
 ) (_result androidTelecom.PhoneAccountHandle, _err error) {
@@ -1650,7 +1650,7 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 
 // RegisterPhoneAccount invokes registerPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	ctx context.Context,
 	metadata androidTelecom.PhoneAccount,
@@ -1735,7 +1735,7 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 
 // UnregisterPhoneAccount invokes unregisterPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
@@ -1820,7 +1820,7 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 
 // ClearAccounts invokes clearAccounts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) ClearAccounts(
 	ctx context.Context,
 	packageName string,
@@ -1895,7 +1895,7 @@ func (p *TelecomServiceProxy) ClearAccounts(
 
 // IsVoiceMailNumber invokes isVoiceMailNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -1992,7 +1992,7 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 
 // GetVoiceMailNumber invokes getVoiceMailNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -2085,7 +2085,7 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 
 // GetLine1Number invokes getLine1Number on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetLine1Number(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -2178,7 +2178,7 @@ func (p *TelecomServiceProxy) GetLine1Number(
 
 // GetDefaultPhoneApp invokes getDefaultPhoneApp on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -2259,7 +2259,7 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 
 // GetDefaultDialerPackage invokes getDefaultDialerPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2339,7 +2339,7 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 
 // GetDefaultDialerPackageForUser invokes getDefaultDialerPackageForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2419,7 +2419,7 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 
 // GetSystemDialerPackage invokes getSystemDialerPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2499,7 +2499,7 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 
 // DumpCallAnalytics invokes dumpCallAnalytics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) DumpCallAnalytics(
 	ctx context.Context,
 ) (_result androidTelecom.TelecomAnalytics, _err error) {
@@ -2580,7 +2580,7 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 
 // SilenceRinger invokes silenceRinger on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SilenceRinger(
 	ctx context.Context,
 ) (_err error) {
@@ -2655,7 +2655,7 @@ func (p *TelecomServiceProxy) SilenceRinger(
 
 // IsInCall invokes isInCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsInCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2738,7 +2738,7 @@ func (p *TelecomServiceProxy) IsInCall(
 
 // HasManageOngoingCallsPermission invokes hasManageOngoingCallsPermission on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2818,7 +2818,7 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 
 // IsInManagedCall invokes isInManagedCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsInManagedCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2901,7 +2901,7 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 
 // IsRinging invokes isRinging on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsRinging(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2981,7 +2981,7 @@ func (p *TelecomServiceProxy) IsRinging(
 
 // GetCallState invokes getCallState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetCallState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3057,7 +3057,7 @@ func (p *TelecomServiceProxy) GetCallState(
 
 // GetCallStateUsingPackage invokes getCallStateUsingPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3140,7 +3140,7 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 
 // EndCall invokes endCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) EndCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3220,7 +3220,7 @@ func (p *TelecomServiceProxy) EndCall(
 
 // AcceptRingingCall invokes acceptRingingCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) AcceptRingingCall(
 	ctx context.Context,
 ) (_err error) {
@@ -3295,7 +3295,7 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 
 // AcceptRingingCallWithVideoState invokes acceptRingingCallWithVideoState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	ctx context.Context,
 	videoState int32,
@@ -3374,7 +3374,7 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 
 // CancelMissedCallsNotification invokes cancelMissedCallsNotification on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	ctx context.Context,
 ) (_err error) {
@@ -3449,7 +3449,7 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 
 // HandlePinMmi invokes handlePinMmi on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) HandlePinMmi(
 	ctx context.Context,
 	dialString string,
@@ -3533,7 +3533,7 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 
 // HandlePinMmiForPhoneAccount invokes handlePinMmiForPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -3627,7 +3627,7 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 
 // GetAdnUriForPhoneAccount invokes getAdnUriForPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -3730,7 +3730,7 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 
 // IsTtySupported invokes isTtySupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsTtySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3813,7 +3813,7 @@ func (p *TelecomServiceProxy) IsTtySupported(
 
 // GetCurrentTtyMode invokes getCurrentTtyMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3896,7 +3896,7 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 
 // AddNewIncomingCall invokes addNewIncomingCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) AddNewIncomingCall(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
@@ -3999,7 +3999,7 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 
 // AddNewIncomingConference invokes addNewIncomingConference on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) AddNewIncomingConference(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
@@ -4102,7 +4102,7 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 
 // AddNewUnknownCall invokes addNewUnknownCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) AddNewUnknownCall(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
@@ -4201,7 +4201,7 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 
 // StartConference invokes startConference on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) StartConference(
 	ctx context.Context,
 	participants []net.Uri,
@@ -4318,7 +4318,7 @@ func (p *TelecomServiceProxy) StartConference(
 
 // PlaceCall invokes placeCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) PlaceCall(
 	ctx context.Context,
 	handle net.Uri,
@@ -4424,7 +4424,7 @@ func (p *TelecomServiceProxy) PlaceCall(
 
 // EnablePhoneAccount invokes enablePhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) EnablePhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -4514,7 +4514,7 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 
 // SetDefaultDialer invokes setDefaultDialer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SetDefaultDialer(
 	ctx context.Context,
 	packageName string,
@@ -4594,7 +4594,7 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 
 // StopBlockSuppression invokes stopBlockSuppression on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) StopBlockSuppression(
 	ctx context.Context,
 ) (_err error) {
@@ -4665,7 +4665,7 @@ func (p *TelecomServiceProxy) StopBlockSuppression(
 
 // CreateManageBlockedNumbersIntent invokes createManageBlockedNumbersIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	ctx context.Context,
 ) (_result content.Intent, _err error) {
@@ -4758,7 +4758,7 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 
 // CreateLaunchEmergencyDialerIntent invokes createLaunchEmergencyDialerIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	ctx context.Context,
 	number string,
@@ -4851,7 +4851,7 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 
 // IsIncomingCallPermitted invokes isIncomingCallPermitted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	ctx context.Context,
 	phoneAccountHandle androidTelecom.PhoneAccountHandle,
@@ -4941,7 +4941,7 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 
 // IsOutgoingCallPermitted invokes isOutgoingCallPermitted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	ctx context.Context,
 	phoneAccountHandle androidTelecom.PhoneAccountHandle,
@@ -5031,7 +5031,7 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 
 // WaitOnHandlers invokes waitOnHandlers on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) WaitOnHandlers(
 	ctx context.Context,
 ) (_err error) {
@@ -5102,7 +5102,7 @@ func (p *TelecomServiceProxy) WaitOnHandlers(
 
 // AcceptHandover invokes acceptHandover on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) AcceptHandover(
 	ctx context.Context,
 	srcAddr net.Uri,
@@ -5209,7 +5209,7 @@ func (p *TelecomServiceProxy) AcceptHandover(
 
 // SetTestEmergencyPhoneAccountPackageNameFilter invokes setTestEmergencyPhoneAccountPackageNameFilter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 	ctx context.Context,
 	packageName string,
@@ -5284,7 +5284,7 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 
 // IsInEmergencyCall invokes isInEmergencyCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsInEmergencyCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5360,7 +5360,7 @@ func (p *TelecomServiceProxy) IsInEmergencyCall(
 
 // HandleCallIntent invokes handleCallIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) HandleCallIntent(
 	ctx context.Context,
 	intent content.Intent,
@@ -5453,7 +5453,7 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 
 // CleanupStuckCalls invokes cleanupStuckCalls on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) CleanupStuckCalls(
 	ctx context.Context,
 ) (_err error) {
@@ -5524,7 +5524,7 @@ func (p *TelecomServiceProxy) CleanupStuckCalls(
 
 // CleanupOrphanPhoneAccounts invokes cleanupOrphanPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5600,7 +5600,7 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 
 // IsNonUiInCallServiceBound invokes isNonUiInCallServiceBound on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	ctx context.Context,
 	packageName string,
@@ -5680,7 +5680,7 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 
 // ResetCarMode invokes resetCarMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) ResetCarMode(
 	ctx context.Context,
 ) (_err error) {
@@ -5751,7 +5751,7 @@ func (p *TelecomServiceProxy) ResetCarMode(
 
 // SetTestDefaultCallRedirectionApp invokes setTestDefaultCallRedirectionApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 	ctx context.Context,
 	packageName string,
@@ -5826,7 +5826,7 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 
 // RequestLogMark invokes requestLogMark on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) RequestLogMark(
 	ctx context.Context,
 	message string,
@@ -5901,7 +5901,7 @@ func (p *TelecomServiceProxy) RequestLogMark(
 
 // SetTestPhoneAcctSuggestionComponent invokes setTestPhoneAcctSuggestionComponent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 	ctx context.Context,
 	flattenedComponentName string,
@@ -5976,7 +5976,7 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 
 // SetTestDefaultCallScreeningApp invokes setTestDefaultCallScreeningApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 	ctx context.Context,
 	packageName string,
@@ -6051,7 +6051,7 @@ func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 
 // AddOrRemoveTestCallCompanionApp invokes addOrRemoveTestCallCompanionApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 	ctx context.Context,
 	packageName string,
@@ -6130,7 +6130,7 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 
 // SetSystemDialer invokes setSystemDialer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SetSystemDialer(
 	ctx context.Context,
 	testComponentName content.ComponentName,
@@ -6211,7 +6211,7 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 
 // SetTestDefaultDialer invokes setTestDefaultDialer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SetTestDefaultDialer(
 	ctx context.Context,
 	packageName string,
@@ -6286,7 +6286,7 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 
 // SetTestCallDiagnosticService invokes setTestCallDiagnosticService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 	ctx context.Context,
 	packageName string,
@@ -6361,7 +6361,7 @@ func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 
 // IsInSelfManagedCall invokes isInSelfManagedCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	ctx context.Context,
 	packageName string,
@@ -6459,7 +6459,7 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 
 // AddCall invokes addCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TelecomServiceProxy) AddCall(
 	ctx context.Context,
 	callAttributes androidTelecom.CallAttributes,

@@ -68,7 +68,7 @@ var _ ISystemConfig = (*SystemConfigProxy)(nil)
 
 // GetDisabledUntilUsedPreinstalledCarrierApps invokes getDisabledUntilUsedPreinstalledCarrierApps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -157,7 +157,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 
 // GetDisabledUntilUsedPreinstalledCarrierAssociatedApps invokes getDisabledUntilUsedPreinstalledCarrierAssociatedApps on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApps(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -249,7 +249,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 
 // GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries invokes getDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -341,7 +341,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 
 // GetSystemPermissionUids invokes getSystemPermissionUids on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetSystemPermissionUids(
 	ctx context.Context,
 	permissionName string,
@@ -434,7 +434,7 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 
 // GetEnabledComponentOverrides invokes getEnabledComponentOverrides on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	ctx context.Context,
 	packageName string,
@@ -532,7 +532,7 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 
 // GetDefaultVrComponents invokes getDefaultVrComponents on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetDefaultVrComponents(
 	ctx context.Context,
 ) (_result []types.ComponentName, _err error) {
@@ -626,7 +626,7 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 
 // GetPreventUserDisablePackages invokes getPreventUserDisablePackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -715,7 +715,7 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 
 // GetEnhancedConfirmationTrustedPackages invokes getEnhancedConfirmationTrustedPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	ctx context.Context,
 ) (_result []pmTypes.SignedPackageParcel, _err error) {
@@ -809,7 +809,7 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 
 // GetEnhancedConfirmationTrustedInstallers invokes getEnhancedConfirmationTrustedInstallers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 	ctx context.Context,
 ) (_result []pmTypes.SignedPackageParcel, _err error) {

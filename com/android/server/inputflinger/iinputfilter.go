@@ -51,7 +51,7 @@ var _ IInputFilter = (*InputFilterProxy)(nil)
 
 // IsEnabled invokes isEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputFilterProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -127,7 +127,7 @@ func (p *InputFilterProxy) IsEnabled(
 
 // NotifyKey invokes notifyKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputFilterProxy) NotifyKey(
 	ctx context.Context,
 	event KeyEvent,
@@ -208,7 +208,7 @@ func (p *InputFilterProxy) NotifyKey(
 
 // NotifyInputDevicesChanged invokes notifyInputDevicesChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputFilterProxy) NotifyInputDevicesChanged(
 	ctx context.Context,
 	deviceInfos []DeviceInfo,
@@ -299,7 +299,7 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 
 // NotifyConfigurationChanged invokes notifyConfigurationChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputFilterProxy) NotifyConfigurationChanged(
 	ctx context.Context,
 	config InputFilterConfiguration,

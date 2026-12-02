@@ -216,7 +216,7 @@ var _ IDisplayManager = (*DisplayManagerProxy)(nil)
 
 // GetDisplayInfo invokes getDisplayInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetDisplayInfo(
 	ctx context.Context,
 	displayId int32,
@@ -301,7 +301,7 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 
 // GetDisplayIds invokes getDisplayIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetDisplayIds(
 	ctx context.Context,
 	includeDisabled bool,
@@ -394,7 +394,7 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 
 // IsUidPresentOnDisplay invokes isUidPresentOnDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	ctx context.Context,
 	uid int32,
@@ -478,7 +478,7 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IDisplayManagerCallback,
@@ -565,7 +565,7 @@ func (p *DisplayManagerProxy) RegisterCallback(
 
 // RegisterCallbackWithEventMask invokes registerCallbackWithEventMask on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	ctx context.Context,
 	callback IDisplayManagerCallback,
@@ -656,7 +656,7 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 
 // StartWifiDisplayScan invokes startWifiDisplayScan on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	ctx context.Context,
 ) (_err error) {
@@ -727,7 +727,7 @@ func (p *DisplayManagerProxy) StartWifiDisplayScan(
 
 // StopWifiDisplayScan invokes stopWifiDisplayScan on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	ctx context.Context,
 ) (_err error) {
@@ -798,7 +798,7 @@ func (p *DisplayManagerProxy) StopWifiDisplayScan(
 
 // ConnectWifiDisplay invokes connectWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) ConnectWifiDisplay(
 	ctx context.Context,
 	address string,
@@ -873,7 +873,7 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 
 // DisconnectWifiDisplay invokes disconnectWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	ctx context.Context,
 ) (_err error) {
@@ -944,7 +944,7 @@ func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 
 // RenameWifiDisplay invokes renameWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) RenameWifiDisplay(
 	ctx context.Context,
 	address string,
@@ -1023,7 +1023,7 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 
 // ForgetWifiDisplay invokes forgetWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) ForgetWifiDisplay(
 	ctx context.Context,
 	address string,
@@ -1098,7 +1098,7 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 
 // PauseWifiDisplay invokes pauseWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) PauseWifiDisplay(
 	ctx context.Context,
 ) (_err error) {
@@ -1169,7 +1169,7 @@ func (p *DisplayManagerProxy) PauseWifiDisplay(
 
 // ResumeWifiDisplay invokes resumeWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	ctx context.Context,
 ) (_err error) {
@@ -1240,7 +1240,7 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 
 // GetWifiDisplayStatus invokes getWifiDisplayStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	ctx context.Context,
 ) (_result WifiDisplayStatus, _err error) {
@@ -1321,7 +1321,7 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 
 // SetUserDisabledHdrTypes invokes setUserDisabledHdrTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 	ctx context.Context,
 	userDisabledTypes []int32,
@@ -1410,7 +1410,7 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 
 // SetAreUserDisabledHdrTypesAllowed invokes setAreUserDisabledHdrTypesAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 	ctx context.Context,
 	areUserDisabledHdrTypesAllowed bool,
@@ -1485,7 +1485,7 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 
 // AreUserDisabledHdrTypesAllowed invokes areUserDisabledHdrTypesAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1561,7 +1561,7 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 
 // GetUserDisabledHdrTypes invokes getUserDisabledHdrTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1650,7 +1650,7 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 
 // OverrideHdrTypes invokes overrideHdrTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) OverrideHdrTypes(
 	ctx context.Context,
 	displayId int32,
@@ -1743,7 +1743,7 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 
 // RequestColorMode invokes requestColorMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) RequestColorMode(
 	ctx context.Context,
 	displayId int32,
@@ -1822,7 +1822,7 @@ func (p *DisplayManagerProxy) RequestColorMode(
 
 // CreateVirtualDisplay invokes createVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	ctx context.Context,
 	virtualDisplayConfig VirtualDisplayConfig,
@@ -1936,7 +1936,7 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 
 // ResizeVirtualDisplay invokes resizeVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -2035,7 +2035,7 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 
 // SetVirtualDisplaySurface invokes setVirtualDisplaySurface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -2132,7 +2132,7 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 
 // ReleaseVirtualDisplay invokes releaseVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -2219,7 +2219,7 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 
 // SetVirtualDisplayState invokes setVirtualDisplayState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -2310,7 +2310,7 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 
 // GetStableDisplaySize invokes getStableDisplaySize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetStableDisplaySize(
 	ctx context.Context,
 ) (_result graphics.Point, _err error) {
@@ -2391,7 +2391,7 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 
 // GetBrightnessEvents invokes getBrightnessEvents on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetBrightnessEvents(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -2476,7 +2476,7 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 
 // GetAmbientBrightnessStats invokes getAmbientBrightnessStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -2557,7 +2557,7 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 
 // SetBrightnessConfigurationForUser invokes setBrightnessConfigurationForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	ctx context.Context,
 	c BrightnessConfiguration,
@@ -2646,7 +2646,7 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 
 // SetBrightnessConfigurationForDisplay invokes setBrightnessConfigurationForDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	ctx context.Context,
 	c BrightnessConfiguration,
@@ -2739,7 +2739,7 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 
 // GetBrightnessConfigurationForDisplay invokes getBrightnessConfigurationForDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	ctx context.Context,
 	uniqueDisplayId string,
@@ -2828,7 +2828,7 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 
 // GetBrightnessConfigurationForUser invokes getBrightnessConfigurationForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	ctx context.Context,
 ) (_result BrightnessConfiguration, _err error) {
@@ -2913,7 +2913,7 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 
 // GetDefaultBrightnessConfiguration invokes getDefaultBrightnessConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	ctx context.Context,
 ) (_result BrightnessConfiguration, _err error) {
@@ -2994,7 +2994,7 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 
 // IsMinimalPostProcessingRequested invokes isMinimalPostProcessingRequested on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	ctx context.Context,
 	displayId int32,
@@ -3074,7 +3074,7 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 
 // SetTemporaryBrightness invokes setTemporaryBrightness on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetTemporaryBrightness(
 	ctx context.Context,
 	displayId int32,
@@ -3153,7 +3153,7 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 
 // SetBrightness invokes setBrightness on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetBrightness(
 	ctx context.Context,
 	displayId int32,
@@ -3232,7 +3232,7 @@ func (p *DisplayManagerProxy) SetBrightness(
 
 // GetBrightness invokes getBrightness on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetBrightness(
 	ctx context.Context,
 	displayId int32,
@@ -3312,7 +3312,7 @@ func (p *DisplayManagerProxy) GetBrightness(
 
 // SetTemporaryAutoBrightnessAdjustment invokes setTemporaryAutoBrightnessAdjustment on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 	ctx context.Context,
 	adjustment float32,
@@ -3387,7 +3387,7 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 
 // GetMinimumBrightnessCurve invokes getMinimumBrightnessCurve on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	ctx context.Context,
 ) (_result Curve, _err error) {
@@ -3468,7 +3468,7 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 
 // GetBrightnessInfo invokes getBrightnessInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetBrightnessInfo(
 	ctx context.Context,
 	displayId int32,
@@ -3553,7 +3553,7 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 
 // GetPreferredWideGamutColorSpaceId invokes getPreferredWideGamutColorSpaceId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3629,7 +3629,7 @@ func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 
 // SetUserPreferredDisplayMode invokes setUserPreferredDisplayMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
@@ -3722,7 +3722,7 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 
 // GetUserPreferredDisplayMode invokes getUserPreferredDisplayMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
@@ -3809,7 +3809,7 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 
 // GetSystemPreferredDisplayMode invokes getSystemPreferredDisplayMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
@@ -3896,7 +3896,7 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 
 // SetHdrConversionMode invokes setHdrConversionMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetHdrConversionMode(
 	ctx context.Context,
 	hdrConversionMode HdrConversionMode,
@@ -3977,7 +3977,7 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 
 // GetHdrConversionModeSetting invokes getHdrConversionModeSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	ctx context.Context,
 ) (_result HdrConversionMode, _err error) {
@@ -4058,7 +4058,7 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 
 // GetHdrConversionMode invokes getHdrConversionMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetHdrConversionMode(
 	ctx context.Context,
 ) (_result HdrConversionMode, _err error) {
@@ -4139,7 +4139,7 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 
 // GetSupportedHdrOutputTypes invokes getSupportedHdrOutputTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -4228,7 +4228,7 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 
 // SetShouldAlwaysRespectAppRequestedMode invokes setShouldAlwaysRespectAppRequestedMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 	ctx context.Context,
 	enabled bool,
@@ -4303,7 +4303,7 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 
 // ShouldAlwaysRespectAppRequestedMode invokes shouldAlwaysRespectAppRequestedMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4379,7 +4379,7 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 
 // SetRefreshRateSwitchingType invokes setRefreshRateSwitchingType on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 	ctx context.Context,
 	newValue int32,
@@ -4454,7 +4454,7 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 
 // GetRefreshRateSwitchingType invokes getRefreshRateSwitchingType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4530,7 +4530,7 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 
 // GetDisplayDecorationSupport invokes getDisplayDecorationSupport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	displayId int32,
@@ -4615,7 +4615,7 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 
 // SetDisplayIdToMirror invokes setDisplayIdToMirror on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4706,7 +4706,7 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 
 // GetOverlaySupport invokes getOverlaySupport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) GetOverlaySupport(
 	ctx context.Context,
 ) (_result hardware.OverlayProperties, _err error) {
@@ -4787,7 +4787,7 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 
 // EnableConnectedDisplay invokes enableConnectedDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) EnableConnectedDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -4862,7 +4862,7 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 
 // DisableConnectedDisplay invokes disableConnectedDisplay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DisplayManagerProxy) DisableConnectedDisplay(
 	ctx context.Context,
 	displayId int32,

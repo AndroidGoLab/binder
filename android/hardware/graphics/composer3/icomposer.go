@@ -49,7 +49,7 @@ var _ IComposer = (*ComposerProxy)(nil)
 
 // CreateClient invokes createClient on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComposerProxy) CreateClient(
 	ctx context.Context,
 ) (_result IComposerClient, _err error) {
@@ -136,7 +136,7 @@ func (p *ComposerProxy) CreateClient(
 
 // GetCapabilities invokes getCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ComposerProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result []Capability, _err error) {

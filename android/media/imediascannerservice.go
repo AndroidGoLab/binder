@@ -45,7 +45,7 @@ var _ IMediaScannerService = (*MediaScannerServiceProxy)(nil)
 
 // RequestScanFile invokes requestScanFile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaScannerServiceProxy) RequestScanFile(
 	ctx context.Context,
 	path string,
@@ -140,7 +140,7 @@ func (p *MediaScannerServiceProxy) RequestScanFile(
 
 // ScanFile invokes scanFile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MediaScannerServiceProxy) ScanFile(
 	ctx context.Context,
 	path string,

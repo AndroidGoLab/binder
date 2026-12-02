@@ -152,7 +152,7 @@ var _ ICameraService = (*CameraServiceProxy)(nil)
 
 // GetNumberOfCameras invokes getNumberOfCameras on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetNumberOfCameras(
 	ctx context.Context,
 	type_ int32,
@@ -232,7 +232,7 @@ func (p *CameraServiceProxy) GetNumberOfCameras(
 
 // GetCameraInfo invokes getCameraInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetCameraInfo(
 	ctx context.Context,
 	cameraId int32,
@@ -321,7 +321,7 @@ func (p *CameraServiceProxy) GetCameraInfo(
 
 // Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) Connect(
 	ctx context.Context,
 	client ICameraClient,
@@ -444,7 +444,7 @@ func (p *CameraServiceProxy) Connect(
 
 // ConnectDevice invokes connectDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) ConnectDevice(
 	ctx context.Context,
 	callbacks camera2.ICameraDeviceCallbacks,
@@ -567,7 +567,7 @@ func (p *CameraServiceProxy) ConnectDevice(
 
 // AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) AddListener(
 	ctx context.Context,
 	listener ICameraServiceListener,
@@ -677,7 +677,7 @@ func (p *CameraServiceProxy) AddListener(
 
 // GetConcurrentCameraIds invokes getConcurrentCameraIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetConcurrentCameraIds(
 	ctx context.Context,
 ) (_result []utils.ConcurrentCameraIdCombination, _err error) {
@@ -771,7 +771,7 @@ func (p *CameraServiceProxy) GetConcurrentCameraIds(
 
 // IsConcurrentSessionConfigurationSupported invokes isConcurrentSessionConfigurationSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) IsConcurrentSessionConfigurationSupported(
 	ctx context.Context,
 	sessions []utils.CameraIdAndSessionConfiguration,
@@ -871,7 +871,7 @@ func (p *CameraServiceProxy) IsConcurrentSessionConfigurationSupported(
 
 // RemapCameraIds invokes remapCameraIds on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) RemapCameraIds(
 	ctx context.Context,
 	cameraIdRemapping CameraIdRemapping,
@@ -952,7 +952,7 @@ func (p *CameraServiceProxy) RemapCameraIds(
 
 // InjectSessionParams invokes injectSessionParams on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) InjectSessionParams(
 	ctx context.Context,
 	cameraId string,
@@ -1037,7 +1037,7 @@ func (p *CameraServiceProxy) InjectSessionParams(
 
 // RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener ICameraServiceListener,
@@ -1124,7 +1124,7 @@ func (p *CameraServiceProxy) RemoveListener(
 
 // GetCameraCharacteristics invokes getCameraCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetCameraCharacteristics(
 	ctx context.Context,
 	cameraId string,
@@ -1217,7 +1217,7 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 
 // GetCameraVendorTagDescriptor invokes getCameraVendorTagDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetCameraVendorTagDescriptor(
 	ctx context.Context,
 ) (_result params.VendorTagDescriptor, _err error) {
@@ -1298,7 +1298,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagDescriptor(
 
 // GetCameraVendorTagCache invokes getCameraVendorTagCache on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetCameraVendorTagCache(
 	ctx context.Context,
 ) (_result params.VendorTagDescriptorCache, _err error) {
@@ -1379,7 +1379,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagCache(
 
 // GetLegacyParameters invokes getLegacyParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetLegacyParameters(
 	ctx context.Context,
 	cameraId int32,
@@ -1459,7 +1459,7 @@ func (p *CameraServiceProxy) GetLegacyParameters(
 
 // SupportsCameraApi invokes supportsCameraApi on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) SupportsCameraApi(
 	ctx context.Context,
 	cameraId string,
@@ -1543,7 +1543,7 @@ func (p *CameraServiceProxy) SupportsCameraApi(
 
 // IsHiddenPhysicalCamera invokes isHiddenPhysicalCamera on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) IsHiddenPhysicalCamera(
 	ctx context.Context,
 	cameraId string,
@@ -1623,7 +1623,7 @@ func (p *CameraServiceProxy) IsHiddenPhysicalCamera(
 
 // InjectCamera invokes injectCamera on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) InjectCamera(
 	ctx context.Context,
 	packageName string,
@@ -1730,7 +1730,7 @@ func (p *CameraServiceProxy) InjectCamera(
 
 // SetTorchMode invokes setTorchMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) SetTorchMode(
 	ctx context.Context,
 	cameraId string,
@@ -1825,7 +1825,7 @@ func (p *CameraServiceProxy) SetTorchMode(
 
 // TurnOnTorchWithStrengthLevel invokes turnOnTorchWithStrengthLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) TurnOnTorchWithStrengthLevel(
 	ctx context.Context,
 	cameraId string,
@@ -1920,7 +1920,7 @@ func (p *CameraServiceProxy) TurnOnTorchWithStrengthLevel(
 
 // GetTorchStrengthLevel invokes getTorchStrengthLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetTorchStrengthLevel(
 	ctx context.Context,
 	cameraId string,
@@ -2202,7 +2202,7 @@ func (p *CameraServiceProxy) NotifyDeviceStateChange(
 
 // ReportExtensionSessionStats invokes reportExtensionSessionStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) ReportExtensionSessionStats(
 	ctx context.Context,
 	stats CameraExtensionSessionStats,
@@ -2288,7 +2288,7 @@ func (p *CameraServiceProxy) ReportExtensionSessionStats(
 
 // CreateDefaultRequest invokes createDefaultRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) CreateDefaultRequest(
 	ctx context.Context,
 	cameraId string,
@@ -2377,7 +2377,7 @@ func (p *CameraServiceProxy) CreateDefaultRequest(
 
 // IsSessionConfigurationWithParametersSupported invokes isSessionConfigurationWithParametersSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) IsSessionConfigurationWithParametersSupported(
 	ctx context.Context,
 	cameraId string,
@@ -2467,7 +2467,7 @@ func (p *CameraServiceProxy) IsSessionConfigurationWithParametersSupported(
 
 // GetSessionCharacteristics invokes getSessionCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CameraServiceProxy) GetSessionCharacteristics(
 	ctx context.Context,
 	cameraId string,

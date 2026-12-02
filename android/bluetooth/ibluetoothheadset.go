@@ -112,7 +112,7 @@ var _ IBluetoothHeadset = (*BluetoothHeadsetProxy)(nil)
 
 // GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -224,7 +224,7 @@ func (p *BluetoothHeadsetProxy) GetConnectedDevices(
 
 // GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -354,7 +354,7 @@ func (p *BluetoothHeadsetProxy) GetDevicesMatchingConnectionStates(
 
 // GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -458,7 +458,7 @@ func (p *BluetoothHeadsetProxy) GetConnectionState(
 
 // StartVoiceRecognition invokes startVoiceRecognition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) StartVoiceRecognition(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -562,7 +562,7 @@ func (p *BluetoothHeadsetProxy) StartVoiceRecognition(
 
 // StopVoiceRecognition invokes stopVoiceRecognition on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) StopVoiceRecognition(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -666,7 +666,7 @@ func (p *BluetoothHeadsetProxy) StopVoiceRecognition(
 
 // IsAudioConnected invokes isAudioConnected on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) IsAudioConnected(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -770,7 +770,7 @@ func (p *BluetoothHeadsetProxy) IsAudioConnected(
 
 // SendVendorSpecificResultCode invokes sendVendorSpecificResultCode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) SendVendorSpecificResultCode(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -882,7 +882,7 @@ func (p *BluetoothHeadsetProxy) SendVendorSpecificResultCode(
 
 // Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -986,7 +986,7 @@ func (p *BluetoothHeadsetProxy) Connect(
 
 // Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1090,7 +1090,7 @@ func (p *BluetoothHeadsetProxy) Disconnect(
 
 // SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1198,7 +1198,7 @@ func (p *BluetoothHeadsetProxy) SetConnectionPolicy(
 
 // GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1302,7 +1302,7 @@ func (p *BluetoothHeadsetProxy) GetConnectionPolicy(
 
 // GetAudioState invokes getAudioState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) GetAudioState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1406,7 +1406,7 @@ func (p *BluetoothHeadsetProxy) GetAudioState(
 
 // ConnectAudio invokes connectAudio on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) ConnectAudio(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1500,7 +1500,7 @@ func (p *BluetoothHeadsetProxy) ConnectAudio(
 
 // DisconnectAudio invokes disconnectAudio on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) DisconnectAudio(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1594,7 +1594,7 @@ func (p *BluetoothHeadsetProxy) DisconnectAudio(
 
 // SetAudioRouteAllowed invokes setAudioRouteAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) SetAudioRouteAllowed(
 	ctx context.Context,
 	allowed bool,
@@ -1687,7 +1687,7 @@ func (p *BluetoothHeadsetProxy) SetAudioRouteAllowed(
 
 // GetAudioRouteAllowed invokes getAudioRouteAllowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) GetAudioRouteAllowed(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1781,7 +1781,7 @@ func (p *BluetoothHeadsetProxy) GetAudioRouteAllowed(
 
 // SetForceScoAudio invokes setForceScoAudio on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) SetForceScoAudio(
 	ctx context.Context,
 	forced bool,
@@ -1874,7 +1874,7 @@ func (p *BluetoothHeadsetProxy) SetForceScoAudio(
 
 // StartScoUsingVirtualVoiceCall invokes startScoUsingVirtualVoiceCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) StartScoUsingVirtualVoiceCall(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1968,7 +1968,7 @@ func (p *BluetoothHeadsetProxy) StartScoUsingVirtualVoiceCall(
 
 // StopScoUsingVirtualVoiceCall invokes stopScoUsingVirtualVoiceCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) StopScoUsingVirtualVoiceCall(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2062,7 +2062,7 @@ func (p *BluetoothHeadsetProxy) StopScoUsingVirtualVoiceCall(
 
 // SetActiveDevice invokes setActiveDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) SetActiveDevice(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2166,7 +2166,7 @@ func (p *BluetoothHeadsetProxy) SetActiveDevice(
 
 // GetActiveDevice invokes getActiveDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) GetActiveDevice(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2265,7 +2265,7 @@ func (p *BluetoothHeadsetProxy) GetActiveDevice(
 
 // IsInbandRingingEnabled invokes isInbandRingingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) IsInbandRingingEnabled(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2359,7 +2359,7 @@ func (p *BluetoothHeadsetProxy) IsInbandRingingEnabled(
 
 // IsNoiseReductionSupported invokes isNoiseReductionSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) IsNoiseReductionSupported(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2463,7 +2463,7 @@ func (p *BluetoothHeadsetProxy) IsNoiseReductionSupported(
 
 // IsVoiceRecognitionSupported invokes isVoiceRecognitionSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothHeadsetProxy) IsVoiceRecognitionSupported(
 	ctx context.Context,
 	device BluetoothDevice,

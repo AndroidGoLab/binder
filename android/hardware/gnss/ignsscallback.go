@@ -91,7 +91,7 @@ var _ IGnssCallback = (*GnssCallbackProxy)(nil)
 
 // GnssSetCapabilitiesCb invokes gnssSetCapabilitiesCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssSetCapabilitiesCb(
 	ctx context.Context,
 	capabilities int32,
@@ -166,7 +166,7 @@ func (p *GnssCallbackProxy) GnssSetCapabilitiesCb(
 
 // GnssStatusCb invokes gnssStatusCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssStatusCb(
 	ctx context.Context,
 	status IGnssCallbackGnssStatusValue,
@@ -241,7 +241,7 @@ func (p *GnssCallbackProxy) GnssStatusCb(
 
 // GnssSvStatusCb invokes gnssSvStatusCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssSvStatusCb(
 	ctx context.Context,
 	svInfoList []IGnssCallbackGnssSvInfo,
@@ -332,7 +332,7 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 
 // GnssLocationCb invokes gnssLocationCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssLocationCb(
 	ctx context.Context,
 	location GnssLocation,
@@ -413,7 +413,7 @@ func (p *GnssCallbackProxy) GnssLocationCb(
 
 // GnssNmeaCb invokes gnssNmeaCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssNmeaCb(
 	ctx context.Context,
 	timestamp int64,
@@ -492,7 +492,7 @@ func (p *GnssCallbackProxy) GnssNmeaCb(
 
 // GnssAcquireWakelockCb invokes gnssAcquireWakelockCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssAcquireWakelockCb(
 	ctx context.Context,
 ) (_err error) {
@@ -563,7 +563,7 @@ func (p *GnssCallbackProxy) GnssAcquireWakelockCb(
 
 // GnssReleaseWakelockCb invokes gnssReleaseWakelockCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssReleaseWakelockCb(
 	ctx context.Context,
 ) (_err error) {
@@ -634,7 +634,7 @@ func (p *GnssCallbackProxy) GnssReleaseWakelockCb(
 
 // GnssSetSystemInfoCb invokes gnssSetSystemInfoCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 	ctx context.Context,
 	info IGnssCallbackGnssSystemInfo,
@@ -715,7 +715,7 @@ func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 
 // GnssRequestTimeCb invokes gnssRequestTimeCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssRequestTimeCb(
 	ctx context.Context,
 ) (_err error) {
@@ -786,7 +786,7 @@ func (p *GnssCallbackProxy) GnssRequestTimeCb(
 
 // GnssRequestLocationCb invokes gnssRequestLocationCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssRequestLocationCb(
 	ctx context.Context,
 	independentFromGnss bool,
@@ -865,7 +865,7 @@ func (p *GnssCallbackProxy) GnssRequestLocationCb(
 
 // GnssSetSignalTypeCapabilitiesCb invokes gnssSetSignalTypeCapabilitiesCb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GnssCallbackProxy) GnssSetSignalTypeCapabilitiesCb(
 	ctx context.Context,
 	gnssSignalTypes []GnssSignalType,

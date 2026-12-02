@@ -57,7 +57,7 @@ var _ IThreadChip = (*ThreadChipProxy)(nil)
 
 // Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThreadChipProxy) Open(
 	ctx context.Context,
 	callback IThreadChipCallback,
@@ -144,7 +144,7 @@ func (p *ThreadChipProxy) Open(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThreadChipProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -215,7 +215,7 @@ func (p *ThreadChipProxy) Close(
 
 // HardwareReset invokes hardwareReset on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThreadChipProxy) HardwareReset(
 	ctx context.Context,
 ) (_err error) {
@@ -286,7 +286,7 @@ func (p *ThreadChipProxy) HardwareReset(
 
 // SendSpinelFrame invokes sendSpinelFrame on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ThreadChipProxy) SendSpinelFrame(
 	ctx context.Context,
 	frame []byte,

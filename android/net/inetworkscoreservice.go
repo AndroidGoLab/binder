@@ -72,7 +72,7 @@ var _ INetworkScoreService = (*NetworkScoreServiceProxy)(nil)
 
 // UpdateScores invokes updateScores on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) UpdateScores(
 	ctx context.Context,
 	networks []ScoredNetwork,
@@ -172,7 +172,7 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 
 // ClearScores invokes clearScores on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) ClearScores(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -248,7 +248,7 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 
 // SetActiveScorer invokes setActiveScorer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	ctx context.Context,
 	packageName string,
@@ -328,7 +328,7 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 
 // DisableScoring invokes disableScoring on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) DisableScoring(
 	ctx context.Context,
 ) (_err error) {
@@ -399,7 +399,7 @@ func (p *NetworkScoreServiceProxy) DisableScoring(
 
 // RegisterNetworkScoreCache invokes registerNetworkScoreCache on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	ctx context.Context,
 	networkType int32,
@@ -494,7 +494,7 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 
 // UnregisterNetworkScoreCache invokes unregisterNetworkScoreCache on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	ctx context.Context,
 	networkType int32,
@@ -585,7 +585,7 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 
 // RequestScores invokes requestScores on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) RequestScores(
 	ctx context.Context,
 	networks []NetworkKey,
@@ -685,7 +685,7 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 
 // IsCallerActiveScorer invokes isCallerActiveScorer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -765,7 +765,7 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 
 // GetActiveScorerPackage invokes getActiveScorerPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -841,7 +841,7 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 
 // GetActiveScorer invokes getActiveScorer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	ctx context.Context,
 ) (_result NetworkScorerAppData, _err error) {
@@ -922,7 +922,7 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 
 // GetAllValidScorers invokes getAllValidScorers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 	ctx context.Context,
 ) (_result []NetworkScorerAppData, _err error) {

@@ -45,7 +45,7 @@ var _ IStopUserCallback = (*StopUserCallbackProxy)(nil)
 
 // UserStopped invokes userStopped on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StopUserCallbackProxy) UserStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -120,7 +120,7 @@ func (p *StopUserCallbackProxy) UserStopped(
 
 // UserStopAborted invokes userStopAborted on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StopUserCallbackProxy) UserStopAborted(
 	ctx context.Context,
 ) (_err error) {

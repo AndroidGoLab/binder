@@ -57,7 +57,7 @@ var _ ITranscodingClient = (*TranscodingClientProxy)(nil)
 
 // SubmitRequest invokes submitRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TranscodingClientProxy) SubmitRequest(
 	ctx context.Context,
 	request TranscodingRequestParcel,
@@ -174,7 +174,7 @@ func (p *TranscodingClientProxy) SubmitRequest(
 
 // CancelSession invokes cancelSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TranscodingClientProxy) CancelSession(
 	ctx context.Context,
 	sessionId int32,
@@ -254,7 +254,7 @@ func (p *TranscodingClientProxy) CancelSession(
 
 // GetSessionWithId invokes getSessionWithId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TranscodingClientProxy) GetSessionWithId(
 	ctx context.Context,
 	sessionId int32,
@@ -365,7 +365,7 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 
 // AddClientUid invokes addClientUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TranscodingClientProxy) AddClientUid(
 	ctx context.Context,
 	sessionId int32,
@@ -449,7 +449,7 @@ func (p *TranscodingClientProxy) AddClientUid(
 
 // GetClientUids invokes getClientUids on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TranscodingClientProxy) GetClientUids(
 	ctx context.Context,
 	sessionId int32,
@@ -542,7 +542,7 @@ func (p *TranscodingClientProxy) GetClientUids(
 
 // Unregister invokes unregister on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TranscodingClientProxy) Unregister(
 	ctx context.Context,
 ) (_err error) {

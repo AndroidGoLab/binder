@@ -54,7 +54,7 @@ var _ IHdmiConnection = (*HdmiConnectionProxy)(nil)
 
 // GetPortInfo invokes getPortInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiConnectionProxy) GetPortInfo(
 	ctx context.Context,
 ) (_result []HdmiPortInfo, _err error) {
@@ -148,7 +148,7 @@ func (p *HdmiConnectionProxy) GetPortInfo(
 
 // IsConnected invokes isConnected on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiConnectionProxy) IsConnected(
 	ctx context.Context,
 	portId int32,
@@ -228,7 +228,7 @@ func (p *HdmiConnectionProxy) IsConnected(
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiConnectionProxy) SetCallback(
 	ctx context.Context,
 	callback IHdmiConnectionCallback,
@@ -315,7 +315,7 @@ func (p *HdmiConnectionProxy) SetCallback(
 
 // SetHpdSignal invokes setHpdSignal on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiConnectionProxy) SetHpdSignal(
 	ctx context.Context,
 	signal HpdSignal,
@@ -394,7 +394,7 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 
 // GetHpdSignal invokes getHpdSignal on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *HdmiConnectionProxy) GetHpdSignal(
 	ctx context.Context,
 	portId int32,

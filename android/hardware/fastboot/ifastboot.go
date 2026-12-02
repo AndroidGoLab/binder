@@ -61,7 +61,7 @@ var _ IFastboot = (*FastbootProxy)(nil)
 
 // DoOemCommand invokes doOemCommand on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FastbootProxy) DoOemCommand(
 	ctx context.Context,
 	oemCmd string,
@@ -141,7 +141,7 @@ func (p *FastbootProxy) DoOemCommand(
 
 // DoOemSpecificErase invokes doOemSpecificErase on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FastbootProxy) DoOemSpecificErase(
 	ctx context.Context,
 ) (_err error) {
@@ -212,7 +212,7 @@ func (p *FastbootProxy) DoOemSpecificErase(
 
 // GetBatteryVoltageFlashingThreshold invokes getBatteryVoltageFlashingThreshold on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -288,7 +288,7 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 
 // GetOffModeChargeState invokes getOffModeChargeState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FastbootProxy) GetOffModeChargeState(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -364,7 +364,7 @@ func (p *FastbootProxy) GetOffModeChargeState(
 
 // GetPartitionType invokes getPartitionType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FastbootProxy) GetPartitionType(
 	ctx context.Context,
 	partitionName string,
@@ -445,7 +445,7 @@ func (p *FastbootProxy) GetPartitionType(
 
 // GetVariant invokes getVariant on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FastbootProxy) GetVariant(
 	ctx context.Context,
 ) (_result string, _err error) {

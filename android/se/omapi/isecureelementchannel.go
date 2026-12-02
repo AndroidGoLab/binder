@@ -57,7 +57,7 @@ var _ ISecureElementChannel = (*SecureElementChannelProxy)(nil)
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementChannelProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -128,7 +128,7 @@ func (p *SecureElementChannelProxy) Close(
 
 // IsClosed invokes isClosed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementChannelProxy) IsClosed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -204,7 +204,7 @@ func (p *SecureElementChannelProxy) IsClosed(
 
 // IsBasicChannel invokes isBasicChannel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementChannelProxy) IsBasicChannel(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -280,7 +280,7 @@ func (p *SecureElementChannelProxy) IsBasicChannel(
 
 // GetSelectResponse invokes getSelectResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementChannelProxy) GetSelectResponse(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -356,7 +356,7 @@ func (p *SecureElementChannelProxy) GetSelectResponse(
 
 // Transmit invokes transmit on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementChannelProxy) Transmit(
 	ctx context.Context,
 	command []byte,
@@ -444,7 +444,7 @@ func (p *SecureElementChannelProxy) Transmit(
 
 // SelectNext invokes selectNext on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SecureElementChannelProxy) SelectNext(
 	ctx context.Context,
 ) (_result bool, _err error) {

@@ -55,7 +55,7 @@ var _ IMbmsGroupCallService = (*MbmsGroupCallServiceProxy)(nil)
 
 // Initialize invokes initialize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsGroupCallServiceProxy) Initialize(
 	ctx context.Context,
 	callback mbms.IMbmsGroupCallSessionCallback,
@@ -151,7 +151,7 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 
 // StopGroupCall invokes stopGroupCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 	ctx context.Context,
 	subId int32,
@@ -230,7 +230,7 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 
 // UpdateGroupCall invokes updateGroupCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	ctx context.Context,
 	subscriptionId int32,
@@ -333,7 +333,7 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 
 // StartGroupCall invokes startGroupCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	ctx context.Context,
 	subscriptionId int32,
@@ -457,7 +457,7 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 
 // Dispose invokes dispose on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsGroupCallServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,

@@ -57,7 +57,7 @@ var _ IStorageSession = (*StorageSessionProxy)(nil)
 
 // CommitChanges invokes commitChanges on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageSessionProxy) CommitChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -128,7 +128,7 @@ func (p *StorageSessionProxy) CommitChanges(
 
 // AbandonChanges invokes abandonChanges on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageSessionProxy) AbandonChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -199,7 +199,7 @@ func (p *StorageSessionProxy) AbandonChanges(
 
 // OpenFile invokes openFile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageSessionProxy) OpenFile(
 	ctx context.Context,
 	filePath string,
@@ -300,7 +300,7 @@ func (p *StorageSessionProxy) OpenFile(
 
 // DeleteFile invokes deleteFile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageSessionProxy) DeleteFile(
 	ctx context.Context,
 	filePath string,
@@ -385,7 +385,7 @@ func (p *StorageSessionProxy) DeleteFile(
 
 // RenameFile invokes renameFile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageSessionProxy) RenameFile(
 	ctx context.Context,
 	currentPath string,
@@ -474,7 +474,7 @@ func (p *StorageSessionProxy) RenameFile(
 
 // OpenDir invokes openDir on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StorageSessionProxy) OpenDir(
 	ctx context.Context,
 	path string,

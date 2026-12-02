@@ -46,7 +46,7 @@ var _ ITunerFrontendCallback = (*TunerFrontendCallbackProxy)(nil)
 
 // OnEvent invokes onEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendCallbackProxy) OnEvent(
 	ctx context.Context,
 	frontendEventType tvTuner.FrontendEventType,
@@ -121,7 +121,7 @@ func (p *TunerFrontendCallbackProxy) OnEvent(
 
 // OnScanMessage invokes onScanMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerFrontendCallbackProxy) OnScanMessage(
 	ctx context.Context,
 	messageType tvTuner.FrontendScanMessageType,

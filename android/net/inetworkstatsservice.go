@@ -92,7 +92,7 @@ var _ INetworkStatsService = (*NetworkStatsServiceProxy)(nil)
 
 // OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) OpenSession(
 	ctx context.Context,
 ) (_result INetworkStatsSession, _err error) {
@@ -179,7 +179,7 @@ func (p *NetworkStatsServiceProxy) OpenSession(
 
 // OpenSessionForUsageStats invokes openSessionForUsageStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 	ctx context.Context,
 	flags int32,
@@ -274,7 +274,7 @@ func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 
 // GetDataLayerSnapshotForUid invokes getDataLayerSnapshotForUid on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 	ctx context.Context,
 	uid int32,
@@ -359,7 +359,7 @@ func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 
 // GetUidStatsForTransport invokes getUidStatsForTransport on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 	ctx context.Context,
 	transport int32,
@@ -444,7 +444,7 @@ func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 
 // GetMobileIfaces invokes getMobileIfaces on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -533,7 +533,7 @@ func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 
 // IncrementOperationCount invokes incrementOperationCount on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 	ctx context.Context,
 	uid int32,
@@ -616,7 +616,7 @@ func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 
 // NotifyNetworkStatus invokes notifyNetworkStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 	ctx context.Context,
 	defaultNetworks []Network,
@@ -745,7 +745,7 @@ func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 
 // ForceUpdate invokes forceUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) ForceUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -816,7 +816,7 @@ func (p *NetworkStatsServiceProxy) ForceUpdate(
 
 // RegisterUsageCallback invokes registerUsageCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 	ctx context.Context,
 	request *DataUsageRequest,
@@ -924,7 +924,7 @@ func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 
 // UnregisterUsageRequest invokes unregisterUsageRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 	ctx context.Context,
 	request *DataUsageRequest,
@@ -1002,7 +1002,7 @@ func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 
 // GetUidStats invokes getUidStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) GetUidStats(
 	ctx context.Context,
 	uid int32,
@@ -1086,7 +1086,7 @@ func (p *NetworkStatsServiceProxy) GetUidStats(
 
 // GetIfaceStats invokes getIfaceStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) GetIfaceStats(
 	ctx context.Context,
 	iface string,
@@ -1170,7 +1170,7 @@ func (p *NetworkStatsServiceProxy) GetIfaceStats(
 
 // GetTotalStats invokes getTotalStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) GetTotalStats(
 	ctx context.Context,
 	type_ int32,
@@ -1250,7 +1250,7 @@ func (p *NetworkStatsServiceProxy) GetTotalStats(
 
 // RegisterNetworkStatsProvider invokes registerNetworkStatsProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 	ctx context.Context,
 	tag string,
@@ -1349,7 +1349,7 @@ func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 
 // NoteUidForeground invokes noteUidForeground on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) NoteUidForeground(
 	ctx context.Context,
 	uid int32,
@@ -1428,7 +1428,7 @@ func (p *NetworkStatsServiceProxy) NoteUidForeground(
 
 // AdvisePersistThreshold invokes advisePersistThreshold on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 	ctx context.Context,
 	thresholdBytes int64,
@@ -1503,7 +1503,7 @@ func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 
 // SetStatsProviderWarningAndLimitAsync invokes setStatsProviderWarningAndLimitAsync on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *NetworkStatsServiceProxy) SetStatsProviderWarningAndLimitAsync(
 	ctx context.Context,
 	iface string,

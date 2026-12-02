@@ -87,7 +87,7 @@ var _ IGameManagerService = (*GameManagerServiceProxy)(nil)
 
 // GetGameMode invokes getGameMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) GetGameMode(
 	ctx context.Context,
 	packageName string,
@@ -171,7 +171,7 @@ func (p *GameManagerServiceProxy) GetGameMode(
 
 // SetGameMode invokes setGameMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) SetGameMode(
 	ctx context.Context,
 	packageName string,
@@ -254,7 +254,7 @@ func (p *GameManagerServiceProxy) SetGameMode(
 
 // GetAvailableGameModes invokes getAvailableGameModes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	ctx context.Context,
 	packageName string,
@@ -351,7 +351,7 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 
 // IsAngleEnabled invokes isAngleEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) IsAngleEnabled(
 	ctx context.Context,
 	packageName string,
@@ -435,7 +435,7 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 
 // NotifyGraphicsEnvironmentSetup invokes notifyGraphicsEnvironmentSetup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	ctx context.Context,
 	packageName string,
@@ -514,7 +514,7 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 
 // SetGameState invokes setGameState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) SetGameState(
 	ctx context.Context,
 	packageName string,
@@ -603,7 +603,7 @@ func (p *GameManagerServiceProxy) SetGameState(
 
 // GetGameModeInfo invokes getGameModeInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) GetGameModeInfo(
 	ctx context.Context,
 	packageName string,
@@ -692,7 +692,7 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 
 // SetGameServiceProvider invokes setGameServiceProvider on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) SetGameServiceProvider(
 	ctx context.Context,
 	packageName string,
@@ -767,7 +767,7 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 
 // UpdateResolutionScalingFactor invokes updateResolutionScalingFactor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	ctx context.Context,
 	packageName string,
@@ -854,7 +854,7 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 
 // GetResolutionScalingFactor invokes getResolutionScalingFactor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	ctx context.Context,
 	packageName string,
@@ -942,7 +942,7 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 
 // UpdateCustomGameModeConfiguration invokes updateCustomGameModeConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	ctx context.Context,
 	packageName string,
@@ -1031,7 +1031,7 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 
 // AddGameModeListener invokes addGameModeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) AddGameModeListener(
 	ctx context.Context,
 	gameModeListener IGameModeListener,
@@ -1118,7 +1118,7 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 
 // RemoveGameModeListener invokes removeGameModeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	ctx context.Context,
 	gameModeListener IGameModeListener,
@@ -1205,7 +1205,7 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 
 // AddGameStateListener invokes addGameStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) AddGameStateListener(
 	ctx context.Context,
 	gameStateListener IGameStateListener,
@@ -1292,7 +1292,7 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 
 // RemoveGameStateListener invokes removeGameStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	ctx context.Context,
 	gameStateListener IGameStateListener,
@@ -1379,7 +1379,7 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 
 // ToggleGameDefaultFrameRate invokes toggleGameDefaultFrameRate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 	ctx context.Context,
 	isEnabled bool,

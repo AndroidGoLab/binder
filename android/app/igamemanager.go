@@ -42,7 +42,7 @@ var _ IGameManager = (*GameManagerProxy)(nil)
 
 // GetGameMode invokes getGameMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *GameManagerProxy) GetGameMode(
 	ctx context.Context,
 ) (_result int32, _err error) {

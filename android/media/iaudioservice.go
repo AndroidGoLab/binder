@@ -837,7 +837,7 @@ var _ IAudioService = (*AudioServiceProxy)(nil)
 
 // TrackPlayer invokes trackPlayer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) TrackPlayer(
 	ctx context.Context,
 	pic PlayerBasePlayerIdCard,
@@ -1133,7 +1133,7 @@ func (p *AudioServiceProxy) ReleasePlayer(
 
 // TrackRecorder invokes trackRecorder on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) TrackRecorder(
 	ctx context.Context,
 	recorder binder.IBinder,
@@ -1511,7 +1511,7 @@ func (p *AudioServiceProxy) PortEvent(
 
 // AdjustStreamVolume invokes adjustStreamVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AdjustStreamVolume(
 	ctx context.Context,
 	streamType int32,
@@ -1598,7 +1598,7 @@ func (p *AudioServiceProxy) AdjustStreamVolume(
 
 // AdjustStreamVolumeWithAttribution invokes adjustStreamVolumeWithAttribution on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AdjustStreamVolumeWithAttribution(
 	ctx context.Context,
 	streamType int32,
@@ -1688,7 +1688,7 @@ func (p *AudioServiceProxy) AdjustStreamVolumeWithAttribution(
 
 // SetStreamVolume invokes setStreamVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetStreamVolume(
 	ctx context.Context,
 	streamType int32,
@@ -1775,7 +1775,7 @@ func (p *AudioServiceProxy) SetStreamVolume(
 
 // SetStreamVolumeWithAttribution invokes setStreamVolumeWithAttribution on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetStreamVolumeWithAttribution(
 	ctx context.Context,
 	streamType int32,
@@ -1865,7 +1865,7 @@ func (p *AudioServiceProxy) SetStreamVolumeWithAttribution(
 
 // SetDeviceVolume invokes setDeviceVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetDeviceVolume(
 	ctx context.Context,
 	vi VolumeInfo,
@@ -1960,7 +1960,7 @@ func (p *AudioServiceProxy) SetDeviceVolume(
 
 // GetDeviceVolume invokes getDeviceVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetDeviceVolume(
 	ctx context.Context,
 	vi VolumeInfo,
@@ -2147,7 +2147,7 @@ func (p *AudioServiceProxy) HandleVolumeKey(
 
 // IsStreamMute invokes isStreamMute on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsStreamMute(
 	ctx context.Context,
 	streamType int32,
@@ -2227,7 +2227,7 @@ func (p *AudioServiceProxy) IsStreamMute(
 
 // ForceRemoteSubmixFullVolume invokes forceRemoteSubmixFullVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) ForceRemoteSubmixFullVolume(
 	ctx context.Context,
 	startForcing bool,
@@ -2318,7 +2318,7 @@ func (p *AudioServiceProxy) ForceRemoteSubmixFullVolume(
 
 // IsMasterMute invokes isMasterMute on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsMasterMute(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2394,7 +2394,7 @@ func (p *AudioServiceProxy) IsMasterMute(
 
 // SetMasterMute invokes setMasterMute on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetMasterMute(
 	ctx context.Context,
 	mute bool,
@@ -2483,7 +2483,7 @@ func (p *AudioServiceProxy) SetMasterMute(
 
 // GetStreamVolume invokes getStreamVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetStreamVolume(
 	ctx context.Context,
 	streamType int32,
@@ -2563,7 +2563,7 @@ func (p *AudioServiceProxy) GetStreamVolume(
 
 // GetStreamMinVolume invokes getStreamMinVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetStreamMinVolume(
 	ctx context.Context,
 	streamType int32,
@@ -2643,7 +2643,7 @@ func (p *AudioServiceProxy) GetStreamMinVolume(
 
 // GetStreamMaxVolume invokes getStreamMaxVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetStreamMaxVolume(
 	ctx context.Context,
 	streamType int32,
@@ -2723,7 +2723,7 @@ func (p *AudioServiceProxy) GetStreamMaxVolume(
 
 // GetAudioVolumeGroups invokes getAudioVolumeGroups on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetAudioVolumeGroups(
 	ctx context.Context,
 ) (_result []audiopolicy.AudioVolumeGroup, _err error) {
@@ -2817,7 +2817,7 @@ func (p *AudioServiceProxy) GetAudioVolumeGroups(
 
 // SetVolumeGroupVolumeIndex invokes setVolumeGroupVolumeIndex on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetVolumeGroupVolumeIndex(
 	ctx context.Context,
 	groupId int32,
@@ -2907,7 +2907,7 @@ func (p *AudioServiceProxy) SetVolumeGroupVolumeIndex(
 
 // GetVolumeGroupVolumeIndex invokes getVolumeGroupVolumeIndex on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetVolumeGroupVolumeIndex(
 	ctx context.Context,
 	groupId int32,
@@ -2987,7 +2987,7 @@ func (p *AudioServiceProxy) GetVolumeGroupVolumeIndex(
 
 // GetVolumeGroupMaxVolumeIndex invokes getVolumeGroupMaxVolumeIndex on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetVolumeGroupMaxVolumeIndex(
 	ctx context.Context,
 	groupId int32,
@@ -3067,7 +3067,7 @@ func (p *AudioServiceProxy) GetVolumeGroupMaxVolumeIndex(
 
 // GetVolumeGroupMinVolumeIndex invokes getVolumeGroupMinVolumeIndex on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetVolumeGroupMinVolumeIndex(
 	ctx context.Context,
 	groupId int32,
@@ -3147,7 +3147,7 @@ func (p *AudioServiceProxy) GetVolumeGroupMinVolumeIndex(
 
 // GetLastAudibleVolumeForVolumeGroup invokes getLastAudibleVolumeForVolumeGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetLastAudibleVolumeForVolumeGroup(
 	ctx context.Context,
 	groupId int32,
@@ -3227,7 +3227,7 @@ func (p *AudioServiceProxy) GetLastAudibleVolumeForVolumeGroup(
 
 // IsVolumeGroupMuted invokes isVolumeGroupMuted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsVolumeGroupMuted(
 	ctx context.Context,
 	groupId int32,
@@ -3307,7 +3307,7 @@ func (p *AudioServiceProxy) IsVolumeGroupMuted(
 
 // AdjustVolumeGroupVolume invokes adjustVolumeGroupVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AdjustVolumeGroupVolume(
 	ctx context.Context,
 	groupId int32,
@@ -3394,7 +3394,7 @@ func (p *AudioServiceProxy) AdjustVolumeGroupVolume(
 
 // GetLastAudibleStreamVolume invokes getLastAudibleStreamVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetLastAudibleStreamVolume(
 	ctx context.Context,
 	streamType int32,
@@ -3474,7 +3474,7 @@ func (p *AudioServiceProxy) GetLastAudibleStreamVolume(
 
 // SetSupportedSystemUsages invokes setSupportedSystemUsages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetSupportedSystemUsages(
 	ctx context.Context,
 	systemUsages []int32,
@@ -3563,7 +3563,7 @@ func (p *AudioServiceProxy) SetSupportedSystemUsages(
 
 // GetSupportedSystemUsages invokes getSupportedSystemUsages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetSupportedSystemUsages(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -3652,7 +3652,7 @@ func (p *AudioServiceProxy) GetSupportedSystemUsages(
 
 // GetAudioProductStrategies invokes getAudioProductStrategies on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetAudioProductStrategies(
 	ctx context.Context,
 ) (_result []audiopolicy.AudioProductStrategy, _err error) {
@@ -3746,7 +3746,7 @@ func (p *AudioServiceProxy) GetAudioProductStrategies(
 
 // IsMicrophoneMuted invokes isMicrophoneMuted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsMicrophoneMuted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3822,7 +3822,7 @@ func (p *AudioServiceProxy) IsMicrophoneMuted(
 
 // IsUltrasoundSupported invokes isUltrasoundSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsUltrasoundSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3898,7 +3898,7 @@ func (p *AudioServiceProxy) IsUltrasoundSupported(
 
 // IsHotwordStreamSupported invokes isHotwordStreamSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsHotwordStreamSupported(
 	ctx context.Context,
 	lookbackAudio bool,
@@ -3978,7 +3978,7 @@ func (p *AudioServiceProxy) IsHotwordStreamSupported(
 
 // SetMicrophoneMute invokes setMicrophoneMute on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetMicrophoneMute(
 	ctx context.Context,
 	on bool,
@@ -4127,7 +4127,7 @@ func (p *AudioServiceProxy) SetMicrophoneMuteFromSwitch(
 
 // SetRingerModeExternal invokes setRingerModeExternal on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetRingerModeExternal(
 	ctx context.Context,
 	ringerMode int32,
@@ -4206,7 +4206,7 @@ func (p *AudioServiceProxy) SetRingerModeExternal(
 
 // SetRingerModeInternal invokes setRingerModeInternal on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetRingerModeInternal(
 	ctx context.Context,
 	ringerMode int32,
@@ -4285,7 +4285,7 @@ func (p *AudioServiceProxy) SetRingerModeInternal(
 
 // GetRingerModeExternal invokes getRingerModeExternal on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetRingerModeExternal(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4361,7 +4361,7 @@ func (p *AudioServiceProxy) GetRingerModeExternal(
 
 // GetRingerModeInternal invokes getRingerModeInternal on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetRingerModeInternal(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4437,7 +4437,7 @@ func (p *AudioServiceProxy) GetRingerModeInternal(
 
 // IsValidRingerMode invokes isValidRingerMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsValidRingerMode(
 	ctx context.Context,
 	ringerMode int32,
@@ -4517,7 +4517,7 @@ func (p *AudioServiceProxy) IsValidRingerMode(
 
 // SetVibrateSetting invokes setVibrateSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetVibrateSetting(
 	ctx context.Context,
 	vibrateType int32,
@@ -4596,7 +4596,7 @@ func (p *AudioServiceProxy) SetVibrateSetting(
 
 // GetVibrateSetting invokes getVibrateSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetVibrateSetting(
 	ctx context.Context,
 	vibrateType int32,
@@ -4676,7 +4676,7 @@ func (p *AudioServiceProxy) GetVibrateSetting(
 
 // ShouldVibrate invokes shouldVibrate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) ShouldVibrate(
 	ctx context.Context,
 	vibrateType int32,
@@ -4756,7 +4756,7 @@ func (p *AudioServiceProxy) ShouldVibrate(
 
 // SetMode invokes setMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetMode(
 	ctx context.Context,
 	mode int32,
@@ -4851,7 +4851,7 @@ func (p *AudioServiceProxy) SetMode(
 
 // GetMode invokes getMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5063,7 +5063,7 @@ func (p *AudioServiceProxy) PlaySoundEffectVolume(
 
 // LoadSoundEffects invokes loadSoundEffects on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) LoadSoundEffects(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5259,7 +5259,7 @@ func (p *AudioServiceProxy) ReloadAudioSettings(
 
 // GetSurroundFormats invokes getSurroundFormats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetSurroundFormats(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -5351,7 +5351,7 @@ func (p *AudioServiceProxy) GetSurroundFormats(
 
 // GetReportedSurroundFormats invokes getReportedSurroundFormats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetReportedSurroundFormats(
 	ctx context.Context,
 ) (_result []any, _err error) {
@@ -5436,7 +5436,7 @@ func (p *AudioServiceProxy) GetReportedSurroundFormats(
 
 // SetSurroundFormatEnabled invokes setSurroundFormatEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetSurroundFormatEnabled(
 	ctx context.Context,
 	audioFormat int32,
@@ -5520,7 +5520,7 @@ func (p *AudioServiceProxy) SetSurroundFormatEnabled(
 
 // IsSurroundFormatEnabled invokes isSurroundFormatEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsSurroundFormatEnabled(
 	ctx context.Context,
 	audioFormat int32,
@@ -5600,7 +5600,7 @@ func (p *AudioServiceProxy) IsSurroundFormatEnabled(
 
 // SetEncodedSurroundMode invokes setEncodedSurroundMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetEncodedSurroundMode(
 	ctx context.Context,
 	mode int32,
@@ -5680,7 +5680,7 @@ func (p *AudioServiceProxy) SetEncodedSurroundMode(
 
 // GetEncodedSurroundMode invokes getEncodedSurroundMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetEncodedSurroundMode(
 	ctx context.Context,
 	targetSdkVersion int32,
@@ -5760,7 +5760,7 @@ func (p *AudioServiceProxy) GetEncodedSurroundMode(
 
 // SetSpeakerphoneOn invokes setSpeakerphoneOn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetSpeakerphoneOn(
 	ctx context.Context,
 	cb binder.IBinder,
@@ -5851,7 +5851,7 @@ func (p *AudioServiceProxy) SetSpeakerphoneOn(
 
 // IsSpeakerphoneOn invokes isSpeakerphoneOn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsSpeakerphoneOn(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5927,7 +5927,7 @@ func (p *AudioServiceProxy) IsSpeakerphoneOn(
 
 // SetBluetoothScoOn invokes setBluetoothScoOn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetBluetoothScoOn(
 	ctx context.Context,
 	on bool,
@@ -6002,7 +6002,7 @@ func (p *AudioServiceProxy) SetBluetoothScoOn(
 
 // SetA2dpSuspended invokes setA2dpSuspended on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetA2dpSuspended(
 	ctx context.Context,
 	on bool,
@@ -6077,7 +6077,7 @@ func (p *AudioServiceProxy) SetA2dpSuspended(
 
 // SetLeAudioSuspended invokes setLeAudioSuspended on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetLeAudioSuspended(
 	ctx context.Context,
 	enable bool,
@@ -6152,7 +6152,7 @@ func (p *AudioServiceProxy) SetLeAudioSuspended(
 
 // IsBluetoothScoOn invokes isBluetoothScoOn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsBluetoothScoOn(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6228,7 +6228,7 @@ func (p *AudioServiceProxy) IsBluetoothScoOn(
 
 // SetBluetoothA2dpOn invokes setBluetoothA2dpOn on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetBluetoothA2dpOn(
 	ctx context.Context,
 	on bool,
@@ -6303,7 +6303,7 @@ func (p *AudioServiceProxy) SetBluetoothA2dpOn(
 
 // IsBluetoothA2dpOn invokes isBluetoothA2dpOn on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsBluetoothA2dpOn(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6379,7 +6379,7 @@ func (p *AudioServiceProxy) IsBluetoothA2dpOn(
 
 // RequestAudioFocus invokes requestAudioFocus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RequestAudioFocus(
 	ctx context.Context,
 	aa AudioAttributes,
@@ -6521,7 +6521,7 @@ func (p *AudioServiceProxy) RequestAudioFocus(
 
 // AbandonAudioFocus invokes abandonAudioFocus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AbandonAudioFocus(
 	ctx context.Context,
 	fd IAudioFocusDispatcher,
@@ -6631,7 +6631,7 @@ func (p *AudioServiceProxy) AbandonAudioFocus(
 
 // UnregisterAudioFocusClient invokes unregisterAudioFocusClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) UnregisterAudioFocusClient(
 	ctx context.Context,
 	clientId string,
@@ -6706,7 +6706,7 @@ func (p *AudioServiceProxy) UnregisterAudioFocusClient(
 
 // GetCurrentAudioFocus invokes getCurrentAudioFocus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetCurrentAudioFocus(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6782,7 +6782,7 @@ func (p *AudioServiceProxy) GetCurrentAudioFocus(
 
 // StartBluetoothSco invokes startBluetoothSco on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) StartBluetoothSco(
 	ctx context.Context,
 	cb binder.IBinder,
@@ -6873,7 +6873,7 @@ func (p *AudioServiceProxy) StartBluetoothSco(
 
 // StartBluetoothScoVirtualCall invokes startBluetoothScoVirtualCall on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) StartBluetoothScoVirtualCall(
 	ctx context.Context,
 	cb binder.IBinder,
@@ -6960,7 +6960,7 @@ func (p *AudioServiceProxy) StartBluetoothScoVirtualCall(
 
 // StopBluetoothSco invokes stopBluetoothSco on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) StopBluetoothSco(
 	ctx context.Context,
 	cb binder.IBinder,
@@ -7047,7 +7047,7 @@ func (p *AudioServiceProxy) StopBluetoothSco(
 
 // ForceVolumeControlStream invokes forceVolumeControlStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) ForceVolumeControlStream(
 	ctx context.Context,
 	streamType int32,
@@ -7138,7 +7138,7 @@ func (p *AudioServiceProxy) ForceVolumeControlStream(
 
 // SetRingtonePlayer invokes setRingtonePlayer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetRingtonePlayer(
 	ctx context.Context,
 	player IRingtonePlayer,
@@ -7225,7 +7225,7 @@ func (p *AudioServiceProxy) SetRingtonePlayer(
 
 // GetRingtonePlayer invokes getRingtonePlayer on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetRingtonePlayer(
 	ctx context.Context,
 ) (_result IRingtonePlayer, _err error) {
@@ -7312,7 +7312,7 @@ func (p *AudioServiceProxy) GetRingtonePlayer(
 
 // GetUiSoundsStreamType invokes getUiSoundsStreamType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetUiSoundsStreamType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7388,7 +7388,7 @@ func (p *AudioServiceProxy) GetUiSoundsStreamType(
 
 // GetIndependentStreamTypes invokes getIndependentStreamTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetIndependentStreamTypes(
 	ctx context.Context,
 ) (_result []any, _err error) {
@@ -7473,7 +7473,7 @@ func (p *AudioServiceProxy) GetIndependentStreamTypes(
 
 // GetStreamTypeAlias invokes getStreamTypeAlias on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetStreamTypeAlias(
 	ctx context.Context,
 	streamType int32,
@@ -7553,7 +7553,7 @@ func (p *AudioServiceProxy) GetStreamTypeAlias(
 
 // IsVolumeControlUsingVolumeGroups invokes isVolumeControlUsingVolumeGroups on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsVolumeControlUsingVolumeGroups(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7629,7 +7629,7 @@ func (p *AudioServiceProxy) IsVolumeControlUsingVolumeGroups(
 
 // RegisterStreamAliasingDispatcher invokes registerStreamAliasingDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterStreamAliasingDispatcher(
 	ctx context.Context,
 	isad IStreamAliasingDispatcher,
@@ -7720,7 +7720,7 @@ func (p *AudioServiceProxy) RegisterStreamAliasingDispatcher(
 
 // SetNotifAliasRingForTest invokes setNotifAliasRingForTest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetNotifAliasRingForTest(
 	ctx context.Context,
 	alias bool,
@@ -7795,7 +7795,7 @@ func (p *AudioServiceProxy) SetNotifAliasRingForTest(
 
 // SetWiredDeviceConnectionState invokes setWiredDeviceConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetWiredDeviceConnectionState(
 	ctx context.Context,
 	aa AudioDeviceAttributes,
@@ -7884,7 +7884,7 @@ func (p *AudioServiceProxy) SetWiredDeviceConnectionState(
 
 // StartWatchingRoutes invokes startWatchingRoutes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) StartWatchingRoutes(
 	ctx context.Context,
 	observer IAudioRoutesObserver,
@@ -7981,7 +7981,7 @@ func (p *AudioServiceProxy) StartWatchingRoutes(
 
 // IsCameraSoundForced invokes isCameraSoundForced on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsCameraSoundForced(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8057,7 +8057,7 @@ func (p *AudioServiceProxy) IsCameraSoundForced(
 
 // SetVolumeController invokes setVolumeController on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetVolumeController(
 	ctx context.Context,
 	controller IVolumeController,
@@ -8144,7 +8144,7 @@ func (p *AudioServiceProxy) SetVolumeController(
 
 // GetVolumeController invokes getVolumeController on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetVolumeController(
 	ctx context.Context,
 ) (_result IVolumeController, _err error) {
@@ -8231,7 +8231,7 @@ func (p *AudioServiceProxy) GetVolumeController(
 
 // NotifyVolumeControllerVisible invokes notifyVolumeControllerVisible on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) NotifyVolumeControllerVisible(
 	ctx context.Context,
 	controller IVolumeController,
@@ -8322,7 +8322,7 @@ func (p *AudioServiceProxy) NotifyVolumeControllerVisible(
 
 // IsStreamAffectedByRingerMode invokes isStreamAffectedByRingerMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsStreamAffectedByRingerMode(
 	ctx context.Context,
 	streamType int32,
@@ -8402,7 +8402,7 @@ func (p *AudioServiceProxy) IsStreamAffectedByRingerMode(
 
 // IsStreamAffectedByMute invokes isStreamAffectedByMute on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsStreamAffectedByMute(
 	ctx context.Context,
 	streamType int32,
@@ -8482,7 +8482,7 @@ func (p *AudioServiceProxy) IsStreamAffectedByMute(
 
 // DisableSafeMediaVolume invokes disableSafeMediaVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) DisableSafeMediaVolume(
 	ctx context.Context,
 ) (_err error) {
@@ -8621,7 +8621,7 @@ func (p *AudioServiceProxy) LowerVolumeToRs1(
 
 // GetOutputRs2UpperBound invokes getOutputRs2UpperBound on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetOutputRs2UpperBound(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -8761,7 +8761,7 @@ func (p *AudioServiceProxy) SetOutputRs2UpperBound(
 
 // GetCsd invokes getCsd on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetCsd(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -9029,7 +9029,7 @@ func (p *AudioServiceProxy) ForceComputeCsdOnAllDevices(
 
 // IsCsdEnabled invokes isCsdEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsCsdEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -9105,7 +9105,7 @@ func (p *AudioServiceProxy) IsCsdEnabled(
 
 // IsCsdAsAFeatureAvailable invokes isCsdAsAFeatureAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsCsdAsAFeatureAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -9181,7 +9181,7 @@ func (p *AudioServiceProxy) IsCsdAsAFeatureAvailable(
 
 // IsCsdAsAFeatureEnabled invokes isCsdAsAFeatureEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsCsdAsAFeatureEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -9393,7 +9393,7 @@ func (p *AudioServiceProxy) SetBluetoothAudioDeviceCategory_legacy(
 
 // GetBluetoothAudioDeviceCategory_legacy invokes getBluetoothAudioDeviceCategory_legacy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetBluetoothAudioDeviceCategory_legacy(
 	ctx context.Context,
 	address string,
@@ -9477,7 +9477,7 @@ func (p *AudioServiceProxy) GetBluetoothAudioDeviceCategory_legacy(
 
 // SetBluetoothAudioDeviceCategory invokes setBluetoothAudioDeviceCategory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetBluetoothAudioDeviceCategory(
 	ctx context.Context,
 	address string,
@@ -9561,7 +9561,7 @@ func (p *AudioServiceProxy) SetBluetoothAudioDeviceCategory(
 
 // GetBluetoothAudioDeviceCategory invokes getBluetoothAudioDeviceCategory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetBluetoothAudioDeviceCategory(
 	ctx context.Context,
 	address string,
@@ -9641,7 +9641,7 @@ func (p *AudioServiceProxy) GetBluetoothAudioDeviceCategory(
 
 // IsBluetoothAudioDeviceCategoryFixed invokes isBluetoothAudioDeviceCategoryFixed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsBluetoothAudioDeviceCategoryFixed(
 	ctx context.Context,
 	address string,
@@ -9721,7 +9721,7 @@ func (p *AudioServiceProxy) IsBluetoothAudioDeviceCategoryFixed(
 
 // SetHdmiSystemAudioSupported invokes setHdmiSystemAudioSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetHdmiSystemAudioSupported(
 	ctx context.Context,
 	on bool,
@@ -9801,7 +9801,7 @@ func (p *AudioServiceProxy) SetHdmiSystemAudioSupported(
 
 // IsHdmiSystemAudioSupported invokes isHdmiSystemAudioSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsHdmiSystemAudioSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -9877,7 +9877,7 @@ func (p *AudioServiceProxy) IsHdmiSystemAudioSupported(
 
 // RegisterAudioPolicy invokes registerAudioPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterAudioPolicy(
 	ctx context.Context,
 	policyConfig audiopolicy.AudioPolicyConfig,
@@ -10071,7 +10071,7 @@ func (p *AudioServiceProxy) UnregisterAudioPolicyAsync(
 
 // GetRegisteredPolicyMixes invokes getRegisteredPolicyMixes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetRegisteredPolicyMixes(
 	ctx context.Context,
 ) (_result []audiopolicy.AudioMix, _err error) {
@@ -10173,7 +10173,7 @@ func (p *AudioServiceProxy) GetRegisteredPolicyMixes(
 
 // UnregisterAudioPolicy invokes unregisterAudioPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) UnregisterAudioPolicy(
 	ctx context.Context,
 	pcb audiopolicy.IAudioPolicyCallback,
@@ -10260,7 +10260,7 @@ func (p *AudioServiceProxy) UnregisterAudioPolicy(
 
 // AddMixForPolicy invokes addMixForPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AddMixForPolicy(
 	ctx context.Context,
 	policyConfig audiopolicy.AudioPolicyConfig,
@@ -10362,7 +10362,7 @@ func (p *AudioServiceProxy) AddMixForPolicy(
 
 // RemoveMixForPolicy invokes removeMixForPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RemoveMixForPolicy(
 	ctx context.Context,
 	policyConfig audiopolicy.AudioPolicyConfig,
@@ -10464,7 +10464,7 @@ func (p *AudioServiceProxy) RemoveMixForPolicy(
 
 // UpdateMixingRulesForPolicy invokes updateMixingRulesForPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) UpdateMixingRulesForPolicy(
 	ctx context.Context,
 	mixesToUpdate []audiopolicy.AudioMix,
@@ -10604,7 +10604,7 @@ func (p *AudioServiceProxy) UpdateMixingRulesForPolicy(
 
 // SetFocusPropertiesForPolicy invokes setFocusPropertiesForPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetFocusPropertiesForPolicy(
 	ctx context.Context,
 	duckingBehavior int32,
@@ -10700,7 +10700,7 @@ func (p *AudioServiceProxy) SetFocusPropertiesForPolicy(
 
 // SetVolumePolicy invokes setVolumePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetVolumePolicy(
 	ctx context.Context,
 	policy VolumePolicy,
@@ -10781,7 +10781,7 @@ func (p *AudioServiceProxy) SetVolumePolicy(
 
 // HasRegisteredDynamicPolicy invokes hasRegisteredDynamicPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) HasRegisteredDynamicPolicy(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -10857,7 +10857,7 @@ func (p *AudioServiceProxy) HasRegisteredDynamicPolicy(
 
 // RegisterRecordingCallback invokes registerRecordingCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterRecordingCallback(
 	ctx context.Context,
 	rcdb IRecordingConfigDispatcher,
@@ -11012,7 +11012,7 @@ func (p *AudioServiceProxy) UnregisterRecordingCallback(
 
 // GetActiveRecordingConfigurations invokes getActiveRecordingConfigurations on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetActiveRecordingConfigurations(
 	ctx context.Context,
 ) (_result []AudioRecordingConfiguration, _err error) {
@@ -11106,7 +11106,7 @@ func (p *AudioServiceProxy) GetActiveRecordingConfigurations(
 
 // RegisterPlaybackCallback invokes registerPlaybackCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterPlaybackCallback(
 	ctx context.Context,
 	pcdb IPlaybackConfigDispatcher,
@@ -11261,7 +11261,7 @@ func (p *AudioServiceProxy) UnregisterPlaybackCallback(
 
 // GetActivePlaybackConfigurations invokes getActivePlaybackConfigurations on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetActivePlaybackConfigurations(
 	ctx context.Context,
 ) (_result []AudioPlaybackConfiguration, _err error) {
@@ -11355,7 +11355,7 @@ func (p *AudioServiceProxy) GetActivePlaybackConfigurations(
 
 // GetFocusRampTimeMs invokes getFocusRampTimeMs on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetFocusRampTimeMs(
 	ctx context.Context,
 	focusGain int32,
@@ -11445,7 +11445,7 @@ func (p *AudioServiceProxy) GetFocusRampTimeMs(
 
 // DispatchFocusChange invokes dispatchFocusChange on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) DispatchFocusChange(
 	ctx context.Context,
 	afi AudioFocusInfo,
@@ -11551,7 +11551,7 @@ func (p *AudioServiceProxy) DispatchFocusChange(
 
 // DispatchFocusChangeWithFade invokes dispatchFocusChangeWithFade on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) DispatchFocusChangeWithFade(
 	ctx context.Context,
 	afi AudioFocusInfo,
@@ -11759,7 +11759,7 @@ func (p *AudioServiceProxy) PlayerHasOpPlayAudio(
 
 // HandleBluetoothActiveDeviceChanged invokes handleBluetoothActiveDeviceChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) HandleBluetoothActiveDeviceChanged(
 	ctx context.Context,
 	newDevice bluetooth.BluetoothDevice,
@@ -11942,7 +11942,7 @@ func (p *AudioServiceProxy) SetFocusRequestResultFromExtPolicy(
 
 // RegisterAudioServerStateDispatcher invokes registerAudioServerStateDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterAudioServerStateDispatcher(
 	ctx context.Context,
 	asd IAudioServerStateDispatcher,
@@ -12097,7 +12097,7 @@ func (p *AudioServiceProxy) UnregisterAudioServerStateDispatcher(
 
 // IsAudioServerRunning invokes isAudioServerRunning on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsAudioServerRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -12173,7 +12173,7 @@ func (p *AudioServiceProxy) IsAudioServerRunning(
 
 // SetUidDeviceAffinity invokes setUidDeviceAffinity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetUidDeviceAffinity(
 	ctx context.Context,
 	pcb audiopolicy.IAudioPolicyCallback,
@@ -12305,7 +12305,7 @@ func (p *AudioServiceProxy) SetUidDeviceAffinity(
 
 // RemoveUidDeviceAffinity invokes removeUidDeviceAffinity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RemoveUidDeviceAffinity(
 	ctx context.Context,
 	pcb audiopolicy.IAudioPolicyCallback,
@@ -12401,7 +12401,7 @@ func (p *AudioServiceProxy) RemoveUidDeviceAffinity(
 
 // SetUserIdDeviceAffinity invokes setUserIdDeviceAffinity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetUserIdDeviceAffinity(
 	ctx context.Context,
 	pcb audiopolicy.IAudioPolicyCallback,
@@ -12533,7 +12533,7 @@ func (p *AudioServiceProxy) SetUserIdDeviceAffinity(
 
 // RemoveUserIdDeviceAffinity invokes removeUserIdDeviceAffinity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RemoveUserIdDeviceAffinity(
 	ctx context.Context,
 	pcb audiopolicy.IAudioPolicyCallback,
@@ -12629,7 +12629,7 @@ func (p *AudioServiceProxy) RemoveUserIdDeviceAffinity(
 
 // HasHapticChannels invokes hasHapticChannels on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) HasHapticChannels(
 	ctx context.Context,
 	uri net.Uri,
@@ -12723,7 +12723,7 @@ func (p *AudioServiceProxy) HasHapticChannels(
 
 // IsCallScreeningModeSupported invokes isCallScreeningModeSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsCallScreeningModeSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -12799,7 +12799,7 @@ func (p *AudioServiceProxy) IsCallScreeningModeSupported(
 
 // SetPreferredDevicesForStrategy invokes setPreferredDevicesForStrategy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetPreferredDevicesForStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -12903,7 +12903,7 @@ func (p *AudioServiceProxy) SetPreferredDevicesForStrategy(
 
 // RemovePreferredDevicesForStrategy invokes removePreferredDevicesForStrategy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RemovePreferredDevicesForStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -12983,7 +12983,7 @@ func (p *AudioServiceProxy) RemovePreferredDevicesForStrategy(
 
 // GetPreferredDevicesForStrategy invokes getPreferredDevicesForStrategy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetPreferredDevicesForStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -13081,7 +13081,7 @@ func (p *AudioServiceProxy) GetPreferredDevicesForStrategy(
 
 // SetDeviceAsNonDefaultForStrategy invokes setDeviceAsNonDefaultForStrategy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetDeviceAsNonDefaultForStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -13171,7 +13171,7 @@ func (p *AudioServiceProxy) SetDeviceAsNonDefaultForStrategy(
 
 // RemoveDeviceAsNonDefaultForStrategy invokes removeDeviceAsNonDefaultForStrategy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RemoveDeviceAsNonDefaultForStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -13261,7 +13261,7 @@ func (p *AudioServiceProxy) RemoveDeviceAsNonDefaultForStrategy(
 
 // GetNonDefaultDevicesForStrategy invokes getNonDefaultDevicesForStrategy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetNonDefaultDevicesForStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -13359,7 +13359,7 @@ func (p *AudioServiceProxy) GetNonDefaultDevicesForStrategy(
 
 // GetDevicesForAttributes invokes getDevicesForAttributes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetDevicesForAttributes(
 	ctx context.Context,
 	attributes AudioAttributes,
@@ -13463,7 +13463,7 @@ func (p *AudioServiceProxy) GetDevicesForAttributes(
 
 // GetDevicesForAttributesUnprotected invokes getDevicesForAttributesUnprotected on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetDevicesForAttributesUnprotected(
 	ctx context.Context,
 	attributes AudioAttributes,
@@ -13567,7 +13567,7 @@ func (p *AudioServiceProxy) GetDevicesForAttributesUnprotected(
 
 // AddOnDevicesForAttributesChangedListener invokes addOnDevicesForAttributesChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AddOnDevicesForAttributesChangedListener(
 	ctx context.Context,
 	attributes AudioAttributes,
@@ -13732,7 +13732,7 @@ func (p *AudioServiceProxy) RemoveOnDevicesForAttributesChangedListener(
 
 // SetAllowedCapturePolicy invokes setAllowedCapturePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetAllowedCapturePolicy(
 	ctx context.Context,
 	capturePolicy int32,
@@ -13812,7 +13812,7 @@ func (p *AudioServiceProxy) SetAllowedCapturePolicy(
 
 // GetAllowedCapturePolicy invokes getAllowedCapturePolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetAllowedCapturePolicy(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -13888,7 +13888,7 @@ func (p *AudioServiceProxy) GetAllowedCapturePolicy(
 
 // RegisterStrategyPreferredDevicesDispatcher invokes registerStrategyPreferredDevicesDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterStrategyPreferredDevicesDispatcher(
 	ctx context.Context,
 	dispatcher IStrategyPreferredDevicesDispatcher,
@@ -14043,7 +14043,7 @@ func (p *AudioServiceProxy) UnregisterStrategyPreferredDevicesDispatcher(
 
 // RegisterStrategyNonDefaultDevicesDispatcher invokes registerStrategyNonDefaultDevicesDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterStrategyNonDefaultDevicesDispatcher(
 	ctx context.Context,
 	dispatcher IStrategyNonDefaultDevicesDispatcher,
@@ -14262,7 +14262,7 @@ func (p *AudioServiceProxy) SetRttEnabled(
 
 // SetDeviceVolumeBehavior invokes setDeviceVolumeBehavior on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetDeviceVolumeBehavior(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -14351,7 +14351,7 @@ func (p *AudioServiceProxy) SetDeviceVolumeBehavior(
 
 // GetDeviceVolumeBehavior invokes getDeviceVolumeBehavior on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetDeviceVolumeBehavior(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -14501,7 +14501,7 @@ func (p *AudioServiceProxy) SetMultiAudioFocusEnabled(
 
 // SetPreferredDevicesForCapturePreset invokes setPreferredDevicesForCapturePreset on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetPreferredDevicesForCapturePreset(
 	ctx context.Context,
 	capturePreset int32,
@@ -14605,7 +14605,7 @@ func (p *AudioServiceProxy) SetPreferredDevicesForCapturePreset(
 
 // ClearPreferredDevicesForCapturePreset invokes clearPreferredDevicesForCapturePreset on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) ClearPreferredDevicesForCapturePreset(
 	ctx context.Context,
 	capturePreset int32,
@@ -14685,7 +14685,7 @@ func (p *AudioServiceProxy) ClearPreferredDevicesForCapturePreset(
 
 // GetPreferredDevicesForCapturePreset invokes getPreferredDevicesForCapturePreset on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetPreferredDevicesForCapturePreset(
 	ctx context.Context,
 	capturePreset int32,
@@ -14783,7 +14783,7 @@ func (p *AudioServiceProxy) GetPreferredDevicesForCapturePreset(
 
 // RegisterCapturePresetDevicesRoleDispatcher invokes registerCapturePresetDevicesRoleDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterCapturePresetDevicesRoleDispatcher(
 	ctx context.Context,
 	dispatcher ICapturePresetDevicesRoleDispatcher,
@@ -15372,7 +15372,7 @@ func (p *AudioServiceProxy) AdjustSuggestedStreamVolume(
 
 // IsMusicActive invokes isMusicActive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsMusicActive(
 	ctx context.Context,
 	remotely bool,
@@ -15452,7 +15452,7 @@ func (p *AudioServiceProxy) IsMusicActive(
 
 // GetDeviceMaskForStream invokes getDeviceMaskForStream on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetDeviceMaskForStream(
 	ctx context.Context,
 	streamType int32,
@@ -15532,7 +15532,7 @@ func (p *AudioServiceProxy) GetDeviceMaskForStream(
 
 // GetAvailableCommunicationDeviceIds invokes getAvailableCommunicationDeviceIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetAvailableCommunicationDeviceIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -15621,7 +15621,7 @@ func (p *AudioServiceProxy) GetAvailableCommunicationDeviceIds(
 
 // SetCommunicationDevice invokes setCommunicationDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetCommunicationDevice(
 	ctx context.Context,
 	cb binder.IBinder,
@@ -15717,7 +15717,7 @@ func (p *AudioServiceProxy) SetCommunicationDevice(
 
 // GetCommunicationDevice invokes getCommunicationDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetCommunicationDevice(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -15793,7 +15793,7 @@ func (p *AudioServiceProxy) GetCommunicationDevice(
 
 // RegisterCommunicationDeviceDispatcher invokes registerCommunicationDeviceDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterCommunicationDeviceDispatcher(
 	ctx context.Context,
 	dispatcher ICommunicationDeviceDispatcher,
@@ -15948,7 +15948,7 @@ func (p *AudioServiceProxy) UnregisterCommunicationDeviceDispatcher(
 
 // AreNavigationRepeatSoundEffectsEnabled invokes areNavigationRepeatSoundEffectsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AreNavigationRepeatSoundEffectsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -16088,7 +16088,7 @@ func (p *AudioServiceProxy) SetNavigationRepeatSoundEffectsEnabled(
 
 // IsHomeSoundEffectEnabled invokes isHomeSoundEffectEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsHomeSoundEffectEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -16228,7 +16228,7 @@ func (p *AudioServiceProxy) SetHomeSoundEffectEnabled(
 
 // SetAdditionalOutputDeviceDelay invokes setAdditionalOutputDeviceDelay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetAdditionalOutputDeviceDelay(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -16318,7 +16318,7 @@ func (p *AudioServiceProxy) SetAdditionalOutputDeviceDelay(
 
 // GetAdditionalOutputDeviceDelay invokes getAdditionalOutputDeviceDelay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetAdditionalOutputDeviceDelay(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -16404,7 +16404,7 @@ func (p *AudioServiceProxy) GetAdditionalOutputDeviceDelay(
 
 // GetMaxAdditionalOutputDeviceDelay invokes getMaxAdditionalOutputDeviceDelay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetMaxAdditionalOutputDeviceDelay(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -16490,7 +16490,7 @@ func (p *AudioServiceProxy) GetMaxAdditionalOutputDeviceDelay(
 
 // RequestAudioFocusForTest invokes requestAudioFocusForTest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RequestAudioFocusForTest(
 	ctx context.Context,
 	aa AudioAttributes,
@@ -16624,7 +16624,7 @@ func (p *AudioServiceProxy) RequestAudioFocusForTest(
 
 // AbandonAudioFocusForTest invokes abandonAudioFocusForTest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AbandonAudioFocusForTest(
 	ctx context.Context,
 	fd IAudioFocusDispatcher,
@@ -16734,7 +16734,7 @@ func (p *AudioServiceProxy) AbandonAudioFocusForTest(
 
 // GetFadeOutDurationOnFocusLossMillis invokes getFadeOutDurationOnFocusLossMillis on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetFadeOutDurationOnFocusLossMillis(
 	ctx context.Context,
 	aa AudioAttributes,
@@ -16820,7 +16820,7 @@ func (p *AudioServiceProxy) GetFadeOutDurationOnFocusLossMillis(
 
 // GetFocusDuckedUidsForTest invokes getFocusDuckedUidsForTest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetFocusDuckedUidsForTest(
 	ctx context.Context,
 ) (_result []any, _err error) {
@@ -16905,7 +16905,7 @@ func (p *AudioServiceProxy) GetFocusDuckedUidsForTest(
 
 // GetFocusFadeOutDurationForTest invokes getFocusFadeOutDurationForTest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetFocusFadeOutDurationForTest(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -16981,7 +16981,7 @@ func (p *AudioServiceProxy) GetFocusFadeOutDurationForTest(
 
 // GetFocusUnmuteDelayAfterFadeOutForTest invokes getFocusUnmuteDelayAfterFadeOutForTest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetFocusUnmuteDelayAfterFadeOutForTest(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -17057,7 +17057,7 @@ func (p *AudioServiceProxy) GetFocusUnmuteDelayAfterFadeOutForTest(
 
 // EnterAudioFocusFreezeForTest invokes enterAudioFocusFreezeForTest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) EnterAudioFocusFreezeForTest(
 	ctx context.Context,
 	cb binder.IBinder,
@@ -17167,7 +17167,7 @@ func (p *AudioServiceProxy) EnterAudioFocusFreezeForTest(
 
 // ExitAudioFocusFreezeForTest invokes exitAudioFocusFreezeForTest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) ExitAudioFocusFreezeForTest(
 	ctx context.Context,
 	cb binder.IBinder,
@@ -17259,7 +17259,7 @@ func (p *AudioServiceProxy) ExitAudioFocusFreezeForTest(
 
 // RegisterModeDispatcher invokes registerModeDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterModeDispatcher(
 	ctx context.Context,
 	dispatcher IAudioModeDispatcher,
@@ -17414,7 +17414,7 @@ func (p *AudioServiceProxy) UnregisterModeDispatcher(
 
 // GetSpatializerImmersiveAudioLevel invokes getSpatializerImmersiveAudioLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetSpatializerImmersiveAudioLevel(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -17490,7 +17490,7 @@ func (p *AudioServiceProxy) GetSpatializerImmersiveAudioLevel(
 
 // IsSpatializerEnabled invokes isSpatializerEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsSpatializerEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -17566,7 +17566,7 @@ func (p *AudioServiceProxy) IsSpatializerEnabled(
 
 // IsSpatializerAvailable invokes isSpatializerAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsSpatializerAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -17642,7 +17642,7 @@ func (p *AudioServiceProxy) IsSpatializerAvailable(
 
 // IsSpatializerAvailableForDevice invokes isSpatializerAvailableForDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsSpatializerAvailableForDevice(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -17728,7 +17728,7 @@ func (p *AudioServiceProxy) IsSpatializerAvailableForDevice(
 
 // HasHeadTracker invokes hasHeadTracker on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) HasHeadTracker(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -17814,7 +17814,7 @@ func (p *AudioServiceProxy) HasHeadTracker(
 
 // SetHeadTrackerEnabled invokes setHeadTrackerEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetHeadTrackerEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -17899,7 +17899,7 @@ func (p *AudioServiceProxy) SetHeadTrackerEnabled(
 
 // IsHeadTrackerEnabled invokes isHeadTrackerEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsHeadTrackerEnabled(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -17985,7 +17985,7 @@ func (p *AudioServiceProxy) IsHeadTrackerEnabled(
 
 // IsHeadTrackerAvailable invokes isHeadTrackerAvailable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsHeadTrackerAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -18061,7 +18061,7 @@ func (p *AudioServiceProxy) IsHeadTrackerAvailable(
 
 // RegisterSpatializerHeadTrackerAvailableCallback invokes registerSpatializerHeadTrackerAvailableCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterSpatializerHeadTrackerAvailableCallback(
 	ctx context.Context,
 	cb ISpatializerHeadTrackerAvailableCallback,
@@ -18152,7 +18152,7 @@ func (p *AudioServiceProxy) RegisterSpatializerHeadTrackerAvailableCallback(
 
 // SetSpatializerEnabled invokes setSpatializerEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetSpatializerEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -18227,7 +18227,7 @@ func (p *AudioServiceProxy) SetSpatializerEnabled(
 
 // CanBeSpatialized invokes canBeSpatialized on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) CanBeSpatialized(
 	ctx context.Context,
 	aa AudioAttributes,
@@ -18323,7 +18323,7 @@ func (p *AudioServiceProxy) CanBeSpatialized(
 
 // RegisterSpatializerCallback invokes registerSpatializerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterSpatializerCallback(
 	ctx context.Context,
 	cb ISpatializerCallback,
@@ -18410,7 +18410,7 @@ func (p *AudioServiceProxy) RegisterSpatializerCallback(
 
 // UnregisterSpatializerCallback invokes unregisterSpatializerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) UnregisterSpatializerCallback(
 	ctx context.Context,
 	cb ISpatializerCallback,
@@ -18497,7 +18497,7 @@ func (p *AudioServiceProxy) UnregisterSpatializerCallback(
 
 // RegisterSpatializerHeadTrackingCallback invokes registerSpatializerHeadTrackingCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterSpatializerHeadTrackingCallback(
 	ctx context.Context,
 	cb ISpatializerHeadTrackingModeCallback,
@@ -18584,7 +18584,7 @@ func (p *AudioServiceProxy) RegisterSpatializerHeadTrackingCallback(
 
 // UnregisterSpatializerHeadTrackingCallback invokes unregisterSpatializerHeadTrackingCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) UnregisterSpatializerHeadTrackingCallback(
 	ctx context.Context,
 	cb ISpatializerHeadTrackingModeCallback,
@@ -18671,7 +18671,7 @@ func (p *AudioServiceProxy) UnregisterSpatializerHeadTrackingCallback(
 
 // RegisterHeadToSoundstagePoseCallback invokes registerHeadToSoundstagePoseCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterHeadToSoundstagePoseCallback(
 	ctx context.Context,
 	cb ISpatializerHeadToSoundStagePoseCallback,
@@ -18758,7 +18758,7 @@ func (p *AudioServiceProxy) RegisterHeadToSoundstagePoseCallback(
 
 // UnregisterHeadToSoundstagePoseCallback invokes unregisterHeadToSoundstagePoseCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) UnregisterHeadToSoundstagePoseCallback(
 	ctx context.Context,
 	cb ISpatializerHeadToSoundStagePoseCallback,
@@ -18845,7 +18845,7 @@ func (p *AudioServiceProxy) UnregisterHeadToSoundstagePoseCallback(
 
 // GetSpatializerCompatibleAudioDevices invokes getSpatializerCompatibleAudioDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetSpatializerCompatibleAudioDevices(
 	ctx context.Context,
 ) (_result []AudioDeviceAttributes, _err error) {
@@ -18939,7 +18939,7 @@ func (p *AudioServiceProxy) GetSpatializerCompatibleAudioDevices(
 
 // AddSpatializerCompatibleAudioDevice invokes addSpatializerCompatibleAudioDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AddSpatializerCompatibleAudioDevice(
 	ctx context.Context,
 	ada AudioDeviceAttributes,
@@ -19020,7 +19020,7 @@ func (p *AudioServiceProxy) AddSpatializerCompatibleAudioDevice(
 
 // RemoveSpatializerCompatibleAudioDevice invokes removeSpatializerCompatibleAudioDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RemoveSpatializerCompatibleAudioDevice(
 	ctx context.Context,
 	ada AudioDeviceAttributes,
@@ -19101,7 +19101,7 @@ func (p *AudioServiceProxy) RemoveSpatializerCompatibleAudioDevice(
 
 // SetDesiredHeadTrackingMode invokes setDesiredHeadTrackingMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetDesiredHeadTrackingMode(
 	ctx context.Context,
 	mode int32,
@@ -19176,7 +19176,7 @@ func (p *AudioServiceProxy) SetDesiredHeadTrackingMode(
 
 // GetDesiredHeadTrackingMode invokes getDesiredHeadTrackingMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetDesiredHeadTrackingMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -19252,7 +19252,7 @@ func (p *AudioServiceProxy) GetDesiredHeadTrackingMode(
 
 // GetSupportedHeadTrackingModes invokes getSupportedHeadTrackingModes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetSupportedHeadTrackingModes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -19341,7 +19341,7 @@ func (p *AudioServiceProxy) GetSupportedHeadTrackingModes(
 
 // GetActualHeadTrackingMode invokes getActualHeadTrackingMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetActualHeadTrackingMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -19555,7 +19555,7 @@ func (p *AudioServiceProxy) RecenterHeadTracker(
 
 // SetSpatializerParameter invokes setSpatializerParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetSpatializerParameter(
 	ctx context.Context,
 	key int32,
@@ -19634,7 +19634,7 @@ func (p *AudioServiceProxy) SetSpatializerParameter(
 
 // GetSpatializerParameter invokes getSpatializerParameter on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetSpatializerParameter(
 	ctx context.Context,
 	key int32,
@@ -19730,7 +19730,7 @@ func (p *AudioServiceProxy) GetSpatializerParameter(
 
 // GetSpatializerOutput invokes getSpatializerOutput on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetSpatializerOutput(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -19806,7 +19806,7 @@ func (p *AudioServiceProxy) GetSpatializerOutput(
 
 // RegisterSpatializerOutputCallback invokes registerSpatializerOutputCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterSpatializerOutputCallback(
 	ctx context.Context,
 	cb ISpatializerOutputCallback,
@@ -19893,7 +19893,7 @@ func (p *AudioServiceProxy) RegisterSpatializerOutputCallback(
 
 // UnregisterSpatializerOutputCallback invokes unregisterSpatializerOutputCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) UnregisterSpatializerOutputCallback(
 	ctx context.Context,
 	cb ISpatializerOutputCallback,
@@ -19980,7 +19980,7 @@ func (p *AudioServiceProxy) UnregisterSpatializerOutputCallback(
 
 // IsVolumeFixed invokes isVolumeFixed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsVolumeFixed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -20056,7 +20056,7 @@ func (p *AudioServiceProxy) IsVolumeFixed(
 
 // GetDefaultVolumeInfo invokes getDefaultVolumeInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetDefaultVolumeInfo(
 	ctx context.Context,
 ) (_result VolumeInfo, _err error) {
@@ -20137,7 +20137,7 @@ func (p *AudioServiceProxy) GetDefaultVolumeInfo(
 
 // IsPstnCallAudioInterceptable invokes isPstnCallAudioInterceptable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsPstnCallAudioInterceptable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -20375,7 +20375,7 @@ func (p *AudioServiceProxy) CancelMuteAwaitConnection(
 
 // GetMutingExpectedDevice invokes getMutingExpectedDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetMutingExpectedDevice(
 	ctx context.Context,
 ) (_result AudioDeviceAttributes, _err error) {
@@ -20456,7 +20456,7 @@ func (p *AudioServiceProxy) GetMutingExpectedDevice(
 
 // RegisterMuteAwaitConnectionDispatcher invokes registerMuteAwaitConnectionDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterMuteAwaitConnectionDispatcher(
 	ctx context.Context,
 	cb IMuteAwaitConnectionCallback,
@@ -20547,7 +20547,7 @@ func (p *AudioServiceProxy) RegisterMuteAwaitConnectionDispatcher(
 
 // SetTestDeviceConnectionState invokes setTestDeviceConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetTestDeviceConnectionState(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -20632,7 +20632,7 @@ func (p *AudioServiceProxy) SetTestDeviceConnectionState(
 
 // RegisterDeviceVolumeBehaviorDispatcher invokes registerDeviceVolumeBehaviorDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterDeviceVolumeBehaviorDispatcher(
 	ctx context.Context,
 	register bool,
@@ -20723,7 +20723,7 @@ func (p *AudioServiceProxy) RegisterDeviceVolumeBehaviorDispatcher(
 
 // GetFocusStack invokes getFocusStack on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetFocusStack(
 	ctx context.Context,
 ) (_result []AudioFocusInfo, _err error) {
@@ -20817,7 +20817,7 @@ func (p *AudioServiceProxy) GetFocusStack(
 
 // SendFocusLoss invokes sendFocusLoss on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SendFocusLoss(
 	ctx context.Context,
 	focusLoser AudioFocusInfo,
@@ -20919,7 +20919,7 @@ func (p *AudioServiceProxy) SendFocusLoss(
 
 // AddAssistantServicesUids invokes addAssistantServicesUids on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) AddAssistantServicesUids(
 	ctx context.Context,
 	assistantUID []int32,
@@ -21008,7 +21008,7 @@ func (p *AudioServiceProxy) AddAssistantServicesUids(
 
 // RemoveAssistantServicesUids invokes removeAssistantServicesUids on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RemoveAssistantServicesUids(
 	ctx context.Context,
 	assistantUID []int32,
@@ -21097,7 +21097,7 @@ func (p *AudioServiceProxy) RemoveAssistantServicesUids(
 
 // SetActiveAssistantServiceUids invokes setActiveAssistantServiceUids on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetActiveAssistantServiceUids(
 	ctx context.Context,
 	activeUids []int32,
@@ -21186,7 +21186,7 @@ func (p *AudioServiceProxy) SetActiveAssistantServiceUids(
 
 // GetAssistantServicesUids invokes getAssistantServicesUids on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetAssistantServicesUids(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -21275,7 +21275,7 @@ func (p *AudioServiceProxy) GetAssistantServicesUids(
 
 // GetActiveAssistantServiceUids invokes getActiveAssistantServiceUids on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetActiveAssistantServiceUids(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -21364,7 +21364,7 @@ func (p *AudioServiceProxy) GetActiveAssistantServiceUids(
 
 // RegisterDeviceVolumeDispatcherForAbsoluteVolume invokes registerDeviceVolumeDispatcherForAbsoluteVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterDeviceVolumeDispatcherForAbsoluteVolume(
 	ctx context.Context,
 	register bool,
@@ -21501,7 +21501,7 @@ func (p *AudioServiceProxy) RegisterDeviceVolumeDispatcherForAbsoluteVolume(
 
 // GetHalVersion invokes getHalVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetHalVersion(
 	ctx context.Context,
 ) (_result AudioHalVersionInfo, _err error) {
@@ -21582,7 +21582,7 @@ func (p *AudioServiceProxy) GetHalVersion(
 
 // SetPreferredMixerAttributes invokes setPreferredMixerAttributes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetPreferredMixerAttributes(
 	ctx context.Context,
 	aa AudioAttributes,
@@ -21682,7 +21682,7 @@ func (p *AudioServiceProxy) SetPreferredMixerAttributes(
 
 // ClearPreferredMixerAttributes invokes clearPreferredMixerAttributes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) ClearPreferredMixerAttributes(
 	ctx context.Context,
 	aa AudioAttributes,
@@ -21772,7 +21772,7 @@ func (p *AudioServiceProxy) ClearPreferredMixerAttributes(
 
 // RegisterPreferredMixerAttributesDispatcher invokes registerPreferredMixerAttributesDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterPreferredMixerAttributesDispatcher(
 	ctx context.Context,
 	dispatcher IPreferredMixerAttributesDispatcher,
@@ -21927,7 +21927,7 @@ func (p *AudioServiceProxy) UnregisterPreferredMixerAttributesDispatcher(
 
 // SupportsBluetoothVariableLatency invokes supportsBluetoothVariableLatency on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SupportsBluetoothVariableLatency(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -22003,7 +22003,7 @@ func (p *AudioServiceProxy) SupportsBluetoothVariableLatency(
 
 // SetBluetoothVariableLatencyEnabled invokes setBluetoothVariableLatencyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetBluetoothVariableLatencyEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -22078,7 +22078,7 @@ func (p *AudioServiceProxy) SetBluetoothVariableLatencyEnabled(
 
 // IsBluetoothVariableLatencyEnabled invokes isBluetoothVariableLatencyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) IsBluetoothVariableLatencyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -22154,7 +22154,7 @@ func (p *AudioServiceProxy) IsBluetoothVariableLatencyEnabled(
 
 // RegisterLoudnessCodecUpdatesDispatcher invokes registerLoudnessCodecUpdatesDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) RegisterLoudnessCodecUpdatesDispatcher(
 	ctx context.Context,
 	dispatcher ILoudnessCodecUpdatesDispatcher,
@@ -22241,7 +22241,7 @@ func (p *AudioServiceProxy) RegisterLoudnessCodecUpdatesDispatcher(
 
 // UnregisterLoudnessCodecUpdatesDispatcher invokes unregisterLoudnessCodecUpdatesDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) UnregisterLoudnessCodecUpdatesDispatcher(
 	ctx context.Context,
 	dispatcher ILoudnessCodecUpdatesDispatcher,
@@ -22608,7 +22608,7 @@ func (p *AudioServiceProxy) RemoveLoudnessCodecInfo(
 
 // GetLoudnessParams invokes getLoudnessParams on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetLoudnessParams(
 	ctx context.Context,
 	codecInfo LoudnessCodecInfo,
@@ -22699,7 +22699,7 @@ func (p *AudioServiceProxy) GetLoudnessParams(
 
 // SetFadeManagerConfigurationForFocusLoss invokes setFadeManagerConfigurationForFocusLoss on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) SetFadeManagerConfigurationForFocusLoss(
 	ctx context.Context,
 	fmcForFocusLoss FadeManagerConfiguration,
@@ -22785,7 +22785,7 @@ func (p *AudioServiceProxy) SetFadeManagerConfigurationForFocusLoss(
 
 // ClearFadeManagerConfigurationForFocusLoss invokes clearFadeManagerConfigurationForFocusLoss on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) ClearFadeManagerConfigurationForFocusLoss(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -22861,7 +22861,7 @@ func (p *AudioServiceProxy) ClearFadeManagerConfigurationForFocusLoss(
 
 // GetFadeManagerConfigurationForFocusLoss invokes getFadeManagerConfigurationForFocusLoss on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) GetFadeManagerConfigurationForFocusLoss(
 	ctx context.Context,
 ) (_result FadeManagerConfiguration, _err error) {
@@ -22942,7 +22942,7 @@ func (p *AudioServiceProxy) GetFadeManagerConfigurationForFocusLoss(
 
 // ShouldNotificationSoundPlay invokes shouldNotificationSoundPlay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AudioServiceProxy) ShouldNotificationSoundPlay(
 	ctx context.Context,
 	aa AudioAttributes,

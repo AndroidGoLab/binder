@@ -146,7 +146,7 @@ var _ IBluetoothGatt = (*BluetoothGattProxy)(nil)
 
 // GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -276,7 +276,7 @@ func (p *BluetoothGattProxy) GetDevicesMatchingConnectionStates(
 
 // RegisterClient invokes registerClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) RegisterClient(
 	ctx context.Context,
 	appId os.ParcelUuid,
@@ -401,7 +401,7 @@ func (p *BluetoothGattProxy) RegisterClient(
 
 // UnregisterClient invokes unregisterClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) UnregisterClient(
 	ctx context.Context,
 	clientIf int32,
@@ -502,7 +502,7 @@ func (p *BluetoothGattProxy) UnregisterClient(
 
 // ClientConnect invokes clientConnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ClientConnect(
 	ctx context.Context,
 	clientIf int32,
@@ -637,7 +637,7 @@ func (p *BluetoothGattProxy) ClientConnect(
 
 // ClientDisconnect invokes clientDisconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ClientDisconnect(
 	ctx context.Context,
 	clientIf int32,
@@ -752,7 +752,7 @@ func (p *BluetoothGattProxy) ClientDisconnect(
 
 // ClientSetPreferredPhy invokes clientSetPreferredPhy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ClientSetPreferredPhy(
 	ctx context.Context,
 	clientIf int32,
@@ -879,7 +879,7 @@ func (p *BluetoothGattProxy) ClientSetPreferredPhy(
 
 // ClientReadPhy invokes clientReadPhy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ClientReadPhy(
 	ctx context.Context,
 	clientIf int32,
@@ -994,7 +994,7 @@ func (p *BluetoothGattProxy) ClientReadPhy(
 
 // RefreshDevice invokes refreshDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) RefreshDevice(
 	ctx context.Context,
 	clientIf int32,
@@ -1109,7 +1109,7 @@ func (p *BluetoothGattProxy) RefreshDevice(
 
 // DiscoverServices invokes discoverServices on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) DiscoverServices(
 	ctx context.Context,
 	clientIf int32,
@@ -1224,7 +1224,7 @@ func (p *BluetoothGattProxy) DiscoverServices(
 
 // DiscoverServiceByUuid invokes discoverServiceByUuid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) DiscoverServiceByUuid(
 	ctx context.Context,
 	clientIf int32,
@@ -1349,7 +1349,7 @@ func (p *BluetoothGattProxy) DiscoverServiceByUuid(
 
 // ReadCharacteristic invokes readCharacteristic on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ReadCharacteristic(
 	ctx context.Context,
 	clientIf int32,
@@ -1472,7 +1472,7 @@ func (p *BluetoothGattProxy) ReadCharacteristic(
 
 // ReadUsingCharacteristicUuid invokes readUsingCharacteristicUuid on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ReadUsingCharacteristicUuid(
 	ctx context.Context,
 	clientIf int32,
@@ -1609,7 +1609,7 @@ func (p *BluetoothGattProxy) ReadUsingCharacteristicUuid(
 
 // WriteCharacteristic invokes writeCharacteristic on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) WriteCharacteristic(
 	ctx context.Context,
 	clientIf int32,
@@ -1745,7 +1745,7 @@ func (p *BluetoothGattProxy) WriteCharacteristic(
 
 // ReadDescriptor invokes readDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ReadDescriptor(
 	ctx context.Context,
 	clientIf int32,
@@ -1868,7 +1868,7 @@ func (p *BluetoothGattProxy) ReadDescriptor(
 
 // WriteDescriptor invokes writeDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) WriteDescriptor(
 	ctx context.Context,
 	clientIf int32,
@@ -2000,7 +2000,7 @@ func (p *BluetoothGattProxy) WriteDescriptor(
 
 // RegisterForNotification invokes registerForNotification on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) RegisterForNotification(
 	ctx context.Context,
 	clientIf int32,
@@ -2123,7 +2123,7 @@ func (p *BluetoothGattProxy) RegisterForNotification(
 
 // BeginReliableWrite invokes beginReliableWrite on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) BeginReliableWrite(
 	ctx context.Context,
 	clientIf int32,
@@ -2240,7 +2240,7 @@ func (p *BluetoothGattProxy) BeginReliableWrite(
 
 // EndReliableWrite invokes endReliableWrite on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) EndReliableWrite(
 	ctx context.Context,
 	clientIf int32,
@@ -2359,7 +2359,7 @@ func (p *BluetoothGattProxy) EndReliableWrite(
 
 // ReadRemoteRssi invokes readRemoteRssi on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ReadRemoteRssi(
 	ctx context.Context,
 	clientIf int32,
@@ -2474,7 +2474,7 @@ func (p *BluetoothGattProxy) ReadRemoteRssi(
 
 // ConfigureMTU invokes configureMTU on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ConfigureMTU(
 	ctx context.Context,
 	clientIf int32,
@@ -2593,7 +2593,7 @@ func (p *BluetoothGattProxy) ConfigureMTU(
 
 // ConnectionParameterUpdate invokes connectionParameterUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ConnectionParameterUpdate(
 	ctx context.Context,
 	clientIf int32,
@@ -2712,7 +2712,7 @@ func (p *BluetoothGattProxy) ConnectionParameterUpdate(
 
 // LeConnectionUpdate invokes leConnectionUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) LeConnectionUpdate(
 	ctx context.Context,
 	clientIf int32,
@@ -2851,7 +2851,7 @@ func (p *BluetoothGattProxy) LeConnectionUpdate(
 
 // RegisterServer invokes registerServer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) RegisterServer(
 	ctx context.Context,
 	appId os.ParcelUuid,
@@ -2976,7 +2976,7 @@ func (p *BluetoothGattProxy) RegisterServer(
 
 // UnregisterServer invokes unregisterServer on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) UnregisterServer(
 	ctx context.Context,
 	serverIf int32,
@@ -3077,7 +3077,7 @@ func (p *BluetoothGattProxy) UnregisterServer(
 
 // ServerConnect invokes serverConnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ServerConnect(
 	ctx context.Context,
 	serverIf int32,
@@ -3204,7 +3204,7 @@ func (p *BluetoothGattProxy) ServerConnect(
 
 // ServerDisconnect invokes serverDisconnect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ServerDisconnect(
 	ctx context.Context,
 	serverIf int32,
@@ -3319,7 +3319,7 @@ func (p *BluetoothGattProxy) ServerDisconnect(
 
 // ServerSetPreferredPhy invokes serverSetPreferredPhy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ServerSetPreferredPhy(
 	ctx context.Context,
 	clientIf int32,
@@ -3446,7 +3446,7 @@ func (p *BluetoothGattProxy) ServerSetPreferredPhy(
 
 // ServerReadPhy invokes serverReadPhy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ServerReadPhy(
 	ctx context.Context,
 	clientIf int32,
@@ -3561,7 +3561,7 @@ func (p *BluetoothGattProxy) ServerReadPhy(
 
 // AddService invokes addService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) AddService(
 	ctx context.Context,
 	serverIf int32,
@@ -3672,7 +3672,7 @@ func (p *BluetoothGattProxy) AddService(
 
 // RemoveService invokes removeService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) RemoveService(
 	ctx context.Context,
 	serverIf int32,
@@ -3777,7 +3777,7 @@ func (p *BluetoothGattProxy) RemoveService(
 
 // ClearServices invokes clearServices on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) ClearServices(
 	ctx context.Context,
 	serverIf int32,
@@ -3878,7 +3878,7 @@ func (p *BluetoothGattProxy) ClearServices(
 
 // SendResponse invokes sendResponse on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) SendResponse(
 	ctx context.Context,
 	serverIf int32,
@@ -4009,7 +4009,7 @@ func (p *BluetoothGattProxy) SendResponse(
 
 // SendNotification invokes sendNotification on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) SendNotification(
 	ctx context.Context,
 	serverIf int32,
@@ -4141,7 +4141,7 @@ func (p *BluetoothGattProxy) SendNotification(
 
 // DisconnectAll invokes disconnectAll on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) DisconnectAll(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -4230,7 +4230,7 @@ func (p *BluetoothGattProxy) DisconnectAll(
 
 // SubrateModeRequest invokes subrateModeRequest on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothGattProxy) SubrateModeRequest(
 	ctx context.Context,
 	clientIf int32,

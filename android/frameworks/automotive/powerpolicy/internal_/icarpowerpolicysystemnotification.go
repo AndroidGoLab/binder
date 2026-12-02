@@ -48,7 +48,7 @@ var _ ICarPowerPolicySystemNotification = (*CarPowerPolicySystemNotificationProx
 
 // NotifyCarServiceReady invokes notifyCarServiceReady on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 	ctx context.Context,
 ) (_result PolicyState, _err error) {
@@ -129,7 +129,7 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 
 // NotifyPowerPolicyChange invokes notifyPowerPolicyChange on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 	ctx context.Context,
 	policyId string,
@@ -208,7 +208,7 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 
 // NotifyPowerPolicyDefinition invokes notifyPowerPolicyDefinition on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 	ctx context.Context,
 	policyId string,

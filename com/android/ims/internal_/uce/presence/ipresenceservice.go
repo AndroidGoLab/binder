@@ -64,7 +64,7 @@ var _ IPresenceService = (*PresenceServiceProxy)(nil)
 
 // GetVersion invokes getVersion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceServiceProxy) GetVersion(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -149,7 +149,7 @@ func (p *PresenceServiceProxy) GetVersion(
 
 // AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceServiceProxy) AddListener(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -291,7 +291,7 @@ func (p *PresenceServiceProxy) AddListener(
 
 // RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceServiceProxy) RemoveListener(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -386,7 +386,7 @@ func (p *PresenceServiceProxy) RemoveListener(
 
 // ReenableService invokes reenableService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceServiceProxy) ReenableService(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -475,7 +475,7 @@ func (p *PresenceServiceProxy) ReenableService(
 
 // PublishMyCap invokes publishMyCap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceServiceProxy) PublishMyCap(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -574,7 +574,7 @@ func (p *PresenceServiceProxy) PublishMyCap(
 
 // GetContactCap invokes getContactCap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceServiceProxy) GetContactCap(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -667,7 +667,7 @@ func (p *PresenceServiceProxy) GetContactCap(
 
 // GetContactListCap invokes getContactListCap on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceServiceProxy) GetContactListCap(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -774,7 +774,7 @@ func (p *PresenceServiceProxy) GetContactListCap(
 
 // SetNewFeatureTag invokes setNewFeatureTag on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PresenceServiceProxy) SetNewFeatureTag(
 	ctx context.Context,
 	presenceServiceHdl int32,

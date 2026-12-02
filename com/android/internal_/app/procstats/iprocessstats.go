@@ -57,7 +57,7 @@ var _ IProcessStats = (*ProcessStatsProxy)(nil)
 
 // GetCurrentStats invokes getCurrentStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProcessStatsProxy) GetCurrentStats(
 	ctx context.Context,
 ) (_result []byte, _outHistoric []int32, _err error) {
@@ -183,6 +183,9 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	ctx context.Context,
 	minTime int64,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
@@ -248,8 +251,7 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -258,7 +260,7 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 
 // GetCurrentMemoryState invokes getCurrentMemoryState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -334,7 +336,7 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 
 // GetCommittedStats invokes getCommittedStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProcessStatsProxy) GetCommittedStats(
 	ctx context.Context,
 	highWaterMarkMs int64,
@@ -467,7 +469,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 
 // GetCommittedStatsMerged invokes getCommittedStatsMerged on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	ctx context.Context,
 	highWaterMarkMs int64,
@@ -624,7 +626,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 
 // GetMinAssociationDumpDuration invokes getMinAssociationDumpDuration on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	ctx context.Context,
 ) (_result int64, _err error) {

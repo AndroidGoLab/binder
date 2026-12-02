@@ -50,7 +50,7 @@ var _ ISharedSecret = (*SharedSecretProxy)(nil)
 
 // GetSharedSecretParameters invokes getSharedSecretParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SharedSecretProxy) GetSharedSecretParameters(
 	ctx context.Context,
 ) (_result SharedSecretParameters, _err error) {
@@ -131,7 +131,7 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 
 // ComputeSharedSecret invokes computeSharedSecret on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SharedSecretProxy) ComputeSharedSecret(
 	ctx context.Context,
 	params []SharedSecretParameters,

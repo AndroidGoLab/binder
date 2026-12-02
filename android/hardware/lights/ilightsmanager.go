@@ -54,7 +54,7 @@ var _ ILightsManager = (*LightsManagerProxy)(nil)
 
 // GetLights invokes getLights on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LightsManagerProxy) GetLights(
 	ctx context.Context,
 ) (_result []Light, _err error) {
@@ -148,7 +148,7 @@ func (p *LightsManagerProxy) GetLights(
 
 // GetLightState invokes getLightState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LightsManagerProxy) GetLightState(
 	ctx context.Context,
 	lightId int32,
@@ -233,7 +233,7 @@ func (p *LightsManagerProxy) GetLightState(
 
 // OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LightsManagerProxy) OpenSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -324,7 +324,7 @@ func (p *LightsManagerProxy) OpenSession(
 
 // CloseSession invokes closeSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LightsManagerProxy) CloseSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -411,7 +411,7 @@ func (p *LightsManagerProxy) CloseSession(
 
 // SetLightStates invokes setLightStates on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LightsManagerProxy) SetLightStates(
 	ctx context.Context,
 	sessionToken binder.IBinder,

@@ -89,7 +89,7 @@ var _ IImageService = (*ImageServiceProxy)(nil)
 
 // CreateBackingImage invokes createBackingImage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) CreateBackingImage(
 	ctx context.Context,
 	name string,
@@ -188,7 +188,7 @@ func (p *ImageServiceProxy) CreateBackingImage(
 
 // DeleteBackingImage invokes deleteBackingImage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) DeleteBackingImage(
 	ctx context.Context,
 	name string,
@@ -263,7 +263,7 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 
 // MapImageDevice invokes mapImageDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) MapImageDevice(
 	ctx context.Context,
 	name string,
@@ -373,7 +373,7 @@ func (p *ImageServiceProxy) MapImageDevice(
 
 // UnmapImageDevice invokes unmapImageDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) UnmapImageDevice(
 	ctx context.Context,
 	name string,
@@ -448,7 +448,7 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 
 // BackingImageExists invokes backingImageExists on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) BackingImageExists(
 	ctx context.Context,
 	name string,
@@ -528,7 +528,7 @@ func (p *ImageServiceProxy) BackingImageExists(
 
 // IsImageMapped invokes isImageMapped on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) IsImageMapped(
 	ctx context.Context,
 	name string,
@@ -608,7 +608,7 @@ func (p *ImageServiceProxy) IsImageMapped(
 
 // GetAvbPublicKey invokes getAvbPublicKey on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 	name string,
@@ -719,7 +719,7 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 
 // GetAllBackingImages invokes getAllBackingImages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) GetAllBackingImages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -808,7 +808,7 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 
 // ZeroFillNewImage invokes zeroFillNewImage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) ZeroFillNewImage(
 	ctx context.Context,
 	name string,
@@ -887,7 +887,7 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 
 // RemoveAllImages invokes removeAllImages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) RemoveAllImages(
 	ctx context.Context,
 ) (_err error) {
@@ -958,7 +958,7 @@ func (p *ImageServiceProxy) RemoveAllImages(
 
 // DisableImage invokes disableImage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) DisableImage(
 	ctx context.Context,
 	name string,
@@ -1033,7 +1033,7 @@ func (p *ImageServiceProxy) DisableImage(
 
 // RemoveDisabledImages invokes removeDisabledImages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) RemoveDisabledImages(
 	ctx context.Context,
 ) (_err error) {
@@ -1104,7 +1104,7 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 
 // IsImageDisabled invokes isImageDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) IsImageDisabled(
 	ctx context.Context,
 	name string,
@@ -1184,7 +1184,7 @@ func (p *ImageServiceProxy) IsImageDisabled(
 
 // GetMappedImageDevice invokes getMappedImageDevice on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImageServiceProxy) GetMappedImageDevice(
 	ctx context.Context,
 	name string,

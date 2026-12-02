@@ -49,7 +49,7 @@ var _ IDreamOverlayClient = (*DreamOverlayClientProxy)(nil)
 
 // StartDream invokes startDream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DreamOverlayClientProxy) StartDream(
 	ctx context.Context,
 	params view.WindowManagerLayoutParams,
@@ -154,7 +154,7 @@ func (p *DreamOverlayClientProxy) StartDream(
 
 // WakeUp invokes wakeUp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DreamOverlayClientProxy) WakeUp(
 	ctx context.Context,
 ) (_err error) {
@@ -225,7 +225,7 @@ func (p *DreamOverlayClientProxy) WakeUp(
 
 // EndDream invokes endDream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DreamOverlayClientProxy) EndDream(
 	ctx context.Context,
 ) (_err error) {

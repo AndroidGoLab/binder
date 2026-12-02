@@ -45,7 +45,7 @@ var _ IImsEcbm = (*ImsEcbmProxy)(nil)
 
 // SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsEcbmProxy) SetListener(
 	ctx context.Context,
 	listener IImsEcbmListener,
@@ -132,7 +132,7 @@ func (p *ImsEcbmProxy) SetListener(
 
 // ExitEmergencyCallbackMode invokes exitEmergencyCallbackMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsEcbmProxy) ExitEmergencyCallbackMode(
 	ctx context.Context,
 ) (_err error) {

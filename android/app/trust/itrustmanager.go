@@ -85,7 +85,7 @@ var _ ITrustManager = (*TrustManagerProxy)(nil)
 
 // ReportUnlockAttempt invokes reportUnlockAttempt on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) ReportUnlockAttempt(
 	ctx context.Context,
 	successful bool,
@@ -164,7 +164,7 @@ func (p *TrustManagerProxy) ReportUnlockAttempt(
 
 // ReportUserRequestedUnlock invokes reportUserRequestedUnlock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 	ctx context.Context,
 	dismissKeyguard bool,
@@ -243,7 +243,7 @@ func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 
 // ReportUserMayRequestUnlock invokes reportUserMayRequestUnlock on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 	ctx context.Context,
 ) (_err error) {
@@ -318,7 +318,7 @@ func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 
 // ReportUnlockLockout invokes reportUnlockLockout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) ReportUnlockLockout(
 	ctx context.Context,
 	timeoutMs int32,
@@ -397,7 +397,7 @@ func (p *TrustManagerProxy) ReportUnlockLockout(
 
 // ReportEnabledTrustAgentsChanged invokes reportEnabledTrustAgentsChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -472,7 +472,7 @@ func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 
 // RegisterTrustListener invokes registerTrustListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) RegisterTrustListener(
 	ctx context.Context,
 	trustListener ITrustListener,
@@ -559,7 +559,7 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 
 // UnregisterTrustListener invokes unregisterTrustListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) UnregisterTrustListener(
 	ctx context.Context,
 	trustListener ITrustListener,
@@ -646,7 +646,7 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 
 // ReportKeyguardShowingChanged invokes reportKeyguardShowingChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -717,7 +717,7 @@ func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 
 // SetDeviceLockedForUser invokes setDeviceLockedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) SetDeviceLockedForUser(
 	ctx context.Context,
 	locked bool,
@@ -796,7 +796,7 @@ func (p *TrustManagerProxy) SetDeviceLockedForUser(
 
 // IsDeviceLocked invokes isDeviceLocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) IsDeviceLocked(
 	ctx context.Context,
 	deviceId int32,
@@ -880,7 +880,7 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 
 // IsDeviceSecure invokes isDeviceSecure on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) IsDeviceSecure(
 	ctx context.Context,
 	deviceId int32,
@@ -964,7 +964,7 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 
 // IsTrustUsuallyManaged invokes isTrustUsuallyManaged on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1044,7 +1044,7 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 
 // UnlockedByBiometricForUser invokes unlockedByBiometricForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 	ctx context.Context,
 	source biometrics.BiometricSourceType,
@@ -1129,7 +1129,7 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 
 // ClearAllBiometricRecognized invokes clearAllBiometricRecognized on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 	ctx context.Context,
 	target biometrics.BiometricSourceType,
@@ -1214,7 +1214,7 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 
 // IsActiveUnlockRunning invokes isActiveUnlockRunning on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TrustManagerProxy) IsActiveUnlockRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {

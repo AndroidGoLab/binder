@@ -84,7 +84,7 @@ var _ IOverlayManager = (*OverlayManagerProxy)(nil)
 
 // GetAllOverlays invokes getAllOverlays on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) GetAllOverlays(
 	ctx context.Context,
 ) (_result map[string][]OverlayInfo, _err error) {
@@ -194,7 +194,7 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 
 // GetOverlayInfosForTarget invokes getOverlayInfosForTarget on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	ctx context.Context,
 	targetPackageName string,
@@ -296,7 +296,7 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 
 // GetOverlayInfo invokes getOverlayInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) GetOverlayInfo(
 	ctx context.Context,
 	packageName string,
@@ -385,7 +385,7 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 
 // GetOverlayInfoByIdentifier invokes getOverlayInfoByIdentifier on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	ctx context.Context,
 	packageName OverlayIdentifier,
@@ -480,7 +480,7 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 
 // SetEnabled invokes setEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) SetEnabled(
 	ctx context.Context,
 	packageName string,
@@ -568,7 +568,7 @@ func (p *OverlayManagerProxy) SetEnabled(
 
 // SetEnabledExclusive invokes setEnabledExclusive on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) SetEnabledExclusive(
 	ctx context.Context,
 	packageName string,
@@ -656,7 +656,7 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 
 // SetEnabledExclusiveInCategory invokes setEnabledExclusiveInCategory on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	ctx context.Context,
 	packageName string,
@@ -740,7 +740,7 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 
 // SetPriority invokes setPriority on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) SetPriority(
 	ctx context.Context,
 	packageName string,
@@ -828,7 +828,7 @@ func (p *OverlayManagerProxy) SetPriority(
 
 // SetHighestPriority invokes setHighestPriority on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) SetHighestPriority(
 	ctx context.Context,
 	packageName string,
@@ -912,7 +912,7 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 
 // SetLowestPriority invokes setLowestPriority on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) SetLowestPriority(
 	ctx context.Context,
 	packageName string,
@@ -996,7 +996,7 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 
 // GetDefaultOverlayPackages invokes getDefaultOverlayPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1085,7 +1085,7 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 
 // InvalidateCachesForOverlay invokes invalidateCachesForOverlay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	ctx context.Context,
 	packageName string,
@@ -1164,7 +1164,7 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 
 // Commit invokes commit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) Commit(
 	ctx context.Context,
 	transaction OverlayManagerTransaction,
@@ -1245,7 +1245,7 @@ func (p *OverlayManagerProxy) Commit(
 
 // GetPartitionOrder invokes getPartitionOrder on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) GetPartitionOrder(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1321,7 +1321,7 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 
 // IsDefaultPartitionOrder invokes isDefaultPartitionOrder on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	ctx context.Context,
 ) (_result bool, _err error) {

@@ -7,6 +7,70 @@ import (
 	"os"
 )
 
+const (
+	// AbsentFileDescriptor denotes no received descriptor.
+	//
+	// Example: return it for a null ParcelFileDescriptor or a failed typed reply.
+	AbsentFileDescriptor int32 = -1
+)
+
+// ReplyFileDescriptor holds a scalar FD provisionally during typed reply decoding.
+// The zero value has not read a descriptor, and each slot reads at most once.
+//
+// Example: defer Finalize before decoding a descriptor followed by an out Bundle.
+type ReplyFileDescriptor struct {
+	fd   int32
+	read bool
+}
+
+// ReadRaw acquires a received raw descriptor without duplicating a borrowed number.
+//
+// Example: stage a generated FileDescriptor return until later fields decode.
+func (s *ReplyFileDescriptor) ReadRaw(p *Parcel) error {
+	fd, err := p.readFileDescriptor(true)
+	if err != nil {
+		return err
+	}
+	s.fd, s.read = fd, true
+	return nil
+}
+
+// ReadParcelable acquires a received ParcelFileDescriptor or stages its null value.
+//
+// Example: a null PFD succeeds without acquiring a descriptor.
+func (s *ReplyFileDescriptor) ReadParcelable(p *Parcel) error {
+	fd, err := p.readParcelFileDescriptor(true)
+	if err != nil {
+		return err
+	}
+	s.fd, s.read = fd, true
+	return nil
+}
+
+// Finalize commits a decoded field on success or closes its acquisition on failure.
+// An omitted field leaves the output unchanged, including caller-owned inout input.
+//
+// Example: defer Finalize with the generated method's named output and error.
+func (s *ReplyFileDescriptor) Finalize(
+	output *int32,
+	replyErr *error,
+) {
+	if !s.read {
+		return
+	}
+	s.read = false
+	if *replyErr == nil {
+		*output = s.fd
+		return
+	}
+	if s.fd == AbsentFileDescriptor {
+		return
+	}
+	if err := closeFileDescriptor(s.fd); err != nil {
+		*replyErr = errors.Join(*replyErr, fmt.Errorf("parcel: closing uncommitted reply descriptor: %w", err))
+	}
+}
+
 // FromReceivedBytes takes ownership of flat file descriptors identified by objects
 // and descriptors at the supplied absolute data offsets.
 // Successful descriptor reads or takes transfer ownership to the caller; Close
@@ -107,6 +171,16 @@ func (p *Parcel) WriteFileDescriptor(
 //
 // Example: decode an incoming Binder descriptor for the caller to close.
 func (p *Parcel) ReadFileDescriptor() (int32, error) {
+	return p.readFileDescriptor(false)
+}
+
+// readFileDescriptor reads a flat FD, requiring exact received identity when requested.
+//
+// Example: refuse a typed reply from a byte-only transport without claiming a local descriptor.
+func (p *Parcel) readFileDescriptor(requireReceived bool) (int32, error) {
+	if requireReceived && p.receivedFDs == nil {
+		return AbsentFileDescriptor, fmt.Errorf("parcel: typed reply file descriptor was not received")
+	}
 	offset := p.Position()
 	b, err := p.read(flatBinderObjectSize)
 	if err != nil {
@@ -129,6 +203,9 @@ func (p *Parcel) ReadFileDescriptor() (int32, error) {
 		}
 		if ownedFD < 0 {
 			return 0, fmt.Errorf("parcel: file descriptor at offset %d was already transferred or closed", offset)
+		}
+		if requireReceived && ownedFD != fd {
+			return AbsentFileDescriptor, fmt.Errorf("parcel: typed reply file descriptor differs from received ownership at offset %d", offset)
 		}
 		p.receivedFDs[offset] = -1
 	}
@@ -196,13 +273,23 @@ func (p *Parcel) WriteParcelFileDescriptor(
 // Returns -1 for a null ParcelFileDescriptor.
 //
 // Example: read a descriptor supplied by a remote service.
-func (p *Parcel) ReadParcelFileDescriptor() (_fd int32, _err error) {
+func (p *Parcel) ReadParcelFileDescriptor() (int32, error) {
+	return p.readParcelFileDescriptor(false)
+}
+
+// readParcelFileDescriptor decodes a PFD with optional received-provenance enforcement.
+//
+// Example: typed replies reject a non-null PFD reconstructed from borrowed bytes.
+func (p *Parcel) readParcelFileDescriptor(requireReceived bool) (_fd int32, _err error) {
 	nullInd, err := p.ReadInt32()
 	if err != nil {
 		return -1, fmt.Errorf("parcel: reading ParcelFileDescriptor null indicator: %w", err)
 	}
 	if nullInd == 0 {
-		return -1, nil
+		return AbsentFileDescriptor, nil
+	}
+	if requireReceived && p.receivedFDs == nil {
+		return AbsentFileDescriptor, fmt.Errorf("parcel: typed reply ParcelFileDescriptor was not received")
 	}
 
 	// Read the hasComm flag (Parcel::readParcelFileDescriptor reads an
@@ -213,7 +300,7 @@ func (p *Parcel) ReadParcelFileDescriptor() (_fd int32, _err error) {
 	}
 
 	_, ownsPrimary := p.receivedFDs[p.Position()]
-	fd, err := p.ReadFileDescriptor()
+	fd, err := p.readFileDescriptor(requireReceived)
 	if err != nil {
 		return -1, err
 	}
@@ -232,7 +319,7 @@ func (p *Parcel) ReadParcelFileDescriptor() (_fd int32, _err error) {
 	// Received communication channels are not returned to the caller.
 	// Borrowed parcels retain their existing descriptor ownership semantics.
 	_, ownsComm := p.receivedFDs[p.Position()]
-	commFD, err := p.ReadFileDescriptor()
+	commFD, err := p.readFileDescriptor(requireReceived)
 	if err != nil {
 		return -1, fmt.Errorf("parcel: reading ParcelFileDescriptor comm FD: %w", err)
 	}

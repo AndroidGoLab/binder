@@ -53,7 +53,7 @@ var _ ICustomVibrator = (*CustomVibratorProxy)(nil)
 
 // GetVendorCapabilities invokes getVendorCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CustomVibratorProxy) GetVendorCapabilities(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -129,7 +129,7 @@ func (p *CustomVibratorProxy) GetVendorCapabilities(
 
 // SetDirectionality invokes setDirectionality on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CustomVibratorProxy) SetDirectionality(
 	ctx context.Context,
 	directionality Directionality,
@@ -204,7 +204,7 @@ func (p *CustomVibratorProxy) SetDirectionality(
 
 // Perform invokes perform on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CustomVibratorProxy) Perform(
 	ctx context.Context,
 	effect VendorEffect,

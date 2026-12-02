@@ -67,7 +67,7 @@ var _ IOffload = (*OffloadProxy)(nil)
 
 // InitOffload invokes initOffload on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OffloadProxy) InitOffload(
 	ctx context.Context,
 	fd1 int32,
@@ -162,7 +162,7 @@ func (p *OffloadProxy) InitOffload(
 
 // StopOffload invokes stopOffload on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OffloadProxy) StopOffload(
 	ctx context.Context,
 ) (_err error) {
@@ -233,7 +233,7 @@ func (p *OffloadProxy) StopOffload(
 
 // SetLocalPrefixes invokes setLocalPrefixes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OffloadProxy) SetLocalPrefixes(
 	ctx context.Context,
 	prefixes []string,
@@ -318,7 +318,7 @@ func (p *OffloadProxy) SetLocalPrefixes(
 
 // GetForwardedStats invokes getForwardedStats on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OffloadProxy) GetForwardedStats(
 	ctx context.Context,
 	upstream string,
@@ -403,7 +403,7 @@ func (p *OffloadProxy) GetForwardedStats(
 
 // SetDataWarningAndLimit invokes setDataWarningAndLimit on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OffloadProxy) SetDataWarningAndLimit(
 	ctx context.Context,
 	upstream string,
@@ -486,7 +486,7 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 
 // SetUpstreamParameters invokes setUpstreamParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OffloadProxy) SetUpstreamParameters(
 	ctx context.Context,
 	iface string,
@@ -583,7 +583,7 @@ func (p *OffloadProxy) SetUpstreamParameters(
 
 // AddDownstream invokes addDownstream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OffloadProxy) AddDownstream(
 	ctx context.Context,
 	iface string,
@@ -662,7 +662,7 @@ func (p *OffloadProxy) AddDownstream(
 
 // RemoveDownstream invokes removeDownstream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OffloadProxy) RemoveDownstream(
 	ctx context.Context,
 	iface string,

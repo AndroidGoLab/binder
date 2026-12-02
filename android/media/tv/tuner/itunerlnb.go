@@ -58,7 +58,7 @@ var _ ITunerLnb = (*TunerLnbProxy)(nil)
 
 // SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerLnbProxy) SetCallback(
 	ctx context.Context,
 	tunerLnbCallback ITunerLnbCallback,
@@ -145,7 +145,7 @@ func (p *TunerLnbProxy) SetCallback(
 
 // SetVoltage invokes setVoltage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerLnbProxy) SetVoltage(
 	ctx context.Context,
 	voltage tvTuner.LnbVoltage,
@@ -220,7 +220,7 @@ func (p *TunerLnbProxy) SetVoltage(
 
 // SetTone invokes setTone on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerLnbProxy) SetTone(
 	ctx context.Context,
 	tone tvTuner.LnbTone,
@@ -295,7 +295,7 @@ func (p *TunerLnbProxy) SetTone(
 
 // SetSatellitePosition invokes setSatellitePosition on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerLnbProxy) SetSatellitePosition(
 	ctx context.Context,
 	position tvTuner.LnbPosition,
@@ -370,7 +370,7 @@ func (p *TunerLnbProxy) SetSatellitePosition(
 
 // SendDiseqcMessage invokes sendDiseqcMessage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerLnbProxy) SendDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
@@ -453,7 +453,7 @@ func (p *TunerLnbProxy) SendDiseqcMessage(
 
 // Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TunerLnbProxy) Close(
 	ctx context.Context,
 ) (_err error) {

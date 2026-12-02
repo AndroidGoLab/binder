@@ -51,7 +51,7 @@ var _ ICanController = (*CanControllerProxy)(nil)
 
 // GetSupportedInterfaceTypes invokes getSupportedInterfaceTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	ctx context.Context,
 ) (_result []InterfaceType, _err error) {
@@ -141,7 +141,7 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 
 // GetInterfaceName invokes getInterfaceName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CanControllerProxy) GetInterfaceName(
 	ctx context.Context,
 	busName string,
@@ -221,7 +221,7 @@ func (p *CanControllerProxy) GetInterfaceName(
 
 // UpBus invokes upBus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CanControllerProxy) UpBus(
 	ctx context.Context,
 	config BusConfig,
@@ -307,7 +307,7 @@ func (p *CanControllerProxy) UpBus(
 
 // DownBus invokes downBus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *CanControllerProxy) DownBus(
 	ctx context.Context,
 	name string,

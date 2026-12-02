@@ -56,7 +56,7 @@ var _ IAmbientContextManager = (*AmbientContextManagerProxy)(nil)
 
 // RegisterObserver invokes registerObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AmbientContextManagerProxy) RegisterObserver(
 	ctx context.Context,
 	request AmbientContextEventRequest,
@@ -165,7 +165,7 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 
 // RegisterObserverWithCallback invokes registerObserverWithCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	ctx context.Context,
 	request AmbientContextEventRequest,
@@ -266,7 +266,7 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 
 // UnregisterObserver invokes unregisterObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AmbientContextManagerProxy) UnregisterObserver(
 	ctx context.Context,
 ) (_err error) {
@@ -341,7 +341,7 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 
 // QueryServiceStatus invokes queryServiceStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	ctx context.Context,
 	eventTypes []int32,
@@ -452,7 +452,7 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 
 // StartConsentActivity invokes startConsentActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *AmbientContextManagerProxy) StartConsentActivity(
 	ctx context.Context,
 	eventTypes []int32,

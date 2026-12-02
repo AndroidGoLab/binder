@@ -53,7 +53,7 @@ var _ IPreviewImageProcessorImpl = (*PreviewImageProcessorImplProxy)(nil)
 
 // OnOutputSurface invokes onOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewImageProcessorImplProxy) OnOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -138,7 +138,7 @@ func (p *PreviewImageProcessorImplProxy) OnOutputSurface(
 
 // OnResolutionUpdate invokes onResolutionUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewImageProcessorImplProxy) OnResolutionUpdate(
 	ctx context.Context,
 	size Size,
@@ -219,7 +219,7 @@ func (p *PreviewImageProcessorImplProxy) OnResolutionUpdate(
 
 // OnImageFormatUpdate invokes onImageFormatUpdate on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewImageProcessorImplProxy) OnImageFormatUpdate(
 	ctx context.Context,
 	imageFormat int32,
@@ -294,7 +294,7 @@ func (p *PreviewImageProcessorImplProxy) OnImageFormatUpdate(
 
 // Process invokes process on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *PreviewImageProcessorImplProxy) Process(
 	ctx context.Context,
 	image ParcelImage,

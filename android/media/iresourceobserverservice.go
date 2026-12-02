@@ -45,7 +45,7 @@ var _ IResourceObserverService = (*ResourceObserverServiceProxy)(nil)
 
 // RegisterObserver invokes registerObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceObserverServiceProxy) RegisterObserver(
 	ctx context.Context,
 	observer IResourceObserver,
@@ -152,7 +152,7 @@ func (p *ResourceObserverServiceProxy) RegisterObserver(
 
 // UnregisterObserver invokes unregisterObserver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ResourceObserverServiceProxy) UnregisterObserver(
 	ctx context.Context,
 	observer IResourceObserver,

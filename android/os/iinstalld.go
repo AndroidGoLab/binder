@@ -212,7 +212,7 @@ var _ IInstalld = (*InstalldProxy)(nil)
 
 // CreateUserData invokes createUserData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) CreateUserData(
 	ctx context.Context,
 	uuid string,
@@ -299,7 +299,7 @@ func (p *InstalldProxy) CreateUserData(
 
 // DestroyUserData invokes destroyUserData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) DestroyUserData(
 	ctx context.Context,
 	uuid string,
@@ -382,7 +382,7 @@ func (p *InstalldProxy) DestroyUserData(
 
 // SetFirstBoot invokes setFirstBoot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) SetFirstBoot(
 	ctx context.Context,
 ) (_err error) {
@@ -453,7 +453,7 @@ func (p *InstalldProxy) SetFirstBoot(
 
 // CreateAppData invokes createAppData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) CreateAppData(
 	ctx context.Context,
 	args CreateAppDataArgs,
@@ -544,7 +544,7 @@ func (p *InstalldProxy) CreateAppData(
 
 // CreateAppDataBatched invokes createAppDataBatched on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) CreateAppDataBatched(
 	ctx context.Context,
 	args []CreateAppDataArgs,
@@ -658,7 +658,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 
 // ReconcileSdkData invokes reconcileSdkData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) ReconcileSdkData(
 	ctx context.Context,
 	args ReconcileSdkDataArgs,
@@ -739,7 +739,7 @@ func (p *InstalldProxy) ReconcileSdkData(
 
 // RestoreconAppData invokes restoreconAppData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) RestoreconAppData(
 	ctx context.Context,
 	uuid string,
@@ -834,7 +834,7 @@ func (p *InstalldProxy) RestoreconAppData(
 
 // MigrateAppData invokes migrateAppData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) MigrateAppData(
 	ctx context.Context,
 	uuid string,
@@ -921,7 +921,7 @@ func (p *InstalldProxy) MigrateAppData(
 
 // ClearAppData invokes clearAppData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) ClearAppData(
 	ctx context.Context,
 	uuid string,
@@ -1012,7 +1012,7 @@ func (p *InstalldProxy) ClearAppData(
 
 // DestroyAppData invokes destroyAppData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) DestroyAppData(
 	ctx context.Context,
 	uuid string,
@@ -1103,7 +1103,7 @@ func (p *InstalldProxy) DestroyAppData(
 
 // FixupAppData invokes fixupAppData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) FixupAppData(
 	ctx context.Context,
 	uuid string,
@@ -1182,7 +1182,7 @@ func (p *InstalldProxy) FixupAppData(
 
 // GetAppSize invokes getAppSize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) GetAppSize(
 	ctx context.Context,
 	uuid string,
@@ -1329,7 +1329,7 @@ func (p *InstalldProxy) GetAppSize(
 
 // GetUserSize invokes getUserSize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) GetUserSize(
 	ctx context.Context,
 	uuid string,
@@ -1444,7 +1444,7 @@ func (p *InstalldProxy) GetUserSize(
 
 // GetExternalSize invokes getExternalSize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) GetExternalSize(
 	ctx context.Context,
 	uuid string,
@@ -1559,7 +1559,7 @@ func (p *InstalldProxy) GetExternalSize(
 
 // GetAppCrates invokes getAppCrates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) GetAppCrates(
 	ctx context.Context,
 	uuid string,
@@ -1675,7 +1675,7 @@ func (p *InstalldProxy) GetAppCrates(
 
 // GetUserCrates invokes getUserCrates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) GetUserCrates(
 	ctx context.Context,
 	uuid string,
@@ -1777,7 +1777,7 @@ func (p *InstalldProxy) GetUserCrates(
 
 // SetAppQuota invokes setAppQuota on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) SetAppQuota(
 	ctx context.Context,
 	uuid string,
@@ -1864,7 +1864,7 @@ func (p *InstalldProxy) SetAppQuota(
 
 // MoveCompleteApp invokes moveCompleteApp on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) MoveCompleteApp(
 	ctx context.Context,
 	fromUuid string,
@@ -1963,7 +1963,7 @@ func (p *InstalldProxy) MoveCompleteApp(
 
 // Dexopt invokes dexopt on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) Dexopt(
 	ctx context.Context,
 	apkPath string,
@@ -2103,7 +2103,7 @@ func (p *InstalldProxy) Dexopt(
 
 // ControlDexOptBlocking invokes controlDexOptBlocking on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) ControlDexOptBlocking(
 	ctx context.Context,
 	block bool,
@@ -2178,7 +2178,7 @@ func (p *InstalldProxy) ControlDexOptBlocking(
 
 // Rmdex invokes rmdex on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) Rmdex(
 	ctx context.Context,
 	codePath string,
@@ -2257,7 +2257,7 @@ func (p *InstalldProxy) Rmdex(
 
 // MergeProfiles invokes mergeProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) MergeProfiles(
 	ctx context.Context,
 	uid int32,
@@ -2345,7 +2345,7 @@ func (p *InstalldProxy) MergeProfiles(
 
 // DumpProfiles invokes dumpProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) DumpProfiles(
 	ctx context.Context,
 	uid int32,
@@ -2441,7 +2441,7 @@ func (p *InstalldProxy) DumpProfiles(
 
 // CopySystemProfile invokes copySystemProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) CopySystemProfile(
 	ctx context.Context,
 	systemProfile string,
@@ -2533,7 +2533,7 @@ func (p *InstalldProxy) CopySystemProfile(
 
 // ClearAppProfiles invokes clearAppProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) ClearAppProfiles(
 	ctx context.Context,
 	packageName string,
@@ -2612,7 +2612,7 @@ func (p *InstalldProxy) ClearAppProfiles(
 
 // DestroyAppProfiles invokes destroyAppProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) DestroyAppProfiles(
 	ctx context.Context,
 	packageName string,
@@ -2687,7 +2687,7 @@ func (p *InstalldProxy) DestroyAppProfiles(
 
 // DeleteReferenceProfile invokes deleteReferenceProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) DeleteReferenceProfile(
 	ctx context.Context,
 	packageName string,
@@ -2766,7 +2766,7 @@ func (p *InstalldProxy) DeleteReferenceProfile(
 
 // CreateProfileSnapshot invokes createProfileSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) CreateProfileSnapshot(
 	ctx context.Context,
 	appId int32,
@@ -2858,7 +2858,7 @@ func (p *InstalldProxy) CreateProfileSnapshot(
 
 // DestroyProfileSnapshot invokes destroyProfileSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) DestroyProfileSnapshot(
 	ctx context.Context,
 	packageName string,
@@ -2937,7 +2937,7 @@ func (p *InstalldProxy) DestroyProfileSnapshot(
 
 // RmPackageDir invokes rmPackageDir on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) RmPackageDir(
 	ctx context.Context,
 	packageName string,
@@ -3016,7 +3016,7 @@ func (p *InstalldProxy) RmPackageDir(
 
 // FreeCache invokes freeCache on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) FreeCache(
 	ctx context.Context,
 	uuid string,
@@ -3099,7 +3099,7 @@ func (p *InstalldProxy) FreeCache(
 
 // LinkNativeLibraryDirectory invokes linkNativeLibraryDirectory on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) LinkNativeLibraryDirectory(
 	ctx context.Context,
 	uuid string,
@@ -3186,7 +3186,7 @@ func (p *InstalldProxy) LinkNativeLibraryDirectory(
 
 // CreateOatDir invokes createOatDir on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) CreateOatDir(
 	ctx context.Context,
 	packageName string,
@@ -3269,7 +3269,7 @@ func (p *InstalldProxy) CreateOatDir(
 
 // LinkFile invokes linkFile on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) LinkFile(
 	ctx context.Context,
 	packageName string,
@@ -3356,7 +3356,7 @@ func (p *InstalldProxy) LinkFile(
 
 // MoveAb invokes moveAb on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) MoveAb(
 	ctx context.Context,
 	packageName string,
@@ -3443,7 +3443,7 @@ func (p *InstalldProxy) MoveAb(
 
 // DeleteOdex invokes deleteOdex on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) DeleteOdex(
 	ctx context.Context,
 	packageName string,
@@ -3535,7 +3535,7 @@ func (p *InstalldProxy) DeleteOdex(
 
 // ReconcileSecondaryDexFile invokes reconcileSecondaryDexFile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) ReconcileSecondaryDexFile(
 	ctx context.Context,
 	dexPath string,
@@ -3645,7 +3645,7 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 
 // HashSecondaryDexFile invokes hashSecondaryDexFile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) HashSecondaryDexFile(
 	ctx context.Context,
 	dexPath string,
@@ -3741,7 +3741,7 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 
 // InvalidateMounts invokes invalidateMounts on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) InvalidateMounts(
 	ctx context.Context,
 ) (_err error) {
@@ -3812,7 +3812,7 @@ func (p *InstalldProxy) InvalidateMounts(
 
 // IsQuotaSupported invokes isQuotaSupported on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) IsQuotaSupported(
 	ctx context.Context,
 	uuid string,
@@ -3892,7 +3892,7 @@ func (p *InstalldProxy) IsQuotaSupported(
 
 // PrepareAppProfile invokes prepareAppProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) PrepareAppProfile(
 	ctx context.Context,
 	packageName string,
@@ -3992,7 +3992,7 @@ func (p *InstalldProxy) PrepareAppProfile(
 
 // SnapshotAppData invokes snapshotAppData on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) SnapshotAppData(
 	ctx context.Context,
 	uuid string,
@@ -4088,7 +4088,7 @@ func (p *InstalldProxy) SnapshotAppData(
 
 // RestoreAppDataSnapshot invokes restoreAppDataSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) RestoreAppDataSnapshot(
 	ctx context.Context,
 	uuid string,
@@ -4187,7 +4187,7 @@ func (p *InstalldProxy) RestoreAppDataSnapshot(
 
 // DestroyAppDataSnapshot invokes destroyAppDataSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) DestroyAppDataSnapshot(
 	ctx context.Context,
 	uuid string,
@@ -4282,7 +4282,7 @@ func (p *InstalldProxy) DestroyAppDataSnapshot(
 
 // DestroyCeSnapshotsNotSpecified invokes destroyCeSnapshotsNotSpecified on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 	ctx context.Context,
 	uuid string,
@@ -4375,7 +4375,7 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 
 // TryMountDataMirror invokes tryMountDataMirror on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) TryMountDataMirror(
 	ctx context.Context,
 	volumeUuid string,
@@ -4450,7 +4450,7 @@ func (p *InstalldProxy) TryMountDataMirror(
 
 // OnPrivateVolumeRemoved invokes onPrivateVolumeRemoved on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) OnPrivateVolumeRemoved(
 	ctx context.Context,
 	volumeUuid string,
@@ -4525,7 +4525,7 @@ func (p *InstalldProxy) OnPrivateVolumeRemoved(
 
 // MigrateLegacyObbData invokes migrateLegacyObbData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) MigrateLegacyObbData(
 	ctx context.Context,
 ) (_err error) {
@@ -4596,7 +4596,7 @@ func (p *InstalldProxy) MigrateLegacyObbData(
 
 // CleanupInvalidPackageDirs invokes cleanupInvalidPackageDirs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) CleanupInvalidPackageDirs(
 	ctx context.Context,
 	uuid string,
@@ -4679,7 +4679,7 @@ func (p *InstalldProxy) CleanupInvalidPackageDirs(
 
 // GetOdexVisibility invokes getOdexVisibility on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) GetOdexVisibility(
 	ctx context.Context,
 	packageName string,
@@ -4771,7 +4771,7 @@ func (p *InstalldProxy) GetOdexVisibility(
 
 // CreateFsveritySetupAuthToken invokes createFsveritySetupAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 	ctx context.Context,
 	authFd int32,
@@ -4866,7 +4866,7 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 
 // EnableFsverity invokes enableFsverity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InstalldProxy) EnableFsverity(
 	ctx context.Context,
 	authToken IInstalldIFsveritySetupAuthToken,

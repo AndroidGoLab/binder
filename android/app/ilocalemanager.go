@@ -55,7 +55,7 @@ var _ ILocaleManager = (*LocaleManagerProxy)(nil)
 
 // SetApplicationLocales invokes setApplicationLocales on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocaleManagerProxy) SetApplicationLocales(
 	ctx context.Context,
 	packageName string,
@@ -148,7 +148,7 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 
 // GetApplicationLocales invokes getApplicationLocales on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocaleManagerProxy) GetApplicationLocales(
 	ctx context.Context,
 	packageName string,
@@ -237,7 +237,7 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 
 // GetSystemLocales invokes getSystemLocales on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocaleManagerProxy) GetSystemLocales(
 	ctx context.Context,
 ) (_result os.LocaleList, _err error) {
@@ -318,7 +318,7 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 
 // SetOverrideLocaleConfig invokes setOverrideLocaleConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	ctx context.Context,
 	packageName string,
@@ -407,7 +407,7 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 
 // GetOverrideLocaleConfig invokes getOverrideLocaleConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 	ctx context.Context,
 	packageName string,

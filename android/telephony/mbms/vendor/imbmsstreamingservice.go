@@ -59,7 +59,7 @@ var _ IMbmsStreamingService = (*MbmsStreamingServiceProxy)(nil)
 
 // Initialize invokes initialize on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsStreamingServiceProxy) Initialize(
 	ctx context.Context,
 	callback mbms.IMbmsStreamingSessionCallback,
@@ -155,7 +155,7 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 
 // RequestUpdateStreamingServices invokes requestUpdateStreamingServices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	ctx context.Context,
 	subId int32,
@@ -253,7 +253,7 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 
 // StartStreaming invokes startStreaming on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsStreamingServiceProxy) StartStreaming(
 	ctx context.Context,
 	subId int32,
@@ -353,7 +353,7 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 
 // GetPlaybackUri invokes getPlaybackUri on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	ctx context.Context,
 	subId int32,
@@ -450,7 +450,7 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 
 // StopStreaming invokes stopStreaming on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsStreamingServiceProxy) StopStreaming(
 	ctx context.Context,
 	subId int32,
@@ -529,7 +529,7 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 
 // Dispose invokes dispose on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *MbmsStreamingServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,

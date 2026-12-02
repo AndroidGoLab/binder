@@ -97,7 +97,7 @@ var _ IBroadcastRadio = (*BroadcastRadioProxy)(nil)
 
 // GetProperties invokes getProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) GetProperties(
 	ctx context.Context,
 ) (_result Properties, _err error) {
@@ -178,7 +178,7 @@ func (p *BroadcastRadioProxy) GetProperties(
 
 // GetAmFmRegionConfig invokes getAmFmRegionConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 	ctx context.Context,
 	full bool,
@@ -263,7 +263,7 @@ func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 
 // GetDabRegionConfig invokes getDabRegionConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) GetDabRegionConfig(
 	ctx context.Context,
 ) (_result []DabTableEntry, _err error) {
@@ -357,7 +357,7 @@ func (p *BroadcastRadioProxy) GetDabRegionConfig(
 
 // SetTunerCallback invokes setTunerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) SetTunerCallback(
 	ctx context.Context,
 	callback ITunerCallback,
@@ -444,7 +444,7 @@ func (p *BroadcastRadioProxy) SetTunerCallback(
 
 // UnsetTunerCallback invokes unsetTunerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) UnsetTunerCallback(
 	ctx context.Context,
 ) (_err error) {
@@ -515,7 +515,7 @@ func (p *BroadcastRadioProxy) UnsetTunerCallback(
 
 // Tune invokes tune on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) Tune(
 	ctx context.Context,
 	program ProgramSelector,
@@ -596,7 +596,7 @@ func (p *BroadcastRadioProxy) Tune(
 
 // Seek invokes seek on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) Seek(
 	ctx context.Context,
 	directionUp bool,
@@ -675,7 +675,7 @@ func (p *BroadcastRadioProxy) Seek(
 
 // Step invokes step on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) Step(
 	ctx context.Context,
 	directionUp bool,
@@ -750,7 +750,7 @@ func (p *BroadcastRadioProxy) Step(
 
 // Cancel invokes cancel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {
@@ -821,7 +821,7 @@ func (p *BroadcastRadioProxy) Cancel(
 
 // StartProgramListUpdates invokes startProgramListUpdates on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) StartProgramListUpdates(
 	ctx context.Context,
 	filter ProgramFilter,
@@ -902,7 +902,7 @@ func (p *BroadcastRadioProxy) StartProgramListUpdates(
 
 // StopProgramListUpdates invokes stopProgramListUpdates on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) StopProgramListUpdates(
 	ctx context.Context,
 ) (_err error) {
@@ -973,7 +973,7 @@ func (p *BroadcastRadioProxy) StopProgramListUpdates(
 
 // IsConfigFlagSet invokes isConfigFlagSet on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) IsConfigFlagSet(
 	ctx context.Context,
 	flag ConfigFlag,
@@ -1053,7 +1053,7 @@ func (p *BroadcastRadioProxy) IsConfigFlagSet(
 
 // SetConfigFlag invokes setConfigFlag on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) SetConfigFlag(
 	ctx context.Context,
 	flag ConfigFlag,
@@ -1132,7 +1132,7 @@ func (p *BroadcastRadioProxy) SetConfigFlag(
 
 // SetParameters invokes setParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) SetParameters(
 	ctx context.Context,
 	parameters []VendorKeyValue,
@@ -1246,7 +1246,7 @@ func (p *BroadcastRadioProxy) SetParameters(
 
 // GetParameters invokes getParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) GetParameters(
 	ctx context.Context,
 	keys []string,
@@ -1354,7 +1354,7 @@ func (p *BroadcastRadioProxy) GetParameters(
 
 // GetImage invokes getImage on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) GetImage(
 	ctx context.Context,
 	id int32,
@@ -1434,7 +1434,7 @@ func (p *BroadcastRadioProxy) GetImage(
 
 // RegisterAnnouncementListener invokes registerAnnouncementListener on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 	ctx context.Context,
 	listener IAnnouncementListener,

@@ -55,7 +55,7 @@ var _ IOns = (*OnsProxy)(nil)
 
 // SetEnable invokes setEnable on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OnsProxy) SetEnable(
 	ctx context.Context,
 	enable bool,
@@ -139,7 +139,7 @@ func (p *OnsProxy) SetEnable(
 
 // IsEnabled invokes isEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OnsProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -219,7 +219,7 @@ func (p *OnsProxy) IsEnabled(
 
 // SetPreferredDataSubscriptionId invokes setPreferredDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	ctx context.Context,
 	subId int32,
@@ -318,7 +318,7 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 
 // GetPreferredDataSubscriptionId invokes getPreferredDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -401,7 +401,7 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 
 // UpdateAvailableNetworks invokes updateAvailableNetworks on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OnsProxy) UpdateAvailableNetworks(
 	ctx context.Context,
 	availableNetworks []androidTelephony.AvailableNetworkInfo,

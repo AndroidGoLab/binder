@@ -51,7 +51,7 @@ var _ ITestNetworkManager = (*TestNetworkManagerProxy)(nil)
 
 // CreateInterface invokes createInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestNetworkManagerProxy) CreateInterface(
 	ctx context.Context,
 	isTun bool,
@@ -167,7 +167,7 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 
 // SetCarrierEnabled invokes setCarrierEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	ctx context.Context,
 	iface *TestNetworkInterface,
@@ -249,7 +249,7 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 
 // SetupTestNetwork invokes setupTestNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	ctx context.Context,
 	iface string,
@@ -369,7 +369,7 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 
 // TeardownTestNetwork invokes teardownTestNetwork on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	ctx context.Context,
 	netId int32,

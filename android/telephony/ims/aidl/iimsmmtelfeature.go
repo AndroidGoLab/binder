@@ -133,7 +133,7 @@ var _ IImsMmTelFeature = (*ImsMmTelFeatureProxy)(nil)
 
 // SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) SetListener(
 	ctx context.Context,
 	l IImsMmTelListener,
@@ -220,7 +220,7 @@ func (p *ImsMmTelFeatureProxy) SetListener(
 
 // GetFeatureState invokes getFeatureState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) GetFeatureState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -296,7 +296,7 @@ func (p *ImsMmTelFeatureProxy) GetFeatureState(
 
 // CreateCallProfile invokes createCallProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 	ctx context.Context,
 	callSessionType int32,
@@ -385,7 +385,7 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 
 // ChangeOfferedRtpHeaderExtensionTypes invokes changeOfferedRtpHeaderExtensionTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 	ctx context.Context,
 	types []ims.RtpHeaderExtensionType,
@@ -488,7 +488,7 @@ func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 
 // CreateCallSession invokes createCallSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) CreateCallSession(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -585,7 +585,7 @@ func (p *ImsMmTelFeatureProxy) CreateCallSession(
 
 // ShouldProcessCall invokes shouldProcessCall on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 	ctx context.Context,
 	uris []string,
@@ -679,7 +679,7 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 
 // GetUtInterface invokes getUtInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) GetUtInterface(
 	ctx context.Context,
 ) (_result internal.IImsUt, _err error) {
@@ -766,7 +766,7 @@ func (p *ImsMmTelFeatureProxy) GetUtInterface(
 
 // GetEcbmInterface invokes getEcbmInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 	ctx context.Context,
 ) (_result internal.IImsEcbm, _err error) {
@@ -853,7 +853,7 @@ func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 
 // SetUiTtyMode invokes setUiTtyMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 	ctx context.Context,
 	uiTtyMode int32,
@@ -938,7 +938,7 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 
 // GetMultiEndpointInterface invokes getMultiEndpointInterface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 	ctx context.Context,
 ) (_result internal.IImsMultiEndpoint, _err error) {
@@ -1025,7 +1025,7 @@ func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 
 // QueryCapabilityStatus invokes queryCapabilityStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) QueryCapabilityStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1101,7 +1101,7 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityStatus(
 
 // SetTerminalBasedCallWaitingStatus invokes setTerminalBasedCallWaitingStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) SetTerminalBasedCallWaitingStatus(
 	ctx context.Context,
 	enabled bool,
@@ -1788,7 +1788,7 @@ func (p *ImsMmTelFeatureProxy) SetMediaQualityThreshold(
 
 // QueryMediaQualityStatus invokes queryMediaQualityStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 	ctx context.Context,
 	mediaSessionType int32,
@@ -1873,7 +1873,7 @@ func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 
 // SetSmsListener invokes setSmsListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) SetSmsListener(
 	ctx context.Context,
 	l IImsSmsListener,
@@ -2328,7 +2328,7 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsReport(
 
 // GetSmsFormat invokes getSmsFormat on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ImsMmTelFeatureProxy) GetSmsFormat(
 	ctx context.Context,
 ) (_result string, _err error) {

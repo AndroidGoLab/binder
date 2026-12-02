@@ -45,7 +45,7 @@ var _ IInputContentUriToken = (*InputContentUriTokenProxy)(nil)
 
 // Take invokes take on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputContentUriTokenProxy) Take(
 	ctx context.Context,
 ) (_err error) {
@@ -116,7 +116,7 @@ func (p *InputContentUriTokenProxy) Take(
 
 // Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *InputContentUriTokenProxy) Release(
 	ctx context.Context,
 ) (_err error) {

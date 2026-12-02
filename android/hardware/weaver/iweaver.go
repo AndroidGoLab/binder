@@ -54,7 +54,7 @@ var _ IWeaver = (*WeaverProxy)(nil)
 
 // GetConfig invokes getConfig on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WeaverProxy) GetConfig(
 	ctx context.Context,
 ) (_result WeaverConfig, _err error) {
@@ -135,7 +135,7 @@ func (p *WeaverProxy) GetConfig(
 
 // Read invokes read on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WeaverProxy) Read(
 	ctx context.Context,
 	slotId int32,
@@ -232,7 +232,7 @@ func (p *WeaverProxy) Read(
 
 // Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WeaverProxy) Write(
 	ctx context.Context,
 	slotId int32,

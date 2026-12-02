@@ -97,7 +97,7 @@ var _ ISession = (*SessionProxy)(nil)
 
 // SendEvent invokes sendEvent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SendEvent(
 	ctx context.Context,
 	event string,
@@ -190,7 +190,7 @@ func (p *SessionProxy) SendEvent(
 
 // GetController invokes getController on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) GetController(
 	ctx context.Context,
 ) (_result ISessionController, _err error) {
@@ -277,7 +277,7 @@ func (p *SessionProxy) GetController(
 
 // SetFlags invokes setFlags on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetFlags(
 	ctx context.Context,
 	flags int32,
@@ -352,7 +352,7 @@ func (p *SessionProxy) SetFlags(
 
 // SetActive invokes setActive on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetActive(
 	ctx context.Context,
 	active bool,
@@ -427,7 +427,7 @@ func (p *SessionProxy) SetActive(
 
 // SetMediaButtonReceiver invokes setMediaButtonReceiver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetMediaButtonReceiver(
 	ctx context.Context,
 	mbr types.PendingIntent,
@@ -516,7 +516,7 @@ func (p *SessionProxy) SetMediaButtonReceiver(
 
 // SetMediaButtonBroadcastReceiver invokes setMediaButtonBroadcastReceiver on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetMediaButtonBroadcastReceiver(
 	ctx context.Context,
 	broadcastReceiver content.ComponentName,
@@ -597,7 +597,7 @@ func (p *SessionProxy) SetMediaButtonBroadcastReceiver(
 
 // SetLaunchPendingIntent invokes setLaunchPendingIntent on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetLaunchPendingIntent(
 	ctx context.Context,
 	pi types.PendingIntent,
@@ -686,7 +686,7 @@ func (p *SessionProxy) SetLaunchPendingIntent(
 
 // DestroySession invokes destroySession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) DestroySession(
 	ctx context.Context,
 ) (_err error) {
@@ -757,7 +757,7 @@ func (p *SessionProxy) DestroySession(
 
 // SetMetadata invokes setMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetMetadata(
 	ctx context.Context,
 	metadata mediaTypes.MediaMetadata,
@@ -846,7 +846,7 @@ func (p *SessionProxy) SetMetadata(
 
 // SetPlaybackState invokes setPlaybackState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetPlaybackState(
 	ctx context.Context,
 	state PlaybackState,
@@ -935,7 +935,7 @@ func (p *SessionProxy) SetPlaybackState(
 
 // ResetQueue invokes resetQueue on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) ResetQueue(
 	ctx context.Context,
 ) (_err error) {
@@ -1006,7 +1006,7 @@ func (p *SessionProxy) ResetQueue(
 
 // GetBinderForSetQueue invokes getBinderForSetQueue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) GetBinderForSetQueue(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
@@ -1091,7 +1091,7 @@ func (p *SessionProxy) GetBinderForSetQueue(
 
 // SetQueueTitle invokes setQueueTitle on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetQueueTitle(
 	ctx context.Context,
 	title string,
@@ -1174,7 +1174,7 @@ func (p *SessionProxy) SetQueueTitle(
 
 // SetExtras invokes setExtras on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetExtras(
 	ctx context.Context,
 	extras os.Bundle,
@@ -1263,7 +1263,7 @@ func (p *SessionProxy) SetExtras(
 
 // SetRatingType invokes setRatingType on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetRatingType(
 	ctx context.Context,
 	type_ int32,
@@ -1338,7 +1338,7 @@ func (p *SessionProxy) SetRatingType(
 
 // SetPlaybackToLocal invokes setPlaybackToLocal on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetPlaybackToLocal(
 	ctx context.Context,
 	attributes mediaTypes.AudioAttributes,
@@ -1419,7 +1419,7 @@ func (p *SessionProxy) SetPlaybackToLocal(
 
 // SetPlaybackToRemote invokes setPlaybackToRemote on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetPlaybackToRemote(
 	ctx context.Context,
 	control int32,
@@ -1502,7 +1502,7 @@ func (p *SessionProxy) SetPlaybackToRemote(
 
 // SetCurrentVolume invokes setCurrentVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SessionProxy) SetCurrentVolume(
 	ctx context.Context,
 	currentVolume int32,

@@ -348,7 +348,7 @@ var _ IUserManager = (*UserManagerProxy)(nil)
 
 // GetCredentialOwnerProfile invokes getCredentialOwnerProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -428,7 +428,7 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 
 // GetProfileParentId invokes getProfileParentId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetProfileParentId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -508,7 +508,7 @@ func (p *UserManagerProxy) GetProfileParentId(
 
 // CreateUserWithThrow invokes createUserWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) CreateUserWithThrow(
 	ctx context.Context,
 	name string,
@@ -601,7 +601,7 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 
 // PreCreateUserWithThrow invokes preCreateUserWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) PreCreateUserWithThrow(
 	ctx context.Context,
 	userType string,
@@ -686,7 +686,7 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 
 // CreateProfileForUserWithThrow invokes createProfileForUserWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	ctx context.Context,
 	name string,
@@ -801,7 +801,7 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 
 // CreateRestrictedProfileWithThrow invokes createRestrictedProfileWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 	ctx context.Context,
 	name string,
@@ -890,7 +890,7 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 
 // GetPreInstallableSystemPackages invokes getPreInstallableSystemPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 	ctx context.Context,
 	userType string,
@@ -983,7 +983,7 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 
 // SetUserEnabled invokes setUserEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetUserEnabled(
 	ctx context.Context,
 ) (_err error) {
@@ -1058,7 +1058,7 @@ func (p *UserManagerProxy) SetUserEnabled(
 
 // SetUserAdmin invokes setUserAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetUserAdmin(
 	ctx context.Context,
 ) (_err error) {
@@ -1133,7 +1133,7 @@ func (p *UserManagerProxy) SetUserAdmin(
 
 // RevokeUserAdmin invokes revokeUserAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) RevokeUserAdmin(
 	ctx context.Context,
 ) (_err error) {
@@ -1208,7 +1208,7 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 
 // EvictCredentialEncryptionKey invokes evictCredentialEncryptionKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	ctx context.Context,
 ) (_err error) {
@@ -1283,7 +1283,7 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 
 // RemoveUser invokes removeUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) RemoveUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1363,7 +1363,7 @@ func (p *UserManagerProxy) RemoveUser(
 
 // RemoveUserEvenWhenDisallowed invokes removeUserEvenWhenDisallowed on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1443,7 +1443,7 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 
 // SetUserName invokes setUserName on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetUserName(
 	ctx context.Context,
 	name string,
@@ -1522,7 +1522,7 @@ func (p *UserManagerProxy) SetUserName(
 
 // SetUserIcon invokes setUserIcon on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetUserIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
@@ -1608,6 +1608,9 @@ func (p *UserManagerProxy) SetUserIcon(
 func (p *UserManagerProxy) GetUserIcon(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_result = parcel.AbsentFileDescriptor
+	var _replyFD_result parcel.ReplyFileDescriptor
+	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserIcon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
@@ -1674,8 +1677,7 @@ func (p *UserManagerProxy) GetUserIcon(
 		return _result, _err
 	}
 
-	_result, _err = _reply.ReadParcelFileDescriptor()
-	if _err != nil {
+	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
 		return _result, _err
 	}
 
@@ -1684,7 +1686,7 @@ func (p *UserManagerProxy) GetUserIcon(
 
 // GetPrimaryUser invokes getPrimaryUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetPrimaryUser(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -1765,7 +1767,7 @@ func (p *UserManagerProxy) GetPrimaryUser(
 
 // GetMainUserId invokes getMainUserId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetMainUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1841,7 +1843,7 @@ func (p *UserManagerProxy) GetMainUserId(
 
 // GetCommunalProfileId invokes getCommunalProfileId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetCommunalProfileId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1917,7 +1919,7 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 
 // GetPreviousFullUserToEnterForeground invokes getPreviousFullUserToEnterForeground on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1993,7 +1995,7 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 
 // GetUsers invokes getUsers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUsers(
 	ctx context.Context,
 	excludePartial bool,
@@ -2099,7 +2101,7 @@ func (p *UserManagerProxy) GetUsers(
 
 // GetProfiles invokes getProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetProfiles(
 	ctx context.Context,
 	enabledOnly bool,
@@ -2201,7 +2203,7 @@ func (p *UserManagerProxy) GetProfiles(
 
 // GetProfileIds invokes getProfileIds on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetProfileIds(
 	ctx context.Context,
 	enabledOnly bool,
@@ -2298,7 +2300,7 @@ func (p *UserManagerProxy) GetProfileIds(
 
 // IsUserTypeEnabled invokes isUserTypeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsUserTypeEnabled(
 	ctx context.Context,
 	userType string,
@@ -2378,7 +2380,7 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 
 // CanAddMoreUsersOfType invokes canAddMoreUsersOfType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	ctx context.Context,
 	userType string,
@@ -2458,7 +2460,7 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 
 // GetRemainingCreatableUserCount invokes getRemainingCreatableUserCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	ctx context.Context,
 	userType string,
@@ -2538,7 +2540,7 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 
 // GetRemainingCreatableProfileCount invokes getRemainingCreatableProfileCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	ctx context.Context,
 	userType string,
@@ -2622,7 +2624,7 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 
 // CanAddMoreProfilesToUser invokes canAddMoreProfilesToUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	ctx context.Context,
 	userType string,
@@ -2710,7 +2712,7 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 
 // CanAddMoreManagedProfiles invokes canAddMoreManagedProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	ctx context.Context,
 	allowedToRemoveOne bool,
@@ -2794,7 +2796,7 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 
 // GetProfileParent invokes getProfileParent on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetProfileParent(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -2879,7 +2881,7 @@ func (p *UserManagerProxy) GetProfileParent(
 
 // IsSameProfileGroup invokes isSameProfileGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsSameProfileGroup(
 	ctx context.Context,
 	otherUserHandle int32,
@@ -2963,7 +2965,7 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 
 // IsHeadlessSystemUserMode invokes isHeadlessSystemUserMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3039,7 +3041,7 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 
 // IsUserOfType invokes isUserOfType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsUserOfType(
 	ctx context.Context,
 	userType string,
@@ -3123,7 +3125,7 @@ func (p *UserManagerProxy) IsUserOfType(
 
 // GetUserInfo invokes getUserInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserInfo(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -3208,7 +3210,7 @@ func (p *UserManagerProxy) GetUserInfo(
 
 // GetUserPropertiesCopy invokes getUserPropertiesCopy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserPropertiesCopy(
 	ctx context.Context,
 ) (_result types.UserProperties, _err error) {
@@ -3293,7 +3295,7 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 
 // GetUserAccount invokes getUserAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserAccount(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -3373,7 +3375,7 @@ func (p *UserManagerProxy) GetUserAccount(
 
 // SetUserAccount invokes setUserAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetUserAccount(
 	ctx context.Context,
 	accountName string,
@@ -3452,7 +3454,7 @@ func (p *UserManagerProxy) SetUserAccount(
 
 // GetUserCreationTime invokes getUserCreationTime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserCreationTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -3532,7 +3534,7 @@ func (p *UserManagerProxy) GetUserCreationTime(
 
 // GetUserSwitchability invokes getUserSwitchability on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserSwitchability(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3612,7 +3614,7 @@ func (p *UserManagerProxy) GetUserSwitchability(
 
 // IsUserSwitcherEnabled invokes isUserSwitcherEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	ctx context.Context,
 	showEvenIfNotActionable bool,
@@ -3696,7 +3698,7 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 
 // IsRestricted invokes isRestricted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsRestricted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3776,7 +3778,7 @@ func (p *UserManagerProxy) IsRestricted(
 
 // CanHaveRestrictedProfile invokes canHaveRestrictedProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3856,7 +3858,7 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 
 // GetUserSerialNumber invokes getUserSerialNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserSerialNumber(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3936,7 +3938,7 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 
 // GetUserHandle invokes getUserHandle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserHandle(
 	ctx context.Context,
 	userSerialNumber int32,
@@ -4016,7 +4018,7 @@ func (p *UserManagerProxy) GetUserHandle(
 
 // GetUserRestrictionSource invokes getUserRestrictionSource on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserRestrictionSource(
 	ctx context.Context,
 	restrictionKey string,
@@ -4100,7 +4102,7 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 
 // GetUserRestrictionSources invokes getUserRestrictionSources on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserRestrictionSources(
 	ctx context.Context,
 	restrictionKey string,
@@ -4202,7 +4204,7 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 
 // GetUserRestrictions invokes getUserRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserRestrictions(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
@@ -4295,7 +4297,7 @@ func (p *UserManagerProxy) GetUserRestrictions(
 
 // HasBaseUserRestriction invokes hasBaseUserRestriction on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) HasBaseUserRestriction(
 	ctx context.Context,
 	restrictionKey string,
@@ -4379,7 +4381,7 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 
 // HasUserRestriction invokes hasUserRestriction on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) HasUserRestriction(
 	ctx context.Context,
 	restrictionKey string,
@@ -4463,7 +4465,7 @@ func (p *UserManagerProxy) HasUserRestriction(
 
 // HasUserRestrictionOnAnyUser invokes hasUserRestrictionOnAnyUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	ctx context.Context,
 	restrictionKey string,
@@ -4543,7 +4545,7 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 
 // IsSettingRestrictedForUser invokes isSettingRestrictedForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	ctx context.Context,
 	setting string,
@@ -4634,7 +4636,7 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 
 // AddUserRestrictionsListener invokes addUserRestrictionsListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) AddUserRestrictionsListener(
 	ctx context.Context,
 	listener IUserRestrictionsListener,
@@ -4721,7 +4723,7 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 
 // SetUserRestriction invokes setUserRestriction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetUserRestriction(
 	ctx context.Context,
 	key string,
@@ -4804,7 +4806,7 @@ func (p *UserManagerProxy) SetUserRestriction(
 
 // SetApplicationRestrictions invokes setApplicationRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
@@ -4901,7 +4903,7 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 
 // GetApplicationRestrictions invokes getApplicationRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
@@ -4994,7 +4996,7 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 
 // GetApplicationRestrictionsForUser invokes getApplicationRestrictionsForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	ctx context.Context,
 	packageName string,
@@ -5091,7 +5093,7 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 
 // SetDefaultGuestRestrictions invokes setDefaultGuestRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	ctx context.Context,
 	restrictions Bundle,
@@ -5180,7 +5182,7 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 
 // GetDefaultGuestRestrictions invokes getDefaultGuestRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
@@ -5269,7 +5271,7 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 
 // RemoveUserWhenPossible invokes removeUserWhenPossible on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) RemoveUserWhenPossible(
 	ctx context.Context,
 	overrideDevicePolicy bool,
@@ -5353,7 +5355,7 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 
 // MarkGuestForDeletion invokes markGuestForDeletion on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) MarkGuestForDeletion(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5433,7 +5435,7 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 
 // GetGuestUsers invokes getGuestUsers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetGuestUsers(
 	ctx context.Context,
 ) (_result []types.UserInfo, _err error) {
@@ -5527,7 +5529,7 @@ func (p *UserManagerProxy) GetGuestUsers(
 
 // IsQuietModeEnabled invokes isQuietModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsQuietModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5607,7 +5609,7 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 
 // CreateUserWithAttributes invokes createUserWithAttributes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) CreateUserWithAttributes(
 	ctx context.Context,
 	userName string,
@@ -5725,7 +5727,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 
 // SetSeedAccountData invokes setSeedAccountData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetSeedAccountData(
 	ctx context.Context,
 	accountName string,
@@ -5822,7 +5824,7 @@ func (p *UserManagerProxy) SetSeedAccountData(
 
 // GetSeedAccountName invokes getSeedAccountName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetSeedAccountName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -5902,7 +5904,7 @@ func (p *UserManagerProxy) GetSeedAccountName(
 
 // GetSeedAccountType invokes getSeedAccountType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetSeedAccountType(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -5982,7 +5984,7 @@ func (p *UserManagerProxy) GetSeedAccountType(
 
 // GetSeedAccountOptions invokes getSeedAccountOptions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetSeedAccountOptions(
 	ctx context.Context,
 ) (_result PersistableBundle, _err error) {
@@ -6067,7 +6069,7 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 
 // ClearSeedAccountData invokes clearSeedAccountData on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) ClearSeedAccountData(
 	ctx context.Context,
 ) (_err error) {
@@ -6142,7 +6144,7 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 
 // SomeUserHasSeedAccount invokes someUserHasSeedAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	ctx context.Context,
 	accountName string,
@@ -6226,7 +6228,7 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 
 // SomeUserHasAccount invokes someUserHasAccount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SomeUserHasAccount(
 	ctx context.Context,
 	accountName string,
@@ -6310,7 +6312,7 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 
 // GetProfileType invokes getProfileType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetProfileType(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -6390,7 +6392,7 @@ func (p *UserManagerProxy) GetProfileType(
 
 // IsDemoUser invokes isDemoUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsDemoUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6470,7 +6472,7 @@ func (p *UserManagerProxy) IsDemoUser(
 
 // IsAdminUser invokes isAdminUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsAdminUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6550,7 +6552,7 @@ func (p *UserManagerProxy) IsAdminUser(
 
 // IsPreCreated invokes isPreCreated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsPreCreated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6630,7 +6632,7 @@ func (p *UserManagerProxy) IsPreCreated(
 
 // CreateProfileForUserEvenWhenDisallowedWithThrow invokes createProfileForUserEvenWhenDisallowedWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	ctx context.Context,
 	name string,
@@ -6745,7 +6747,7 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 
 // IsUserUnlockingOrUnlocked invokes isUserUnlockingOrUnlocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6825,7 +6827,7 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 
 // GetUserIconBadgeResId invokes getUserIconBadgeResId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserIconBadgeResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6905,7 +6907,7 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 
 // GetUserBadgeResId invokes getUserBadgeResId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserBadgeResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6985,7 +6987,7 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 
 // GetUserBadgeNoBackgroundResId invokes getUserBadgeNoBackgroundResId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7065,7 +7067,7 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 
 // GetUserBadgeLabelResId invokes getUserBadgeLabelResId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7145,7 +7147,7 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 
 // GetUserBadgeColorResId invokes getUserBadgeColorResId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserBadgeColorResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7225,7 +7227,7 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 
 // GetUserBadgeDarkColorResId invokes getUserBadgeDarkColorResId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7305,7 +7307,7 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 
 // GetUserStatusBarIconResId invokes getUserStatusBarIconResId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7385,7 +7387,7 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 
 // HasBadge invokes hasBadge on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) HasBadge(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7465,7 +7467,7 @@ func (p *UserManagerProxy) HasBadge(
 
 // GetProfileLabelResId invokes getProfileLabelResId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetProfileLabelResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7545,7 +7547,7 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 
 // IsUserUnlocked invokes isUserUnlocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsUserUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7625,7 +7627,7 @@ func (p *UserManagerProxy) IsUserUnlocked(
 
 // IsUserRunning invokes isUserRunning on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsUserRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7705,7 +7707,7 @@ func (p *UserManagerProxy) IsUserRunning(
 
 // IsUserForeground invokes isUserForeground on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsUserForeground(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7785,7 +7787,7 @@ func (p *UserManagerProxy) IsUserForeground(
 
 // IsUserVisible invokes isUserVisible on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsUserVisible(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7865,7 +7867,7 @@ func (p *UserManagerProxy) IsUserVisible(
 
 // GetVisibleUsers invokes getVisibleUsers on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetVisibleUsers(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -7954,7 +7956,7 @@ func (p *UserManagerProxy) GetVisibleUsers(
 
 // GetMainDisplayIdAssignedToUser invokes getMainDisplayIdAssignedToUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -8030,7 +8032,7 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 
 // IsForegroundUserAdmin invokes isForegroundUserAdmin on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsForegroundUserAdmin(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8106,7 +8108,7 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 
 // IsUserNameSet invokes isUserNameSet on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) IsUserNameSet(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8186,7 +8188,7 @@ func (p *UserManagerProxy) IsUserNameSet(
 
 // HasRestrictedProfiles invokes hasRestrictedProfiles on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) HasRestrictedProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8266,7 +8268,7 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 
 // RequestQuietModeEnabled invokes requestQuietModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) RequestQuietModeEnabled(
 	ctx context.Context,
 	enableQuietMode bool,
@@ -8375,7 +8377,7 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 
 // GetUserName invokes getUserName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -8451,7 +8453,7 @@ func (p *UserManagerProxy) GetUserName(
 
 // GetUserStartRealtime invokes getUserStartRealtime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserStartRealtime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -8527,7 +8529,7 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 
 // GetUserUnlockRealtime invokes getUserUnlockRealtime on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetUserUnlockRealtime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -8603,7 +8605,7 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 
 // SetUserEphemeral invokes setUserEphemeral on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetUserEphemeral(
 	ctx context.Context,
 	enableEphemeral bool,
@@ -8687,7 +8689,7 @@ func (p *UserManagerProxy) SetUserEphemeral(
 
 // SetBootUser invokes setBootUser on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) SetBootUser(
 	ctx context.Context,
 ) (_err error) {
@@ -8762,7 +8764,7 @@ func (p *UserManagerProxy) SetBootUser(
 
 // GetBootUser invokes getBootUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetBootUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -8838,7 +8840,7 @@ func (p *UserManagerProxy) GetBootUser(
 
 // GetProfileIdsExcludingHidden invokes getProfileIdsExcludingHidden on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 	ctx context.Context,
 	enabledOnly bool,

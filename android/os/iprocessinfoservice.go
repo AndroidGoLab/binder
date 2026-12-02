@@ -45,7 +45,7 @@ var _ IProcessInfoService = (*ProcessInfoServiceProxy)(nil)
 
 // GetProcessStatesFromPids invokes getProcessStatesFromPids on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	ctx context.Context,
 	pids []int32,
@@ -182,7 +182,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 
 // GetProcessStatesAndOomScoresFromPids invokes getProcessStatesAndOomScoresFromPids on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	ctx context.Context,
 	pids []int32,

@@ -207,7 +207,7 @@ var _ IVoiceInteractionManagerService = (*VoiceInteractionManagerServiceProxy)(n
 
 // ShowSession invokes showSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) ShowSession(
 	ctx context.Context,
 	sessionArgs os.Bundle,
@@ -304,7 +304,7 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSession(
 
 // DeliverNewSession invokes deliverNewSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) DeliverNewSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -412,7 +412,7 @@ func (p *VoiceInteractionManagerServiceProxy) DeliverNewSession(
 
 // ShowSessionFromSession invokes showSessionFromSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) ShowSessionFromSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -522,7 +522,7 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionFromSession(
 
 // HideSessionFromSession invokes hideSessionFromSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) HideSessionFromSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -614,7 +614,7 @@ func (p *VoiceInteractionManagerServiceProxy) HideSessionFromSession(
 
 // StartVoiceActivity invokes startVoiceActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) StartVoiceActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -724,7 +724,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartVoiceActivity(
 
 // StartAssistantActivity invokes startAssistantActivity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) StartAssistantActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -844,7 +844,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartAssistantActivity(
 
 // SetKeepAwake invokes setKeepAwake on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) SetKeepAwake(
 	ctx context.Context,
 	token binder.IBinder,
@@ -935,7 +935,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetKeepAwake(
 
 // CloseSystemDialogs invokes closeSystemDialogs on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) CloseSystemDialogs(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1022,7 +1022,7 @@ func (p *VoiceInteractionManagerServiceProxy) CloseSystemDialogs(
 
 // Finish invokes finish on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) Finish(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1109,7 +1109,7 @@ func (p *VoiceInteractionManagerServiceProxy) Finish(
 
 // SetDisabledShowContext invokes setDisabledShowContext on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) SetDisabledShowContext(
 	ctx context.Context,
 	flags int32,
@@ -1184,7 +1184,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabledShowContext(
 
 // GetDisabledShowContext invokes getDisabledShowContext on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) GetDisabledShowContext(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1260,7 +1260,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetDisabledShowContext(
 
 // GetUserDisabledShowContext invokes getUserDisabledShowContext on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) GetUserDisabledShowContext(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1336,7 +1336,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetUserDisabledShowContext(
 
 // GetKeyphraseSoundModel invokes getKeyphraseSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) GetKeyphraseSoundModel(
 	ctx context.Context,
 	keyphraseId int32,
@@ -1425,7 +1425,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetKeyphraseSoundModel(
 
 // UpdateKeyphraseSoundModel invokes updateKeyphraseSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) UpdateKeyphraseSoundModel(
 	ctx context.Context,
 	model soundtrigger.SoundTriggerKeyphraseSoundModel,
@@ -1511,7 +1511,7 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateKeyphraseSoundModel(
 
 // DeleteKeyphraseSoundModel invokes deleteKeyphraseSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) DeleteKeyphraseSoundModel(
 	ctx context.Context,
 	keyphraseId int32,
@@ -1595,7 +1595,7 @@ func (p *VoiceInteractionManagerServiceProxy) DeleteKeyphraseSoundModel(
 
 // SetModelDatabaseForTestEnabled invokes setModelDatabaseForTestEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) SetModelDatabaseForTestEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1686,7 +1686,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetModelDatabaseForTestEnabled(
 
 // IsEnrolledForKeyphrase invokes isEnrolledForKeyphrase on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) IsEnrolledForKeyphrase(
 	ctx context.Context,
 	keyphraseId int32,
@@ -1770,7 +1770,7 @@ func (p *VoiceInteractionManagerServiceProxy) IsEnrolledForKeyphrase(
 
 // GetEnrolledKeyphraseMetadata invokes getEnrolledKeyphraseMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 	ctx context.Context,
 	keyphrase string,
@@ -1859,7 +1859,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 
 // GetActiveServiceComponentName invokes getActiveServiceComponentName on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceComponentName(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -1940,7 +1940,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceComponentName(
 
 // ShowSessionForActiveService invokes showSessionForActiveService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 	ctx context.Context,
 	args os.Bundle,
@@ -2058,7 +2058,7 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 
 // HideCurrentSession invokes hideCurrentSession on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) HideCurrentSession(
 	ctx context.Context,
 ) (_err error) {
@@ -2129,7 +2129,7 @@ func (p *VoiceInteractionManagerServiceProxy) HideCurrentSession(
 
 // LaunchVoiceAssistFromKeyguard invokes launchVoiceAssistFromKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) LaunchVoiceAssistFromKeyguard(
 	ctx context.Context,
 ) (_err error) {
@@ -2200,7 +2200,7 @@ func (p *VoiceInteractionManagerServiceProxy) LaunchVoiceAssistFromKeyguard(
 
 // IsSessionRunning invokes isSessionRunning on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) IsSessionRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2276,7 +2276,7 @@ func (p *VoiceInteractionManagerServiceProxy) IsSessionRunning(
 
 // ActiveServiceSupportsAssist invokes activeServiceSupportsAssist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsAssist(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2352,7 +2352,7 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsAssist(
 
 // ActiveServiceSupportsLaunchFromKeyguard invokes activeServiceSupportsLaunchFromKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsLaunchFromKeyguard(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2428,7 +2428,7 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsLaunchFromKey
 
 // OnLockscreenShown invokes onLockscreenShown on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) OnLockscreenShown(
 	ctx context.Context,
 ) (_err error) {
@@ -2499,7 +2499,7 @@ func (p *VoiceInteractionManagerServiceProxy) OnLockscreenShown(
 
 // RegisterVoiceInteractionSessionListener invokes registerVoiceInteractionSessionListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) RegisterVoiceInteractionSessionListener(
 	ctx context.Context,
 	listener IVoiceInteractionSessionListener,
@@ -2586,7 +2586,7 @@ func (p *VoiceInteractionManagerServiceProxy) RegisterVoiceInteractionSessionLis
 
 // GetActiveServiceSupportedActions invokes getActiveServiceSupportedActions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceSupportedActions(
 	ctx context.Context,
 	voiceActions []string,
@@ -2691,7 +2691,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceSupportedActions(
 
 // SetUiHints invokes setUiHints on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) SetUiHints(
 	ctx context.Context,
 	hints os.Bundle,
@@ -2780,7 +2780,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetUiHints(
 
 // RequestDirectActions invokes requestDirectActions on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) RequestDirectActions(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2899,7 +2899,7 @@ func (p *VoiceInteractionManagerServiceProxy) RequestDirectActions(
 
 // PerformDirectAction invokes performDirectAction on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) PerformDirectAction(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3032,7 +3032,7 @@ func (p *VoiceInteractionManagerServiceProxy) PerformDirectAction(
 
 // SetDisabled invokes setDisabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) SetDisabled(
 	ctx context.Context,
 	disabled bool,
@@ -3107,7 +3107,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabled(
 
 // CreateSoundTriggerSessionAsOriginator invokes createSoundTriggerSessionAsOriginator on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) CreateSoundTriggerSessionAsOriginator(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -3222,7 +3222,7 @@ func (p *VoiceInteractionManagerServiceProxy) CreateSoundTriggerSessionAsOrigina
 
 // ListModuleProperties invokes listModuleProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) ListModuleProperties(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -3326,7 +3326,7 @@ func (p *VoiceInteractionManagerServiceProxy) ListModuleProperties(
 
 // UpdateState invokes updateState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) UpdateState(
 	ctx context.Context,
 	options os.PersistableBundle,
@@ -3433,7 +3433,7 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateState(
 
 // InitAndVerifyDetector invokes initAndVerifyDetector on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) InitAndVerifyDetector(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -3562,7 +3562,7 @@ func (p *VoiceInteractionManagerServiceProxy) InitAndVerifyDetector(
 
 // DestroyDetector invokes destroyDetector on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) DestroyDetector(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3649,7 +3649,7 @@ func (p *VoiceInteractionManagerServiceProxy) DestroyDetector(
 
 // ShutdownHotwordDetectionService invokes shutdownHotwordDetectionService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) ShutdownHotwordDetectionService(
 	ctx context.Context,
 ) (_err error) {
@@ -3720,7 +3720,7 @@ func (p *VoiceInteractionManagerServiceProxy) ShutdownHotwordDetectionService(
 
 // SubscribeVisualQueryRecognitionStatus invokes subscribeVisualQueryRecognitionStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) SubscribeVisualQueryRecognitionStatus(
 	ctx context.Context,
 	listener IVisualQueryRecognitionStatusListener,
@@ -3807,7 +3807,7 @@ func (p *VoiceInteractionManagerServiceProxy) SubscribeVisualQueryRecognitionSta
 
 // EnableVisualQueryDetection invokes enableVisualQueryDetection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) EnableVisualQueryDetection(
 	ctx context.Context,
 	Listener IVisualQueryDetectionAttentionListener,
@@ -3894,7 +3894,7 @@ func (p *VoiceInteractionManagerServiceProxy) EnableVisualQueryDetection(
 
 // DisableVisualQueryDetection invokes disableVisualQueryDetection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) DisableVisualQueryDetection(
 	ctx context.Context,
 ) (_err error) {
@@ -3965,7 +3965,7 @@ func (p *VoiceInteractionManagerServiceProxy) DisableVisualQueryDetection(
 
 // StartPerceiving invokes startPerceiving on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) StartPerceiving(
 	ctx context.Context,
 	callback types.IVisualQueryDetectionVoiceInteractionCallback,
@@ -4052,7 +4052,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartPerceiving(
 
 // StopPerceiving invokes stopPerceiving on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) StopPerceiving(
 	ctx context.Context,
 ) (_err error) {
@@ -4123,7 +4123,7 @@ func (p *VoiceInteractionManagerServiceProxy) StopPerceiving(
 
 // StartListeningFromMic invokes startListeningFromMic on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) StartListeningFromMic(
 	ctx context.Context,
 	audioFormat media.AudioFormat,
@@ -4220,7 +4220,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromMic(
 
 // StopListeningFromMic invokes stopListeningFromMic on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) StopListeningFromMic(
 	ctx context.Context,
 ) (_err error) {
@@ -4291,7 +4291,7 @@ func (p *VoiceInteractionManagerServiceProxy) StopListeningFromMic(
 
 // StartListeningFromExternalSource invokes startListeningFromExternalSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) StartListeningFromExternalSource(
 	ctx context.Context,
 	audioStream int32,
@@ -4410,7 +4410,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromExternalSource(
 
 // TriggerHardwareRecognitionEventForTest invokes triggerHardwareRecognitionEventForTest on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) TriggerHardwareRecognitionEventForTest(
 	ctx context.Context,
 	event soundtrigger.SoundTriggerKeyphraseRecognitionEvent,
@@ -4507,7 +4507,7 @@ func (p *VoiceInteractionManagerServiceProxy) TriggerHardwareRecognitionEventFor
 
 // StartListeningVisibleActivityChanged invokes startListeningVisibleActivityChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) StartListeningVisibleActivityChanged(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4594,7 +4594,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningVisibleActivityChang
 
 // StopListeningVisibleActivityChanged invokes stopListeningVisibleActivityChanged on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) StopListeningVisibleActivityChanged(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4681,7 +4681,7 @@ func (p *VoiceInteractionManagerServiceProxy) StopListeningVisibleActivityChange
 
 // SetSessionWindowVisible invokes setSessionWindowVisible on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) SetSessionWindowVisible(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4844,7 +4844,7 @@ func (p *VoiceInteractionManagerServiceProxy) NotifyActivityEventChanged(
 
 // GetAccessibilityDetectionEnabled invokes getAccessibilityDetectionEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *VoiceInteractionManagerServiceProxy) GetAccessibilityDetectionEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {

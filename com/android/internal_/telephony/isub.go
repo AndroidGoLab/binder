@@ -218,7 +218,7 @@ var _ ISub = (*SubProxy)(nil)
 
 // GetAllSubInfoList invokes getAllSubInfoList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetAllSubInfoList(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -327,7 +327,7 @@ func (p *SubProxy) GetAllSubInfoList(
 
 // GetActiveSubscriptionInfo invokes getActiveSubscriptionInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetActiveSubscriptionInfo(
 	ctx context.Context,
 	subId int32,
@@ -427,7 +427,7 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 
 // GetActiveSubscriptionInfoForIccId invokes getActiveSubscriptionInfoForIccId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 	ctx context.Context,
 	iccId string,
@@ -527,7 +527,7 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 
 // GetActiveSubscriptionInfoForSimSlotIndex invokes getActiveSubscriptionInfoForSimSlotIndex on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 	ctx context.Context,
 	slotIndex int32,
@@ -627,7 +627,7 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 
 // GetActiveSubscriptionInfoList invokes getActiveSubscriptionInfoList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetActiveSubscriptionInfoList(
 	ctx context.Context,
 	isForAllProfiles bool,
@@ -740,7 +740,7 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 
 // GetActiveSubInfoCount invokes getActiveSubInfoCount on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetActiveSubInfoCount(
 	ctx context.Context,
 	isForAllProfile bool,
@@ -827,7 +827,7 @@ func (p *SubProxy) GetActiveSubInfoCount(
 
 // GetActiveSubInfoCountMax invokes getActiveSubInfoCountMax on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetActiveSubInfoCountMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -903,7 +903,7 @@ func (p *SubProxy) GetActiveSubInfoCountMax(
 
 // GetAvailableSubscriptionInfoList invokes getAvailableSubscriptionInfoList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetAvailableSubscriptionInfoList(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -1012,7 +1012,7 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 
 // GetAccessibleSubscriptionInfoList invokes getAccessibleSubscriptionInfoList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -1182,7 +1182,7 @@ func (p *SubProxy) RequestEmbeddedSubscriptionInfoListRefresh(
 
 // AddSubInfo invokes addSubInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) AddSubInfo(
 	ctx context.Context,
 	uniqueId string,
@@ -1274,7 +1274,7 @@ func (p *SubProxy) AddSubInfo(
 
 // RemoveSubInfo invokes removeSubInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) RemoveSubInfo(
 	ctx context.Context,
 	uniqueId string,
@@ -1358,7 +1358,7 @@ func (p *SubProxy) RemoveSubInfo(
 
 // SetIconTint invokes setIconTint on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetIconTint(
 	ctx context.Context,
 	subId int32,
@@ -1442,7 +1442,7 @@ func (p *SubProxy) SetIconTint(
 
 // SetDisplayNameUsingSrc invokes setDisplayNameUsingSrc on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetDisplayNameUsingSrc(
 	ctx context.Context,
 	displayName string,
@@ -1530,7 +1530,7 @@ func (p *SubProxy) SetDisplayNameUsingSrc(
 
 // SetDisplayNumber invokes setDisplayNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetDisplayNumber(
 	ctx context.Context,
 	number string,
@@ -1614,7 +1614,7 @@ func (p *SubProxy) SetDisplayNumber(
 
 // SetDataRoaming invokes setDataRoaming on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetDataRoaming(
 	ctx context.Context,
 	roaming int32,
@@ -1698,7 +1698,7 @@ func (p *SubProxy) SetDataRoaming(
 
 // SetOpportunistic invokes setOpportunistic on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetOpportunistic(
 	ctx context.Context,
 	opportunistic bool,
@@ -1786,7 +1786,7 @@ func (p *SubProxy) SetOpportunistic(
 
 // CreateSubscriptionGroup invokes createSubscriptionGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) CreateSubscriptionGroup(
 	ctx context.Context,
 	subIdList []int32,
@@ -1889,7 +1889,7 @@ func (p *SubProxy) CreateSubscriptionGroup(
 
 // SetPreferredDataSubscriptionId invokes setPreferredDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetPreferredDataSubscriptionId(
 	ctx context.Context,
 	subId int32,
@@ -1984,7 +1984,7 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 
 // GetPreferredDataSubscriptionId invokes getPreferredDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetPreferredDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2060,7 +2060,7 @@ func (p *SubProxy) GetPreferredDataSubscriptionId(
 
 // GetOpportunisticSubscriptions invokes getOpportunisticSubscriptions on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetOpportunisticSubscriptions(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -2169,7 +2169,7 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 
 // RemoveSubscriptionsFromGroup invokes removeSubscriptionsFromGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) RemoveSubscriptionsFromGroup(
 	ctx context.Context,
 	subIdList []int32,
@@ -2272,7 +2272,7 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 
 // AddSubscriptionsIntoGroup invokes addSubscriptionsIntoGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) AddSubscriptionsIntoGroup(
 	ctx context.Context,
 	subIdList []int32,
@@ -2375,7 +2375,7 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 
 // GetSubscriptionsInGroup invokes getSubscriptionsInGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetSubscriptionsInGroup(
 	ctx context.Context,
 	groupUuid types.ParcelUuid,
@@ -2494,7 +2494,7 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 
 // GetSlotIndex invokes getSlotIndex on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetSlotIndex(
 	ctx context.Context,
 	subId int32,
@@ -2574,7 +2574,7 @@ func (p *SubProxy) GetSlotIndex(
 
 // GetSubId invokes getSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetSubId(
 	ctx context.Context,
 	slotIndex int32,
@@ -2654,7 +2654,7 @@ func (p *SubProxy) GetSubId(
 
 // GetDefaultSubId invokes getDefaultSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetDefaultSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2730,7 +2730,7 @@ func (p *SubProxy) GetDefaultSubId(
 
 // GetDefaultSubIdAsUser invokes getDefaultSubIdAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetDefaultSubIdAsUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2810,7 +2810,7 @@ func (p *SubProxy) GetDefaultSubIdAsUser(
 
 // GetPhoneId invokes getPhoneId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetPhoneId(
 	ctx context.Context,
 	subId int32,
@@ -2890,7 +2890,7 @@ func (p *SubProxy) GetPhoneId(
 
 // GetDefaultDataSubId invokes getDefaultDataSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetDefaultDataSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2966,7 +2966,7 @@ func (p *SubProxy) GetDefaultDataSubId(
 
 // SetDefaultDataSubId invokes setDefaultDataSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetDefaultDataSubId(
 	ctx context.Context,
 	subId int32,
@@ -3041,7 +3041,7 @@ func (p *SubProxy) SetDefaultDataSubId(
 
 // GetDefaultVoiceSubId invokes getDefaultVoiceSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetDefaultVoiceSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3117,7 +3117,7 @@ func (p *SubProxy) GetDefaultVoiceSubId(
 
 // GetDefaultVoiceSubIdAsUser invokes getDefaultVoiceSubIdAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3197,7 +3197,7 @@ func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 
 // SetDefaultVoiceSubId invokes setDefaultVoiceSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetDefaultVoiceSubId(
 	ctx context.Context,
 	subId int32,
@@ -3272,7 +3272,7 @@ func (p *SubProxy) SetDefaultVoiceSubId(
 
 // GetDefaultSmsSubId invokes getDefaultSmsSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetDefaultSmsSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3348,7 +3348,7 @@ func (p *SubProxy) GetDefaultSmsSubId(
 
 // GetDefaultSmsSubIdAsUser invokes getDefaultSmsSubIdAsUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3428,7 +3428,7 @@ func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 
 // SetDefaultSmsSubId invokes setDefaultSmsSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetDefaultSmsSubId(
 	ctx context.Context,
 	subId int32,
@@ -3503,7 +3503,7 @@ func (p *SubProxy) SetDefaultSmsSubId(
 
 // GetActiveSubIdList invokes getActiveSubIdList on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetActiveSubIdList(
 	ctx context.Context,
 	visibleOnly bool,
@@ -3596,7 +3596,7 @@ func (p *SubProxy) GetActiveSubIdList(
 
 // SetSubscriptionProperty invokes setSubscriptionProperty on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetSubscriptionProperty(
 	ctx context.Context,
 	subId int32,
@@ -3679,7 +3679,7 @@ func (p *SubProxy) SetSubscriptionProperty(
 
 // GetSubscriptionProperty invokes getSubscriptionProperty on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetSubscriptionProperty(
 	ctx context.Context,
 	subId int32,
@@ -3770,7 +3770,7 @@ func (p *SubProxy) GetSubscriptionProperty(
 
 // IsSubscriptionEnabled invokes isSubscriptionEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) IsSubscriptionEnabled(
 	ctx context.Context,
 	subId int32,
@@ -3850,7 +3850,7 @@ func (p *SubProxy) IsSubscriptionEnabled(
 
 // GetEnabledSubscriptionId invokes getEnabledSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetEnabledSubscriptionId(
 	ctx context.Context,
 	slotIndex int32,
@@ -3930,7 +3930,7 @@ func (p *SubProxy) GetEnabledSubscriptionId(
 
 // IsActiveSubId invokes isActiveSubId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) IsActiveSubId(
 	ctx context.Context,
 	subId int32,
@@ -4017,7 +4017,7 @@ func (p *SubProxy) IsActiveSubId(
 
 // GetActiveDataSubscriptionId invokes getActiveDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetActiveDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4093,7 +4093,7 @@ func (p *SubProxy) GetActiveDataSubscriptionId(
 
 // CanDisablePhysicalSubscription invokes canDisablePhysicalSubscription on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) CanDisablePhysicalSubscription(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4169,7 +4169,7 @@ func (p *SubProxy) CanDisablePhysicalSubscription(
 
 // SetUiccApplicationsEnabled invokes setUiccApplicationsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetUiccApplicationsEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -4248,7 +4248,7 @@ func (p *SubProxy) SetUiccApplicationsEnabled(
 
 // SetDeviceToDeviceStatusSharing invokes setDeviceToDeviceStatusSharing on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 	ctx context.Context,
 	sharing int32,
@@ -4332,7 +4332,7 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 
 // SetDeviceToDeviceStatusSharingContacts invokes setDeviceToDeviceStatusSharingContacts on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 	ctx context.Context,
 	contacts string,
@@ -4416,7 +4416,7 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 
 // GetPhoneNumber invokes getPhoneNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetPhoneNumber(
 	ctx context.Context,
 	subId int32,
@@ -4507,7 +4507,7 @@ func (p *SubProxy) GetPhoneNumber(
 
 // GetPhoneNumberFromFirstAvailableSource invokes getPhoneNumberFromFirstAvailableSource on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 	ctx context.Context,
 	subId int32,
@@ -4594,7 +4594,7 @@ func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 
 // SetPhoneNumber invokes setPhoneNumber on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetPhoneNumber(
 	ctx context.Context,
 	subId int32,
@@ -4684,7 +4684,7 @@ func (p *SubProxy) SetPhoneNumber(
 
 // SetUsageSetting invokes setUsageSetting on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetUsageSetting(
 	ctx context.Context,
 	usageSetting int32,
@@ -4772,7 +4772,7 @@ func (p *SubProxy) SetUsageSetting(
 
 // SetSubscriptionUserHandle invokes setSubscriptionUserHandle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetSubscriptionUserHandle(
 	ctx context.Context,
 	userHandle types.UserHandle,
@@ -4862,7 +4862,7 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 
 // GetSubscriptionUserHandle invokes getSubscriptionUserHandle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetSubscriptionUserHandle(
 	ctx context.Context,
 	subId int32,
@@ -4947,7 +4947,7 @@ func (p *SubProxy) GetSubscriptionUserHandle(
 
 // IsSubscriptionAssociatedWithCallingUser invokes isSubscriptionAssociatedWithCallingUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 	ctx context.Context,
 	subscriptionId int32,
@@ -5027,7 +5027,7 @@ func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 
 // IsSubscriptionAssociatedWithUser invokes isSubscriptionAssociatedWithUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	ctx context.Context,
 	subscriptionId int32,
@@ -5117,7 +5117,7 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 
 // GetSubscriptionInfoListAssociatedWithUser invokes getSubscriptionInfoListAssociatedWithUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 	ctx context.Context,
 	userHandle types.UserHandle,
@@ -5229,7 +5229,7 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 
 // RestoreAllSimSpecificSettingsFromBackup invokes restoreAllSimSpecificSettingsFromBackup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 	ctx context.Context,
 	data []byte,
@@ -5304,7 +5304,7 @@ func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 
 // SetTransferStatus invokes setTransferStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SubProxy) SetTransferStatus(
 	ctx context.Context,
 	subId int32,

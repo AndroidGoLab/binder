@@ -76,7 +76,7 @@ var _ IStreamIn = (*StreamInProxy)(nil)
 
 // GetStreamCommon invokes getStreamCommon on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamInProxy) GetStreamCommon(
 	ctx context.Context,
 ) (_result IStreamCommon, _err error) {
@@ -163,7 +163,7 @@ func (p *StreamInProxy) GetStreamCommon(
 
 // GetActiveMicrophones invokes getActiveMicrophones on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamInProxy) GetActiveMicrophones(
 	ctx context.Context,
 ) (_result []common.MicrophoneDynamicInfo, _err error) {
@@ -257,7 +257,7 @@ func (p *StreamInProxy) GetActiveMicrophones(
 
 // GetMicrophoneDirection invokes getMicrophoneDirection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamInProxy) GetMicrophoneDirection(
 	ctx context.Context,
 ) (_result IStreamInMicrophoneDirection, _err error) {
@@ -334,7 +334,7 @@ func (p *StreamInProxy) GetMicrophoneDirection(
 
 // SetMicrophoneDirection invokes setMicrophoneDirection on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamInProxy) SetMicrophoneDirection(
 	ctx context.Context,
 	direction IStreamInMicrophoneDirection,
@@ -409,7 +409,7 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 
 // GetMicrophoneFieldDimension invokes getMicrophoneFieldDimension on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamInProxy) GetMicrophoneFieldDimension(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -485,7 +485,7 @@ func (p *StreamInProxy) GetMicrophoneFieldDimension(
 
 // SetMicrophoneFieldDimension invokes setMicrophoneFieldDimension on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamInProxy) SetMicrophoneFieldDimension(
 	ctx context.Context,
 	zoom float32,
@@ -560,7 +560,7 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 
 // UpdateMetadata invokes updateMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamInProxy) UpdateMetadata(
 	ctx context.Context,
 	sinkMetadata audioCommon.SinkMetadata,
@@ -641,7 +641,7 @@ func (p *StreamInProxy) UpdateMetadata(
 
 // GetHwGain invokes getHwGain on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamInProxy) GetHwGain(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -730,7 +730,7 @@ func (p *StreamInProxy) GetHwGain(
 
 // SetHwGain invokes setHwGain on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamInProxy) SetHwGain(
 	ctx context.Context,
 	channelGains []float32,

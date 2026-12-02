@@ -146,7 +146,7 @@ var _ IFaceService = (*FaceServiceProxy)(nil)
 
 // CreateTestSession invokes createTestSession on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) CreateTestSession(
 	ctx context.Context,
 	sensorId int32,
@@ -249,7 +249,7 @@ func (p *FaceServiceProxy) CreateTestSession(
 
 // DumpSensorServiceStateProto invokes dumpSensorServiceStateProto on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 	ctx context.Context,
 	sensorId int32,
@@ -333,7 +333,7 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 
 // GetSensorPropertiesInternal invokes getSensorPropertiesInternal on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	ctx context.Context,
 ) (_result []FaceSensorPropertiesInternal, _err error) {
@@ -431,7 +431,7 @@ func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 
 // GetSensorProperties invokes getSensorProperties on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) GetSensorProperties(
 	ctx context.Context,
 	sensorId int32,
@@ -520,7 +520,7 @@ func (p *FaceServiceProxy) GetSensorProperties(
 
 // Authenticate invokes authenticate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) Authenticate(
 	ctx context.Context,
 	token binder.IBinder,
@@ -634,7 +634,7 @@ func (p *FaceServiceProxy) Authenticate(
 
 // DetectFace invokes detectFace on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) DetectFace(
 	ctx context.Context,
 	token binder.IBinder,
@@ -744,7 +744,7 @@ func (p *FaceServiceProxy) DetectFace(
 
 // PrepareForAuthentication invokes prepareForAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) PrepareForAuthentication(
 	ctx context.Context,
 	requireConfirmation bool,
@@ -869,7 +869,7 @@ func (p *FaceServiceProxy) PrepareForAuthentication(
 
 // StartPreparedClient invokes startPreparedClient on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) StartPreparedClient(
 	ctx context.Context,
 	sensorId int32,
@@ -948,7 +948,7 @@ func (p *FaceServiceProxy) StartPreparedClient(
 
 // CancelAuthentication invokes cancelAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) CancelAuthentication(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1043,7 +1043,7 @@ func (p *FaceServiceProxy) CancelAuthentication(
 
 // CancelFaceDetect invokes cancelFaceDetect on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) CancelFaceDetect(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1138,7 +1138,7 @@ func (p *FaceServiceProxy) CancelFaceDetect(
 
 // CancelAuthenticationFromService invokes cancelAuthenticationFromService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) CancelAuthenticationFromService(
 	ctx context.Context,
 	sensorId int32,
@@ -1237,7 +1237,7 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 
 // Enroll invokes enroll on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) Enroll(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1390,7 +1390,7 @@ func (p *FaceServiceProxy) Enroll(
 
 // EnrollRemotely invokes enrollRemotely on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) EnrollRemotely(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1519,7 +1519,7 @@ func (p *FaceServiceProxy) EnrollRemotely(
 
 // CancelEnrollment invokes cancelEnrollment on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) CancelEnrollment(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1610,7 +1610,7 @@ func (p *FaceServiceProxy) CancelEnrollment(
 
 // Remove invokes remove on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) Remove(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1716,7 +1716,7 @@ func (p *FaceServiceProxy) Remove(
 
 // RemoveAll invokes removeAll on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) RemoveAll(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1818,7 +1818,7 @@ func (p *FaceServiceProxy) RemoveAll(
 
 // GetEnrolledFaces invokes getEnrolledFaces on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) GetEnrolledFaces(
 	ctx context.Context,
 	sensorId int32,
@@ -1923,7 +1923,7 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 
 // IsHardwareDetected invokes isHardwareDetected on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) IsHardwareDetected(
 	ctx context.Context,
 	sensorId int32,
@@ -2007,7 +2007,7 @@ func (p *FaceServiceProxy) IsHardwareDetected(
 
 // GenerateChallenge invokes generateChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) GenerateChallenge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2113,7 +2113,7 @@ func (p *FaceServiceProxy) GenerateChallenge(
 
 // RevokeChallenge invokes revokeChallenge on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) RevokeChallenge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2215,7 +2215,7 @@ func (p *FaceServiceProxy) RevokeChallenge(
 
 // HasEnrolledFaces invokes hasEnrolledFaces on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) HasEnrolledFaces(
 	ctx context.Context,
 	sensorId int32,
@@ -2302,7 +2302,7 @@ func (p *FaceServiceProxy) HasEnrolledFaces(
 
 // GetLockoutModeForUser invokes getLockoutModeForUser on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) GetLockoutModeForUser(
 	ctx context.Context,
 	sensorId int32,
@@ -2386,7 +2386,7 @@ func (p *FaceServiceProxy) GetLockoutModeForUser(
 
 // InvalidateAuthenticatorId invokes invalidateAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 	ctx context.Context,
 	sensorId int32,
@@ -2481,7 +2481,7 @@ func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 
 // GetAuthenticatorId invokes getAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) GetAuthenticatorId(
 	ctx context.Context,
 	sensorId int32,
@@ -2565,7 +2565,7 @@ func (p *FaceServiceProxy) GetAuthenticatorId(
 
 // ResetLockout invokes resetLockout on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) ResetLockout(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2667,7 +2667,7 @@ func (p *FaceServiceProxy) ResetLockout(
 
 // AddLockoutResetCallback invokes addLockoutResetCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) AddLockoutResetCallback(
 	ctx context.Context,
 	callback biometrics.IBiometricServiceLockoutResetCallback,
@@ -2758,7 +2758,7 @@ func (p *FaceServiceProxy) AddLockoutResetCallback(
 
 // SetFeature invokes setFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) SetFeature(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2872,7 +2872,7 @@ func (p *FaceServiceProxy) SetFeature(
 
 // GetFeature invokes getFeature on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) GetFeature(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2978,7 +2978,7 @@ func (p *FaceServiceProxy) GetFeature(
 
 // RegisterAuthenticators invokes registerAuthenticators on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) RegisterAuthenticators(
 	ctx context.Context,
 	hidlSensors []FaceSensorPropertiesInternal,
@@ -3073,7 +3073,7 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 
 // RegisterAuthenticatorsLegacy invokes registerAuthenticatorsLegacy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 	ctx context.Context,
 	faceSensorConfigurations FaceSensorConfigurations,
@@ -3154,7 +3154,7 @@ func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 
 // AddAuthenticatorsRegisteredCallback invokes addAuthenticatorsRegisteredCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 	ctx context.Context,
 	callback IFaceAuthenticatorsRegisteredCallback,
@@ -3241,7 +3241,7 @@ func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 
 // RegisterAuthenticationStateListener invokes registerAuthenticationStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
@@ -3328,7 +3328,7 @@ func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 
 // UnregisterAuthenticationStateListener invokes unregisterAuthenticationStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
@@ -3415,7 +3415,7 @@ func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 
 // RegisterBiometricStateListener invokes registerBiometricStateListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *FaceServiceProxy) RegisterBiometricStateListener(
 	ctx context.Context,
 	listener biometrics.IBiometricStateListener,

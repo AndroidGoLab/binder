@@ -87,7 +87,7 @@ var _ ISensorPrivacyManager = (*SensorPrivacyManagerProxy)(nil)
 
 // SupportsSensorToggle invokes supportsSensorToggle on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 	ctx context.Context,
 	toggleType int32,
@@ -171,7 +171,7 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 
 // AddSensorPrivacyListener invokes addSensorPrivacyListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
@@ -258,7 +258,7 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 
 // AddToggleSensorPrivacyListener invokes addToggleSensorPrivacyListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
@@ -345,7 +345,7 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 
 // RemoveSensorPrivacyListener invokes removeSensorPrivacyListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
@@ -432,7 +432,7 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 
 // RemoveToggleSensorPrivacyListener invokes removeToggleSensorPrivacyListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
@@ -519,7 +519,7 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 
 // IsSensorPrivacyEnabled invokes isSensorPrivacyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -595,7 +595,7 @@ func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 
 // IsCombinedToggleSensorPrivacyEnabled invokes isCombinedToggleSensorPrivacyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 	ctx context.Context,
 	sensor int32,
@@ -675,7 +675,7 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 
 // IsToggleSensorPrivacyEnabled invokes isToggleSensorPrivacyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 	ctx context.Context,
 	toggleType int32,
@@ -759,7 +759,7 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 
 // SetSensorPrivacy invokes setSensorPrivacy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 	ctx context.Context,
 	enable bool,
@@ -834,7 +834,7 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 
 // SetToggleSensorPrivacy invokes setToggleSensorPrivacy on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 	ctx context.Context,
 	source int32,
@@ -921,7 +921,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 
 // SetToggleSensorPrivacyForProfileGroup invokes setToggleSensorPrivacyForProfileGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 	ctx context.Context,
 	source int32,
@@ -1008,7 +1008,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 
 // GetCameraPrivacyAllowlist invokes getCameraPrivacyAllowlist on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 	ctx context.Context,
 ) (_result []CameraPrivacyAllowlistEntry, _err error) {
@@ -1102,7 +1102,7 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 
 // GetToggleSensorPrivacyState invokes getToggleSensorPrivacyState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 	ctx context.Context,
 	toggleType int32,
@@ -1186,7 +1186,7 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 
 // SetToggleSensorPrivacyState invokes setToggleSensorPrivacyState on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 	ctx context.Context,
 	source int32,
@@ -1273,7 +1273,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 
 // SetToggleSensorPrivacyStateForProfileGroup invokes setToggleSensorPrivacyStateForProfileGroup on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 	ctx context.Context,
 	source int32,
@@ -1360,7 +1360,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 
 // IsCameraPrivacyEnabled invokes isCameraPrivacyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 	ctx context.Context,
 	packageName string,

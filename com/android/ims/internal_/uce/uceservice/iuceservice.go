@@ -84,7 +84,7 @@ var _ IUceService = (*UceServiceProxy)(nil)
 
 // StartService invokes startService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) StartService(
 	ctx context.Context,
 	uceListener IUceListener,
@@ -176,7 +176,7 @@ func (p *UceServiceProxy) StartService(
 
 // StopService invokes stopService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) StopService(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -252,7 +252,7 @@ func (p *UceServiceProxy) StopService(
 
 // IsServiceStarted invokes isServiceStarted on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) IsServiceStarted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -328,7 +328,7 @@ func (p *UceServiceProxy) IsServiceStarted(
 
 // CreateOptionsService invokes createOptionsService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) CreateOptionsService(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
@@ -461,7 +461,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 
 // CreateOptionsServiceForSubscription invokes createOptionsServiceForSubscription on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
@@ -598,7 +598,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 
 // DestroyOptionsService invokes destroyOptionsService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) DestroyOptionsService(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -673,7 +673,7 @@ func (p *UceServiceProxy) DestroyOptionsService(
 
 // CreatePresenceService invokes createPresenceService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) CreatePresenceService(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
@@ -806,7 +806,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 
 // CreatePresenceServiceForSubscription invokes createPresenceServiceForSubscription on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
@@ -943,7 +943,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 
 // DestroyPresenceService invokes destroyPresenceService on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) DestroyPresenceService(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -1018,7 +1018,7 @@ func (p *UceServiceProxy) DestroyPresenceService(
 
 // GetServiceStatus invokes getServiceStatus on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) GetServiceStatus(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1094,7 +1094,7 @@ func (p *UceServiceProxy) GetServiceStatus(
 
 // GetPresenceService invokes getPresenceService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) GetPresenceService(
 	ctx context.Context,
 ) (_result presence.IPresenceService, _err error) {
@@ -1181,7 +1181,7 @@ func (p *UceServiceProxy) GetPresenceService(
 
 // GetPresenceServiceForSubscription invokes getPresenceServiceForSubscription on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	ctx context.Context,
 	iccId string,
@@ -1272,7 +1272,7 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 
 // GetOptionsService invokes getOptionsService on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) GetOptionsService(
 	ctx context.Context,
 ) (_result options.IOptionsService, _err error) {
@@ -1359,7 +1359,7 @@ func (p *UceServiceProxy) GetOptionsService(
 
 // GetOptionsServiceForSubscription invokes getOptionsServiceForSubscription on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	ctx context.Context,
 	iccId string,

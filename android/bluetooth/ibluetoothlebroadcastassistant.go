@@ -89,7 +89,7 @@ var _ IBluetoothLeBroadcastAssistant = (*BluetoothLeBroadcastAssistantProxy)(nil
 
 // GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) GetConnectionState(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -193,7 +193,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectionState(
 
 // GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -323,7 +323,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetDevicesMatchingConnectionStates(
 
 // GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) GetConnectedDevices(
 	ctx context.Context,
 	source content.AttributionSource,
@@ -435,7 +435,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectedDevices(
 
 // SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -543,7 +543,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) SetConnectionPolicy(
 
 // GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -647,7 +647,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectionPolicy(
 
 // RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) RegisterCallback(
 	ctx context.Context,
 	cb IBluetoothLeBroadcastAssistantCallback,
@@ -744,7 +744,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) RegisterCallback(
 
 // UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) UnregisterCallback(
 	ctx context.Context,
 	cb IBluetoothLeBroadcastAssistantCallback,
@@ -841,7 +841,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) UnregisterCallback(
 
 // StartSearchingForSources invokes startSearchingForSources on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) StartSearchingForSources(
 	ctx context.Context,
 	filters []le.ScanFilter,
@@ -954,7 +954,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) StartSearchingForSources(
 
 // StopSearchingForSources invokes stopSearchingForSources on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) StopSearchingForSources(
 	ctx context.Context,
 	source content.AttributionSource,
@@ -1043,7 +1043,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) StopSearchingForSources(
 
 // IsSearchInProgress invokes isSearchInProgress on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) IsSearchInProgress(
 	ctx context.Context,
 	source content.AttributionSource,
@@ -1137,7 +1137,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) IsSearchInProgress(
 
 // AddSource invokes addSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) AddSource(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -1250,7 +1250,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) AddSource(
 
 // ModifySource invokes modifySource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) ModifySource(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -1363,7 +1363,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) ModifySource(
 
 // RemoveSource invokes removeSource on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) RemoveSource(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -1466,7 +1466,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) RemoveSource(
 
 // GetAllSources invokes getAllSources on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) GetAllSources(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -1588,7 +1588,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetAllSources(
 
 // GetMaximumSourceCapacity invokes getMaximumSourceCapacity on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) GetMaximumSourceCapacity(
 	ctx context.Context,
 	sink BluetoothDevice,
@@ -1692,7 +1692,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetMaximumSourceCapacity(
 
 // GetSourceMetadata invokes getSourceMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BluetoothLeBroadcastAssistantProxy) GetSourceMetadata(
 	ctx context.Context,
 	sink BluetoothDevice,

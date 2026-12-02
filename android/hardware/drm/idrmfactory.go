@@ -48,7 +48,7 @@ var _ IDrmFactory = (*DrmFactoryProxy)(nil)
 
 // CreateDrmPlugin invokes createDrmPlugin on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmFactoryProxy) CreateDrmPlugin(
 	ctx context.Context,
 	uuid Uuid,
@@ -149,7 +149,7 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 
 // CreateCryptoPlugin invokes createCryptoPlugin on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	ctx context.Context,
 	uuid Uuid,
@@ -258,7 +258,7 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 
 // GetSupportedCryptoSchemes invokes getSupportedCryptoSchemes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 	ctx context.Context,
 ) (_result CryptoSchemes, _err error) {

@@ -120,7 +120,7 @@ var _ IUiModeManager = (*UiModeManagerProxy)(nil)
 
 // AddCallback invokes addCallback on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) AddCallback(
 	ctx context.Context,
 	callback IUiModeManagerCallback,
@@ -207,7 +207,7 @@ func (p *UiModeManagerProxy) AddCallback(
 
 // EnableCarMode invokes enableCarMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) EnableCarMode(
 	ctx context.Context,
 	flags int32,
@@ -290,7 +290,7 @@ func (p *UiModeManagerProxy) EnableCarMode(
 
 // DisableCarMode invokes disableCarMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) DisableCarMode(
 	ctx context.Context,
 	flags int32,
@@ -365,7 +365,7 @@ func (p *UiModeManagerProxy) DisableCarMode(
 
 // DisableCarModeByCallingPackage invokes disableCarModeByCallingPackage on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 	ctx context.Context,
 	flags int32,
@@ -444,7 +444,7 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 
 // GetCurrentModeType invokes getCurrentModeType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) GetCurrentModeType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -520,7 +520,7 @@ func (p *UiModeManagerProxy) GetCurrentModeType(
 
 // SetNightMode invokes setNightMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) SetNightMode(
 	ctx context.Context,
 	mode int32,
@@ -595,7 +595,7 @@ func (p *UiModeManagerProxy) SetNightMode(
 
 // GetNightMode invokes getNightMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) GetNightMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -671,7 +671,7 @@ func (p *UiModeManagerProxy) GetNightMode(
 
 // SetNightModeCustomType invokes setNightModeCustomType on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) SetNightModeCustomType(
 	ctx context.Context,
 	nightModeCustomType int32,
@@ -746,7 +746,7 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 
 // GetNightModeCustomType invokes getNightModeCustomType on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) GetNightModeCustomType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -822,7 +822,7 @@ func (p *UiModeManagerProxy) GetNightModeCustomType(
 
 // SetAttentionModeThemeOverlay invokes setAttentionModeThemeOverlay on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 	ctx context.Context,
 	attentionModeThemeOverlayType int32,
@@ -897,7 +897,7 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 
 // GetAttentionModeThemeOverlay invokes getAttentionModeThemeOverlay on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -973,7 +973,7 @@ func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 
 // SetApplicationNightMode invokes setApplicationNightMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) SetApplicationNightMode(
 	ctx context.Context,
 	mode int32,
@@ -1048,7 +1048,7 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 
 // IsUiModeLocked invokes isUiModeLocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) IsUiModeLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1124,7 +1124,7 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 
 // IsNightModeLocked invokes isNightModeLocked on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) IsNightModeLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1200,7 +1200,7 @@ func (p *UiModeManagerProxy) IsNightModeLocked(
 
 // SetNightModeActivatedForCustomMode invokes setNightModeActivatedForCustomMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 	ctx context.Context,
 	nightModeCustom int32,
@@ -1284,7 +1284,7 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 
 // SetNightModeActivated invokes setNightModeActivated on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) SetNightModeActivated(
 	ctx context.Context,
 	active bool,
@@ -1364,7 +1364,7 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 
 // GetCustomNightModeStart invokes getCustomNightModeStart on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) GetCustomNightModeStart(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1440,7 +1440,7 @@ func (p *UiModeManagerProxy) GetCustomNightModeStart(
 
 // SetCustomNightModeStart invokes setCustomNightModeStart on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) SetCustomNightModeStart(
 	ctx context.Context,
 	time int64,
@@ -1515,7 +1515,7 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 
 // GetCustomNightModeEnd invokes getCustomNightModeEnd on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1591,7 +1591,7 @@ func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 
 // SetCustomNightModeEnd invokes setCustomNightModeEnd on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 	ctx context.Context,
 	time int64,
@@ -1666,7 +1666,7 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 
 // RequestProjection invokes requestProjection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) RequestProjection(
 	ctx context.Context,
 	binder_ binder.IBinder,
@@ -1766,7 +1766,7 @@ func (p *UiModeManagerProxy) RequestProjection(
 
 // ReleaseProjection invokes releaseProjection on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) ReleaseProjection(
 	ctx context.Context,
 	projectionType int32,
@@ -1850,7 +1850,7 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 
 // AddOnProjectionStateChangedListener invokes addOnProjectionStateChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 	ctx context.Context,
 	listener IOnProjectionStateChangedListener,
@@ -1941,7 +1941,7 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 
 // RemoveOnProjectionStateChangedListener invokes removeOnProjectionStateChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 	ctx context.Context,
 	listener IOnProjectionStateChangedListener,
@@ -2028,7 +2028,7 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 
 // GetProjectingPackages invokes getProjectingPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) GetProjectingPackages(
 	ctx context.Context,
 	projectionType int32,
@@ -2121,7 +2121,7 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 
 // GetActiveProjectionTypes invokes getActiveProjectionTypes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2197,7 +2197,7 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 
 // GetContrast invokes getContrast on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *UiModeManagerProxy) GetContrast(
 	ctx context.Context,
 ) (_result float32, _err error) {

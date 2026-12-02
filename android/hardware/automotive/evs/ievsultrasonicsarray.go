@@ -54,7 +54,7 @@ var _ IEvsUltrasonicsArray = (*EvsUltrasonicsArrayProxy)(nil)
 
 // DoneWithDataFrame invokes doneWithDataFrame on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	ctx context.Context,
 	dataFrameDesc UltrasonicsDataFrameDesc,
@@ -135,7 +135,7 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 
 // GetUltrasonicArrayInfo invokes getUltrasonicArrayInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	ctx context.Context,
 ) (_result UltrasonicsArrayDesc, _err error) {
@@ -216,7 +216,7 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 
 // SetMaxFramesInFlight invokes setMaxFramesInFlight on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 	ctx context.Context,
 	bufferCount int32,
@@ -291,7 +291,7 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 
 // StartStream invokes startStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsUltrasonicsArrayProxy) StartStream(
 	ctx context.Context,
 	stream IEvsUltrasonicsArrayStream,
@@ -378,7 +378,7 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 
 // StopStream invokes stopStream on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *EvsUltrasonicsArrayProxy) StopStream(
 	ctx context.Context,
 ) (_err error) {

@@ -55,7 +55,7 @@ var _ IBinaryTransparencyService = (*BinaryTransparencyServiceProxy)(nil)
 
 // GetSignedImageInfo invokes getSignedImageInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -131,7 +131,7 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 
 // RecordMeasurementsForAllPackages invokes recordMeasurementsForAllPackages on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	ctx context.Context,
 ) (_err error) {
@@ -202,7 +202,7 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 
 // CollectAllApexInfo invokes collectAllApexInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	ctx context.Context,
 	includeTestOnly bool,
@@ -300,7 +300,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 
 // CollectAllUpdatedPreloadInfo invokes collectAllUpdatedPreloadInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
@@ -412,7 +412,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 
 // CollectAllSilentInstalledMbaInfo invokes collectAllSilentInstalledMbaInfo on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,

@@ -42,7 +42,7 @@ var _ ISystemSuspend = (*SystemSuspendProxy)(nil)
 
 // AcquireWakeLock invokes acquireWakeLock on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *SystemSuspendProxy) AcquireWakeLock(
 	ctx context.Context,
 	type_ WakeLockType,

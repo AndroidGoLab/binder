@@ -51,7 +51,7 @@ var _ IOutputSurfaceConfiguration = (*OutputSurfaceConfigurationProxy)(nil)
 
 // GetPreviewOutputSurface invokes getPreviewOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -132,7 +132,7 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 
 // GetImageCaptureOutputSurface invokes getImageCaptureOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -213,7 +213,7 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 
 // GetImageAnalysisOutputSurface invokes getImageAnalysisOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -294,7 +294,7 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 
 // GetPostviewOutputSurface invokes getPostviewOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {

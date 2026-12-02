@@ -63,7 +63,7 @@ var _ IWritableIdentityCredential = (*WritableIdentityCredentialProxy)(nil)
 
 // GetAttestationCertificate invokes getAttestationCertificate on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 	ctx context.Context,
 	attestationApplicationId []byte,
@@ -181,7 +181,7 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 
 // StartPersonalization invokes startPersonalization on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WritableIdentityCredentialProxy) StartPersonalization(
 	ctx context.Context,
 	accessControlProfileCount int32,
@@ -270,7 +270,7 @@ func (p *WritableIdentityCredentialProxy) StartPersonalization(
 
 // AddAccessControlProfile invokes addAccessControlProfile on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 	ctx context.Context,
 	id int32,
@@ -377,7 +377,7 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 
 // BeginAddEntry invokes beginAddEntry on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 	ctx context.Context,
 	accessControlProfileIds []int32,
@@ -474,7 +474,7 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 
 // AddEntryValue invokes addEntryValue on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WritableIdentityCredentialProxy) AddEntryValue(
 	ctx context.Context,
 	content []byte,
@@ -562,7 +562,7 @@ func (p *WritableIdentityCredentialProxy) AddEntryValue(
 
 // FinishAddingEntries invokes finishAddingEntries on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 	ctx context.Context,
 	credentialDataLen int,
@@ -666,7 +666,7 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 
 // SetExpectedProofOfProvisioningSize invokes setExpectedProofOfProvisioningSize on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WritableIdentityCredentialProxy) SetExpectedProofOfProvisioningSize(
 	ctx context.Context,
 	expectedProofOfProvisioningSize int32,
@@ -741,7 +741,7 @@ func (p *WritableIdentityCredentialProxy) SetExpectedProofOfProvisioningSize(
 
 // SetRemotelyProvisionedAttestationKey invokes setRemotelyProvisionedAttestationKey on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *WritableIdentityCredentialProxy) SetRemotelyProvisionedAttestationKey(
 	ctx context.Context,
 	attestationKeyBlob []byte,

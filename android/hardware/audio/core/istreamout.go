@@ -89,7 +89,7 @@ var _ IStreamOut = (*StreamOutProxy)(nil)
 
 // GetStreamCommon invokes getStreamCommon on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetStreamCommon(
 	ctx context.Context,
 ) (_result IStreamCommon, _err error) {
@@ -176,7 +176,7 @@ func (p *StreamOutProxy) GetStreamCommon(
 
 // UpdateMetadata invokes updateMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) UpdateMetadata(
 	ctx context.Context,
 	sourceMetadata common.SourceMetadata,
@@ -257,7 +257,7 @@ func (p *StreamOutProxy) UpdateMetadata(
 
 // UpdateOffloadMetadata invokes updateOffloadMetadata on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) UpdateOffloadMetadata(
 	ctx context.Context,
 	offloadMetadata common.AudioOffloadMetadata,
@@ -338,7 +338,7 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 
 // GetHwVolume invokes getHwVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetHwVolume(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -427,7 +427,7 @@ func (p *StreamOutProxy) GetHwVolume(
 
 // SetHwVolume invokes setHwVolume on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) SetHwVolume(
 	ctx context.Context,
 	channelVolumes []float32,
@@ -512,7 +512,7 @@ func (p *StreamOutProxy) SetHwVolume(
 
 // GetAudioDescriptionMixLevel invokes getAudioDescriptionMixLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -588,7 +588,7 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 
 // SetAudioDescriptionMixLevel invokes setAudioDescriptionMixLevel on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	ctx context.Context,
 	leveldB float32,
@@ -663,7 +663,7 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 
 // GetDualMonoMode invokes getDualMonoMode on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetDualMonoMode(
 	ctx context.Context,
 ) (_result audioCommon.AudioDualMonoMode, _err error) {
@@ -740,7 +740,7 @@ func (p *StreamOutProxy) GetDualMonoMode(
 
 // SetDualMonoMode invokes setDualMonoMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) SetDualMonoMode(
 	ctx context.Context,
 	mode audioCommon.AudioDualMonoMode,
@@ -815,7 +815,7 @@ func (p *StreamOutProxy) SetDualMonoMode(
 
 // GetRecommendedLatencyModes invokes getRecommendedLatencyModes on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	ctx context.Context,
 ) (_result []audioCommon.AudioLatencyMode, _err error) {
@@ -905,7 +905,7 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 
 // SetLatencyMode invokes setLatencyMode on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) SetLatencyMode(
 	ctx context.Context,
 	mode audioCommon.AudioLatencyMode,
@@ -980,7 +980,7 @@ func (p *StreamOutProxy) SetLatencyMode(
 
 // GetPlaybackRateParameters invokes getPlaybackRateParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the call error before using a returned value.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) GetPlaybackRateParameters(
 	ctx context.Context,
 ) (_result audioCommon.AudioPlaybackRate, _err error) {
@@ -1061,7 +1061,7 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 
 // SetPlaybackRateParameters invokes setPlaybackRateParameters on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) SetPlaybackRateParameters(
 	ctx context.Context,
 	playbackRate audioCommon.AudioPlaybackRate,
@@ -1142,7 +1142,7 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 
 // SelectPresentation invokes selectPresentation on the Binder endpoint and processes its reply.
 //
-// Example: check the reply status before starting work that depends on the call succeeding.
+// Example: check the returned error before proceeding with work that depends on the reply.
 func (p *StreamOutProxy) SelectPresentation(
 	ctx context.Context,
 	presentationId int32,
