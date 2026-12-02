@@ -56,10 +56,9 @@ func SkipCharSequence(p *Parcel) error {
 //
 // Example: re-emit a decoded styled title byte-for-byte.
 func (p *Parcel) writeCharSequence(cs CharSequenceValue) {
-	switch {
-	case cs.Spans == nil:
+	if cs.Spans == nil {
 		p.WriteInt32(1)
-	default:
+	} else {
 		p.WriteInt32(0)
 	}
 	switch p.TargetAPILevel() {
