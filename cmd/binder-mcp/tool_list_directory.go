@@ -15,7 +15,14 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 )
 
-func registerListDirectory(s *server.MCPServer, target string, handler server.ToolHandlerFunc) {
+// registerListDirectory exposes the device directory contract for the specified target.
+//
+// Example: a remote registration identifies the selected device.
+func registerListDirectory(
+	s *server.MCPServer,
+	target string,
+	handler server.ToolHandlerFunc,
+) {
 	tool := mcp.NewTool("list_directory",
 		mcp.WithDescription(
 			"List a device directory, including hidden files. "+
@@ -33,11 +40,17 @@ func registerListDirectory(s *server.MCPServer, target string, handler server.To
 	s.AddTool(tool, handler)
 }
 
+// handleListDirectory reads this process's filesystem without starting a shell.
+//
+// Example: a missing literal path is returned as an MCP tool error.
 func handleListDirectory(
 	ctx context.Context,
 	request mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	logger.Tracef(ctx, "handleListDirectory")
+	// Trace completion even when the path cannot be read.
+	//
+	// Example: an ENOENT result still ends the trace.
 	defer func() { logger.Tracef(ctx, "/handleListDirectory") }()
 
 	path, err := request.RequireString("path")

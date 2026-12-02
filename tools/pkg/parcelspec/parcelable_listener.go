@@ -19,9 +19,9 @@ type parcelableListener struct {
 	parcelDestination string
 	writerBindings    map[string]bool
 	javaClassFrame
-	parents          []javaClassFrame
-	declarations     *JavaDeclarations
-	selectExactOwner func(string) bool
+	parents      []javaClassFrame
+	declarations *JavaDeclarations
+	exactOwners  JavaExactOwners
 }
 
 // javaClassFrame holds extraction state for the active lexical class.
@@ -55,6 +55,9 @@ func newParcelableListener(packageName string) *parcelableListener {
 	}
 }
 
+// EnterClassDeclaration begins a lexical owner and selects its extraction rules.
+//
+// Example: a selected nested body does not enable its siblings.
 func (l *parcelableListener) EnterClassDeclaration(ctx *javaparser.ClassDeclarationContext) {
 	l.parents = append(l.parents, l.javaClassFrame)
 	name := ""
@@ -66,7 +69,7 @@ func (l *parcelableListener) EnterClassDeclaration(ctx *javaparser.ClassDeclarat
 	}
 	l.javaClassFrame = javaClassFrame{
 		className:          name,
-		exactWire:          l.selectExactOwner != nil && l.selectExactOwner(l.packageName+"."+name),
+		exactWire:          l.exactOwners != nil && l.exactOwners.IncludesJavaOwner(l.packageName+"."+name),
 		constants:          make(map[string]int64),
 		hasMethods:         make(map[string]string),
 		fieldTypes:         make(map[string]string),

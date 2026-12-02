@@ -31,7 +31,12 @@ const (
 func WriteNamedCreator[T any, PT interface {
 	*T
 	Parcelable
-}](ctx context.Context, p *Parcel, class string, value PT) error {
+}](
+	ctx context.Context,
+	p *Parcel,
+	class string,
+	value PT,
+) error {
 	if value == nil {
 		p.WriteNullableString16(nil)
 		return nil
@@ -46,7 +51,10 @@ func WriteNamedCreator[T any, PT interface {
 func ReadNamedCreator[T any, PT interface {
 	*T
 	Parcelable
-}](p *Parcel, class string) (PT, error) {
+}](
+	p *Parcel,
+	class string,
+) (PT, error) {
 	name, err := p.ReadNullableString16()
 	if err != nil || name == nil {
 		return nil, err
@@ -67,7 +75,16 @@ func ReadNamedCreator[T any, PT interface {
 func WriteJavaCreatorList[T any, PT interface {
 	*T
 	Parcelable
-}](ctx context.Context, p *Parcel, framing JavaListFraming, class string, values []PT) error {
+}](
+	ctx context.Context,
+	p *Parcel,
+	framing JavaListFraming,
+	class string,
+	values []PT,
+) error {
+	if err := framing.validate(); err != nil {
+		return err
+	}
 	if len(values) > maxListCount {
 		return fmt.Errorf("parcel: creator list count %d exceeds limit", len(values))
 	}
@@ -75,6 +92,9 @@ func WriteJavaCreatorList[T any, PT interface {
 		return fmt.Errorf("parcel: creator list nesting exceeds limit")
 	}
 	p.parcelableDepth++
+	// Restore the nesting depth even when an item fails to encode.
+	//
+	// Example: a later list is not counted as a child of a failed list.
 	defer func() { p.parcelableDepth-- }()
 	p.writeCount(values == nil, len(values))
 	for i, v := range values {
@@ -93,8 +113,6 @@ func WriteJavaCreatorList[T any, PT interface {
 			} else {
 				err = p.WriteValue(ctx, ParcelableValue{Class: class, Parcelable: v})
 			}
-		default:
-			return fmt.Errorf("parcel: unknown creator list framing %d", framing)
 		}
 		if err != nil {
 			return fmt.Errorf("parcel: creator list item %d: %w", i, err)
@@ -103,17 +121,39 @@ func WriteJavaCreatorList[T any, PT interface {
 	return nil
 }
 
+// validate rejects framing values with no Java list wire contract.
+//
+// Example: an unknown framing cannot consume the null-list count.
+func (f JavaListFraming) validate() error {
+	switch f {
+	case TypedCreatorList, NamedCreatorList, ValueCreatorList:
+		return nil
+	default:
+		return fmt.Errorf("parcel: unknown creator list framing %d", f)
+	}
+}
+
 // ReadJavaCreatorList decodes lists with exact item envelopes and bounded nesting.
 //
 // Example: a recursive typed list checks its count before allocating elements.
 func ReadJavaCreatorList[T any, PT interface {
 	*T
 	Parcelable
-}](p *Parcel, framing JavaListFraming, class string) ([]PT, error) {
+}](
+	p *Parcel,
+	framing JavaListFraming,
+	class string,
+) ([]PT, error) {
+	if err := framing.validate(); err != nil {
+		return nil, err
+	}
 	if p.parcelableDepth >= maxParcelableDepth {
 		return nil, fmt.Errorf("parcel: creator list nesting exceeds limit")
 	}
 	p.parcelableDepth++
+	// Restore the nesting depth even when the count or an item fails to decode.
+	//
+	// Example: a malformed list does not consume an unrelated list's depth budget.
 	defer func() { p.parcelableDepth-- }()
 	n, e := p.ReadInt32()
 	if e != nil {
@@ -142,7 +182,11 @@ func ReadJavaCreatorList[T any, PT interface {
 func readJavaCreatorItem[T any, PT interface {
 	*T
 	Parcelable
-}](p *Parcel, framing JavaListFraming, class string) (PT, error) {
+}](
+	p *Parcel,
+	framing JavaListFraming,
+	class string,
+) (PT, error) {
 	switch framing {
 	case TypedCreatorList:
 		mark, err := p.ReadInt32()

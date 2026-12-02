@@ -325,20 +325,13 @@ func mergeJavaWireFormats(
 
 	var declarations parcelspec.JavaDeclarations
 	if len(exactSources) != 0 {
-		declarationExtractor := parcelspec.NewJavaExtractor()
-		if err := walkJavaSources(frameworksBase, func(_ string, src []byte) {
-			declarationExtractor.IndexDeclarations(string(src), &declarations)
-		}); err != nil {
+		indexer := javaDeclarationIndexer{extractor: parcelspec.NewJavaExtractor(), declarations: &declarations}
+		if err := walkJavaSources(frameworksBase, indexer); err != nil {
 			return err
 		}
 	}
 
-	// Stream candidates so source storage scales with active parsers, not the corpus.
-	type fileWork struct {
-		path string
-		src  []byte
-	}
-	work := make(chan fileWork)
+	work := make(chan javaSourceFile)
 
 	// Keep the exact winning source and extraction evidence alongside each layout.
 	// Workers propose candidates; equal-size candidates use lexical source order.
@@ -360,13 +353,12 @@ func mergeJavaWireFormats(
 			extractor.Declarations = &declarations
 
 			for fw := range work {
-				var selectOwner func(string) bool
+				var exactOwners parcelspec.JavaExactOwners
 				digest := sha256.Sum256(fw.src)
 				if owners := exactSources[fw.path]; len(owners) != 0 {
-					sourceDigest := hex.EncodeToString(digest[:])
-					selectOwner = func(owner string) bool { return owners[owner] == sourceDigest }
+					exactOwners = verifiedJavaOwners{digests: owners, sourceDigest: hex.EncodeToString(digest[:])}
 				}
-				javaSpecs := extractor.ExtractSelectedSpecsWithNotes(string(fw.src), selectOwner)
+				javaSpecs := extractor.ExtractSelectedSpecsWithNotes(string(fw.src), exactOwners)
 				for _, js := range javaSpecs {
 					if len(js.Fields) == 0 {
 						continue
@@ -400,11 +392,7 @@ func mergeJavaWireFormats(
 		})
 	}
 
-	err := walkJavaSources(frameworksBase, func(path string, src []byte) {
-		if strings.Contains(string(src), "writeToParcel") {
-			work <- fileWork{path: path, src: src}
-		}
-	})
+	err := walkJavaSources(frameworksBase, javaWriterQueue{work: work})
 	close(work)
 	wg.Wait()
 	if err != nil {
@@ -466,37 +454,119 @@ func convertFieldSpecs(fields []parcelspec.FieldSpec) []spec.JavaWireField {
 	return result
 }
 
+// verifiedJavaOwners selects owners whose manifest digest matches this Java source.
+//
+// Example: declarations from the same file with unmatched digests stay legacy.
+type verifiedJavaOwners struct {
+	digests      map[string]string
+	sourceDigest string
+}
+
+// IncludesJavaOwner checks the source evidence for one exact owner.
+//
+// Example: a nested owner must have its own record.
+func (v verifiedJavaOwners) IncludesJavaOwner(canonical string) bool {
+	return v.digests[canonical] == v.sourceDigest
+}
+
+// javaSourceFile carries one source to a layout extraction worker.
+//
+// Example: a candidate layout retains this path for source confinement.
+type javaSourceFile struct {
+	path string
+	src  []byte
+}
+
+// javaSourceVisitor consumes production Java files in lexical walk order.
+//
+// Example: one pass indexes declarations and another queues only candidate writers.
+type javaSourceVisitor interface {
+	// VisitJavaSource consumes a complete production Java file.
+	//
+	// Example: a declaration pass sees writer-free superclass files too.
+	VisitJavaSource(file javaSourceFile)
+}
+
+// javaDeclarationIndexer accumulates lexical declarations across source files.
+//
+// Example: a writer can delegate to its superclass in a separate source file.
+type javaDeclarationIndexer struct {
+	extractor    *parcelspec.JavaExtractor
+	declarations *parcelspec.JavaDeclarations
+}
+
+// VisitJavaSource indexes declarations without processing a writer layout.
+//
+// Example: fields declared in a superclass can later resolve a delegated write.
+func (v javaDeclarationIndexer) VisitJavaSource(file javaSourceFile) {
+	v.extractor.IndexDeclarations(string(file.src), v.declarations)
+}
+
+// javaWriterQueue forwards writer candidates to the parsing workers.
+//
+// Example: a source with no writeToParcel reference needs no layout pass.
+type javaWriterQueue struct {
+	work chan<- javaSourceFile
+}
+
+// VisitJavaSource queues sources that might contribute a Java parcel writer.
+//
+// Example: worker parsers can reject a textual match that is not a declaration.
+func (q javaWriterQueue) VisitJavaSource(file javaSourceFile) {
+	if strings.Contains(string(file.src), "writeToParcel") {
+		q.work <- file
+	}
+}
+
+// javaSourceWalk limits a filesystem walk to production Java sources.
+//
+// Example: fixture and test directories are pruned before reading their files.
+type javaSourceWalk struct {
+	root    string
+	visitor javaSourceVisitor
+}
+
 // walkJavaSources visits every production Java source in the corpus.
 //
 // Example: the declaration pass visits writer-free superclass files too.
 func walkJavaSources(
 	root string,
-	visit func(string, []byte),
+	visitor javaSourceVisitor,
 ) error {
-	return filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
-		if err != nil {
-			return err
+	walk := javaSourceWalk{root: root, visitor: visitor}
+	return filepath.Walk(root, walk.visit)
+}
+
+// visit identifies production Java files and delivers their bytes to the pass.
+//
+// Example: a source read error stops the walk rather than hiding a declaration.
+func (w javaSourceWalk) visit(
+	path string,
+	info os.FileInfo,
+	err error,
+) error {
+	if err != nil {
+		return err
+	}
+	relative, err := filepath.Rel(w.root, path)
+	if err != nil {
+		return err
+	}
+	if !spec.ProductionSource(relative) {
+		if info.IsDir() {
+			return filepath.SkipDir
 		}
-		relative, err := filepath.Rel(root, path)
-		if err != nil {
-			return err
-		}
-		if !spec.ProductionSource(relative) {
-			if info.IsDir() {
-				return filepath.SkipDir
-			}
-			return nil
-		}
-		if info.IsDir() || !strings.HasSuffix(path, ".java") {
-			return nil
-		}
-		src, err := os.ReadFile(path)
-		if err != nil {
-			return fmt.Errorf("reading %s: %w", path, err)
-		}
-		visit(path, src)
 		return nil
-	})
+	}
+	if info.IsDir() || !strings.HasSuffix(path, ".java") {
+		return nil
+	}
+	src, err := os.ReadFile(path)
+	if err != nil {
+		return fmt.Errorf("reading %s: %w", path, err)
+	}
+	w.visitor.VisitJavaSource(javaSourceFile{path: path, src: src})
+	return nil
 }
 
 // constantSpec describes one set of Java constants to extract.

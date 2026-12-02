@@ -45,22 +45,30 @@ func (o *logcatOutput) appendText(parts ...string) error {
 // appendLines admits a complete record before copying any part of it.
 //
 // Example: several short message lines each carry the threadtime prefix.
-func (o *logcatOutput) appendLines(divider, prefix, message, suffix string) error {
+func (o *logcatOutput) appendLines(
+	divider string,
+	prefix string,
+	message string,
+	suffix string,
+) error {
 	breaks := strings.Count(message, "\n")
 	lines := breaks
 	if len(message) > 0 && message[len(message)-1] != '\n' {
 		lines++
 	}
-	size := len(divider) + len(message) - breaks + lines*(len(prefix)+len(suffix))
+	size := len(divider) + len(message) - breaks + max(1, lines)*(len(prefix)+len(suffix))
 	if size > o.limit-o.body.Len() {
 		return errLogcatOutputLimit
 	}
 	o.body.WriteString(divider)
-	for message != "" {
+	for {
 		line, next, _ := strings.Cut(message, "\n")
 		o.body.WriteString(prefix)
 		o.body.WriteString(line)
 		o.body.WriteString(suffix)
+		if next == "" {
+			break
+		}
 		message = next
 	}
 	return nil

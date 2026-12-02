@@ -21,19 +21,23 @@ type logcatFilter struct {
 // Example: INFO has code 4 and prints I.
 const logcatPriorities = "??VDIWEFS"
 
+// logcatFilterSeparator identifies the delimiters in ANDROID_LOG_TAGS.
+//
+// Example: A:I,B:W configures two thresholds.
+func logcatFilterSeparator(r rune) bool { return r == ',' || r == ' ' || r == '\t' }
+
 // newLogcatFilter applies explicit tag precedence over ANDROID_LOG_TAGS.
 //
 // Example: an explicit tag ignores an invalid environment filter.
-func newLogcatFilter(tag, environment string) (logcatFilter, error) {
+func newLogcatFilter(
+	tag string,
+	environment string,
+) (logcatFilter, error) {
 	if tag != "" {
 		return logcatFilter{global: 8, tags: map[string]byte{tag: 2}}, nil
 	}
 	filter := logcatFilter{global: 2}
-	for rule := range strings.FieldsFuncSeq(environment,
-		// Logcat separates filter rules on spaces, tabs and commas.
-		//
-		// Example: `A:I,B:W` configures two thresholds.
-		func(r rune) bool { return r == ',' || r == ' ' || r == '\t' }) {
+	for rule := range strings.FieldsFuncSeq(environment, logcatFilterSeparator) {
 		name, level, explicit := strings.Cut(rule, ":")
 		if name == "" || (explicit && level == "") {
 			return logcatFilter{}, fmt.Errorf("invalid ANDROID_LOG_TAGS rule %.96q", rule)
@@ -95,16 +99,20 @@ type logcatFormat struct {
 	usec, nsec, year, zone, epoch, utc bool
 }
 
+// logcatFormatSeparator identifies the delimiters in ANDROID_PRINTF_LOG.
+//
+// Example: threadtime:usec selects microsecond timestamps.
+func logcatFormatSeparator(r rune) bool { return strings.ContainsRune(",:; \t\n\r\f", r) }
+
 // parseLogcatFormat applies recognized environment formats and records diagnostics.
 //
 // Example: invalid,raw warns and still renders raw messages.
-func parseLogcatFormat(environment string, out *logcatOutput) (logcatFormat, error) {
+func parseLogcatFormat(
+	environment string,
+	out *logcatOutput,
+) (logcatFormat, error) {
 	result := logcatFormat{base: "threadtime"}
-	for token := range strings.FieldsFuncSeq(environment,
-		// Split on the exact Android logcat format separators.
-		//
-		// Example: `threadtime:usec` selects microsecond timestamps.
-		func(r rune) bool { return strings.ContainsRune(",:; \t\n\r\f", r) }) {
+	for token := range strings.FieldsFuncSeq(environment, logcatFormatSeparator) {
 		var warning string
 		switch token {
 		case "brief", "long", "process", "raw", "tag", "thread", "threadtime", "time":
@@ -138,7 +146,10 @@ func parseLogcatFormat(environment string, out *logcatOutput) (logcatFormat, err
 // timestamp renders the selected local timestamp and precision.
 //
 // Example: default threadtime prints milliseconds without rounding.
-func (f logcatFormat) timestamp(when time.Time, location *time.Location) string {
+func (f logcatFormat) timestamp(
+	when time.Time,
+	location *time.Location,
+) string {
 	if f.utc {
 		location = time.UTC
 	}
@@ -168,7 +179,12 @@ func (f logcatFormat) timestamp(when time.Time, location *time.Location) string 
 // appendEntry writes one selected entry using the appropriate prefix and suffix.
 //
 // Example: default threadtime repeats its prefix on each message line.
-func (f logcatFormat) appendEntry(out *logcatOutput, divider string, e logcatEntry, location *time.Location) error {
+func (f logcatFormat) appendEntry(
+	out *logcatOutput,
+	divider string,
+	e logcatEntry,
+	location *time.Location,
+) error {
 	pri := byte('?')
 	if int(e.priority) < len(logcatPriorities) {
 		pri = logcatPriorities[e.priority]

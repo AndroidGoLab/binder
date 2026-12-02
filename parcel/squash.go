@@ -40,7 +40,10 @@ func (p *Parcel) RestoreSquashing(previous bool) {
 func WriteSquashMarker[T any, PT interface {
 	*T
 	Parcelable
-}](p *Parcel, value PT) (bool, error) {
+}](
+	p *Parcel,
+	value PT,
+) (bool, error) {
 	if p.squash.writing {
 		body := len(p.data) + 4
 		if previous, ok := p.squash.written[value]; ok {
@@ -60,6 +63,19 @@ func WriteSquashMarker[T any, PT interface {
 	return false, nil
 }
 
+// SquashBodyReader decodes the marker-free body owned by a concrete Parcelable.
+//
+// Example: a generated ApplicationInfo reader decodes fields only after Parcel resolves the marker.
+type SquashBodyReader[PT Parcelable] interface {
+	// ReadUnsquashed reads fields into the destination without consuming a squash marker.
+	//
+	// Example: an inline body is read once before its identity is cached.
+	ReadUnsquashed(
+		destination PT,
+		p *Parcel,
+	) error
+}
+
 // ReadSquashed resolves an exact prior body identity or decodes and remembers a fresh body.
 //
 // Example: an inline ApplicationInfo can share an earlier typed ApplicationInfo pointer.
@@ -69,7 +85,7 @@ func ReadSquashed[T any, PT interface {
 }](
 	p *Parcel,
 	destination PT,
-	readBody func(PT, *Parcel) error,
+	reader SquashBodyReader[PT],
 ) (PT, error) {
 	offset, err := p.ReadInt32()
 	if err != nil {
@@ -86,7 +102,7 @@ func ReadSquashed[T any, PT interface {
 	if destination == nil {
 		destination = new(T)
 	}
-	if err := readBody(destination, p); err != nil {
+	if err := reader.ReadUnsquashed(destination, p); err != nil {
 		return nil, err
 	}
 	if p.squash.read == nil {

@@ -10,9 +10,19 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 )
 
+// defaultLogcatLines bounds snapshots whose callers omit the line count.
+//
+// Example: get_logcat without arguments examines at most 100 records.
 const defaultLogcatLines = 100
 
-func registerGetLogcat(s *server.MCPServer, target string, handler server.ToolHandlerFunc) {
+// registerGetLogcat exposes the finite snapshot contract for the specified target.
+//
+// Example: a selected ADB serial is described rather than implied to be local.
+func registerGetLogcat(
+	s *server.MCPServer,
+	target string,
+	handler server.ToolHandlerFunc,
+) {
 	tool := mcp.NewTool("get_logcat",
 		mcp.WithDescription(
 			"Read a finite snapshot of recent Android log entries. "+
@@ -34,11 +44,17 @@ func registerGetLogcat(s *server.MCPServer, target string, handler server.ToolHa
 	s.AddTool(tool, handler)
 }
 
+// handleGetLogcat reads a snapshot using this process's Android log reader.
+//
+// Example: a valid tag with no entries produces empty successful output.
 func handleGetLogcat(
 	ctx context.Context,
 	request mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	logger.Tracef(ctx, "handleGetLogcat")
+	// Trace completion of the local request.
+	//
+	// Example: a failed logdr read still gets a terminal trace.
 	defer func() { logger.Tracef(ctx, "/handleGetLogcat") }()
 
 	lines := request.GetInt("lines", defaultLogcatLines)

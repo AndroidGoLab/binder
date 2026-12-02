@@ -106,7 +106,10 @@ type nativeReadResponse struct {
 // decodeNativeReadJSON checks a bounded, single strict JSON message.
 //
 // Example: a second message, unknown field or oversized object is a protocol failure.
-func decodeNativeReadJSON[T any](reader io.Reader, limit int) (T, error) {
+func decodeNativeReadJSON[T any](
+	reader io.Reader,
+	limit int,
+) (T, error) {
 	var value T
 	data, err := io.ReadAll(io.LimitReader(reader, int64(limit)+1))
 	if err != nil {
@@ -129,7 +132,11 @@ func decodeNativeReadJSON[T any](reader io.Reader, limit int) (T, error) {
 // serveNativeReadStdio dispatches a single device read and writes only the reply on stdout.
 //
 // Example: input EOF ends the request rather than exposing another operation.
-func serveNativeReadStdio(ctx context.Context, in io.Reader, out io.Writer) error {
+func serveNativeReadStdio(
+	ctx context.Context,
+	in io.Reader,
+	out io.Writer,
+) error {
 	req, err := decodeNativeReadJSON[nativeReadRequest](in, nativeReadRequestLimit)
 	if err != nil {
 		return fmt.Errorf("decode native read: %w", err)
@@ -152,7 +159,11 @@ func serveNativeReadStdio(ctx context.Context, in io.Reader, out io.Writer) erro
 // writeNativeReadResponse preserves bounded partial text alongside a typed terminal error.
 //
 // Example: a peer may return completed records and an output limit error.
-func writeNativeReadResponse(out io.Writer, text string, err error) error {
+func writeNativeReadResponse(
+	out io.Writer,
+	text string,
+	err error,
+) error {
 	response := nativeReadResponse{Version: nativeReadProtocol, Text: text}
 	if err != nil {
 		response.Error = err.Error()
@@ -189,7 +200,11 @@ func (b *nativeReadOutput) Write(p []byte) (int, error) {
 // runRemoteNativeRead owns only a single ADB child and waits for it on every started path.
 //
 // Example: cancellation closes this read's streams, not a managed Binder session.
-func runRemoteNativeRead(ctx context.Context, serial string, req nativeReadRequest) (string, error) {
+func runRemoteNativeRead(
+	ctx context.Context,
+	serial string,
+	req nativeReadRequest,
+) (string, error) {
 	if serial == "" {
 		return "", fmt.Errorf("no selected ADB device for native read")
 	}
@@ -210,10 +225,7 @@ func runRemoteNativeRead(ctx context.Context, serial string, req nativeReadReque
 	cmd.Stdout = &stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
-		if ctx.Err() != nil {
-			return "", ctx.Err()
-		}
-		return "", fmt.Errorf("native read on ADB device %q failed (requires a matching binder-mcp at %s): %w", serial, deviceNativeReadPath, err)
+		return "", fmt.Errorf("native read on ADB device %q failed (requires a matching binder-mcp at %s): %w", serial, deviceNativeReadPath, errors.Join(err, ctx.Err()))
 	}
 	response, err := decodeNativeReadJSON[nativeReadResponse](&stdout.buffer, nativeReadResponseLimit)
 	if err != nil {
@@ -231,7 +243,11 @@ func runRemoteNativeRead(ctx context.Context, serial string, req nativeReadReque
 // registerRemoteNativeReads binds both read-only tools to the already selected serial.
 //
 // Example: an attached TCP proxy is admitted only with an operator-bound read serial.
-func registerRemoteNativeReads(s *server.MCPServer, serial string, independent bool) {
+func registerRemoteNativeReads(
+	s *server.MCPServer,
+	serial string,
+	independent bool,
+) {
 	if serial == "" {
 		return
 	}
@@ -239,32 +255,55 @@ func registerRemoteNativeReads(s *server.MCPServer, serial string, independent b
 	if independent {
 		target = fmt.Sprintf(" Reads the independently configured ADB device %q; its identity is not verified against the Binder peer.", serial)
 	}
-	registerGetLogcat(s, target,
-		// Read a typed finite log snapshot from the same selected device.
-		//
-		// Example: a tag miss is an empty success.
-		func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-			text, err := runRemoteNativeRead(ctx, serial, nativeReadRequest{Logcat: &nativeLogcatRequest{Lines: request.GetInt("lines", defaultLogcatLines), Tag: request.GetString("tag", "")}})
-			return nativeReadToolResult("logcat", text, err), nil
-		})
-	registerListDirectory(s, target,
-		// List a literal directory path on the same selected device.
-		//
-		// Example: a missing path is a tool error with no host fallback.
-		func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-			path, err := request.RequireString("path")
-			if err != nil {
-				return mcp.NewToolResultError(err.Error()), nil
-			}
-			text, err := runRemoteNativeRead(ctx, serial, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: path}})
-			return nativeReadToolResult("list directory", text, err), nil
-		})
+	selected := selectedNativeReads{serial: serial}
+	registerGetLogcat(s, target, selected.getLogcat)
+	registerListDirectory(s, target, selected.listDirectory)
+}
+
+// selectedNativeReads binds read-only handlers to one already selected ADB serial.
+//
+// Example: the directory tool cannot fall back to the host filesystem.
+type selectedNativeReads struct {
+	serial string
+}
+
+// getLogcat reads a typed finite log snapshot from the selected device.
+//
+// Example: a tag miss is an empty success.
+func (s selectedNativeReads) getLogcat(
+	ctx context.Context,
+	request mcp.CallToolRequest,
+) (*mcp.CallToolResult, error) {
+	text, err := runRemoteNativeRead(ctx, s.serial, nativeReadRequest{Logcat: &nativeLogcatRequest{
+		Lines: request.GetInt("lines", defaultLogcatLines),
+		Tag:   request.GetString("tag", ""),
+	}})
+	return nativeReadToolResult("logcat", text, err), nil
+}
+
+// listDirectory lists the supplied literal path on the selected device.
+//
+// Example: a missing path is a tool error with no host fallback.
+func (s selectedNativeReads) listDirectory(
+	ctx context.Context,
+	request mcp.CallToolRequest,
+) (*mcp.CallToolResult, error) {
+	path, err := request.RequireString("path")
+	if err != nil {
+		return mcp.NewToolResultError(err.Error()), nil
+	}
+	text, err := runRemoteNativeRead(ctx, s.serial, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: path}})
+	return nativeReadToolResult("list directory", text, err), nil
 }
 
 // nativeReadToolResult maps a typed reply into MCP text or tool error.
 //
 // Example: a successful empty string remains successful.
-func nativeReadToolResult(operation, text string, err error) *mcp.CallToolResult {
+func nativeReadToolResult(
+	operation string,
+	text string,
+	err error,
+) *mcp.CallToolResult {
 	if err != nil {
 		message := operation + ": " + err.Error()
 		if text != "" {

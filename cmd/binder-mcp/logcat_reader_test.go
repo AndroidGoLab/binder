@@ -119,6 +119,37 @@ func TestLogcatAndroidFormatSelection(t *testing.T) {
 	require.Equal(t, heading+"I/"+strings.Repeat("x", 125)+"ok", out)
 }
 
+func TestLogcatEmptyMessageIsOneBudgetedLine(t *testing.T) {
+	t.Parallel()
+	const main = "--------- beginning of main\n"
+	const system = "--------- beginning of system\n"
+	const prefix = "01-01 00:00:02.123    12    34 I A       : "
+	empty := logcatFixture(3, 2, 4, "A", "")
+	for _, trial := range []struct {
+		name, format, tag, want string
+		packets                 logcatTestReader
+		limit                   int
+		err                     error
+	}{
+		{"threadtime exact budget", "", "A", system + strings.TrimRight(prefix, " "), logcatTestReader{empty}, len(system + prefix + "\n"), nil},
+		{"atomic divider", "", "A", "", logcatTestReader{empty}, len(system+prefix+"\n") - 1, errLogcatOutputLimit},
+		{"raw and terminated neighbor", "raw", "", main + "left\n\nright", logcatTestReader{
+			logcatFixture(0, 1, 4, "A", "left\n"),
+			logcatFixture(0, 2, 4, "A", ""),
+			logcatFixture(0, 3, 4, "A", "right"),
+		}, len(main + "left\n\nright\n"), nil},
+		{"exact tag miss", "", "a", "", logcatTestReader{empty}, logcatRenderLimit, nil},
+	} {
+		t.Run(trial.name, func(t *testing.T) {
+			filter, err := newLogcatFilter(trial.tag, "")
+			require.NoError(t, err)
+			out, err := renderLogcatSnapshot(&trial.packets, len(trial.packets), filter, trial.format, time.UTC, trial.limit)
+			require.ErrorIs(t, err, trial.err)
+			require.Equal(t, trial.want, out)
+		})
+	}
+}
+
 func TestLogcatBudgetRejectsWholeExpandedRecord(t *testing.T) {
 	frames := logcatTestReader{logcatFixture(0, 2, 4, "A", "keep"), logcatFixture(3, 3, 4, "A", strings.Repeat("\x01\n", 7))}
 	out, err := renderLogcatSnapshot(&frames, 2, logcatFilter{global: 2}, "", time.UTC, 100)

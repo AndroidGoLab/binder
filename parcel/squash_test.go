@@ -4,6 +4,7 @@ import (
 	"context"
 	"testing"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
@@ -24,6 +25,12 @@ func (s *squashBody) UnmarshalParcel(p *Parcel) error {
 	return err
 }
 
+type testSquashReader struct{}
+
+func (testSquashReader) ReadUnsquashed(dst *squashBody, p *Parcel) error {
+	return dst.UnmarshalParcel(p)
+}
+
 func TestSquashBodyIdentityAndRecycle(t *testing.T) {
 	p := New()
 	first, equal := &squashBody{17}, &squashBody{17}
@@ -34,11 +41,11 @@ func TestSquashBodyIdentityAndRecycle(t *testing.T) {
 	p.RestoreSquashing(previous)
 	p.WriteInt32(23)
 	require.Equal(t, []byte{0, 0, 0, 0, 17, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 23, 0, 0, 0}, p.Data())
-	a, err := ReadSquashed(p, nil, (*squashBody).UnmarshalParcel)
+	a, err := ReadSquashed(p, nil, testSquashReader{})
 	require.NoError(t, err)
-	b, err := ReadSquashed(p, nil, (*squashBody).UnmarshalParcel)
+	b, err := ReadSquashed(p, nil, testSquashReader{})
 	require.NoError(t, err)
-	c, err := ReadSquashed(p, nil, (*squashBody).UnmarshalParcel)
+	c, err := ReadSquashed(p, nil, testSquashReader{})
 	require.NoError(t, err)
 	require.Same(t, a, b)
 	require.NotSame(t, a, c)
@@ -52,11 +59,36 @@ func TestSquashBodyIdentityAndRecycle(t *testing.T) {
 	p.WriteInt32(9)
 	p.WriteInt32(8)
 	p.SetPosition(8)
-	_, err = ReadSquashed(p, nil, (*squashBody).UnmarshalParcel)
+	_, err = ReadSquashed(p, nil, testSquashReader{})
 	require.ErrorContains(t, err, "invalid squash read offset 8")
 	p.SetPosition(7)
-	_, err = ReadSquashed(p, nil, (*squashBody).UnmarshalParcel)
+	_, err = ReadSquashed(p, nil, testSquashReader{})
 	require.Error(t, err)
+}
+
+func TestJavaCreatorListRejectsUnknownFramingBeforeCount(t *testing.T) {
+	t.Parallel()
+	const unknown JavaListFraming = 255
+	for _, trial := range []struct {
+		name   string
+		count  int32
+		values []*squashBody
+	}{
+		{"null", -1, nil},
+		{"empty", 0, []*squashBody{}},
+	} {
+		t.Run(trial.name, func(t *testing.T) {
+			p := New()
+			assert.Error(t, WriteJavaCreatorList(t.Context(), p, unknown, "", trial.values))
+			assert.Empty(t, p.Data())
+
+			p = New()
+			p.WriteInt32(trial.count)
+			_, err := ReadJavaCreatorList[squashBody, *squashBody](p, unknown, "")
+			assert.Error(t, err)
+			assert.Zero(t, p.Position())
+		})
+	}
 }
 
 func TestNullableStringCollectionWires(t *testing.T) {

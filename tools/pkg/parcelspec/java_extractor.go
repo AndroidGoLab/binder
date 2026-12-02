@@ -93,17 +93,39 @@ func (e *JavaExtractor) ExtractSpecs(javaSrc string) []ParcelableSpec {
 //
 // Example: a delegated write can be flagged without changing the projected YAML.
 func (e *JavaExtractor) ExtractSpecsWithNotes(javaSrc string) []JavaLayout {
-	var selectOwner func(string) bool
-	if e.Declarations != nil {
-		selectOwner = func(string) bool { return true }
+	if e.Declarations == nil {
+		return e.ExtractSelectedSpecsWithNotes(javaSrc, nil)
 	}
-	return e.ExtractSelectedSpecsWithNotes(javaSrc, selectOwner)
+	return e.ExtractSelectedSpecsWithNotes(javaSrc, allJavaOwners{})
 }
+
+// JavaExactOwners selects the canonical classes eligible for exact wire extraction.
+//
+// Example: a verified source digest confers exact handling only on its recorded owner.
+type JavaExactOwners interface {
+	// IncludesJavaOwner reports whether a canonical Java class is eligible.
+	//
+	// Example: android.content.pm.PackageInstaller.SessionInfo identifies a nested owner.
+	IncludesJavaOwner(canonical string) bool
+}
+
+// allJavaOwners enables exact treatment for all classes with indexed declarations.
+//
+// Example: a self-contained Java fixture can exercise its whole lexical tree.
+type allJavaOwners struct{}
+
+// IncludesJavaOwner accepts every canonical owner.
+//
+// Example: a child class is eligible even when nested in a nonparcelable parent.
+func (allJavaOwners) IncludesJavaOwner(string) bool { return true }
 
 // ExtractSelectedSpecsWithNotes applies exact rules only to eligible canonical owners.
 //
 // Example: a selected nested body and an unselected sibling share the same source file.
-func (e *JavaExtractor) ExtractSelectedSpecsWithNotes(javaSrc string, selectOwner func(string) bool) []JavaLayout {
+func (e *JavaExtractor) ExtractSelectedSpecsWithNotes(
+	javaSrc string,
+	exactOwners JavaExactOwners,
+) []JavaLayout {
 	tree := e.parseCompilationUnit(javaSrc)
 	declaration := tree.PackageDeclaration()
 	if declaration == nil || declaration.QualifiedName() == nil {
@@ -112,7 +134,7 @@ func (e *JavaExtractor) ExtractSelectedSpecsWithNotes(javaSrc string, selectOwne
 
 	listener := newParcelableListener(declaration.QualifiedName().GetText())
 	listener.declarations = e.Declarations
-	listener.selectExactOwner = selectOwner
+	listener.exactOwners = exactOwners
 	antlr.ParseTreeWalkerDefault.Walk(listener, tree)
 	return listener.layouts
 }

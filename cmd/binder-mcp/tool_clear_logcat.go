@@ -13,7 +13,14 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 )
 
-func registerClearLogcat(s *server.MCPServer, target string, handler server.ToolHandlerFunc) {
+// registerClearLogcat describes only the explicitly authorized destructive target.
+//
+// Example: an attached read-only binding never registers clear_logcat.
+func registerClearLogcat(
+	s *server.MCPServer,
+	target string,
+	handler server.ToolHandlerFunc,
+) {
 	tool := mcp.NewTool("clear_logcat",
 		mcp.WithDescription(
 			"Ask Android to clear default log buffers under the current credentials. "+
@@ -26,11 +33,17 @@ func registerClearLogcat(s *server.MCPServer, target string, handler server.Tool
 	s.AddTool(tool, handler)
 }
 
+// handleClearLogcat submits the fixed local control request without replay.
+//
+// Example: arguments are rejected before contacting logd.
 func handleClearLogcat(
 	ctx context.Context,
 	request mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	logger.Tracef(ctx, "handleClearLogcat")
+	// Trace completion whether or not the request is valid.
+	//
+	// Example: unknown per-buffer outcomes still produce a terminal trace.
 	defer func() { logger.Tracef(ctx, "/handleClearLogcat") }()
 
 	if len(request.GetArguments()) != 0 {

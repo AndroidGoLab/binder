@@ -1503,7 +1503,7 @@ func writeJavaWireUnmarshalParcel(
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
 	if len(wireFields) != 0 && wireFields[0].WriteMethod == "squash_marker" {
-		f.P("\t_value, _err := parcel.ReadSquashed(p, s, (*%s).unmarshalUnsquashed)", structName)
+		f.P("\t_value, _err := parcel.ReadSquashed(p, s, squashReader%s{})", structName)
 		f.P("\tif _err == nil && _value != s { *s = *_value }")
 		f.P("\treturn _err")
 		f.P("}")
@@ -1512,10 +1512,21 @@ func writeJavaWireUnmarshalParcel(
 		f.P("//")
 		f.P("// Example: an aggregate reads this after its own typed presence marker, if any.")
 		f.P("func Read%sBody(p *parcel.Parcel) (*%s, error) {", structName, structName)
-		f.P("\treturn parcel.ReadSquashed(p, nil, (*%s).unmarshalUnsquashed)", structName)
+		f.P("\treturn parcel.ReadSquashed(p, nil, squashReader%s{})", structName)
 		f.P("}")
 		f.P("")
-		f.P("func (s *%s) unmarshalUnsquashed(p *parcel.Parcel) error {", structName)
+		f.P("// squashReader%s decodes a marker-free %s body on behalf of Parcel.", structName, structName)
+		f.P("//")
+		f.P("// Example: a previously decoded identity needs no second body read.")
+		f.P("type squashReader%s struct{}", structName)
+		f.P("")
+		f.P("// ReadUnsquashed reads fields after Parcel admits an inline body.")
+		f.P("//")
+		f.P("// Example: reading this body does not consume another marker.")
+		f.P("func (squashReader%s) ReadUnsquashed(", structName)
+		f.P("\ts *%s,", structName)
+		f.P("\tp *parcel.Parcel,")
+		f.P(") error {")
 		wireFields = wireFields[1:]
 	}
 

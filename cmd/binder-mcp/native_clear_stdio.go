@@ -46,7 +46,10 @@ const (
 // remoteClearSerial validates explicit destructive target binding before either transport opens.
 //
 // Example: attached read and clear serials may both be specified only when equal.
-func remoteClearSerial(flags *pflag.FlagSet, readSerial string) (string, error) {
+func remoteClearSerial(
+	flags *pflag.FlagSet,
+	readSerial string,
+) (string, error) {
 	enabled, err := flags.GetBool(enableNativeClearFlag)
 	if err != nil {
 		return "", err
@@ -120,7 +123,12 @@ type nativeClearOutcome struct {
 // serveNativeClearStdio allows one strictly versioned clear operation on this device.
 //
 // Example: malformed or incompatible requests return before opening logd.
-func serveNativeClearStdio(ctx context.Context, in io.Reader, out io.Writer, dialer logcatControlDialer) error {
+func serveNativeClearStdio(
+	ctx context.Context,
+	in io.Reader,
+	out io.Writer,
+	dialer logcatControlDialer,
+) error {
 	req, err := decodeNativeReadJSON[nativeClearRequest](in, nativeReadRequestLimit)
 	if err != nil {
 		return fmt.Errorf("decode native clear: %w", err)
@@ -185,7 +193,10 @@ func decodeNativeClearResponse(in io.Reader) ([]logcatClearOutcome, error) {
 // runRemoteLogcatClear owns the exact fixed ADB exchange and never replays after start.
 //
 // Example: if a child starts but returns no complete reply, the result is unknown.
-func runRemoteLogcatClear(ctx context.Context, serial string) ([]logcatClearOutcome, error) {
+func runRemoteLogcatClear(
+	ctx context.Context,
+	serial string,
+) ([]logcatClearOutcome, error) {
 	if serial == "" {
 		return nil, fmt.Errorf("no selected ADB device for native clear")
 	}
@@ -217,7 +228,11 @@ func runRemoteLogcatClear(ctx context.Context, serial string) ([]logcatClearOutc
 // registerRemoteNativeClear adds only an explicitly admitted destructive tool.
 //
 // Example: attached read-only binding never enables this tool.
-func registerRemoteNativeClear(s *server.MCPServer, serial string, independent bool) {
+func registerRemoteNativeClear(
+	s *server.MCPServer,
+	serial string,
+	independent bool,
+) {
 	if serial == "" {
 		return
 	}
@@ -225,20 +240,32 @@ func registerRemoteNativeClear(s *server.MCPServer, serial string, independent b
 	if independent {
 		target = fmt.Sprintf(" Clears default buffers on independently configured ADB device %q, not verified against the Binder peer.", serial)
 	}
-	registerClearLogcat(s, target,
-		// Dispatch once only after the MCP client explicitly requests clear.
-		//
-		// Example: lost outcome is a tool error, never a replay.
-		func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-			if len(request.GetArguments()) != 0 {
-				return mcp.NewToolResultError("clear_logcat does not accept arguments"), nil
-			}
-			outcomes, err := runRemoteLogcatClear(ctx, serial)
-			if err != nil {
-				return mcp.NewToolResultError(err.Error()), nil
-			}
-			return logcatClearToolResult(outcomes), nil
-		})
+	selected := selectedNativeClear{serial: serial}
+	registerClearLogcat(s, target, selected.clearLogcat)
+}
+
+// selectedNativeClear binds the destructive handler separately from read authority.
+//
+// Example: an independently selected read serial cannot enable this handler.
+type selectedNativeClear struct {
+	serial string
+}
+
+// clearLogcat dispatches once only after the client requests a valid clear.
+//
+// Example: a lost outcome produces a tool error, never a replay.
+func (s selectedNativeClear) clearLogcat(
+	ctx context.Context,
+	request mcp.CallToolRequest,
+) (*mcp.CallToolResult, error) {
+	if len(request.GetArguments()) != 0 {
+		return mcp.NewToolResultError("clear_logcat does not accept arguments"), nil
+	}
+	outcomes, err := runRemoteLogcatClear(ctx, s.serial)
+	if err != nil {
+		return mcp.NewToolResultError(err.Error()), nil
+	}
+	return logcatClearToolResult(outcomes), nil
 }
 
 // serveSelectedLogcatClear serves the ordinary local Android control action.

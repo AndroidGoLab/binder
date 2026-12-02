@@ -14,7 +14,10 @@ const NominalBitmapIdentity = "android.graphics.Bitmap"
 // BitmapTypedNull permits null only on source-verified scalar occurrences.
 //
 // Example: an absent assist screenshot has a typed null marker.
-func BitmapTypedNull(owner, method string) bool {
+func BitmapTypedNull(
+	owner string,
+	method string,
+) bool {
 	return (owner == "android.app.IAssistDataReceiver" && method == "onHandleAssistScreenshot") ||
 		(owner == "android.app.IActivityTaskManager" && method == "getTaskDescriptionIcon")
 }
@@ -22,14 +25,21 @@ func BitmapTypedNull(owner, method string) bool {
 // nominalBitmapValue reports scalar Bitmap occurrences without a nullable pointer.
 //
 // Example: a scalar Bitmap argument keeps its established Go value shape.
-func nominalBitmapValue(ts *parser.TypeSpecifier, identity string, list bool) bool {
+func nominalBitmapValue(
+	ts *parser.TypeSpecifier,
+	identity string,
+	list bool,
+) bool {
 	return !list && identity == NominalBitmapIdentity && !hasAnnotation(ts.Annots, "nullable")
 }
 
 // incompleteInterfaceValue identifies an unsupported type inside an interface envelope.
 //
 // Example: a list of ProxyInfo uses the ProxyInfo classification.
-func incompleteInterfaceValue(ts *parser.TypeSpecifier, opts GenOptions) (string, bool) {
+func incompleteInterfaceValue(
+	ts *parser.TypeSpecifier,
+	opts GenOptions,
+) (string, bool) {
 	if ts == nil {
 		return "", false
 	}

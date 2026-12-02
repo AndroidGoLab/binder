@@ -5,11 +5,14 @@ package main
 import (
 	"bufio"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net"
 	"strings"
 	"time"
+
+	"github.com/facebookincubator/go-belt/tool/logger"
 )
 
 // logcatClearTimeout bounds one fixed control exchange.
@@ -54,13 +57,23 @@ const (
 //
 // Example: host fixtures exercise framing using a connected in-memory pair.
 type logcatControlDialer interface {
-	DialContext(context.Context, string, string) (net.Conn, error)
+	// DialContext opens a control socket bound to the current request lifetime.
+	//
+	// Example: callers dial Android's logd endpoint, not the logdr read socket.
+	DialContext(
+		ctx context.Context,
+		network string,
+		address string,
+	) (net.Conn, error)
 }
 
 // clearLocalLogcat attempts each selected default Android buffer once.
 //
 // Example: successful replies acknowledge requests using the current credentials.
-func clearLocalLogcat(ctx context.Context, dialer logcatControlDialer) []logcatClearOutcome {
+func clearLocalLogcat(
+	ctx context.Context,
+	dialer logcatControlDialer,
+) []logcatClearOutcome {
 	var outcomes []logcatClearOutcome
 	for id, name := range logcatBufferNames {
 		if name == "" {
@@ -80,7 +93,11 @@ func clearLocalLogcat(ctx context.Context, dialer logcatControlDialer) []logcatC
 // clearOneLogcatBuffer submits a single fixed logd command, then waits for a bounded full reply.
 //
 // Example: receiving a fragment of success without NUL never acknowledges the operation.
-func clearOneLogcatBuffer(ctx context.Context, dialer logcatControlDialer, buffer logcatBuffer) (logcatClearStatus, error) {
+func clearOneLogcatBuffer(
+	ctx context.Context,
+	dialer logcatControlDialer,
+	buffer logcatBuffer,
+) (logcatClearStatus, error) {
 	ctx, cancel := context.WithTimeout(ctx, logcatClearTimeout)
 	defer cancel()
 	deadline, _ := ctx.Deadline()
@@ -88,12 +105,23 @@ func clearOneLogcatBuffer(ctx context.Context, dialer logcatControlDialer, buffe
 	if err != nil {
 		return logcatClearRejected, fmt.Errorf("connect: %w", err)
 	}
-	defer conn.Close()
+	// Close the exchange without changing any acknowledged daemon result.
+	//
+	// Example: a cleanup failure does not authorize replay after an ACK.
+	defer func() {
+		if err := conn.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
+			logger.Warnf(ctx, "close logd control: %v", err)
+		}
+	}()
 	stop := context.AfterFunc(ctx,
 		// Interrupt a pending exchange when the owner cancels this request.
 		//
 		// Example: no later buffer is opened after cancellation.
-		func() { _ = conn.Close() })
+		func() {
+			if err := conn.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
+				logger.Warnf(ctx, "interrupt logd control: %v", err)
+			}
+		})
 	defer stop()
 	if err := conn.SetDeadline(deadline); err != nil {
 		return logcatClearRejected, fmt.Errorf("set control deadline: %w", err)

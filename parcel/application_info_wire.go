@@ -54,7 +54,10 @@ type SparseInt32ArrayEntry struct {
 // WriteSparseInt32Arrays emits a nullable sparse body without an outer value tag.
 //
 // Example: splitDependencies writes its count before keyed value envelopes.
-func (p *Parcel) WriteSparseInt32Arrays(ctx context.Context, entries []SparseInt32ArrayEntry) error {
+func (p *Parcel) WriteSparseInt32Arrays(
+	ctx context.Context,
+	entries []SparseInt32ArrayEntry,
+) error {
 	p.writeCount(entries == nil, len(entries))
 	for _, e := range entries {
 		p.WriteInt32(e.Key)

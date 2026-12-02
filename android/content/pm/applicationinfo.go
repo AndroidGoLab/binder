@@ -482,7 +482,7 @@ func (s *ApplicationInfo) MarshalParcel(
 func (s *ApplicationInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
-	_value, _err := parcel.ReadSquashed(p, s, (*ApplicationInfo).unmarshalUnsquashed)
+	_value, _err := parcel.ReadSquashed(p, s, squashReaderApplicationInfo{})
 	if _err == nil && _value != s {
 		*s = *_value
 	}
@@ -493,10 +493,21 @@ func (s *ApplicationInfo) UnmarshalParcel(
 //
 // Example: an aggregate reads this after its own typed presence marker, if any.
 func ReadApplicationInfoBody(p *parcel.Parcel) (*ApplicationInfo, error) {
-	return parcel.ReadSquashed(p, nil, (*ApplicationInfo).unmarshalUnsquashed)
+	return parcel.ReadSquashed(p, nil, squashReaderApplicationInfo{})
 }
 
-func (s *ApplicationInfo) unmarshalUnsquashed(p *parcel.Parcel) error {
+// squashReaderApplicationInfo decodes a marker-free ApplicationInfo body on behalf of Parcel.
+//
+// Example: a previously decoded identity needs no second body read.
+type squashReaderApplicationInfo struct{}
+
+// ReadUnsquashed reads fields after Parcel admits an inline body.
+//
+// Example: reading this body does not consume another marker.
+func (squashReaderApplicationInfo) ReadUnsquashed(
+	s *ApplicationInfo,
+	p *parcel.Parcel,
+) error {
 	var _err error
 	if _err := s.Super.UnmarshalParcel(p); _err != nil {
 		return _err

@@ -14,6 +14,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/facebookincubator/go-belt/tool/logger"
 )
 
 // logcatTimeout bounds one finite logd exchange.
@@ -55,13 +57,20 @@ type logcatPacketReader interface {
 	// ReadMsgUnix reads one packet and its flags.
 	//
 	// Example: MSG_TRUNC marks a packet too large for the supplied buffer.
-	ReadMsgUnix(data, oob []byte) (int, int, int, *net.UnixAddr, error)
+	ReadMsgUnix(
+		data []byte,
+		oob []byte,
+	) (int, int, int, *net.UnixAddr, error)
 }
 
 // readLocalLogcat opens the fixed local read-only logd endpoint and requests a snapshot.
 //
 // Example: a tag miss after 100 examined entries returns empty text with no error.
-func readLocalLogcat(ctx context.Context, tail int, tag string) (string, error) {
+func readLocalLogcat(
+	ctx context.Context,
+	tail int,
+	tag string,
+) (_text string, _err error) {
 	if tail < 1 || tail > logcatMaxEntries {
 		return "", fmt.Errorf("lines must be between 1 and %d", logcatMaxEntries)
 	}
@@ -77,17 +86,28 @@ func readLocalLogcat(ctx context.Context, tail int, tag string) (string, error) 
 	if err != nil {
 		return "", fmt.Errorf("connect to logdr: %w", err)
 	}
-	defer conn.Close()
+	// Release the request socket and preserve unexpected cleanup failures.
+	//
+	// Example: a read error still reaches the tool if closing also fails.
+	defer func() {
+		if err := conn.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
+			_err = errors.Join(_err, fmt.Errorf("close logdr: %w", err))
+		}
+	}()
 	reader := conn.(*net.UnixConn)
-	stop := context.AfterFunc(ctx,
-		// Closing the socket interrupts a read when the MCP request is canceled.
-		//
-		// Example: client disconnect does not leave a pending logcat read.
-		func() { _ = reader.Close() })
-	defer stop()
 	if err := reader.SetDeadline(deadline); err != nil {
 		return "", fmt.Errorf("set logdr deadline: %w", err)
 	}
+	stop := context.AfterFunc(ctx,
+		// Interrupt blocked socket I/O while leaving final close with the request.
+		//
+		// Example: client disconnect does not leave a pending logcat read.
+		func() {
+			if err := reader.SetDeadline(time.Now()); err != nil && !errors.Is(err, net.ErrClosed) {
+				logger.Warnf(ctx, "interrupt logdr I/O: %v", err)
+			}
+		})
+	defer stop()
 	request := logcatDumpRequest(tail)
 	n, err := io.WriteString(reader, request)
 	if err != nil {
@@ -97,8 +117,8 @@ func readLocalLogcat(ctx context.Context, tail int, tag string) (string, error) 
 		return "", io.ErrShortWrite
 	}
 	text, err := renderLogcatSnapshot(reader, tail, filter, os.Getenv("ANDROID_PRINTF_LOG"), time.Local, logcatRenderLimit)
-	if err != nil && ctx.Err() != nil {
-		return text, ctx.Err()
+	if cancelErr := ctx.Err(); cancelErr != nil && errors.Is(err, os.ErrDeadlineExceeded) {
+		return text, cancelErr
 	}
 	return text, err
 }
@@ -135,6 +155,9 @@ func (w logcatPayloadWarning) Error() string { return string(w) }
 //
 // Example: a missing message NUL can be recovered after the tag delimiter.
 func decodeLogcatEntry(packet []byte) (logcatEntry, error) {
+	// header is the wire size of a logger_entry_v4 envelope.
+	//
+	// Example: priority starts at byte 28 of a valid packet.
 	const header = 28
 	if len(packet) < header {
 		return logcatEntry{}, fmt.Errorf("short logdr frame: %d bytes", len(packet))
@@ -200,7 +223,8 @@ func renderLogcatSnapshot(
 			return output.text(), fmt.Errorf("logdr exceeded requested tail of %d entries", tail)
 		}
 		entry, err := decodeLogcatEntry(packet[:n])
-		if warning, ok := err.(logcatPayloadWarning); ok {
+		var warning logcatPayloadWarning
+		if errors.As(err, &warning) {
 			if err := output.appendText("logcat: skipped ", string(warning), "\n"); err != nil {
 				return output.text(), err
 			}
