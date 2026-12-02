@@ -1,4 +1,4 @@
-// The screen_capture example captures one scaled RGBA8888 display frame.
+// The screen_capture example captures one RGBA8888 display frame.
 //
 // Build for an Android arm64 device with a supported SurfaceFlinger build
 // and run as a caller with capture permission:
@@ -8,10 +8,10 @@
 //	adb shell /data/local/tmp/capture -output /data/local/tmp/frame.rgba
 //	adb pull /data/local/tmp/frame.rgba
 //
-// The default scale of one third produces a 360 by 800 frame on a
-// 1080 by 2400 display. The output is tightly packed RGBA8888. The library
-// detects the supported native wire protocol and reports unsupported devices.
-// If the device rejects reduced-size capture, try -scale 1.
+// Captures at the display’s native size by default. Use -scale to request a
+// smaller frame on builds that support scaling. The output is tightly packed
+// RGBA8888. The library detects the supported native wire protocol and reports
+// unsupported devices.
 package main
 
 import (
@@ -103,7 +103,7 @@ func run(
 //
 // Example: capture -scale 0.5 -output frame.rgba.
 func main() {
-	scale := flag.Float64("scale", 1.0/3, "display scale")
+	scale := flag.Float64("scale", 1, "display scale")
 	output := flag.String("output", "frame.rgba", "raw RGBA8888 output file")
 	flag.Parse()
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)

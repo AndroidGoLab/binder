@@ -109,7 +109,7 @@ func queryServices[T any](
 		deadline = d
 	}
 	if err := rt.conn.SetDeadline(deadline); err != nil {
-		return zero, err
+		return zero, rt.retireAndReturnError(fmt.Errorf("setting service discovery deadline: %w", err))
 	}
 	request := make([]byte, 6, 6+len(name))
 	binary.BigEndian.PutUint32(request, serviceQueryMarker)

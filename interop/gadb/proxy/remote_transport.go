@@ -176,7 +176,7 @@ func (rt *RemoteTransport) ResolveMethod(
 		deadline = callerDeadline
 	}
 	if err := rt.conn.SetDeadline(deadline); err != nil {
-		return binder.MethodMetadata{}, fmt.Errorf("setting method lookup deadline: %w", err)
+		return binder.MethodMetadata{}, rt.retireAndReturnError(fmt.Errorf("setting method lookup deadline: %w", err))
 	}
 	if err := writeMethodQuery(rt.conn, name); err != nil {
 		return binder.MethodMetadata{}, rt.retireAndReturnError(fmt.Errorf("sending method query: %w", err))

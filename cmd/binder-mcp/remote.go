@@ -21,6 +21,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/binder"
+	internalOS "github.com/AndroidGoLab/binder/com/android/internal_/os"
 	"github.com/AndroidGoLab/binder/interop/gadb/proxy"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
@@ -371,7 +372,7 @@ var wellKnownDescriptors = map[string]string{
 	"device_policy":      "android.app.admin.IDevicePolicyManager",
 	"display":            "android.hardware.display.IDisplayManager",
 	"dreams":             "android.service.dreams.IDreamManager",
-	"dropbox":            "com.android.internal.app.IDropBoxManagerService",
+	"dropbox":            internalOS.DescriptorIDropBoxManagerService,
 	"input":              "android.hardware.input.IInputManager",
 	"input_method":       "com.android.internal.view.IInputMethodManager",
 	"iphonesubinfo":      "com.android.internal.telephony.IPhoneSubInfo",
