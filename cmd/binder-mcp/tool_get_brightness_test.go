@@ -8,6 +8,7 @@ import (
 
 	"github.com/AndroidGoLab/binder/android/hardware/display"
 	"github.com/AndroidGoLab/binder/binder"
+	"github.com/AndroidGoLab/binder/interop/gadb/proxy"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -80,4 +81,23 @@ func TestBrightnessHandlerUsesTargetLayout(t *testing.T) {
 			require.JSONEq(t, `{"brightness":0.5}`, result.Content[0].(mcp.TextContent).Text)
 		})
 	}
+}
+
+func TestBrightnessHandlerLookupFailure(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	tool := &ToolSet{sm: newRemoteServiceManager(new(proxy.RemoteTransport))}
+	result, err := tool.handleGetBrightness(ctx, mcp.CallToolRequest{})
+	require.NoError(t, err)
+	require.True(t, result.IsError)
+	message := result.Content[0].(mcp.TextContent).Text
+	require.Contains(t, message, "looking up display service")
+	require.Contains(t, message, context.Canceled.Error())
+	require.NotContains(t, message, "display service unavailable")
+
+	tool.sm = brightnessServices{}
+	result, err = tool.handleGetBrightness(t.Context(), mcp.CallToolRequest{})
+	require.NoError(t, err)
+	require.True(t, result.IsError)
+	require.Equal(t, "display service unavailable", result.Content[0].(mcp.TextContent).Text)
 }

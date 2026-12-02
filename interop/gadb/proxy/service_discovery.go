@@ -119,26 +119,26 @@ func queryServices[T any](
 		if err == nil {
 			err = io.ErrShortWrite
 		}
-		return zero, rt.retire(err)
+		return zero, rt.retireAndReturnError(err)
 	}
 	status, body, err := ReadResponse(rt.conn)
 	if err != nil {
-		return zero, rt.retire(err)
+		return zero, rt.retireAndReturnError(err)
 	}
 	if err := rt.conn.SetDeadline(time.Time{}); err != nil {
-		return zero, rt.retire(err)
+		return zero, rt.retireAndReturnError(err)
 	}
 	switch status {
 	case 0:
 		result, err := decode(body)
 		if err != nil {
-			return zero, rt.retire(err)
+			return zero, rt.retireAndReturnError(err)
 		}
 		return result, ctx.Err()
 	case 1:
 		return zero, fmt.Errorf("target service discovery failed: %s", body)
 	default:
-		return zero, rt.retire(fmt.Errorf("unknown service discovery status %d", status))
+		return zero, rt.retireAndReturnError(fmt.Errorf("unknown service discovery status %d", status))
 	}
 }
 

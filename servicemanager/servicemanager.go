@@ -205,7 +205,11 @@ func (sm *ServiceManager) ListServices(
 	ctx context.Context,
 ) (_services []ServiceName, _err error) {
 	logger.Tracef(ctx, "ListServices")
-	defer func() { logger.Tracef(ctx, "/ListServices: %d services, err=%v", len(_services), _err) }()
+	defer
+	// Trace the outcome and count of the service listing.
+	//
+	// Example: correlate an empty service list with a successful reply.
+	func() { logger.Tracef(ctx, "/ListServices: %d services, err=%v", len(_services), _err) }()
 
 	transport, err := sm.transport()
 	if err != nil {
@@ -360,12 +364,18 @@ func (sm *ServiceManager) listServiceAndroid10(
 }
 
 // IsDeclared checks whether a service is declared in the VINTF manifest.
+//
+// Example: check a declared service before attempting to connect to it.
 func (sm *ServiceManager) IsDeclared(
 	ctx context.Context,
 	name ServiceName,
 ) (_declared bool, _err error) {
 	logger.Tracef(ctx, "IsDeclared(%q)", name)
-	defer func() { logger.Tracef(ctx, "/IsDeclared(%q): %v, err=%v", name, _declared, _err) }()
+	defer
+	// Trace the declaration result separately from lookup failure.
+	//
+	// Example: distinguish an undeclared name from a failed request.
+	func() { logger.Tracef(ctx, "/IsDeclared(%q): %v, err=%v", name, _declared, _err) }()
 
 	code, err := sm.resolveFixedRequest(ctx, "isDeclared", "Ljava/lang/String;")
 	if err != nil {
@@ -433,7 +443,11 @@ func (sm *ServiceManager) AddService(
 	dumpPriority int32,
 ) (_err error) {
 	logger.Tracef(ctx, "AddService(%q)", name)
-	defer func() { logger.Tracef(ctx, "/AddService(%q): %v", name, _err) }()
+	defer
+	// Trace the publication result, including an unknown outcome.
+	//
+	// Example: correlate an ambiguous reply with the attempted service name.
+	func() { logger.Tracef(ctx, "/AddService(%q): %v", name, _err) }()
 
 	transport, err := sm.transport()
 	if err != nil {

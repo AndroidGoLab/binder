@@ -85,14 +85,6 @@ func (rt *RemoteTransport) Transact(
 	// Example: correlate a remote failure with its request trace.
 	func() { logger.Tracef(ctx, "/RemoteTransport.Transact: %v", _err) }()
 
-	rt.mu.Lock()
-	defer rt.mu.Unlock()
-	if err := rt.retired; err != nil {
-		return nil, err
-	}
-	if err := ctx.Err(); err != nil {
-		return nil, err
-	}
 	var first, second []byte
 	if data != nil {
 		if rt.capabilities.APILevel == binder.APILevelAndroid10 {
@@ -105,28 +97,36 @@ func (rt *RemoteTransport) Transact(
 	if err != nil {
 		return nil, err
 	}
+	rt.mu.Lock()
+	defer rt.mu.Unlock()
+	if err := rt.retired; err != nil {
+		return nil, err
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	if deadline, ok := ctx.Deadline(); ok {
 		if err := rt.conn.SetDeadline(deadline); err != nil {
-			return nil, rt.retire(err)
+			return nil, rt.retireAndReturnError(err)
 		}
 	}
 
 	if err := writeRequest(rt.conn, descriptor, code, flags, totalLen, first, second); err != nil {
-		return nil, rt.retire(fmt.Errorf("sending request: %w", err))
+		return nil, rt.retireAndReturnError(fmt.Errorf("sending request: %w", err))
 	}
 
 	statusCode, replyData, err := ReadResponse(rt.conn)
 	if err != nil {
-		return nil, rt.retire(fmt.Errorf("reading response: %w", err))
+		return nil, rt.retireAndReturnError(fmt.Errorf("reading response: %w", err))
 	}
 
 	if _, ok := ctx.Deadline(); ok {
 		if err := rt.conn.SetDeadline(time.Time{}); err != nil {
-			return nil, rt.retire(err)
+			return nil, rt.retireAndReturnError(err)
 		}
 	}
 	if statusCode != 0 && (statusCode != statusTransactFailed || len(replyData) != 0) {
-		return nil, rt.retire(fmt.Errorf("invalid raw transaction status %d with %d data bytes", statusCode, len(replyData)))
+		return nil, rt.retireAndReturnError(fmt.Errorf("invalid raw transaction status %d with %d data bytes", statusCode, len(replyData)))
 	}
 	if statusCode != 0 {
 		return nil, &TransactError{
@@ -177,14 +177,14 @@ func (rt *RemoteTransport) ResolveMethod(
 		return binder.MethodMetadata{}, fmt.Errorf("setting method lookup deadline: %w", err)
 	}
 	if err := writeMethodQuery(rt.conn, name); err != nil {
-		return binder.MethodMetadata{}, rt.retire(fmt.Errorf("sending method query: %w", err))
+		return binder.MethodMetadata{}, rt.retireAndReturnError(fmt.Errorf("sending method query: %w", err))
 	}
 	answer, err := readMethodAnswer(rt.conn)
 	if err != nil {
-		return binder.MethodMetadata{}, rt.retire(fmt.Errorf("reading method answer: %w", err))
+		return binder.MethodMetadata{}, rt.retireAndReturnError(fmt.Errorf("reading method answer: %w", err))
 	}
 	if err := rt.conn.SetDeadline(time.Time{}); err != nil {
-		return binder.MethodMetadata{}, rt.retire(fmt.Errorf("clearing method lookup deadline: %w", err))
+		return binder.MethodMetadata{}, rt.retireAndReturnError(fmt.Errorf("clearing method lookup deadline: %w", err))
 	}
 	if err := ctx.Err(); err != nil {
 		return binder.MethodMetadata{}, err
@@ -200,18 +200,18 @@ func (rt *RemoteTransport) ResolveMethod(
 	return answer.Metadata, nil
 }
 
-// retire closes a stream that can no longer be trusted; caller holds mu.
+// retireAndReturnError retires the stream and returns its stored failure; caller holds mu.
 //
 // Example: stop all later requests after a short frame write.
-func (rt *RemoteTransport) retire(cause error) error {
-	rt.recordStreamFailure(cause)
+func (rt *RemoteTransport) retireAndReturnError(cause error) error {
+	rt.retireStream(cause)
 	return rt.retired
 }
 
-// recordStreamFailure closes the stream and retains both errors under mu.
+// retireStream closes the stream and retains both errors; caller holds mu.
 //
 // Example: record failed feature I/O for the next operation that returns an error.
-func (rt *RemoteTransport) recordStreamFailure(cause error) {
+func (rt *RemoteTransport) retireStream(cause error) {
 	rt.retired = errors.Join(cause, rt.conn.Close())
 }
 

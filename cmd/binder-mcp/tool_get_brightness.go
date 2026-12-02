@@ -55,7 +55,10 @@ func (ts *ToolSet) handleGetBrightness(
 	func() { logger.Tracef(ctx, "/handleGetBrightness") }()
 
 	svc, err := ts.sm.CheckService(ctx, servicemanager.ServiceName("display"))
-	if err != nil || svc == nil {
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("looking up display service: %v", err)), nil
+	}
+	if svc == nil {
 		return mcp.NewToolResultError("display service unavailable"), nil
 	}
 

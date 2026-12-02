@@ -57,8 +57,10 @@ func (p *Parcel) WriteInterfaceToken(
 }
 
 // Android10RequestBytes returns borrowed spans of the request as encoded for API
-// 29. Unmarked requests are returned unchanged in the first span. Do not modify
-// the spans or retain them after modifying or recycling the Parcel.
+// 29. Without a valid leading-token marker, or if an object offset lies inside
+// the marked token or beyond the data, it returns the original bytes and a nil
+// second span. Do not modify the spans or retain them after modifying or
+// recycling the Parcel.
 //
 // Example: copy both spans into a byte-only transport's outgoing frame.
 func (p *Parcel) Android10RequestBytes() (first, second []byte) {
@@ -73,9 +75,10 @@ func (p *Parcel) Android10RequestBytes() (first, second []byte) {
 	return p.data[:vendorHeaderOffset:vendorHeaderOffset], p.data[vendorHeaderEnd:]
 }
 
-// Android10Request returns a copy with the marked interface token encoded for
-// Android 10, or p itself if no token was written at the start. Object offsets
-// are adjusted in the copy; the original parcel remains unchanged.
+// Android10Request returns a copy with the marked leading interface token
+// encoded for Android 10 and adjusted object offsets. Without a valid marker,
+// or if an object offset lies inside the token or beyond the data, it returns
+// p unchanged. The original parcel is never modified.
 //
 // Example: adapt a generated AIDL request before sending it to API 29.
 func (p *Parcel) Android10Request() *Parcel {

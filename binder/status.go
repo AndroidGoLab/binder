@@ -62,7 +62,9 @@ func skipStatusExtent(
 // Android Java services may prepend reply parcels with "fat reply headers":
 //   - EX_HAS_NOTED_APPOPS_REPLY_HEADER (-127): AppOps header, skip then read
 //     the real exception code.
-//   - EX_HAS_REPLY_HEADER (-128): StrictMode header, skip then treat as success.
+//   - EX_HAS_REPLY_HEADER (-128): skip the StrictMode header, then decode the
+//     following word as an exception code. Java success replies can start the
+//     payload there instead, so this does not preserve that payload position.
 //
 // Example: decode the status before consuming a generated call's return values.
 func ReadStatus(p *parcel.Parcel) error {
@@ -92,6 +94,7 @@ func ReadStatus(p *parcel.Parcel) error {
 		if err := skipFatReplyHeader(p); err != nil {
 			return err
 		}
+		// TODO: Preserve the payload position of Java StrictMode success replies.
 		// Read the real exception code after the StrictMode header.
 		code, err = p.ReadInt32()
 		if err != nil {

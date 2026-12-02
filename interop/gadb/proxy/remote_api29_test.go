@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/binary"
 	"net"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -141,4 +142,87 @@ func TestAPI29RawProjectedRequestBudget(t *testing.T) {
 	require.Equal(t, 1, conn.writes)
 	require.Equal(t, maxMessageLen+4, conn.length)
 	require.EqualValues(t, maxMessageLen, conn.bodyLength)
+}
+
+type heldRawExchange struct {
+	net.Conn
+	reply   *bytes.Reader
+	reading chan struct{}
+	release chan struct{}
+	writes  atomic.Int32
+	reads   atomic.Int32
+}
+
+func (c *heldRawExchange) Write(b []byte) (int, error) {
+	c.writes.Add(1)
+	return len(b), nil
+}
+
+func (c *heldRawExchange) Read(b []byte) (int, error) {
+	if c.reads.Add(1) == 1 {
+		close(c.reading)
+		<-c.release
+	}
+	return c.reply.Read(b)
+}
+
+func TestRemoteRawRequestBudgetDuringExchange(t *testing.T) {
+	const descriptor = "test.IService"
+	var response bytes.Buffer
+	require.NoError(t, WriteResponse(&response, 0, []byte{7}))
+	conn := &heldRawExchange{reply: bytes.NewReader(response.Bytes()), reading: make(chan struct{}), release: make(chan struct{})}
+	rt := &RemoteTransport{conn: conn}
+	type result struct {
+		reply *parcel.Parcel
+		err   error
+	}
+	admitted := make(chan result, 1)
+	rejected := make(chan result, 1)
+	oversized := parcel.FromBytes(make([]byte, maxMessageLen-rawRequestHeaderBytes-len(descriptor)+1))
+	defer func() { require.NoError(t, oversized.Recycle()) }()
+	go func() {
+		reply, err := rt.Transact(context.Background(), descriptor, 1, 0, nil)
+		admitted <- result{reply, err}
+	}()
+	started := false
+	var bad result
+	beforeRelease := false
+	watchdog := time.NewTimer(time.Second)
+	defer watchdog.Stop()
+	select {
+	case <-conn.reading:
+		started = true
+		go func() {
+			reply, err := rt.Transact(context.Background(), descriptor, 2, 0, oversized)
+			rejected <- result{reply, err}
+		}()
+		select {
+		case bad = <-rejected:
+			beforeRelease = true
+		case <-watchdog.C:
+		}
+	case <-watchdog.C:
+	}
+	writes, reads := conn.writes.Load(), conn.reads.Load()
+	close(conn.release)
+	good := <-admitted
+	if started && !beforeRelease {
+		bad = <-rejected
+	}
+	if good.reply != nil {
+		defer func() { require.NoError(t, good.reply.Recycle()) }()
+	}
+	if bad.reply != nil {
+		defer func() { require.NoError(t, bad.reply.Recycle()) }()
+	}
+	require.True(t, started, "ordinary transaction did not reach its read")
+	require.NoError(t, good.err)
+	require.NotNil(t, good.reply)
+	require.Equal(t, []byte{7}, good.reply.Data())
+	require.Nil(t, bad.reply)
+	require.ErrorContains(t, bad.err, "transaction request exceeds")
+	require.EqualValues(t, 1, writes)
+	require.EqualValues(t, 1, reads)
+	require.EqualValues(t, 1, conn.writes.Load())
+	require.True(t, beforeRelease, "size decision was not made before releasing the admitted exchange")
 }
