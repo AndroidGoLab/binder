@@ -82,13 +82,37 @@ type interfaceInfo struct {
 	Methods          []methodInfo
 }
 
+// methodInfo retains a proxy method's command inputs and result formatting.
+//
+// Example: TaskDescriptionIcon displays presence rather than a Bitmap value.
 type methodInfo struct {
 	Name                string
 	Params              []paramInfo // excluding ctx
 	ReturnType          string      // empty if error-only
 	DisplayModePresence bool
 	BitmapPresence      bool
+	BitmapInput         bitmapCommandInput
 }
+
+// bitmapCommandInput describes the admitted Bitmap input for a scoped command.
+//
+// Example: an assist notification can send an explicitly absent screenshot.
+type bitmapCommandInput int
+
+const (
+	// bitmapCommandDefault leaves the ordinary command path unchanged.
+	//
+	// Example: GetTaskDescriptionIcon has no Bitmap input.
+	bitmapCommandDefault bitmapCommandInput = iota
+	// bitmapCommandExplicitNull admits a typed null but not a present body.
+	//
+	// Example: --screenshot-null reports an absent screenshot.
+	bitmapCommandExplicitNull
+	// bitmapCommandUnsupported rejects the call without opening Binder.
+	//
+	// Example: IPlayerService.setIcon requires an unencodable Bitmap.
+	bitmapCommandUnsupported
+)
 
 // paramInfo records the proxy's argument shape and CLI input policy.
 //
@@ -1150,7 +1174,9 @@ func typeRefToTypeSpecifier(
 	return ts
 }
 
-// convertInterfaceSpec converts a spec.InterfaceSpec to an interfaceInfo.
+// convertInterfaceSpec binds interface methods to their proxy and CLI input policy.
+//
+// Example: an assist notification exposes an explicit-null flag.
 func convertInterfaceSpec(
 	iface spec.InterfaceSpec,
 	aidlPackage string,
@@ -1180,14 +1206,22 @@ func convertInterfaceSpec(
 
 	for _, m := range iface.Methods {
 		mi := convertMethodSpec(m, aidlPackage)
-		bindScannerCLIInput(&mi, aidlPackage+"."+iface.Name, m.Name, scannerInputs)
-		if codegen.BitmapTypedNull(aidlPackage+"."+iface.Name, m.Name) {
-			mi.BitmapPresence = isIncompleteCLIScalar(&m.ReturnType) &&
-				m.ReturnType.Binding.Canonical == codegen.NominalBitmapIdentity && !strings.HasPrefix(mi.ReturnType, "*")
-			for i := range mi.Params {
-				p := &mi.Params[i]
-				p.BitmapNullFlag = isIncompleteCLIScalar(p.Ref) &&
-					p.Ref.Binding.Canonical == codegen.NominalBitmapIdentity && !strings.HasPrefix(p.Type, "*")
+		owner := aidlPackage + "." + iface.Name
+		bindScannerCLIInput(&mi, owner, m.Name, scannerInputs)
+		typedNull := codegen.BitmapTypedNull(owner, m.Name)
+		mi.BitmapPresence = typedNull && isNominalBitmapCLI(&m.ReturnType, mi.ReturnType)
+		for i := range mi.Params {
+			p := &mi.Params[i]
+			if p.IsOut || !isNominalBitmapCLI(p.Ref, p.Type) {
+				continue
+			}
+			switch {
+			case typedNull:
+				p.BitmapNullFlag = true
+				mi.BitmapInput = bitmapCommandExplicitNull
+			case owner == "com.android.onemedia.IPlayerService" && m.Name == "setIcon":
+				// Keep the command registered without advertising a nonexistent input encoding.
+				mi.BitmapInput = bitmapCommandUnsupported
 			}
 		}
 		bindProxyParamPackages(&mi, ii)
@@ -1288,6 +1322,18 @@ func convertMethodSpec(
 func isIncompleteCLIScalar(ref *spec.TypeRef) bool {
 	return ref != nil && ref.Binding != nil && !ref.IsArray && len(ref.TypeArgs) == 0 &&
 		incompleteCLIParcelables[ref.Binding.Canonical]
+}
+
+// isNominalBitmapCLI identifies the scalar incomplete Bitmap with a Go value type.
+//
+// Example: an array of Bitmap values is not a scalar typed-null flag.
+func isNominalBitmapCLI(
+	ref *spec.TypeRef,
+	goType string,
+) bool {
+	return isIncompleteCLIScalar(ref) &&
+		ref.Binding.Canonical == codegen.NominalBitmapIdentity &&
+		!strings.HasPrefix(goType, "*")
 }
 
 // ---- Type classification ----
@@ -1619,10 +1665,16 @@ func isAIDLInterfaceName(
 	return name[0] == 'I' && name[1] >= 'A' && name[1] <= 'Z'
 }
 
+// allParamsSupported reports whether a method can be registered as a command.
+//
+// Example: a local unsupported command does not need a proxy argument codec.
 func allParamsSupported(
 	m methodInfo,
 	iface *interfaceInfo,
 ) bool {
+	if m.BitmapInput == bitmapCommandUnsupported {
+		return true // Registration requires no Go argument conversion for this command.
+	}
 	methodKey := iface.ImportPath + ":" + m.Name
 	hasInterfaceParamsInGo := goProxyMethodsWithInterfaceParams[methodKey]
 
@@ -2335,6 +2387,8 @@ func writeGeneratedCLI(
 // writeGenPackage writes a single commands.go file for one AIDL package
 // group. The file defines a Register(root *cobra.Command) function that
 // adds all interface commands for that AIDL package.
+//
+// Example: a group with only an unsupported command needs no service imports.
 func writeGenPackage(
 	pkgDir string,
 	goPkgName string,
@@ -2344,6 +2398,7 @@ func writeGenPackage(
 	importAliases := map[string]string{}
 	aliasCounts := map[string]int{
 		"context":   1,
+		"errors":    1,
 		"fmt":       1,
 		"os":        1,
 		"cobra":     1,
@@ -2423,6 +2478,8 @@ func writeGenPackage(
 }
 
 // writeSubpackageImports writes the import block for a gen subpackage.
+//
+// Example: import errors only where the emitted command joins cleanup failures.
 func writeSubpackageImports(
 	buf *bytes.Buffer,
 	importAliases map[string]string,
@@ -2440,6 +2497,9 @@ func writeSubpackageImports(
 	}
 	if needs.json {
 		buf.WriteString("\t\"encoding/json\"\n")
+	}
+	if bodyUsesAlias(bodyStr, "errors") {
+		buf.WriteString("\t\"errors\"\n")
 	}
 	if bodyUsesAlias(bodyStr, "fmt") {
 		buf.WriteString("\t\"fmt\"\n")
@@ -2462,9 +2522,15 @@ func writeSubpackageImports(
 	if bodyUsesAlias(bodyStr, "binder") {
 		buf.WriteString("\t\"github.com/AndroidGoLab/binder/binder\"\n")
 	}
-	fmt.Fprintf(buf, "\t%q\n", connImportPath)
-	fmt.Fprintf(buf, "\t%q\n", discoveryImportPath)
-	fmt.Fprintf(buf, "\t%q\n", outputImportPath)
+	if bodyUsesAlias(bodyStr, "conn") {
+		fmt.Fprintf(buf, "\t%q\n", connImportPath)
+	}
+	if bodyUsesAlias(bodyStr, "discovery") {
+		fmt.Fprintf(buf, "\t%q\n", discoveryImportPath)
+	}
+	if bodyUsesAlias(bodyStr, "output") {
+		fmt.Fprintf(buf, "\t%q\n", outputImportPath)
+	}
 
 	type importEntry struct {
 		path  string
@@ -2677,9 +2743,20 @@ func writeMethodCmd(
 ) {
 	funcName := cmdMethodFuncName(iface, m)
 	kebabName := camelToKebab(m.Name)
-	shortDesc := buildShortDesc(m)
-
-	qualifier := alias
+	handlerName := "run" + strings.TrimPrefix(funcName, "new")
+	var shortDesc string
+	switch m.BitmapInput {
+	case bitmapCommandExplicitNull:
+		shortDesc = "Report an absent assist screenshot (only explicit null is supported)"
+		fmt.Fprintf(buf, "// %s registers the typed-null assist screenshot command.\n//\n", funcName)
+		fmt.Fprintf(buf, "// Example: use %s --screenshot-null to report an absent screenshot.\n", kebabName)
+	case bitmapCommandUnsupported:
+		shortDesc = "Unsupported: this command requires a Bitmap body"
+		fmt.Fprintf(buf, "// %s registers a command that rejects an unencodable Bitmap locally.\n//\n", funcName)
+		fmt.Fprintf(buf, "// Example: use %s --help to inspect the unsupported operation without Binder.\n", kebabName)
+	case bitmapCommandDefault:
+		shortDesc = buildShortDesc(m)
+	}
 
 	fmt.Fprintf(buf, "func %s() *cobra.Command {\n", funcName)
 
@@ -2687,25 +2764,111 @@ func writeMethodCmd(
 	fmt.Fprintf(buf, "\t\tUse:   %q,\n", kebabName)
 	fmt.Fprintf(buf, "\t\tShort: %q,\n", shortDesc)
 
-	buf.WriteString("\t\tRunE: func(cmd *cobra.Command, args []string) error {\n")
+	if m.BitmapInput == bitmapCommandDefault {
+		buf.WriteString("\t\tRunE: func(cmd *cobra.Command, args []string) error {\n")
+		writeMethodRun(buf, iface, alias, m, gc)
+		buf.WriteString("\t\t},\n")
+	} else {
+		fmt.Fprintf(buf, "\t\tRunE: %s,\n", handlerName)
+	}
+	buf.WriteString("\t}\n\n")
+
+	if m.BitmapInput != bitmapCommandUnsupported {
+		if iface.Descriptor == codegen.NativeScannerDescriptor {
+			buf.WriteString("\tcmd.Flags().String(\"service-name\", \"\", \"ServiceManager name of wificond (default wifinl80211)\")\n")
+			buf.WriteString("\tcmd.Flags().String(\"interface\", \"\", \"Existing wificond client interface; required when more than one exists\")\n")
+		} else {
+			buf.WriteString("\tcmd.Flags().String(\"service-name\", \"\", \"ServiceManager name to use instead of descriptor discovery\")\n")
+		}
+
+		for _, p := range m.Params {
+			if p.IsOut {
+				if p.takesOutLength() {
+					fmt.Fprintf(buf, "\tcmd.Flags().Int32(%q, 0, %q)\n", outArrayLengthFlag(p), "number of "+p.Name+" elements to request (out array)")
+				}
+				continue
+			}
+			writeParamFlag(buf, p, gc)
+		}
+	}
+
+	buf.WriteString("\n\treturn cmd\n")
+	buf.WriteString("}\n\n")
+	if m.BitmapInput != bitmapCommandDefault {
+		writeBitmapCommandHandler(buf, iface, alias, m, gc, handlerName)
+	}
+}
+
+// writeBitmapCommandHandler emits the named Cobra handler for a scoped Bitmap command.
+//
+// Example: Player returns a typed error without resolving a service or constructing a Bitmap.
+func writeBitmapCommandHandler(
+	buf *bytes.Buffer,
+	iface *interfaceInfo,
+	alias string,
+	m methodInfo,
+	gc *genContext,
+	handlerName string,
+) {
+	parcelAlias := gc.ensureImport(modulePath + "/parcel")
+	if m.BitmapInput == bitmapCommandUnsupported {
+		fmt.Fprintf(buf, "// %s rejects the unsupported Bitmap call without opening Binder.\n//\n", handlerName)
+		buf.WriteString("// Example: set-icon fails locally even when no Binder endpoint is configured.\n")
+		fmt.Fprintf(buf, "func %s(\n\t_ *cobra.Command,\n\t_ []string,\n) error {\n", handlerName)
+		fmt.Fprintf(buf, "\treturn fmt.Errorf(%q, %s.ErrIncompleteCodec)\n}\n\n",
+			iface.Descriptor+"."+m.Name+" requires a Bitmap body: %w", parcelAlias)
+		return
+	}
+
+	fmt.Fprintf(buf, "// %s sends only an explicitly absent screenshot and releases its connection.\n//\n", handlerName)
+	buf.WriteString("// Example: omit --screenshot-null to reject the call before opening Binder.\n")
+	fmt.Fprintf(buf, "func %s(\n\tcmd *cobra.Command,\n\t_ []string,\n) (_err error) {\n", handlerName)
 	for _, p := range m.Params {
 		if !p.BitmapNullFlag {
 			continue
 		}
-		alias := gc.ensureImport(modulePath + "/parcel")
 		flag := p.Name + "-null"
-		fmt.Fprintf(buf, "\t\t\t{\n\t\t\t\texplicitNull, err := cmd.Flags().GetBool(%q)\n", flag)
-		buf.WriteString("\t\t\t\tif err != nil { return err }\n")
-		fmt.Fprintf(buf, "\t\t\t\tif !explicitNull { return fmt.Errorf(%q, %s.ErrIncompleteCodec) }\n\t\t\t}\n", "--"+flag+" is required: %w", alias)
+		fmt.Fprintf(buf, "\t{\n\t\texplicitNull, err := cmd.Flags().GetBool(%q)\n", flag)
+		fmt.Fprintf(buf, "\t\tif err != nil { return fmt.Errorf(%q, err) }\n", "reading flag "+flag+": %w")
+		fmt.Fprintf(buf, "\t\tif !explicitNull { return fmt.Errorf(%q, %s.ErrIncompleteCodec) }\n\t}\n", "--"+flag+" is required: %w", parcelAlias)
+	}
+	writeMethodRun(buf, iface, alias, m, gc)
+	buf.WriteString("}\n\n")
+}
+
+// writeMethodRun emits service discovery, invocation and formatting for a supported command.
+//
+// Example: an assist screenshot request validates its flags before obtaining a connection.
+func writeMethodRun(
+	buf *bytes.Buffer,
+	iface *interfaceInfo,
+	alias string,
+	m methodInfo,
+	gc *genContext,
+) {
+	explicitNull := m.BitmapInput == bitmapCommandExplicitNull
+	if explicitNull {
+		buf.WriteString("\n\t\t\tserviceName, err := cmd.Flags().GetString(\"service-name\")\n")
+		buf.WriteString("\t\t\tif err != nil { return fmt.Errorf(\"reading flag service-name: %w\", err) }\n")
+		buf.WriteString("\t\t\tmode, err := cmd.Root().PersistentFlags().GetString(\"format\")\n")
+		buf.WriteString("\t\t\tif err != nil { return fmt.Errorf(\"reading flag format: %w\", err) }\n\n")
 	}
 	buf.WriteString("\t\t\tctx := cmd.Context()\n\n")
 	buf.WriteString("\t\t\tconn, err := conn.Open(ctx, cmd)\n")
 	buf.WriteString("\t\t\tif err != nil {\n")
 	buf.WriteString("\t\t\t\treturn err\n")
 	buf.WriteString("\t\t\t}\n")
-	buf.WriteString("\t\t\tdefer conn.Close(ctx)\n\n")
-
-	buf.WriteString("\t\t\tserviceName, _ := cmd.Flags().GetString(\"service-name\")\n")
+	if explicitNull {
+		buf.WriteString("\t\t\t// Close the connection and retain any cleanup error alongside a call error.\n")
+		buf.WriteString("\t\t\t//\n\t\t\t// Example: a failed close does not replace a failed callback.\n")
+		buf.WriteString("\t\t\tdefer func() {\n")
+		buf.WriteString("\t\t\t\tif err := conn.Close(ctx); err != nil {\n")
+		buf.WriteString("\t\t\t\t\t_err = errors.Join(_err, fmt.Errorf(\"closing Binder connection: %w\", err))\n")
+		buf.WriteString("\t\t\t\t}\n\t\t\t}()\n\n")
+	} else {
+		buf.WriteString("\t\t\tdefer conn.Close(ctx)\n\n")
+		buf.WriteString("\t\t\tserviceName, _ := cmd.Flags().GetString(\"service-name\")\n")
+	}
 	buf.WriteString("\t\t\tvar svc binder.IBinder\n")
 	if iface.Descriptor == codegen.NativeScannerDescriptor {
 		buf.WriteString("\t\t\tinterfaceName, _ := cmd.Flags().GetString(\"interface\")\n")
@@ -2721,7 +2884,7 @@ func writeMethodCmd(
 	buf.WriteString("\t\t\t\treturn err\n")
 	buf.WriteString("\t\t\t}\n\n")
 
-	fmt.Fprintf(buf, "\t\t\tsvcProxy := %s.%s(svc)\n\n", qualifier, iface.ProxyConstructor)
+	fmt.Fprintf(buf, "\t\t\tsvcProxy := %s.%s(svc)\n\n", alias, iface.ProxyConstructor)
 
 	for _, p := range m.Params {
 		if p.IsOut {
@@ -2770,7 +2933,9 @@ func writeMethodCmd(
 	fmt.Fprintf(buf, "\t\t\t\treturn fmt.Errorf(%q, err)\n", iface.Descriptor+"."+m.Name+": %w")
 	buf.WriteString("\t\t\t}\n\n")
 
-	buf.WriteString("\t\t\tmode, _ := cmd.Root().PersistentFlags().GetString(\"format\")\n")
+	if !explicitNull {
+		buf.WriteString("\t\t\tmode, _ := cmd.Root().PersistentFlags().GetString(\"format\")\n")
+	}
 	buf.WriteString("\t\t\tf := output.NewFormatter(mode, cmd.OutOrStdout())\n")
 	var destinations []paramInfo
 	for _, p := range m.Params {
@@ -2802,28 +2967,6 @@ func writeMethodCmd(
 	}
 
 	buf.WriteString("\t\t\treturn nil\n")
-	buf.WriteString("\t\t},\n")
-	buf.WriteString("\t}\n\n")
-
-	if iface.Descriptor == codegen.NativeScannerDescriptor {
-		buf.WriteString("\tcmd.Flags().String(\"service-name\", \"\", \"ServiceManager name of wificond (default wifinl80211)\")\n")
-		buf.WriteString("\tcmd.Flags().String(\"interface\", \"\", \"Existing wificond client interface; required when more than one exists\")\n")
-	} else {
-		buf.WriteString("\tcmd.Flags().String(\"service-name\", \"\", \"ServiceManager name to use instead of descriptor discovery\")\n")
-	}
-
-	for _, p := range m.Params {
-		if p.IsOut {
-			if p.takesOutLength() {
-				fmt.Fprintf(buf, "\tcmd.Flags().Int32(%q, 0, %q)\n", outArrayLengthFlag(p), "number of "+p.Name+" elements to request (out array)")
-			}
-			continue
-		}
-		writeParamFlag(buf, p, gc)
-	}
-
-	buf.WriteString("\n\treturn cmd\n")
-	buf.WriteString("}\n\n")
 }
 
 // ---- Per-param flag registration ----

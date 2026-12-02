@@ -172,6 +172,7 @@ func writeStubType(
 	// OnTransaction method. The parcel parameter is named _data (with
 	// underscore) to avoid colliding with import aliases such as
 	// "data" for android.hardware.radio.data.
+	writeStubTransactionDoc(f, methods, decl.Oneway, opts)
 	f.P("func (s *%s) OnTransaction(", stubName)
 	f.P("\tctx context.Context,")
 	f.P("\tcode binder.TransactionCode,")
@@ -197,6 +198,33 @@ func writeStubType(
 	f.P("\t}")
 	f.P("}")
 	f.P("")
+}
+
+// writeStubTransactionDoc describes dispatch on receivers with terminal Bitmap envelopes.
+//
+// Example: a receiver cannot dispatch when the incoming Bitmap has no supported encoding.
+func writeStubTransactionDoc(
+	f *GoFile,
+	methods []*parser.MethodDecl,
+	interfaceOneway bool,
+	opts GenOptions,
+) {
+	for _, m := range methods {
+		opts.methodName = m.MethodName
+		identity, list := incompleteInterfaceValue(m.ReturnType, opts)
+		switch {
+		case methodHasTerminalBitmapInput(m, opts):
+			f.P("// OnTransaction reads the request envelope and dispatches supported calls.")
+			f.P("//")
+			f.P("// Example: reject an unsupported Bitmap input before invoking the implementation.")
+			return
+		case !interfaceOneway && !m.Oneway && terminalIncompleteBitmap(m.ReturnType, opts, identity, list):
+			f.P("// OnTransaction reads the request envelope and dispatches calls, preserving service errors.")
+			f.P("//")
+			f.P("// Example: return a service failure as status without encoding an unsupported Bitmap result.")
+			return
+		}
+	}
 }
 
 // stubDispatchMethods chooses the one compiled declaration dispatched for each transaction code.
@@ -411,6 +439,8 @@ func writeStubCase(
 	constName := "Transaction" + interfaceName + goName
 	isOneway := m.Oneway || interfaceOneway
 	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
+	returnIdentity, returnList := incompleteInterfaceValue(m.ReturnType, opts)
+	terminalReply := !isOneway && terminalIncompleteBitmap(m.ReturnType, opts, returnIdentity, returnList)
 	requestOwnsFD := methodDecodeMayOwnFD(m, false)
 
 	f.P("\tcase %s:", constName)
@@ -428,17 +458,7 @@ func writeStubCase(
 	}
 	allNameMap := disambiguateParams(m.Params)
 	errDeclared := false
-	terminalInput := false
-	for _, param := range m.Params {
-		if param.Direction == parser.DirectionOut {
-			continue
-		}
-		identity, list := incompleteInterfaceValue(param.Type, opts)
-		if terminalIncompleteBitmap(param.Type, opts, identity, list) {
-			terminalInput = true
-			break
-		}
-	}
+	terminalInput := methodHasTerminalBitmapInput(m, opts)
 
 	// Read the request. Out params carry no value, but AIDL clients send the
 	// requested length of an out array, which the server method receives.
@@ -473,7 +493,7 @@ func writeStubCase(
 	var lhs []string
 	if hasReturn {
 		result := "_result"
-		if identity, list := incompleteInterfaceValue(m.ReturnType, opts); terminalIncompleteBitmap(m.ReturnType, opts, identity, list) {
+		if terminalReply {
 			// A successful return is rejected before any reply can use the value.
 			result = "_"
 		} else {
@@ -491,10 +511,18 @@ func writeStubCase(
 			if param.Type.IsArray {
 				callArgs = append(callArgs, varName+"Len")
 			}
+			if terminalReply {
+				lhs = append(lhs, "_")
+				continue
+			}
 			f.P("\t\tvar %s %s", varName, interfaceWireType(typeRef, param.Type, opts))
 			lhs = append(lhs, varName)
 		case parser.DirectionInOut:
 			callArgs = append(callArgs, varName)
+			if terminalReply {
+				lhs = append(lhs, "_")
+				continue
+			}
 			lhs = append(lhs, varName)
 		default:
 			callArgs = append(callArgs, varName)
@@ -514,15 +542,17 @@ func writeStubCase(
 		// stub dispatch layer can log or handle it locally.
 		f.P("\t\treturn nil, _err")
 	} else {
-		if identity, list := incompleteInterfaceValue(m.ReturnType, opts); hasReturn && identity != "" {
-			emitIncompleteGuard(f, "_result", m.ReturnType, opts, identity, "\t\t", "nil, ", list, "_err == nil")
+		if hasReturn && returnIdentity != "" {
+			emitIncompleteGuard(f, "_result", m.ReturnType, opts, returnIdentity, "\t\t", "nil, ", returnList, "_err == nil")
 		}
-		for _, param := range m.Params {
-			if !regular[param] || !isOutOrInOut(param) {
-				continue
-			}
-			if identity, list := incompleteInterfaceValue(param.Type, opts); identity != "" {
-				emitIncompleteGuard(f, "_arg_"+allNameMap[param], param.Type, opts, identity, "\t\t", "nil, ", list, "_err == nil")
+		if !terminalReply {
+			for _, param := range m.Params {
+				if !regular[param] || !isOutOrInOut(param) {
+					continue
+				}
+				if identity, list := incompleteInterfaceValue(param.Type, opts); identity != "" {
+					emitIncompleteGuard(f, "_arg_"+allNameMap[param], param.Type, opts, identity, "\t\t", "nil, ", list, "_err == nil")
+				}
 			}
 		}
 		// Write the reply parcel.
@@ -537,6 +567,15 @@ func writeStubCase(
 			f.P("\t\t_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())")
 			f.P("\t\t_reply.SetWireFeatures(_data.WireFeatures())")
 			f.P("\t\t_reply.SetBinderSerializationContext(_data.BinderSerializationContext())")
+		}
+		if terminalReply {
+			// The guard above rejected success. Only the service's actual failure has a wire form.
+			f.P("\t\tbinder.WriteStatus(_reply, _err)")
+			if needsContext {
+				f.P("\t\t_replyOwned = false")
+			}
+			f.P("\t\treturn _reply, nil")
+			return
 		}
 		f.P("\t\tif _err != nil {")
 		f.P("\t\t\tbinder.WriteStatus(_reply, _err)")
@@ -1430,13 +1469,8 @@ func writeProxyMethod(
 	params, resultList := methodGoShape(m, typeRef, opts)
 	returnIdentity, returnList := incompleteInterfaceValue(m.ReturnType, opts)
 	terminalReply := terminalIncompleteBitmap(m.ReturnType, opts, returnIdentity, returnList)
-	normalReply := !isOneway && !terminalReply
-	for _, param := range regularParams {
-		if param.Direction != parser.DirectionOut {
-			identity, list := incompleteInterfaceValue(param.Type, opts)
-			normalReply = normalReply && !terminalIncompleteBitmap(param.Type, opts, identity, list)
-		}
-	}
+	terminalInput := methodHasTerminalBitmapInput(m, opts)
+	normalReply := !isOneway && !terminalReply && !terminalInput
 	replyOwnsFD := normalReply && methodDecodeMayOwnFD(m, true)
 	stageReply := normalReply && (replyOwnsFD || len(resultList) > 1 || isCollectionType(m.ReturnType))
 	for _, param := range regularParams {
@@ -1450,7 +1484,7 @@ func writeProxyMethod(
 			outputs[i] = goParam{Name: "_published" + result.Name, Type: result.Type}
 		}
 	}
-	writeProxyMethodDoc(f, goName, m, isOneway)
+	writeProxyMethodDoc(f, goName, m, opts, isOneway, terminalInput, terminalReply)
 	f.P("func (p *%s) %s(", proxyName, goName)
 	f.P("\tctx context.Context,")
 	for _, param := range params {
@@ -1693,8 +1727,41 @@ func writeProxyMethodDoc(
 	f *GoFile,
 	goName string,
 	m *parser.MethodDecl,
+	opts GenOptions,
 	oneway bool,
+	terminalInput bool,
+	terminalReply bool,
 ) {
+	switch {
+	case terminalInput:
+		f.P("// %s returns parcel.ErrIncompleteCodec without dispatching because the Bitmap input has no supported encoding.", goName)
+		f.P("//")
+		f.P("// Example: passing either a present Bitmap or an explicit null fails before resolving the method.")
+		return
+	case !oneway && terminalReply:
+		f.P("// %s invokes the Binder endpoint and processes its status; a successful status is followed by parcel.ErrIncompleteResult at result decode.", goName)
+		f.P("//")
+		f.P("// Example: a service error is returned as status rather than mistaken for an undecodable Bitmap.")
+		return
+	case BitmapTypedNull(opts.CurrentDef, opts.methodName):
+		identity, list := incompleteInterfaceValue(m.ReturnType, opts)
+		if nominalBitmapValue(m.ReturnType, identity, list) {
+			f.P("// %s invokes the Binder endpoint and decodes a typed null Bitmap; a present body returns parcel.ErrIncompleteResult.", goName)
+			f.P("//")
+			f.P("// Example: after success, use IsNull to identify an absent task icon.")
+			return
+		}
+		for _, param := range m.Params {
+			identity, list := incompleteInterfaceValue(param.Type, opts)
+			if param.Direction == parser.DirectionOut || !nominalBitmapValue(param.Type, identity, list) {
+				continue
+			}
+			f.P("// %s accepts only an explicit null Bitmap and submits the notification without a service reply.", goName)
+			f.P("//")
+			f.P("// Example: pass graphics.NullBitmap() to report that no assist screenshot was captured.")
+			return
+		}
+	}
 	if oneway {
 		f.P("// %s invokes %s on the Binder endpoint without a service reply.", goName, m.MethodName)
 		f.P("//")

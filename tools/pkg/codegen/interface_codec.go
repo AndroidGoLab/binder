@@ -66,6 +66,25 @@ func terminalIncompleteBitmap(
 	return nominalBitmapValue(ts, identity, list) && !BitmapTypedNull(opts.CurrentDef, opts.methodName)
 }
 
+// methodHasTerminalBitmapInput reports whether any request input lacks a wire form.
+//
+// Example: both a present Bitmap and NullBitmap fail for SetIcon.
+func methodHasTerminalBitmapInput(
+	m *parser.MethodDecl,
+	opts GenOptions,
+) bool {
+	for _, param := range m.Params {
+		if param.Direction == parser.DirectionOut {
+			continue
+		}
+		identity, list := incompleteInterfaceValue(param.Type, opts)
+		if terminalIncompleteBitmap(param.Type, opts, identity, list) {
+			return true
+		}
+	}
+	return false
+}
+
 // emitIncompleteWrite writes only representable null and empty envelopes.
 //
 // Example: a nil ProxyInfo writes a Java null marker.
