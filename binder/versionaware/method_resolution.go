@@ -164,22 +164,23 @@ func discoverMethodDirectories(
 // Example: skip a file bind mount beside active APEX modules without hiding a broken Java path.
 func apexJavaDirectory(mount string) (string, error) {
 	dir := filepath.Join(mount, "javalib")
+	var mountErr error
 	switch _, err := os.Stat(dir); {
 	case err == nil:
 		return dir, nil
 	case errors.Is(err, os.ErrNotExist):
 		return "", nil
+	case errors.Is(err, syscall.ENOTDIR):
+		var info os.FileInfo
+		info, mountErr = os.Stat(mount)
+		if mountErr == nil && !info.IsDir() {
+			return "", nil
+		}
+		fallthrough
 	default:
 		discoveryErr := fmt.Errorf("inspect Java directory %s: %w", dir, err)
-		if !errors.Is(err, syscall.ENOTDIR) {
-			return "", discoveryErr
-		}
-		info, mountErr := os.Stat(mount)
 		if mountErr != nil {
 			return "", errors.Join(discoveryErr, mountErr)
-		}
-		if !info.IsDir() {
-			return "", nil
 		}
 		return "", discoveryErr
 	}
