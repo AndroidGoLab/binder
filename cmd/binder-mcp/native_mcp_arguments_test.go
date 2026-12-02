@@ -5,7 +5,6 @@ package main
 import (
 	"context"
 	"encoding/json"
-	"net/netip"
 	"testing"
 
 	"github.com/mark3labs/mcp-go/mcp"
@@ -74,18 +73,4 @@ func TestNativeMCPArgumentAdmissionBeforeDispatch(t *testing.T) {
 			require.Regexp(t, `"error":|"isError":true`, string(response))
 		})
 	}
-}
-
-func TestNativeADBSelectionKeepsAttachedEndpointIndependent(t *testing.T) {
-	t.Parallel()
-	const serial = "example.invalid:5555"
-	attached := nativeADBTarget{serial: serial}
-	for _, trial := range []struct{ endpoint, socket string }{
-		{"127.0.0.1:5037", "tcp:127.0.0.1:5037"},
-		{"[::1]:5037", "tcp:[::1]:5037"},
-	} {
-		managed := nativeADBTarget{serial: serial, endpoint: netip.MustParseAddrPort(trial.endpoint)}
-		require.Equal(t, []string{"-L", trial.socket, "-s", serial}, managed.selectors())
-	}
-	require.Equal(t, []string{"-s", serial}, attached.selectors())
 }

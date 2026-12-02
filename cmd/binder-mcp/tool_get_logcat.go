@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 )
@@ -71,6 +72,13 @@ func (c logcatToolCall) call(
 	ctx context.Context,
 	request mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
+	logger.Tracef(ctx, "logcatToolCall.call")
+	defer
+	// Trace completion for either the local or selected-device request.
+	//
+	// Example: an argument rejected before dispatch still has a matching exit trace.
+	func() { logger.Tracef(ctx, "/logcatToolCall.call") }()
+
 	query, err := parseLogcatArguments(request.GetRawArguments())
 	if err != nil {
 		return mcp.NewToolResultError(err.Error()), nil

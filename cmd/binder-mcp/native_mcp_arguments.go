@@ -7,9 +7,13 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"log"
 	"math"
+	"os"
+	"os/signal"
 	"strconv"
 	"strings"
+	"syscall"
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
@@ -38,6 +42,21 @@ func newNativeMCPServer() *server.MCPServer {
 	hooks.AddOnRequestInitialization(validateNativeMCPArguments)
 	return server.NewMCPServer("binder-mcp", "1.0.0",
 		server.WithToolCapabilities(false), server.WithRecovery(), server.WithHooks(hooks))
+}
+
+// serveNativeMCPStdio preserves the command context while retaining signal cancellation.
+//
+// Example: local and remote MCP logcat requests use the configured request logger.
+func serveNativeMCPStdio(
+	ctx context.Context,
+	mcpServer *server.MCPServer,
+) error {
+	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	stdio := server.NewStdioServer(mcpServer)
+	server.WithErrorLogger(log.New(os.Stderr, "binder-mcp: ", log.LstdFlags))(stdio)
+	return stdio.Listen(ctx, os.Stdin, os.Stdout)
 }
 
 // validateNativeMCPArguments checks native log tool requests before SDK normalization.

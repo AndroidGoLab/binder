@@ -14,6 +14,8 @@ import (
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/facebookincubator/go-belt/tool/logger/implementation/logrus"
 	"github.com/spf13/cobra"
+
+	"github.com/AndroidGoLab/binder/interop/gadb/runner"
 )
 
 // Mode selects the operating mode of the MCP server.
@@ -53,7 +55,14 @@ or a separate --native-clear-serial alongside --proxy.`,
 			cmd.SetContext(ctx)
 			return nil
 		},
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE:
+		// Dispatch one selected mode without mixing remote and fixed stdio options.
+		//
+		// Example: the managed helper accepts no command or transport selector.
+		func(
+			cmd *cobra.Command,
+			args []string,
+		) error {
 			if mode != ModeRemote && cmd.Flags().Changed("proxy") {
 				return fmt.Errorf("--proxy requires --mode remote")
 			}
@@ -72,6 +81,11 @@ or a separate --native-clear-serial alongside --proxy.`,
 				return serveNativeReadStdio(cmd.Context(), os.Stdin, os.Stdout)
 			case modeNativeClearStdio:
 				return serveSelectedLogcatClear(cmd.Context())
+			case runner.ManagedNativeMode:
+				if len(args) != 0 || cmd.Flags().Changed("serial") {
+					return fmt.Errorf("managed native stdio accepts no arguments or serial override")
+				}
+				return serveManagedNativeStdio(cmd.Context())
 			default:
 				return fmt.Errorf("unknown mode %q; supported: device, remote", mode)
 			}

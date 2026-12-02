@@ -9,7 +9,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/netip"
 	"os"
 	"os/exec"
 	"strings"
@@ -18,6 +17,8 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/spf13/pflag"
+
+	"github.com/AndroidGoLab/binder/interop/gadb/runner"
 )
 
 const (
@@ -82,29 +83,54 @@ func validADBSerial(value string) bool {
 //
 // Example: attached tools leave the independently configured ADB endpoint intact.
 type nativeADBTarget struct {
-	serial   string
-	endpoint netip.AddrPort
+	attachedSerial string
+	managed        *runner.NativeADBBinding
 }
 
-// selectors returns the arguments that bind the ADB client before selecting a shell.
+// serial names the admitted target without re-resolving it.
 //
-// Example: managed mode pins the same local TCP server as its forward lookup.
-func (t nativeADBTarget) selectors() []string {
-	if !t.endpoint.IsValid() {
-		return []string{"-s", t.serial}
+// Example: managed error messages name the literal device already selected for the session.
+func (t nativeADBTarget) serial() string {
+	if t.managed != nil {
+		return t.managed.Serial()
 	}
-	return []string{"-L", "tcp:" + t.endpoint.String(), "-s", t.serial}
+	return t.attachedSerial
 }
 
-// command opens a command handle for the fixed local native stdio client mode.
+// run executes the fixed native operation through its independently admitted or managed route.
 //
-// Example: user-supplied paths and tags are transported as typed stdin, not shell arguments.
-func (t nativeADBTarget) command(
+// Example: missing managed authority never falls through to the independently configured adb client.
+func (t nativeADBTarget) run(
 	ctx context.Context,
-	mode string,
-) *exec.Cmd {
-	args := append(t.selectors(), "shell", "-T", "-e", "none", "exec", deviceNativeReadPath, "--mode", mode)
-	return exec.CommandContext(ctx, "adb", args...)
+	op runner.NativeADBOperation,
+	data []byte,
+	out io.Writer,
+) (bool, error) {
+	input := bytes.NewReader(data)
+	if t.managed != nil {
+		return t.managed.Run(ctx, op, input, out, os.Stderr)
+	}
+	if t.attachedSerial == "" {
+		return false, fmt.Errorf("no selected ADB device")
+	}
+	var mode string
+	switch op {
+	case runner.NativeADBRead:
+		mode = modeNativeReadStdio
+	case runner.NativeADBClear:
+		mode = modeNativeClearStdio
+	default:
+		return false, fmt.Errorf("invalid native operation %d", op)
+	}
+	cmd := exec.CommandContext(ctx, "adb", "-s", t.attachedSerial, "shell", "-T", "-e", "none", "exec", deviceNativeReadPath, "--mode", mode)
+	cmd.WaitDelay = time.Second
+	cmd.Stdin = input
+	cmd.Stdout = out
+	cmd.Stderr = os.Stderr
+	if err := cmd.Start(); err != nil {
+		return false, err
+	}
+	return true, errors.Join(cmd.Wait(), ctx.Err())
 }
 
 // nativeReadRequest is a closed union: exactly one typed payload is present.
@@ -135,9 +161,9 @@ type nativeDirectoryRequest struct {
 //
 // Example: a log tag miss returns an empty text string without Error.
 type nativeReadResponse struct {
-	Version int    `json:"version"`
-	Text    string `json:"text"`
-	Error   string `json:"error,omitempty"`
+	Version int     `json:"version"`
+	Text    *string `json:"text"`
+	Error   string  `json:"error,omitempty"`
 }
 
 // decodeNativeReadJSON checks a bounded, single strict JSON message.
@@ -201,7 +227,7 @@ func writeNativeReadResponse(
 	text string,
 	err error,
 ) error {
-	response := nativeReadResponse{Version: nativeReadProtocol, Text: text}
+	response := nativeReadResponse{Version: nativeReadProtocol, Text: &text}
 	if err != nil {
 		response.Error = err.Error()
 	}
@@ -242,7 +268,7 @@ func runRemoteNativeRead(
 	target nativeADBTarget,
 	req nativeReadRequest,
 ) (string, error) {
-	if target.serial == "" {
+	if target.serial() == "" {
 		return "", fmt.Errorf("no selected ADB device for native read")
 	}
 	req.Version = nativeReadProtocol
@@ -255,26 +281,24 @@ func runRemoteNativeRead(
 	}
 	ctx, cancel := context.WithTimeout(ctx, nativeReadTimeout)
 	defer cancel()
-	cmd := target.command(ctx, string(modeNativeReadStdio))
-	cmd.WaitDelay = time.Second
-	cmd.Stdin = bytes.NewReader(data)
 	stdout := nativeReadOutput{limit: nativeReadResponseLimit}
-	cmd.Stdout = &stdout
-	cmd.Stderr = os.Stderr
-	if err := cmd.Run(); err != nil {
-		return "", fmt.Errorf("native read on ADB device %q failed (requires a matching binder-mcp at %s): %w", target.serial, deviceNativeReadPath, errors.Join(err, ctx.Err()))
+	if _, err := target.run(ctx, runner.NativeADBRead, data, &stdout); err != nil {
+		return "", fmt.Errorf("native read on ADB device %q failed (requires a matching binder-mcp at %s): %w", target.serial(), deviceNativeReadPath, err)
 	}
 	response, err := decodeNativeReadJSON[nativeReadResponse](&stdout.buffer, nativeReadResponseLimit)
 	if err != nil {
-		return "", fmt.Errorf("invalid native read reply from ADB device %q (install matching binder-mcp at %s): %w", target.serial, deviceNativeReadPath, err)
+		return "", fmt.Errorf("invalid native read reply from ADB device %q (install matching binder-mcp at %s): %w", target.serial(), deviceNativeReadPath, err)
 	}
 	if response.Version != nativeReadProtocol {
-		return "", fmt.Errorf("incompatible native read peer on ADB device %q: protocol %d, want %d (install matching binder-mcp at %s)", target.serial, response.Version, nativeReadProtocol, deviceNativeReadPath)
+		return "", fmt.Errorf("incompatible native read peer on ADB device %q: protocol %d, want %d (install matching binder-mcp at %s)", target.serial(), response.Version, nativeReadProtocol, deviceNativeReadPath)
+	}
+	if response.Text == nil {
+		return "", fmt.Errorf("invalid native read reply from ADB device %q: missing text", target.serial())
 	}
 	if response.Error != "" {
-		return response.Text, errors.New(response.Error)
+		return *response.Text, errors.New(response.Error)
 	}
-	return response.Text, nil
+	return *response.Text, nil
 }
 
 // registerRemoteNativeReads binds both read-only tools to the already selected serial.
@@ -282,19 +306,19 @@ func runRemoteNativeRead(
 // Example: an attached TCP proxy is admitted only with an operator-bound read serial.
 func registerRemoteNativeReads(
 	s *server.MCPServer,
-	serial string,
-	endpoint netip.AddrPort,
+	target nativeADBTarget,
 ) {
+	serial := target.serial()
 	if serial == "" {
 		return
 	}
-	target := fmt.Sprintf(" Reads the managed ADB device %q.", serial)
-	if !endpoint.IsValid() {
-		target = fmt.Sprintf(" Reads the independently configured ADB device %q; its identity is not verified against the Binder peer.", serial)
+	description := fmt.Sprintf(" Reads the managed ADB device %q.", serial)
+	if target.managed == nil {
+		description = fmt.Sprintf(" Reads the independently configured ADB device %q; its identity is not verified against the Binder peer.", serial)
 	}
-	selected := selectedNativeReads{target: nativeADBTarget{serial: serial, endpoint: endpoint}}
-	registerGetLogcat(s, target, selected)
-	registerListDirectory(s, target, selected.listDirectory)
+	selected := selectedNativeReads{target: target}
+	registerGetLogcat(s, description, selected)
+	registerListDirectory(s, description, selected.listDirectory)
 }
 
 // selectedNativeReads binds read-only handlers to one already selected ADB serial.

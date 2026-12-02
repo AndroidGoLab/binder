@@ -5,7 +5,6 @@ package main
 import (
 	"bytes"
 	"encoding/json"
-	"net/netip"
 	"os"
 	"path/filepath"
 	"strings"
@@ -50,11 +49,7 @@ func TestRemoteNativeClearRequiresExplicitMatchingTarget(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, trial.serial, got)
 		s := server.NewMCPServer("test", "1")
-		var endpoint netip.AddrPort
-		if !flags.Changed("proxy") {
-			endpoint = netip.MustParseAddrPort("127.0.0.1:5037")
-		}
-		registerRemoteNativeClear(s, got, endpoint)
+		registerRemoteNativeClear(s, nativeADBTarget{attachedSerial: got})
 		if got == "" {
 			require.Nil(t, s.GetTool("clear_logcat"))
 			continue
@@ -84,7 +79,7 @@ func TestNativeClearStdioRejectsArgumentsBeforeControl(t *testing.T) {
 	require.Equal(t, logcatClearAcknowledged, outcomes[3].status)
 }
 
-func TestRemoteNativeClearInvokesOnlySelectedPeerAndDoesNotReplay(t *testing.T) {
+func TestAttachedNativeClearInvokesOnlySelectedPeerAndDoesNotReplay(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
 	t.Setenv("ADB_SERVER_SOCKET", "tcp:ambient.invalid:1")
@@ -94,8 +89,6 @@ func TestRemoteNativeClearInvokesOnlySelectedPeerAndDoesNotReplay(t *testing.T) 
 	t.Setenv("PROOF_CLEAR_CALLS", count)
 	script := `#!/bin/sh
 printf x >> "$PROOF_CLEAR_CALLS"
-[ "$1" = -L ] && [ "$2" = 'tcp:[::1]:5037' ] || exit 90
-shift 2
 [ "$#" -eq 10 ] && [ "$1" = -s ] && [ "$2" = chosen ] && [ "$3" = shell ] && [ "$4" = -T ] && [ "$5" = -e ] && [ "$6" = none ] && [ "$7" = exec ] && [ "$8" = /data/local/tmp/binder-mcp ] && [ "$9" = --mode ] && [ "${10}" = native-clear-stdio ] || exit 91
 request=
 IFS= read -r request
@@ -107,7 +100,7 @@ case "$PROOF_CLEAR_MODE" in
 esac
 `
 	require.NoError(t, os.WriteFile(filepath.Join(dir, "adb"), []byte(script), 0o700))
-	flags := pflag.NewFlagSet("managed", pflag.ContinueOnError)
+	flags := pflag.NewFlagSet("attached", pflag.ContinueOnError)
 	flags.String("proxy", "", "")
 	flags.String("serial", "", "")
 	flags.String(nativeClearSerialFlag, "", "")
@@ -121,12 +114,12 @@ esac
 	}
 	serial, err := remoteClearSerial(flags, "")
 	require.NoError(t, err)
-	registerRemoteNativeClear(s, serial, netip.MustParseAddrPort("[::1]:5037"))
+	registerRemoteNativeClear(s, nativeADBTarget{attachedSerial: serial})
 	require.Contains(t, call(`{}`), "not found")
-	require.NoError(t, flags.Parse([]string{"--enable-native-clear", "--serial", "chosen"}))
+	require.NoError(t, flags.Parse([]string{"--proxy", "peer:7", "--native-clear-serial", "chosen"}))
 	serial, err = remoteClearSerial(flags, "")
 	require.NoError(t, err)
-	registerRemoteNativeClear(s, serial, netip.MustParseAddrPort("[::1]:5037"))
+	registerRemoteNativeClear(s, nativeADBTarget{attachedSerial: serial})
 	require.Contains(t, call(`{"buffer":0}`), "does not accept arguments")
 	_, err = os.Stat(count)
 	require.ErrorIs(t, err, os.ErrNotExist)

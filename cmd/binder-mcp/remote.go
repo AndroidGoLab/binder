@@ -7,17 +7,13 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
-	"log"
 	"net"
-	"net/netip"
-	"os"
 	"strconv"
 	"strings"
 	"sync"
 	"unicode/utf16"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
-	"github.com/mark3labs/mcp-go/server"
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -78,14 +74,12 @@ func runRemoteMode(
 
 	tools.Register(mcpServer)
 	RegisterShellTools(mcpServer)
-	registerRemoteNativeReads(mcpServer, connection.serial, connection.adbEndpoint)
-	registerRemoteNativeClear(mcpServer, connection.clearSerial, connection.adbEndpoint)
+	registerRemoteNativeReads(mcpServer, connection.readTarget)
+	registerRemoteNativeClear(mcpServer, connection.clearTarget)
 
 	logger.Debugf(ctx, "serving MCP over stdio (remote mode)")
 
-	errLogger := log.New(os.Stderr, "binder-mcp: ", log.LstdFlags)
-
-	return server.ServeStdio(mcpServer, server.WithErrorLogger(errLogger))
+	return serveNativeMCPStdio(ctx, mcpServer)
 }
 
 // remoteConnection retains the ownership decision made when connecting.
@@ -94,9 +88,8 @@ func runRemoteMode(
 type remoteConnection struct {
 	transport   *proxy.RemoteTransport
 	session     *proxy.Session
-	serial      string
-	clearSerial string
-	adbEndpoint netip.AddrPort
+	readTarget  nativeADBTarget
+	clearTarget nativeADBTarget
 }
 
 // Close releases the managed session or only the attached socket.
@@ -142,19 +135,31 @@ func connectRemote(
 		if err != nil {
 			return remoteConnection{}, fmt.Errorf("attaching to daemon at %s: %w", address, err)
 		}
-		return remoteConnection{transport: transport, serial: readSerial, clearSerial: clearSerial}, nil
+		return remoteConnection{
+			transport:   transport,
+			readTarget:  nativeADBTarget{attachedSerial: readSerial},
+			clearTarget: nativeADBTarget{attachedSerial: clearSerial},
+		}, nil
 	}
 	serial, err := flags.GetString("serial")
 	if err != nil {
 		return remoteConnection{}, fmt.Errorf("reading --serial: %w", err)
 	}
-	session, err := proxy.NewSession(ctx, serial)
+	session, err := proxy.NewSession(ctx, serial, proxy.SessionOptionNativeADB())
 	if err != nil {
 		return remoteConnection{}, fmt.Errorf("creating proxy session: %w", err)
 	}
+	binding := session.NativeADB()
+	readTarget := nativeADBTarget{managed: binding}
+	var clearTarget nativeADBTarget
+	if clearSerial != "" {
+		if clearSerial != binding.Serial() {
+			return remoteConnection{}, errors.Join(fmt.Errorf("managed clear serial differs from the selected device"), session.Close(ctx))
+		}
+		clearTarget = readTarget
+	}
 	return remoteConnection{
-		transport: session.Transport(), session: session, serial: session.DeviceSerial(),
-		clearSerial: clearSerial, adbEndpoint: session.ADBEndpoint(),
+		transport: session.Transport(), session: session, readTarget: readTarget, clearTarget: clearTarget,
 	}, nil
 }
 

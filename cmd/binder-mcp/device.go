@@ -4,11 +4,8 @@ package main
 
 import (
 	"fmt"
-	"log"
-	"os"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
-	"github.com/mark3labs/mcp-go/server"
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -22,9 +19,13 @@ const (
 	defaultMapSize      = 128 * 1024
 )
 
-// runDevice implements the on-device MCP server mode: opens /dev/binder,
-// creates a service manager connection, and serves MCP tools over stdio.
-func runDevice(cmd *cobra.Command, _ []string) error {
+// runDevice opens Binder and serves the on-device MCP tool set over stdio.
+//
+// Example: local logcat uses the device reader and the command's configured logger.
+func runDevice(
+	cmd *cobra.Command,
+	_ []string,
+) error {
 	ctx := cmd.Context()
 
 	mapSize, err := cmd.Flags().GetInt("map-size")
@@ -72,9 +73,5 @@ func runDevice(cmd *cobra.Command, _ []string) error {
 
 	logger.Debugf(ctx, "serving MCP over stdio")
 
-	// Redirect stderr for the MCP error logger so it does not
-	// contaminate the JSON-RPC stream on stdout.
-	errLogger := log.New(os.Stderr, "binder-mcp: ", log.LstdFlags)
-
-	return server.ServeStdio(mcpServer, server.WithErrorLogger(errLogger))
+	return serveNativeMCPStdio(ctx, mcpServer)
 }

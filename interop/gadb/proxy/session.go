@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"net/netip"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -59,6 +58,7 @@ type sessionConfig struct {
 	LocalPort  int
 	RemotePort int
 	DaemonBin  string // path to pre-built daemon binary; empty means cross-compile
+	NativeADB  bool
 }
 
 func defaultSessionConfig() sessionConfig {
@@ -90,6 +90,21 @@ func (o sessionOptionDaemonBin) applySession(c *sessionConfig) { c.DaemonBin = s
 // skipping cross-compilation.
 func SessionOptionDaemonBin(path string) SessionOption { return sessionOptionDaemonBin(path) }
 
+// sessionOptionNativeADB requests an additional borrow-only native binding.
+//
+// Example: ordinary Binder-only sessions do not allocate a native authority socket.
+type sessionOptionNativeADB struct{}
+
+// applySession enables capture when the managed device is selected.
+//
+// Example: bound reads reuse that selection instead of looking up another device.
+func (sessionOptionNativeADB) applySession(c *sessionConfig) { c.NativeADB = true }
+
+// SessionOptionNativeADB captures native authority for compatible managed clients.
+//
+// Example: binder-mcp enables its typed native tools alongside the Binder proxy.
+func SessionOptionNativeADB() SessionOption { return sessionOptionNativeADB{} }
+
 // NewSession creates a Session: pushes the daemon to the device, starts it,
 // sets up port forwarding, and connects.
 //
@@ -104,7 +119,13 @@ func NewSession(
 
 	cfg := SessionOptions(opts).config()
 
-	dr, err := runner.SelectDeviceRunner(ctx, deviceSerial)
+	var dr *runner.DeviceRunner
+	var err error
+	if cfg.NativeADB {
+		dr, err = runner.SelectDeviceRunnerWithNativeADB(ctx, deviceSerial)
+	} else {
+		dr, err = runner.SelectDeviceRunner(ctx, deviceSerial)
+	}
 	if err != nil {
 		return nil, fmt.Errorf("creating device runner: %w", err)
 	}
@@ -113,8 +134,15 @@ func NewSession(
 		runner:    dr,
 		localPort: cfg.LocalPort,
 	}
-	defer func() {
+	defer
+	// Release the native borrow and existing deployment resources on setup failure.
+	//
+	// Example: a failed daemon push cannot retain the native continuity socket.
+	func() {
 		if _err != nil {
+			if binding := dr.NativeADB(); binding != nil {
+				_err = errors.Join(_err, binding.Close())
+			}
 			s.cleanup(ctx)
 		}
 	}()
@@ -191,18 +219,14 @@ func (s *Session) Transport() *RemoteTransport {
 	return s.transport
 }
 
-// ADBEndpoint returns the concrete managed ADB server address used by the session.
+// NativeADB returns the immutable native-operation binding selected with this session.
 //
-// Example: bind a native child to the same server as the managed forward.
-func (s *Session) ADBEndpoint() netip.AddrPort { return s.runner.ADBEndpoint() }
+// Example: native operations borrow the selected transport without borrowing its forward.
+func (s *Session) NativeADB() *runner.NativeADBBinding { return s.runner.NativeADB() }
 
-// DeviceSerial returns the literal serial chosen for the managed session.
+// Close releases the native borrow and Binder transport, then tears down the managed deployment.
 //
-// Example: native reads use the same device as deployment after auto-discovery.
-func (s *Session) DeviceSerial() string { return s.runner.Device().Serial() }
-
-// Close kills the daemon, removes the binary, tears down port forwarding,
-// and closes the transport.
+// Example: closing MCP leaves the user's ADB server running.
 func (s *Session) Close(
 	ctx context.Context,
 ) error {
@@ -210,6 +234,11 @@ func (s *Session) Close(
 	defer func() { logger.Tracef(ctx, "/Session.Close") }()
 
 	var errs []error
+	if binding := s.NativeADB(); binding != nil {
+		if err := binding.Close(); err != nil {
+			errs = append(errs, fmt.Errorf("closing native ADB binding: %w", err))
+		}
+	}
 
 	if s.transport != nil {
 		if err := s.transport.Close(); err != nil {

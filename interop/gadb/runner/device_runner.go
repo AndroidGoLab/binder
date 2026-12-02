@@ -79,8 +79,8 @@ func dialLocalADB(
 //
 // Example: deployment and native operations select the same device without discovery at dispatch.
 type DeviceRunner struct {
-	device   gadb.Device
-	endpoint netip.AddrPort
+	device gadb.Device
+	native *NativeADBBinding
 }
 
 // NewDeviceRunner connects to the local ADB server and selects the specified device.
@@ -99,10 +99,46 @@ func SelectDeviceRunner(
 	ctx context.Context,
 	serial string,
 ) (*DeviceRunner, error) {
+	return selectDeviceRunner(ctx, serial, false)
+}
+
+// SelectDeviceRunnerWithNativeADB retains a native binding alongside the selected device.
+//
+// Example: managed MCP takes custody of the binding for the lifetime of its Binder session.
+func SelectDeviceRunnerWithNativeADB(
+	ctx context.Context,
+	serial string,
+) (*DeviceRunner, error) {
+	return selectDeviceRunner(ctx, serial, true)
+}
+
+// selectDeviceRunner optionally anchors native admission before the device list is read.
+//
+// Example: a regular deployment runner takes no additional socket ownership.
+func selectDeviceRunner(
+	ctx context.Context,
+	serial string,
+	withNativeADB bool,
+) (_ *DeviceRunner, _err error) {
 	client, endpoint, err := connectLocalADB(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("connecting to ADB server: %w", err)
 	}
+
+	var anchor *net.TCPConn
+	var anchorErr error
+	if withNativeADB {
+		anchor, anchorErr = dialNativeADB(ctx, endpoint)
+	}
+	defer
+	// Release an unclaimed native socket if the device selection fails.
+	//
+	// Example: requesting a nonexistent device does not keep its server alive.
+	func() {
+		if anchor != nil {
+			_err = errors.Join(_err, anchor.Close())
+		}
+	}()
 
 	devices, err := client.DeviceList()
 	if err != nil {
@@ -111,7 +147,12 @@ func SelectDeviceRunner(
 
 	for _, dev := range devices {
 		if serial == "" || dev.Serial() == serial {
-			return &DeviceRunner{device: dev, endpoint: endpoint}, nil
+			dr := &DeviceRunner{device: dev}
+			if withNativeADB {
+				dr.native = bindNativeADBAnchor(ctx, endpoint, dev, anchor, anchorErr)
+				anchor = nil // The binding now owns the socket.
+			}
+			return dr, nil
 		}
 	}
 
@@ -123,13 +164,15 @@ func SelectDeviceRunner(
 // Example: establish a forward without looking up the serial a second time.
 func (r *DeviceRunner) Device() gadb.Device { return r.device }
 
-// ADBEndpoint returns the numeric socket of the server that selected the device.
+// NativeADB returns the borrowed native binding, if requested at device selection.
 //
-// Example: use the same address and port for a managed native read.
-func (r *DeviceRunner) ADBEndpoint() netip.AddrPort { return r.endpoint }
+// Example: a managed session retains the binding but does not pass its runner to the MCP launcher.
+func (r *DeviceRunner) NativeADB() *NativeADBBinding { return r.native }
 
 // PushBinary transfers a local file to remotePath on the device and marks it
 // executable (0755).
+//
+// Example: install a compiled daemon at its executable path before starting it on the device.
 func (r *DeviceRunner) PushBinary(
 	ctx context.Context,
 	localPath string,
@@ -162,6 +205,8 @@ func (r *DeviceRunner) PushBinary(
 // stdout/stderr and parses the exit code by appending "; echo $?" to the
 // command. If timeout is positive, the command is wrapped with the shell
 // timeout utility.
+//
+// Example: run the installed daemon's startup script and bound the wait for it.
 func (r *DeviceRunner) Run(
 	ctx context.Context,
 	command string,

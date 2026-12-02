@@ -57,43 +57,53 @@ const (
 	logcatClearSkipped
 )
 
+// logcatClearStatusText is the complete mapping of admitted statuses to wire text.
+//
+// Example: omitted and out-of-range statuses have no encoding.
+var logcatClearStatusText = [...]string{
+	logcatClearAcknowledged: "acknowledged",
+	logcatClearRejected:     "failed",
+	logcatClearUnknown:      "unknown",
+	logcatClearSkipped:      "skipped",
+}
+
+// text returns the admitted encoding, or an empty string for invalid statuses.
+//
+// Example: the unset status has no wire text but still displays as invalid.
+func (s logcatClearStatus) text() string {
+	if s < 0 || int(s) >= len(logcatClearStatusText) {
+		return ""
+	}
+	return logcatClearStatusText[s]
+}
+
 // String gives an outcome's stable wire and display spelling.
 //
 // Example: a known rejection appears as "failed".
 func (s logcatClearStatus) String() string {
-	switch s {
-	case logcatClearAcknowledged:
-		return "acknowledged"
-	case logcatClearRejected:
-		return "failed"
-	case logcatClearUnknown:
-		return "unknown"
-	case logcatClearSkipped:
-		return "skipped"
-	default:
-		return "invalid"
+	if name := s.text(); name != "" {
+		return name
 	}
+	return "invalid"
 }
 
 // MarshalText encodes a known outcome using its existing protocol spelling.
 //
 // Example: an acknowledgement is encoded as the JSON string "acknowledged".
 func (s logcatClearStatus) MarshalText() ([]byte, error) {
-	switch s {
-	case logcatClearAcknowledged, logcatClearRejected, logcatClearUnknown, logcatClearSkipped:
-		return []byte(s.String()), nil
-	default:
-		return nil, fmt.Errorf("invalid logcat clear status %d", s)
+	if name := s.text(); name != "" {
+		return []byte(name), nil
 	}
+	return nil, fmt.Errorf("invalid logcat clear status %d", s)
 }
 
 // UnmarshalText admits only a known wire outcome.
 //
 // Example: a misspelled acknowledgement is rejected, not treated as success.
 func (s *logcatClearStatus) UnmarshalText(text []byte) error {
-	for _, status := range [...]logcatClearStatus{logcatClearAcknowledged, logcatClearRejected, logcatClearUnknown, logcatClearSkipped} {
-		if string(text) == status.String() {
-			*s = status
+	for index, name := range &logcatClearStatusText {
+		if name != "" && string(text) == name {
+			*s = logcatClearStatus(index)
 			return nil
 		}
 	}
