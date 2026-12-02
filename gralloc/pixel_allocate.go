@@ -88,6 +88,18 @@ func AllocatePixelRGBA(
 	if err = binder.ReadStatus(reply); err != nil {
 		return nil, fmt.Errorf("status from Pixel allocator: %w", err)
 	}
+	return decodePixelAllocationReply(reply, width, height, count)
+}
+
+// decodePixelAllocationReply validates the successful allocator reply and hands off its FDs.
+//
+// Example: return independent buffer owners only once every layout has been accepted.
+func decodePixelAllocationReply(
+	reply *parcel.Parcel,
+	width int32,
+	height int32,
+	count int,
+) (_ []*Buffer, resultErr error) {
 	scope := reply.BeginTypedFDDecode()
 	defer scope.Finish(&resultErr)
 	present, err := reply.ReadInt32()
@@ -100,14 +112,23 @@ func AllocatePixelRGBA(
 	}
 	buffers := make([]*Buffer, 0, len(handles))
 	for _, h := range handles {
-		buffers = append(buffers, ownBuffer(&Buffer{Handle: h, Stride: stride, Width: uint32(width), Height: uint32(height), Format: int32(gfx.PixelFormatRgba8888), Usage: pixelRGBAUsage}))
-	}
-	for _, b := range buffers {
-		if _, err = pixelRGBALayout(b); err != nil {
+		b := &Buffer{
+			Handle: h,
+			Stride: stride,
+			Width:  uint32(width),
+			Height: uint32(height),
+			Format: int32(gfx.PixelFormatRgba8888),
+			Usage:  pixelRGBAUsage,
+		}
+		if _, err := pixelRGBALayout(b); err != nil {
 			return nil, fmt.Errorf("unsupported Pixel allocation: %w", err)
 		}
+		buffers = append(buffers, b)
 	}
 	scope.Commit()
+	for _, b := range buffers {
+		ownBuffer(b)
+	}
 	return buffers, nil
 }
 
@@ -132,16 +153,21 @@ type pixelAllocationDecode struct {
 	expected int
 	stride   int32
 	handles  []common.NativeHandle
-	owned    []int32
 }
 
 // ReleaseFDDecode closes the descriptors of a failed or discarded allocation batch.
 //
 // Example: reject an allocation without leaking its already received handles.
 func (d *pixelAllocationDecode) ReleaseFDDecode() error {
-	fds := d.owned
-	d.owned = nil
-	return closeGraphicBufferFDs(fds)
+	handles := d.handles
+	d.handles = nil
+	var err error
+	for _, h := range handles {
+		if closeErr := closeGraphicBufferFDs(h.Fds); closeErr != nil {
+			err = errors.Join(err, closeErr)
+		}
+	}
+	return err
 }
 
 // DecodeFDs builds the allocation and releases partial state before returning an error.
@@ -160,7 +186,7 @@ func (d *pixelAllocationDecode) DecodeFDs(
 			resultErr = errors.Join(resultErr, d.ReleaseFDDecode())
 		}
 	}()
-	d.stride, d.handles, resultErr = d.readAllocation(p, reader)
+	resultErr = d.readAllocation(p, reader)
 	complete = resultErr == nil
 	return resultErr
 }
@@ -171,70 +197,69 @@ func (d *pixelAllocationDecode) DecodeFDs(
 func (d *pixelAllocationDecode) readAllocation(
 	p *parcel.Parcel,
 	reader parcel.SemanticFDReader,
-) (int32, []common.NativeHandle, error) {
+) error {
 	expected := d.expected
 	end, err := parcel.ReadParcelableHeader(p)
 	if err != nil {
-		return 0, nil, err
+		return err
 	}
 	defer parcel.SkipToParcelableEnd(p, end)
-	stride, err := p.ReadInt32()
+	d.stride, err = p.ReadInt32()
 	if err != nil {
-		return 0, nil, err
+		return err
 	}
 	n, err := p.ReadInt32()
 	if err != nil {
-		return 0, nil, err
+		return err
 	}
 	if n != int32(expected) {
-		return 0, nil, fmt.Errorf("allocator returned %d buffers, expected %d", n, expected)
+		return fmt.Errorf("allocator returned %d buffers, expected %d", n, expected)
 	}
-	handles := make([]common.NativeHandle, 0, expected)
+	d.handles = make([]common.NativeHandle, expected)
 	for i := 0; i < expected; i++ {
 		present, err := p.ReadInt32()
 		if err != nil || present != 1 {
-			return 0, nil, errors.Join(errors.New("invalid allocation handle"), err)
+			return errors.Join(errors.New("invalid allocation handle"), err)
 		}
 		handleEnd, err := parcel.ReadParcelableHeader(p)
 		if err != nil {
-			return 0, nil, err
+			return err
 		}
 		nf, err := p.ReadInt32()
 		if err != nil {
-			return 0, nil, err
+			return err
 		}
 		if nf < 0 || nf > 64 {
-			return 0, nil, errors.New("invalid allocation descriptor count")
+			return errors.New("invalid allocation descriptor count")
 		}
-		h := common.NativeHandle{}
+		h := &d.handles[i]
+		if nf != 0 {
+			h.Fds = make([]int32, 0, nf)
+		}
 		for j := int32(0); j < nf; j++ {
-			fd, err := d.readOwnedParcelDescriptor(p, reader)
-			if err != nil {
-				return 0, nil, err
+			if err := readOwnedParcelDescriptor(p, reader, h); err != nil {
+				return err
 			}
-			if fd < 0 {
-				return 0, nil, errors.New("null allocation descriptor")
-			}
-			h.Fds = append(h.Fds, fd)
 		}
 		ni, err := p.ReadInt32()
 		if err != nil {
-			return 0, nil, err
+			return err
 		}
 		if ni < 0 || ni > 1024 {
-			return 0, nil, errors.New("invalid allocation integer count")
+			return errors.New("invalid allocation integer count")
 		}
-		for j := int32(0); j < ni; j++ {
-			v, err := p.ReadInt32()
+		if ni != 0 {
+			h.Ints = make([]int32, ni)
+		}
+		for i := range h.Ints {
+			h.Ints[i], err = p.ReadInt32()
 			if err != nil {
-				return 0, nil, err
+				return err
 			}
-			h.Ints = append(h.Ints, v)
 		}
 		parcel.SkipToParcelableEnd(p, handleEnd)
-		handles = append(handles, h)
 	}
-	return stride, handles, nil
+	return nil
 }
 
 // CloseBuffers closes descriptors held by buffers allocated for display capture.
@@ -256,37 +281,38 @@ func CloseBuffers(buffers []*Buffer) error {
 // readOwnedParcelDescriptor transfers or duplicates a ParcelFileDescriptor.
 //
 // Example: decoded buffers remain valid after a borrowed reply is released.
-func (d *pixelAllocationDecode) readOwnedParcelDescriptor(
+func readOwnedParcelDescriptor(
 	p *parcel.Parcel,
 	reader parcel.SemanticFDReader,
-) (int32, error) {
+	h *common.NativeHandle,
+) error {
 	present, err := p.ReadInt32()
 	if err != nil {
-		return parcel.AbsentFileDescriptor, err
+		return err
 	}
 	if present != 1 {
-		return parcel.AbsentFileDescriptor, errors.New("null allocation descriptor")
+		return errors.New("null allocation descriptor")
 	}
 	hasComm, err := p.ReadInt32()
 	if err != nil {
-		return parcel.AbsentFileDescriptor, err
+		return err
 	}
 	if hasComm != 0 && hasComm != 1 {
-		return parcel.AbsentFileDescriptor, errors.New("invalid communication descriptor flag")
+		return errors.New("invalid communication descriptor flag")
 	}
 	fd, err := reader.TakeOwnedFileDescriptor()
 	if err != nil {
-		return parcel.AbsentFileDescriptor, err
+		return err
 	}
-	d.owned = append(d.owned, fd)
+	h.Fds = append(h.Fds, fd)
 	if hasComm == 1 {
 		comm, err := reader.TakeOwnedFileDescriptor()
 		if err != nil {
-			return parcel.AbsentFileDescriptor, err
+			return err
 		}
 		if err = unix.Close(int(comm)); err != nil {
-			return parcel.AbsentFileDescriptor, err
+			return err
 		}
 	}
-	return fd, nil
+	return nil
 }

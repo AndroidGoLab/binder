@@ -45,6 +45,43 @@ func ReadOwnedNativeGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
 	return readEnrolledGraphicBuffer(p, graphicBufferNativeReadback)
 }
 
+// ReadGraphicBufferChild decodes an owned GraphicBuffer and adopts it into an empty aggregate field.
+// The native flag selects mapper-backed handling for structured capture.
+//
+// Example: decode and adopt the gain map of a capture using the portable layout.
+func ReadGraphicBufferChild(
+	reader parcel.SemanticFDReader,
+	destination **Buffer,
+	native bool,
+) error {
+	if destination == nil || *destination != nil {
+		return errors.New("GraphicBuffer child requires an empty destination")
+	}
+	mode := graphicBufferOwnDescriptors
+	if native {
+		mode = graphicBufferNativeReadback
+	}
+	child, err := reader.DecodeChild(&graphicBufferDecode{mode: mode})
+	if err != nil {
+		return err
+	}
+	return child.Adopt(graphicBufferDestination{slot: destination})
+}
+
+// graphicBufferDestination links exactly one decoded buffer to its aggregate field.
+//
+// Example: store the buffer in a capture owner before settling the nested handoff.
+type graphicBufferDestination struct {
+	slot **Buffer
+}
+
+// AdoptFDChild installs the buffer from this helper's decoder.
+//
+// Example: hand a completed graphic buffer to its enclosing result.
+func (d graphicBufferDestination) AdoptFDChild(child parcel.FDSemanticOwner) {
+	*d.slot = child.(*graphicBufferDecode).buffer
+}
+
 // graphicBufferDecode owns the result and its acquisition mode during decode.
 //
 // Example: nested capture decoding adopts the completed buffer as its child.
