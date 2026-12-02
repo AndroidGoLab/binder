@@ -8,6 +8,8 @@ import (
 )
 
 // MarshalInfo contains the parcel read/write expressions for a type.
+//
+// Example: select a typed PFD read without comparing emitted expression text.
 type MarshalInfo struct {
 	// WriteExpr is a format string where %s is the variable name.
 	// e.g., "_data.WriteInt32(%s)" where %s is substituted with the var name.
@@ -38,6 +40,8 @@ type MarshalInfo struct {
 }
 
 // marshalPrimitiveMap maps AIDL type names to their marshal info.
+//
+// Example: map an AIDL int to the Parcel's signed 32-bit wire codec.
 var marshalPrimitiveMap = map[string]MarshalInfo{
 	"int": {
 		WriteExpr: "_data.WriteInt32(%s)",

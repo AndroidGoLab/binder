@@ -66,11 +66,12 @@ type implementation struct {
  read, write int32
  calls int
  failure error
+ retained int32
 }
 func (s *implementation) Exchange(_ context.Context, input int32, n int) (int32,int32,int32,[]int32,error) {
  s.calls++
  require.NotEqual(s.t,s.write,input)
- require.NoError(s.t,unix.Close(int(input)))
+ s.retained=input
  require.Equal(s.t,1,n)
  return -1,s.write,s.read,[]int32{42},s.failure
 }
@@ -99,6 +100,10 @@ func TestGeneratedTransfer(t *testing.T) {
     require.Nil(t,reply)
     require.ErrorContains(t,err,"out array length too large")
     require.Zero(t,impl.calls)
+    _,err=unix.Write(pipe[1],[]byte{5});require.NoError(t,err)
+    var before [1]byte
+    _,err=unix.Read(pipe[0],before[:]);require.NoError(t,err)
+    require.Equal(t,byte(5),before[0])
     require.NoError(t,unix.Close(pipe[1])); senderOpen=false
     var b [1]byte
     n,err:=unix.Read(pipe[0],b[:]);if err==nil&&n==0{err=io.EOF}
@@ -107,11 +112,16 @@ func TestGeneratedTransfer(t *testing.T) {
    }
    fd, same, out, numbers, err:=NewFDsProxy(stub).Exchange(t.Context(),int32(pipe[1]),1)
    require.Equal(t,1,impl.calls)
+   defer func(){require.NoError(t,unix.Close(int(impl.retained)))}()
    if impl.failure!=nil {
     require.ErrorContains(t,err,"business failure")
     require.Negative(t,fd)
     require.Negative(t,out)
     require.Equal(t,int32(pipe[1]),same)
+    _,err=unix.Write(int(impl.retained),[]byte{6});require.NoError(t,err)
+    var after [1]byte
+    _,err=unix.Read(pipe[0],after[:]);require.NoError(t,err)
+    require.Equal(t,byte(6),after[0])
     return
    }
    require.NoError(t,err)

@@ -132,6 +132,8 @@ func deriveStubName(interfaceName string) string {
 // assertion, and OnTransaction dispatcher method. The stub unmarshals
 // incoming binder transactions and dispatches them to a typed Go
 // interface implementation.
+//
+// Example: decode a transaction before invoking its Go implementation.
 func writeStubType(
 	f *GoFile,
 	interfaceName string,
@@ -393,7 +395,7 @@ func unexport(s string) string {
 
 // writeStubCase writes a single case in the OnTransaction switch for a method.
 //
-// Example: validate a nominal unsupported input's prefix without dispatching the method.
+// Example: roll back a validated request prefix after a later argument fails, or transfer it before inline dispatch.
 func writeStubCase(
 	f *GoFile,
 	interfaceName string,
@@ -409,10 +411,13 @@ func writeStubCase(
 	constName := "Transaction" + interfaceName + goName
 	isOneway := m.Oneway || interfaceOneway
 	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
+	requestOwnsFD := methodDecodeMayOwnFD(m, false)
 
 	f.P("\tcase %s:", constName)
-	f.P("\t\t_decodeScope := _data.BeginTypedFDDecode()")
-	f.P("\t\tdefer _decodeScope.Finish(&_decodeErr)")
+	if requestOwnsFD {
+		f.P("\t\t_decodeScope := _data.BeginTypedFDDecode()")
+		f.P("\t\tdefer _decodeScope.Finish(&_decodeErr)")
+	}
 
 	// Read parameters from data parcel. Track whether _err has been
 	// declared in this case scope so we can use = vs := correctly.
@@ -499,7 +504,9 @@ func writeStubCase(
 		f.P("\t\tvar _err error")
 	}
 	lhs = append(lhs, "_err")
-	f.P("\t\t_decodeScope.Commit()")
+	if requestOwnsFD {
+		f.P("\t\t_decodeScope.Commit()")
+	}
 	f.P("\t\t%s = s.Impl.%s(%s)", strings.Join(lhs, ", "), goName, strings.Join(callArgs, ", "))
 
 	if isOneway {
@@ -656,6 +663,8 @@ func writeStubOutParam(
 }
 
 // writeStubWriteOutArray writes an array out-param to the reply parcel.
+//
+// Example: encode a returned typed-object array in the reply.
 func writeStubWriteOutArray(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -696,6 +705,8 @@ func writeStubWriteOutArray(
 
 // writeStubWriteOutMap writes a Map out-param to the reply parcel in a
 // stub OnTransaction case. Uses stub-appropriate error returns (nil, _err).
+//
+// Example: write a count followed by the returned key/value pairs.
 func writeStubWriteOutMap(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -767,7 +778,7 @@ func writeStubDiscardParam(
 
 // writeStubReadParam reads a parameter and reports whether it declared _err.
 //
-// Example: discard a validated prefix when a later argument cannot be decoded.
+// Example: reserve a received PFD and discard it if a later request argument cannot be decoded.
 func writeStubReadParam(
 	f *GoFile,
 	param *parser.ParamDecl,
@@ -945,6 +956,8 @@ func writeStubReadParam(
 // from the data parcel into a local variable inside a stub OnTransaction case.
 // All intermediate errors are declared in a block scope so they do not
 // affect the outer _err variable.
+//
+// Example: decode each element of a descriptor array before dispatch.
 func writeStubReadArrayParam(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -1026,6 +1039,8 @@ func writeStubReadArrayParam(
 
 // writeStubReadMapParam generates code to read a Map parameter from the
 // data parcel into a local variable inside a stub OnTransaction case.
+//
+// Example: replace a duplicate map entry without keeping its old ownership.
 func writeStubReadMapParam(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -1056,9 +1071,14 @@ func writeStubReadMapParam(
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
 		keyGoType := resolveTypeRef(typeRef, keyType)
-		emitMapFDGroupStorage(f, "\t\t\t\t", keyGoType)
+		ownsFD := decodeTypeMayOwnFD(ts)
+		if ownsFD {
+			emitMapFDGroupStorage(f, "\t\t\t\t", keyGoType)
+		}
 		f.P("\t\t\t\tfor _mi := int32(0); _mi < _mapCount; _mi++ {")
-		f.P("\t\t\t\t\t_entryMark := _data.MarkFDDecode()")
+		if ownsFD {
+			f.P("\t\t\t\t\t_entryMark := _data.MarkFDDecode()")
+		}
 
 		if keyIsList {
 			writeMapReadArrayElem(f, keyType, "_mk", "\t\t\t\t\t", opts, typeRef, "_data", "return nil, _err")
@@ -1072,7 +1092,9 @@ func writeStubReadMapParam(
 			writeStubMapReadElem(f, valInfo, valReadExpr, valType, "_mv", "\t\t\t\t\t", typeRef, "v")
 		}
 
-		emitMapFDReplacement(f, "\t\t\t\t\t", keyGoType, "_data", "return nil, _err")
+		if ownsFD {
+			emitMapFDReplacement(f, "\t\t\t\t\t", keyGoType, "_data", "return nil, _err")
+		}
 		f.P("\t\t\t\t\t%s[_mk] = _mv", varName)
 		f.P("\t\t\t\t}")
 	}
@@ -1087,6 +1109,8 @@ func writeStubReadMapParam(
 // since stubs return (*parcel.Parcel, error).
 // rawPrefix disambiguates the intermediate _raw variable when both key and
 // value use NeedsCast (e.g., "k" produces _rawK, "v" produces _rawV).
+//
+// Example: decode the descriptor value of a request map entry.
 func writeStubMapReadElem(
 	f *GoFile,
 	info MarshalInfo,
@@ -1120,6 +1144,8 @@ func writeStubMapReadElem(
 
 // writeStubWriteReturn generates code to write a return value to the
 // reply parcel.
+//
+// Example: write a service's scalar descriptor result into its reply.
 func writeStubWriteReturn(
 	f *GoFile,
 	retType *parser.TypeSpecifier,
@@ -1400,9 +1426,30 @@ func writeProxyMethod(
 	regularParams, identityParams := classifyParams(m.Params)
 	hasIdentity := len(identityParams) > 0
 
-	// Out and inout values are named results; an inout result starts as its
-	// input, so the request and the reply use the same variable.
+	// Staged slots hold decoded values; published slots keep failure preimages.
 	params, resultList := methodGoShape(m, typeRef, opts)
+	returnIdentity, returnList := incompleteInterfaceValue(m.ReturnType, opts)
+	terminalReply := terminalIncompleteBitmap(m.ReturnType, opts, returnIdentity, returnList)
+	normalReply := !isOneway && !terminalReply
+	for _, param := range regularParams {
+		if param.Direction != parser.DirectionOut {
+			identity, list := incompleteInterfaceValue(param.Type, opts)
+			normalReply = normalReply && !terminalIncompleteBitmap(param.Type, opts, identity, list)
+		}
+	}
+	replyOwnsFD := normalReply && methodDecodeMayOwnFD(m, true)
+	stageReply := normalReply && (replyOwnsFD || len(resultList) > 1 || isCollectionType(m.ReturnType))
+	for _, param := range regularParams {
+		stageReply = stageReply || normalReply && (param.Direction == parser.DirectionInOut ||
+			param.Direction == parser.DirectionOut && isCollectionType(param.Type))
+	}
+	outputs := resultList
+	if stageReply {
+		outputs = make([]goParam, len(resultList))
+		for i, result := range resultList {
+			outputs[i] = goParam{Name: "_published" + result.Name, Type: result.Type}
+		}
+	}
 	writeProxyMethodDoc(f, goName, m, isOneway)
 	f.P("func (p *%s) %s(", proxyName, goName)
 	f.P("\tctx context.Context,")
@@ -1410,10 +1457,18 @@ func writeProxyMethod(
 		f.P("\t%s %s,", param.Name, param.Type)
 	}
 	// Name the results so deferred cleanup can preserve or augment the returned error.
-	f.P(") (%s) {", namedResults(resultList))
-	results := newProxyResults(resultList)
+	f.P(") (%s) {", namedResults(outputs))
+	results := newProxyResults(outputs)
+	if stageReply {
+		for _, result := range resultList {
+			f.P("\tvar %s %s", result.Name, result.Type)
+		}
+	}
 	if !isOneway && typedFDCodec(m.ReturnType) != fdCodecNone {
 		f.P("\t_result = parcel.AbsentFileDescriptor")
+		if stageReply {
+			f.P("\t_published_result = _result")
+		}
 	}
 	nameMap := disambiguateParams(regularParams)
 	valueMap := make(map[*parser.ParamDecl]string, len(nameMap))
@@ -1426,10 +1481,16 @@ func writeProxyMethod(
 			outLen[param] = outLengthName(name)
 			if !isOneway && typedFDCodec(param.Type) != fdCodecNone {
 				f.P("\t%s = parcel.AbsentFileDescriptor", valueMap[param])
+				if stageReply {
+					f.P("\t_published%s = %s", valueMap[param], valueMap[param])
+				}
 			}
 		case parser.DirectionInOut:
 			valueMap[param] = outResultName(name)
 			f.P("\t%s = %s", outResultName(name), name)
+			if stageReply {
+				f.P("\t_published%s = %s", valueMap[param], name)
+			}
 		default:
 			valueMap[param] = name
 		}
@@ -1574,16 +1635,16 @@ func writeProxyMethod(
 		f.P("\tif _err = binder.ReadStatus(_reply); _err != nil {")
 		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
-		f.P("\t_decodeScope := _reply.BeginTypedFDDecode()")
-		f.P("\tdefer _decodeScope.Finish(&_err)")
-		writeReplyRollback(f, m, regularParams, resultList)
+		if replyOwnsFD {
+			f.P("\t_decodeScope := _reply.BeginTypedFDDecode()")
+			f.P("\tdefer _decodeScope.Finish(&_err)")
+		}
 
 		// AIDL writes the return value before out/inout arguments.
 		if m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void" {
 			f.P("")
 			readReturnValue(f, m.ReturnType, opts, typeRef, results)
-			identity, list := incompleteInterfaceValue(m.ReturnType, opts)
-			if terminalIncompleteBitmap(m.ReturnType, opts, identity, list) {
+			if terminalReply {
 				f.P("}")
 				f.P("")
 				return
@@ -1613,10 +1674,12 @@ func writeProxyMethod(
 		default:
 			readOutParamsInOrder(f, m, nameMap, results, opts, typeRef, &outArrayCounter)
 		}
-		f.P("\t_decodeScope.Commit()")
+		if replyOwnsFD {
+			f.P("\t_decodeScope.Commit()")
+		}
 
 		f.P("")
-		f.P("\treturn %snil", results)
+		f.P("\treturn %snil", newProxyResults(resultList))
 	}
 
 	f.P("}")
@@ -1642,7 +1705,7 @@ func writeProxyMethodDoc(
 	f.P("// %s invokes %s on the Binder endpoint and processes its reply.", goName, m.MethodName)
 	f.P("//")
 	if hasDirectReplyFD(m) {
-		f.P("// Example: close any valid descriptor returned by a successful call when finished using it.")
+		f.P("// Example: close only newly received descriptors from a successful call when finished using them.")
 		if hasInOutFD(m) {
 			f.P("// An omitted inout descriptor retains the caller's original and does not transfer a new FD.")
 		}
@@ -1651,7 +1714,7 @@ func writeProxyMethodDoc(
 	f.P("// Example: check the returned error before proceeding with work that depends on the reply.")
 }
 
-// hasDirectReplyFD reports whether the method directly returns an AIDL file descriptor.
+// hasDirectReplyFD reports whether the return or an out/inout field is a scalar descriptor.
 //
 // Example: distinguish a raw FileDescriptor result from an ordinary int32 result.
 func hasDirectReplyFD(m *parser.MethodDecl) bool {
@@ -1678,46 +1741,62 @@ func hasInOutFD(m *parser.MethodDecl) bool {
 	return false
 }
 
-// writeReplyRollback restores the public preimages if a typed reply does not decode completely.
+// methodDecodeMayOwnFD classifies the request inputs or synchronous reply fields.
 //
-// Example: a late parcelable error exposes neither an acquired FD nor a replacement inout result.
-func writeReplyRollback(
-	f *GoFile,
+// Example: a status-only result does not start a descriptor scope.
+func methodDecodeMayOwnFD(
 	m *parser.MethodDecl,
-	params []*parser.ParamDecl,
-	results []goParam,
-) {
-	if len(results) == 0 {
-		return
+	reply bool,
+) bool {
+	if reply && decodeTypeMayOwnFD(m.ReturnType) {
+		return true
 	}
-	names := disambiguateParams(params)
-	preimages := make(map[string]string, len(results))
-	if typedFDCodec(m.ReturnType) != fdCodecNone {
-		preimages["_result"] = "parcel.AbsentFileDescriptor"
-	}
-	for _, p := range params {
-		name := names[p]
-		switch {
-		case p.Direction == parser.DirectionInOut:
-			preimages[outResultName(name)] = name
-		case p.Direction == parser.DirectionOut && typedFDCodec(p.Type) != fdCodecNone:
-			preimages[outResultName(name)] = "parcel.AbsentFileDescriptor"
+	for _, param := range m.Params {
+		if reply && !isOutOrInOut(param) || !reply && param.Direction == parser.DirectionOut {
+			continue
+		}
+		if decodeTypeMayOwnFD(param.Type) {
+			return true
 		}
 	}
-	f.P("\tdefer // Remove provisional values when reply decoding fails.")
-	f.P("\t//")
-	f.P("\t// Example: preserve the caller's inout arguments after a later field fails.")
-	f.P("\tfunc() {")
-	f.P("\t\tif _err == nil { return }")
-	for _, result := range results {
-		value := preimages[result.Name]
-		if value == "" {
-			f.P("\t\tvar _zero%s %s", result.Name, result.Type)
-			value = "_zero" + result.Name
-		}
-		f.P("\t\t%s = %s", result.Name, value)
+	return false
+}
+
+// decodeTypeMayOwnFD identifies decode shapes which are not provably inert.
+//
+// Example: int[] cannot acquire a descriptor; a Parcelable or an untyped map can.
+func decodeTypeMayOwnFD(ts *parser.TypeSpecifier) bool {
+	if ts == nil {
+		return false
 	}
-	f.P("\t}()")
+	if ts.IsArray {
+		return decodeTypeMayOwnFD(elementTypeSpec(ts))
+	}
+	name := typeIdentityName(ts)
+	if primitive, ok := marshalPrimitiveMap[name]; ok {
+		return primitive.FDCodec != fdCodecNone
+	}
+	switch name {
+	case "void":
+		return false
+	case "List":
+		return len(ts.TypeArgs) != 1 || decodeTypeMayOwnFD(ts.TypeArgs[0])
+	case "Map":
+		return len(ts.TypeArgs) != 2 || decodeTypeMayOwnFD(ts.TypeArgs[0]) || decodeTypeMayOwnFD(ts.TypeArgs[1])
+	default:
+		return true
+	}
+}
+
+// isCollectionType reports whether a decode can fill only part of a collection.
+//
+// Example: stage an int array before publishing all of its elements.
+func isCollectionType(ts *parser.TypeSpecifier) bool {
+	if ts == nil {
+		return false
+	}
+	name := typeIdentityName(ts)
+	return ts.IsArray || name == "List" || name == "Map"
 }
 
 // writeTypedFDRead emits one descriptor acquisition into a provisional named result.
@@ -1910,6 +1989,8 @@ func writeParamToParcelIndented(
 
 // writeArrayToParcelWithIndent writes array/list serialization code
 // at the given indentation level.
+//
+// Example: encode each typed element of a proxy request array.
 func writeArrayToParcelWithIndent(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -2039,6 +2120,8 @@ func stripNullableAnnotation(annots []*parser.Annotation) []*parser.Annotation {
 }
 
 // readReturnValue writes the code to read a return value from a reply parcel.
+//
+// Example: hold a native return value privately until later out fields succeed.
 func readReturnValue(
 	f *GoFile,
 	retType *parser.TypeSpecifier,
@@ -2148,6 +2231,8 @@ func readReturnValue(
 }
 
 // readArrayFromReply writes code to read an array return value from a reply parcel.
+//
+// Example: decode the elements of a returned parcelable array.
 func readArrayFromReply(
 	f *GoFile,
 	retType *parser.TypeSpecifier,
@@ -2239,10 +2324,9 @@ func readArrayFromReply(
 	f.P("\t}")
 }
 
-// readOutParam writes code to read an out/inout parameter from a reply
-// parcel into its named result; error returns repeat the named results.
-// outArrayIdx is a pointer to a counter for unique variable names when
-// reading multiple array out-params in the same method.
+// readOutParam emits a reply decode into the private result slot.
+//
+// Example: decode a present inout parcelable without mutating its caller preimage.
 func readOutParam(
 	f *GoFile,
 	param *parser.ParamDecl,
@@ -2348,6 +2432,8 @@ func readOutParam(
 }
 
 // readOutParamArray writes code to read an array/List out-param from a reply parcel.
+//
+// Example: read a returned array into storage separate from its inout input.
 func readOutParamArray(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -2452,6 +2538,8 @@ func mapValTypeSpec(ts *parser.TypeSpecifier) *parser.TypeSpecifier {
 // transportExpr is the Go expression for the binder transport, used when
 // writing interface/IBinder map values (e.g., "p.Remote.Transport()" for
 // proxies, "s.Transport" for stubs).
+//
+// Example: serialize a proxy request's string-keyed descriptor map.
 func writeMapToParcel(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -2508,6 +2596,8 @@ func writeMapToParcel(
 // transportExpr is the Go expression for the transport (e.g.,
 // "p.Remote.Transport()" for proxies, "s.Transport" for stubs).
 // elemVar is the Go variable expression for the element (e.g., "_k", "_v").
+//
+// Example: pass a typed object value through the enclosing map's wire framing.
 func writeMapElemExpr(
 	f *GoFile,
 	info MarshalInfo,
@@ -2538,6 +2628,8 @@ func writeMapElemExpr(
 // then count pairs of (key, value) into a Go map.
 // errReturn is the error return statement to use (e.g., "return _result, _err"
 // or "return _err" for void methods).
+//
+// Example: collect provisional descriptors under the reply's scope.
 func readMapFromReply(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -2573,9 +2665,14 @@ func readMapFromReply(
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
 		keyGoType := resolveTypeRef(typeRef, keyType)
-		emitMapFDGroupStorage(f, indent+"\t\t", keyGoType)
+		ownsFD := decodeTypeMayOwnFD(ts)
+		if ownsFD {
+			emitMapFDGroupStorage(f, indent+"\t\t", keyGoType)
+		}
 		f.P("%s\t\tfor _mi := int32(0); _mi < _mapCount; _mi++ {", indent)
-		f.P("%s\t\t\t_entryMark := %s.MarkFDDecode()", indent, parcelVar)
+		if ownsFD {
+			f.P("%s\t\t\t_entryMark := %s.MarkFDDecode()", indent, parcelVar)
+		}
 
 		if keyIsList {
 			writeMapReadArrayElem(f, keyType, "_mk", indent+"\t\t\t", opts, typeRef, parcelVar, errReturn)
@@ -2589,7 +2686,9 @@ func readMapFromReply(
 			writeMapReadElem(f, valInfo, valReadExpr, valType, "_mv", indent+"\t\t\t", typeRef, parcelVar, "v", errReturn)
 		}
 
-		emitMapFDReplacement(f, indent+"\t\t\t", keyGoType, parcelVar, errReturn)
+		if ownsFD {
+			emitMapFDReplacement(f, indent+"\t\t\t", keyGoType, parcelVar, errReturn)
+		}
 		f.P("%s\t\t\t%s[_mk] = _mv", indent, destVar)
 		f.P("%s\t\t}", indent)
 	}
@@ -2604,6 +2703,8 @@ func readMapFromReply(
 // must be read element-by-element.
 // writeMapWriteArrayElem generates inline array write code for a map
 // key or value that is a List/Array type.
+//
+// Example: encode an array used as the value of a map entry.
 func writeMapWriteArrayElem(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -2642,6 +2743,9 @@ func writeMapWriteArrayElem(
 	f.P("%s}", indent[:len(indent)-1])
 }
 
+// writeMapReadArrayElem decodes a map entry's array or list.
+//
+// Example: read a typed descriptor array inside a returned map.
 func writeMapReadArrayElem(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -2712,6 +2816,8 @@ func writeMapReadArrayElem(
 // rawPrefix disambiguates the intermediate _raw variable when both key and
 // value use NeedsCast (e.g., "k" produces _rawK, "v" produces _rawV).
 // errReturn is the error return statement (e.g., "return _result, _err").
+//
+// Example: decode an individual parcelable value before inserting it in a map.
 func writeMapReadElem(
 	f *GoFile,
 	info MarshalInfo,

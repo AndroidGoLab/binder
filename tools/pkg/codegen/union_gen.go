@@ -245,6 +245,8 @@ func writeUnionMarshalParcel(
 }
 
 // writeUnionUnmarshalParcel generates the UnmarshalParcel method for a union.
+//
+// Example: publish a descriptor-bearing variant only after its body is valid.
 func writeUnionUnmarshalParcel(
 	f *GoFile,
 	structName string,
@@ -258,7 +260,10 @@ func writeUnionUnmarshalParcel(
 	f.P("func (u *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")
 	f.P(") (_err error) {")
-	emitCompositeFDDecode(f, "u")
+	ownsFD := fieldsMayOwnFD(fields)
+	if ownsFD {
+		emitCompositeFDDecode(f, "u")
+	}
 	// C++ AIDL unions do NOT have a parcelable size prefix.
 	// They read only: [tag: int32][variant data].
 	f.P("")
@@ -378,6 +383,7 @@ func writeUnionUnmarshalParcel(
 	f.P("\t\treturn fmt.Errorf(\"unknown union tag %%d for %s\", u.Tag)", structName)
 	f.P("\t}")
 	f.P("")
+	emitCompositeFDCommit(f, "\t", ownsFD)
 	f.P("\treturn nil")
 	f.P("}")
 	f.P("")

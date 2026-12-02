@@ -475,6 +475,8 @@ func writeMarshalParcel(
 // structName is the Go name of the enclosing struct, used to qualify constant
 // references in fixed-size array dimensions (e.g. BYTE_SIZE_OF_CACHE_TOKEN
 // becomes PrepareModelConfigByteSizeOfCacheToken).
+//
+// Example: write a typed array's presence markers with its elements.
 func writeArrayFieldToParcel(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -566,6 +568,8 @@ func emitNominalFieldRead(
 }
 
 // writeUnmarshalParcel generates the UnmarshalParcel method for a parcelable struct.
+//
+// Example: settle an abbreviated older-version body after its last present field.
 func writeUnmarshalParcel(
 	f *GoFile,
 	structName string,
@@ -578,7 +582,10 @@ func writeUnmarshalParcel(
 	f.P("func (s *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")
 	f.P(") (_err error) {")
-	emitCompositeFDDecode(f, "s")
+	ownsFD := fieldsMayOwnFD(fields)
+	if ownsFD {
+		emitCompositeFDDecode(f, "s")
+	}
 	f.P("\t_endPos, _err := parcel.ReadParcelableHeader(p)")
 	f.P("\tif _err != nil {")
 	f.P("\t\treturn _err")
@@ -586,14 +593,10 @@ func writeUnmarshalParcel(
 	f.P("\t_previousLimit := p.ReadLimit()")
 	f.P("\tp.SetReadLimit(_endPos)")
 	f.P("\tdefer")
-	f.P("\t// Restore the enclosing extent and settle the sized body.")
+	f.P("\t// Restore the enclosing extent and decrement the sized body's depth.")
 	f.P("\t//")
 	f.P("\t// Example: leave a failed read at its current position for the caller.")
-	f.P("\tfunc() {")
-	f.P("\t\tp.SetReadLimit(_previousLimit)")
-	f.P("\t\tif _err != nil { parcel.SkipToParcelableEnd(p, p.Position()); return }")
-	f.P("\t\tparcel.SkipToParcelableEnd(p, _endPos)")
-	f.P("\t}()")
+	f.P("\tfunc() { p.SetReadLimit(_previousLimit); parcel.SkipToParcelableEnd(p, p.Position()) }()")
 
 	arrayIdx := 0
 	mapIdx := 0
@@ -608,6 +611,7 @@ func writeUnmarshalParcel(
 		// reach _endPos so the remaining fields keep their Go zero values.
 		f.P("")
 		f.P("\tif p.Position() >= _endPos {")
+		emitCompositeFDCommit(f, "\t\t", ownsFD)
 		f.P("\t\treturn nil")
 		f.P("\t}")
 
@@ -709,6 +713,8 @@ func writeUnmarshalParcel(
 	}
 
 	f.P("")
+	f.P("\tp.SetPosition(_endPos)")
+	emitCompositeFDCommit(f, "\t", ownsFD)
 	f.P("\treturn nil")
 	f.P("}")
 	f.P("")
@@ -726,11 +732,34 @@ func emitCompositeFDDecode(
 	f.P("\t_original := %s", receiver)
 	f.P("\t_staged := *%s", receiver)
 	f.P("\t%s = &_staged", receiver)
-	f.P("\tdefer")
-	f.P("\t// Settle the provisional descriptor reads before publishing the decoded fields.")
-	f.P("\t//")
-	f.P("\t// Example: leave the old value intact if a later field rejects the body.")
-	f.P("\tfunc() { _fdScope.Finish(&_err); if _err == nil { *_original = _staged } }()")
+	f.P("\tdefer _fdScope.Finish(&_err)")
+}
+
+// emitCompositeFDCommit settles an owning body before updating its receiver.
+//
+// Example: publish fields decoded before a legitimate older-version end marker.
+func emitCompositeFDCommit(
+	f *GoFile,
+	indent string,
+	ownsFD bool,
+) {
+	if !ownsFD {
+		return
+	}
+	f.P("%s_fdScope.Commit()", indent)
+	f.P("%s*_original = _staged", indent)
+}
+
+// fieldsMayOwnFD selects a scope unless every decoded field has an inert type.
+//
+// Example: a parcelable containing only integer fields needs no ownership scope.
+func fieldsMayOwnFD(fields []*parser.FieldDecl) bool {
+	for _, field := range fields {
+		if decodeTypeMayOwnFD(field.Type) {
+			return true
+		}
+	}
+	return false
 }
 
 // scopedFDReadExpr selects the canonical typed descriptor reader in a decode scope.
@@ -832,6 +861,8 @@ func emitAggregateTypedWrite(
 // arrayIdx is used to create unique variable names when multiple array fields exist.
 // structName is the Go name of the enclosing struct, used to qualify constant
 // references in fixed-size array dimensions.
+//
+// Example: reserve the receipt for each received descriptor in an array.
 func readArrayFieldFromParcel(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -942,6 +973,8 @@ func readArrayFieldFromParcel(
 }
 
 // writeMapFieldToParcel writes map serialization code for a parcelable field.
+//
+// Example: encode the string keys and typed values of a structured field.
 func writeMapFieldToParcel(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -997,6 +1030,8 @@ func writeMapFieldToParcel(
 
 // writeMapFieldElemExpr writes a single map element (key or value) write
 // expression with error handling for parcelable marshal methods.
+//
+// Example: write a map value through its typed parcelable codec.
 func writeMapFieldElemExpr(
 	f *GoFile,
 	info MarshalInfo,
@@ -1015,6 +1050,8 @@ func writeMapFieldElemExpr(
 
 // readMapFieldFromParcel writes map deserialization code for a parcelable field.
 // mapIdx is used to create unique variable names when multiple map fields exist.
+//
+// Example: discard ownership of a displaced entry when decoding a duplicate key.
 func readMapFieldFromParcel(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
@@ -1052,9 +1089,14 @@ func readMapFieldFromParcel(
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
 		keyGoType := resolveTypeRef(typeRef, keyType)
-		emitMapFDGroupStorage(f, "\t\t", keyGoType)
+		ownsFD := decodeTypeMayOwnFD(ts)
+		if ownsFD {
+			emitMapFDGroupStorage(f, "\t\t", keyGoType)
+		}
 		f.P("\t\tfor _mi := int32(0); _mi < %s; _mi++ {", countVar)
-		f.P("\t\t\t_entryMark := %s.MarkFDDecode()", parcelVar)
+		if ownsFD {
+			f.P("\t\t\t_entryMark := %s.MarkFDDecode()", parcelVar)
+		}
 
 		if keyIsList {
 			writeMapReadArrayElem(f, keyType, "_mk", "\t\t\t", opts, typeRef, parcelVar, "return _err")
@@ -1068,7 +1110,9 @@ func readMapFieldFromParcel(
 			readMapFieldElem(f, valInfo, valReadExpr, valType, "_mv", "\t\t\t", "v", typeRef, parcelVar)
 		}
 
-		emitMapFDReplacement(f, "\t\t\t", keyGoType, parcelVar, "return _err")
+		if ownsFD {
+			emitMapFDReplacement(f, "\t\t\t", keyGoType, parcelVar, "return _err")
+		}
 		f.P("\t\t\t%s[_mk] = _mv", fieldAccess)
 		f.P("\t\t}")
 	}
@@ -1080,6 +1124,8 @@ func readMapFieldFromParcel(
 // into a local variable in a parcelable unmarshal method.
 // rawPrefix disambiguates the intermediate _raw variable when both key and
 // value use NeedsCast (e.g., "k" produces _rawK, "v" produces _rawV).
+//
+// Example: decode a map key before associating the provisional descriptor value.
 func readMapFieldElem(
 	f *GoFile,
 	info MarshalInfo,
@@ -1618,7 +1664,10 @@ func writeJavaWireUnmarshalParcel(
 		f.P(") (_err error) {")
 		wireFields = wireFields[1:]
 	}
-	emitCompositeFDDecode(f, "s")
+	ownsFD := javaFieldsMayOwnFD(wireFields)
+	if ownsFD {
+		emitCompositeFDDecode(f, "s")
+	}
 
 	bailedOut := false
 	gate := featureGate{f: f, structName: structName}
@@ -1883,6 +1932,7 @@ fieldLoop:
 					if elem.GoType != "" {
 						identity = elem.GoType
 					}
+					emitCompositeFDCommit(f, "\t\t\t\t\t", ownsFD)
 					f.P("\t\t\t\t\treturn nil // non-null %s: cannot skip", identity)
 					f.P("\t\t\t\t}")
 					f.P("\t\t\t}")
@@ -1976,6 +2026,7 @@ fieldLoop:
 				f.P("\t\t\treturn _arrErr")
 				f.P("\t\t}")
 				f.P("\t\tif _arrLen > 0 {")
+				emitCompositeFDCommit(f, "\t\t\t", ownsFD)
 				f.P("\t\t\treturn nil // non-empty typed_array %s: cannot skip", wf.Name)
 				f.P("\t\t}")
 				f.P("\t}")
@@ -2022,6 +2073,7 @@ fieldLoop:
 				f.P("\t\t\treturn _opaqueErr")
 				f.P("\t\t}")
 				f.P("\t\tif _opaqueFlag != 0 {")
+				emitCompositeFDCommit(f, "\t\t\t", ownsFD)
 				f.P("\t\t\treturn nil // non-null %s: cannot skip unknown-size typed object", wf.Name)
 				f.P("\t\t}")
 				f.P("\t}")
@@ -2040,6 +2092,7 @@ fieldLoop:
 				// TODO: Intent.UnmarshalParcel stops here at SourceBounds
 				// because Rect is not modeled, returning a partial Intent
 				// with no error.
+				emitCompositeFDCommit(f, "\t", ownsFD)
 				f.P("\treturn nil // opaque %s: cannot skip without known wire format", wf.Name)
 				bailedOut = true
 				break fieldLoop
@@ -2104,10 +2157,29 @@ fieldLoop:
 	// Omit trailing return nil when the loop ended with an opaque bail-out
 	// return, since the bail-out already returns.
 	if !bailedOut || bailedInGate {
+		emitCompositeFDCommit(f, "\t", ownsFD)
 		f.P("\treturn nil")
 	}
 	f.P("}")
 	f.P("")
+}
+
+// javaFieldsMayOwnFD elides a scope for Java bodies made entirely of inert wire fields.
+//
+// Example: strings and integer arrays have no descriptor handoff.
+func javaFieldsMayOwnFD(fields []parser.JavaWireField) bool {
+	for _, field := range fields {
+		switch field.WriteMethod {
+		case "int", "long", "float", "double", "byte", "boolean", "string8", "string16",
+			"int_array", "long_array", "float_array", "double_array", "byte_array", "boolean_array",
+			"string8_array", "string16_set", "flagged_string8_array", "string16_entries",
+			"required_int_array", "required_float_array", "nullable_uuid128", "sparse_int32_arrays":
+			continue
+		default:
+			return true
+		}
+	}
+	return false
 }
 
 // bundleCodecRef returns the package qualifier ("os.", "types." or "")
