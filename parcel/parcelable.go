@@ -7,8 +7,20 @@ import (
 )
 
 // Parcelable is the interface for types that can be serialized to/from a Parcel.
+//
+// Example: encode a structured AIDL argument or decode it under a receipt scope.
 type Parcelable interface {
-	MarshalParcel(ctx context.Context, p *Parcel) error
+	// MarshalParcel encodes the value using the destination Parcel's wire profile.
+	//
+	// Example: append a structured argument to an outbound call.
+	MarshalParcel(
+		ctx context.Context,
+		p *Parcel,
+	) error
+	// UnmarshalParcel decodes the value without publishing any pending outer claims.
+	// Use typed FD readers for raw/PFD fields and DecodeFDSemanticOwner for native owners.
+	//
+	// Example: a registered Bundle child reads an FD provisionally until delivery.
 	UnmarshalParcel(p *Parcel) error
 }
 
@@ -79,7 +91,6 @@ func ReadParcelableHeader(
 
 	return endPos, nil
 }
-
 
 // SkipToParcelableEnd sets the parcel position to endPos, allowing
 // forward-compatible skipping of unknown fields. Decrements the

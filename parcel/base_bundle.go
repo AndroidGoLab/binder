@@ -104,7 +104,12 @@ func (b *BaseBundle) UnmarshalParcel(p *Parcel) error {
 func (p *Parcel) ReadBaseBundle() (_ *BaseBundle, err error) {
 	scope := p.BeginFDDecode()
 	defer scope.Finish(&err)
-	return p.readBaseBundle(0)
+	bundle, err := p.readBaseBundle(0)
+	if err != nil {
+		return nil, err
+	}
+	scope.Commit()
+	return bundle, nil
 }
 
 // WriteBaseBundle writes b as Parcel.writeBundle does: nil is -1.

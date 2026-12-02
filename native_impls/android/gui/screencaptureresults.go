@@ -87,11 +87,6 @@ func (s *ScreenCaptureResults) Close() error {
 	return err
 }
 
-// ReleaseFDDecode releases a completed capture discarded by an enclosing decode.
-//
-// Example: a late callback validation failure releases both buffer and fence.
-func (s *ScreenCaptureResults) ReleaseFDDecode() error { return s.Close() }
-
 // UnmarshalParcel decodes a capture result and takes ownership of its descriptors.
 // On failure it releases descriptors already read; received parcels retain unread ones.
 //
@@ -108,23 +103,51 @@ func (s *ScreenCaptureResults) UnmarshalParcel(
 func (s *ScreenCaptureResults) unmarshalCaptureByID(
 	p *parcel.Parcel,
 	profile binder.SurfaceComposerCapture,
-) (_err error) {
+) error {
 	if err := s.Close(); err != nil {
 		return fmt.Errorf("closing previous result: %w", err)
 	}
-	*s = ScreenCaptureResults{FenceFD: -1, owner: &screenCaptureOwner{}}
-	defer // Release any descriptors transferred before a decoding error.
+	*s = ScreenCaptureResults{FenceFD: parcel.AbsentFileDescriptor}
+	d := &screenCaptureDecode{profile: profile}
+	if err := p.DecodeFDSemanticOwner(d); err != nil {
+		return err
+	}
+	*s = d.result
+	return nil
+}
+
+// screenCaptureDecode owns the private result until the full enclosing decode succeeds.
+//
+// Example: a later rejection releases a result even if the caller's slot has changed.
+type screenCaptureDecode struct {
+	result  ScreenCaptureResults
+	profile binder.SurfaceComposerCapture
+}
+
+// ReleaseFDDecode closes the private capture, including any buffer and fence.
+//
+// Example: release a completed result rejected by a later argument.
+func (d *screenCaptureDecode) ReleaseFDDecode() error { return d.result.Close() }
+
+// DecodeFDs builds a capture using one semantic owner for all its resources.
+//
+// Example: adopt nested graphic buffers, leaving only this owner enrolled.
+func (d *screenCaptureDecode) DecodeFDs(
+	p *parcel.Parcel,
+	reader parcel.SemanticFDReader,
+) (_err error) {
+	s := &d.result
+	*s = ScreenCaptureResults{FenceFD: parcel.AbsentFileDescriptor, owner: &screenCaptureOwner{}}
+	complete := false
+	defer // Release all children unless the capture was fully decoded.
 	//
-	// Example: truncated metadata follows a valid buffer.
+	// Example: a later field failure closes the partially decoded frame.
 	func() {
-		if _err != nil {
+		if !complete {
 			_err = errors.Join(_err, s.Close())
-			return
-		}
-		if s.Buffer != nil || s.GainMap != nil || s.owner.fenceOwned {
-			p.EnrollFDDecodeRelease(s)
 		}
 	}()
+	profile := d.profile
 
 	hasBuffer, err := p.ReadBool()
 	if err != nil {
@@ -132,9 +155,9 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 	}
 	if hasBuffer {
 		if structuredCaptureArgs(profile) {
-			s.Buffer, err = gralloc.TakeOwnedNativeGraphicBuffer(p)
+			s.Buffer, err = gralloc.ReadOwnedNativeGraphicBuffer(p)
 		} else {
-			s.Buffer, err = gralloc.TakeOwnedGraphicBuffer(p)
+			s.Buffer, err = gralloc.ReadOwnedGraphicBuffer(p)
 		}
 		if err != nil {
 			return fmt.Errorf("reading GraphicBuffer: %w", err)
@@ -159,7 +182,7 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 		if _, err := p.Read(int(size)); err != nil {
 			return fmt.Errorf("reading fence data: %w", err)
 		}
-		s.FenceFD, err = p.TakeOwnedFileDescriptor()
+		s.FenceFD, err = reader.TakeOwnedFileDescriptor()
 		if err != nil {
 			return fmt.Errorf("reading fence fd: %w", err)
 		}
@@ -189,6 +212,7 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 		return fmt.Errorf("reading capturedDataspace: %w", err)
 	}
 	if p.Position() >= p.Len() && !structuredCaptureArgs(profile) {
+		complete = true
 		return nil
 	}
 	hasGainMap, err := p.ReadBool()
@@ -196,7 +220,7 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 		return fmt.Errorf("reading hasGainMap: %w", err)
 	}
 	if hasGainMap {
-		s.GainMap, err = gralloc.TakeOwnedGraphicBuffer(p)
+		s.GainMap, err = gralloc.ReadOwnedGraphicBuffer(p)
 		if err != nil {
 			return fmt.Errorf("reading gain map: %w", err)
 		}
@@ -205,6 +229,7 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 	if err != nil {
 		return fmt.Errorf("reading hdrSdrRatio: %w", err)
 	}
+	complete = true
 	return nil
 }
 

@@ -407,7 +407,12 @@ func (SerializableValue) Tag() valueTag { return valueTag(ValSerializable) }
 func (p *Parcel) ReadValue() (_ Value, err error) {
 	scope := p.BeginFDDecode()
 	defer scope.Finish(&err)
-	return p.readValue(0)
+	value, err := p.readValue(0)
+	if err != nil {
+		return nil, err
+	}
+	scope.Commit()
+	return value, nil
 }
 
 // SkipWriteValue reads and discards the body of one Parcel.writeValue value

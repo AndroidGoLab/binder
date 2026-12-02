@@ -68,6 +68,7 @@ func ReadNamedCreator[T any, PT interface {
 	if err := v.UnmarshalParcel(p); err != nil {
 		return nil, err
 	}
+	scope.Commit()
 	return v, nil
 }
 
@@ -177,6 +178,7 @@ func ReadJavaCreatorList[T any, PT interface {
 		}
 		values[i] = v
 	}
+	scope.Commit()
 	return values, nil
 }
 

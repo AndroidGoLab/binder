@@ -51,7 +51,14 @@ func pixelDescriptor(width, height int32) ([]byte, error) {
 // The caller owns the returned native descriptors and must call CloseBuffers.
 //
 // Example: allocate four buffers for a Pixel 6a virtual display queue.
-func AllocatePixelRGBA(ctx context.Context, sm *servicemanager.ServiceManager, api int, width, height int32, count int) (_ []*Buffer, resultErr error) {
+func AllocatePixelRGBA(
+	ctx context.Context,
+	sm *servicemanager.ServiceManager,
+	api int,
+	width int32,
+	height int32,
+	count int,
+) (_ []*Buffer, resultErr error) {
 	if api != 34 {
 		return nil, fmt.Errorf("gralloc4 allocator for Pixel requires Android API 34, detected %d", api)
 	}
@@ -97,27 +104,75 @@ func AllocatePixelRGBA(ctx context.Context, sm *servicemanager.ServiceManager, a
 	}
 	for _, b := range buffers {
 		if _, err = pixelRGBALayout(b); err != nil {
-			return nil, errors.Join(fmt.Errorf("unsupported Pixel allocation: %w", err), CloseBuffers(buffers))
+			return nil, fmt.Errorf("unsupported Pixel allocation: %w", err)
 		}
 	}
+	scope.Commit()
 	return buffers, nil
 }
 
 // readPixelAllocation transfers the allocation's descriptors with error cleanup.
 //
 // Example: a malformed second handle closes descriptors from the first handle.
-func readPixelAllocation(p *parcel.Parcel, expected int) (_ int32, _ []common.NativeHandle, resultErr error) {
-	var owned []int32
-	defer // Close transferred descriptors unless ownership is returned to the caller.
+func readPixelAllocation(
+	p *parcel.Parcel,
+	expected int,
+) (int32, []common.NativeHandle, error) {
+	d := &pixelAllocationDecode{expected: expected}
+	if err := p.DecodeFDSemanticOwner(d); err != nil {
+		return 0, nil, err
+	}
+	return d.stride, d.handles, nil
+}
+
+// pixelAllocationDecode retains the descriptors of the allocation batch until delivery.
+//
+// Example: close the batch if a returned buffer fails layout validation.
+type pixelAllocationDecode struct {
+	expected int
+	stride   int32
+	handles  []common.NativeHandle
+	owned    []int32
+}
+
+// ReleaseFDDecode closes the descriptors of a failed or discarded allocation batch.
+//
+// Example: reject an allocation without leaking its already received handles.
+func (d *pixelAllocationDecode) ReleaseFDDecode() error {
+	fds := d.owned
+	d.owned = nil
+	return closeGraphicBufferFDs(fds)
+}
+
+// DecodeFDs builds the allocation and releases partial state before returning an error.
+//
+// Example: the first handle is released if a second handle is incomplete.
+func (d *pixelAllocationDecode) DecodeFDs(
+	p *parcel.Parcel,
+	reader parcel.SemanticFDReader,
+) (resultErr error) {
+	complete := false
+	defer // Return partial resources on any unsuccessful exit.
 	//
-	// Example: truncated native handles do not leak already decoded FDs.
+	// Example: release a partial batch even while a panic unwinds.
 	func() {
-		if resultErr != nil {
-			for _, fd := range owned {
-				resultErr = errors.Join(resultErr, unix.Close(int(fd)))
-			}
+		if !complete {
+			resultErr = errors.Join(resultErr, d.ReleaseFDDecode())
 		}
 	}()
+	d.stride, d.handles, resultErr = d.readAllocation(p, reader)
+	complete = resultErr == nil
+	return resultErr
+}
+
+// readAllocation parses the batch, leaving all claimed FDs with the owner.
+//
+// Example: read a transport reply with several native handles.
+func (d *pixelAllocationDecode) readAllocation(
+	p *parcel.Parcel,
+	reader parcel.SemanticFDReader,
+) (int32, []common.NativeHandle, error) {
+	expected := d.expected
 	end, err := parcel.ReadParcelableHeader(p)
 	if err != nil {
 		return 0, nil, err
@@ -153,14 +208,13 @@ func readPixelAllocation(p *parcel.Parcel, expected int) (_ int32, _ []common.Na
 		}
 		h := common.NativeHandle{}
 		for j := int32(0); j < nf; j++ {
-			fd, err := readOwnedParcelDescriptor(p)
+			fd, err := d.readOwnedParcelDescriptor(p, reader)
 			if err != nil {
 				return 0, nil, err
 			}
 			if fd < 0 {
 				return 0, nil, errors.New("null allocation descriptor")
 			}
-			owned = append(owned, fd)
 			h.Fds = append(h.Fds, fd)
 		}
 		ni, err := p.ReadInt32()
@@ -202,40 +256,36 @@ func CloseBuffers(buffers []*Buffer) error {
 // readOwnedParcelDescriptor transfers or duplicates a ParcelFileDescriptor.
 //
 // Example: decoded buffers remain valid after a borrowed reply is released.
-func readOwnedParcelDescriptor(p *parcel.Parcel) (_ int32, resultErr error) {
+func (d *pixelAllocationDecode) readOwnedParcelDescriptor(
+	p *parcel.Parcel,
+	reader parcel.SemanticFDReader,
+) (int32, error) {
 	present, err := p.ReadInt32()
 	if err != nil {
-		return -1, err
+		return parcel.AbsentFileDescriptor, err
 	}
 	if present != 1 {
-		return -1, errors.New("null allocation descriptor")
+		return parcel.AbsentFileDescriptor, errors.New("null allocation descriptor")
 	}
 	hasComm, err := p.ReadInt32()
 	if err != nil {
-		return -1, err
+		return parcel.AbsentFileDescriptor, err
 	}
 	if hasComm != 0 && hasComm != 1 {
-		return -1, errors.New("invalid communication descriptor flag")
+		return parcel.AbsentFileDescriptor, errors.New("invalid communication descriptor flag")
 	}
-	fd, err := p.TakeOwnedFileDescriptor()
+	fd, err := reader.TakeOwnedFileDescriptor()
 	if err != nil {
-		return -1, err
+		return parcel.AbsentFileDescriptor, err
 	}
-	defer // Close the primary descriptor if the optional channel fails to decode.
-	//
-	// Example: malformed communication metadata does not leak the pixel FD.
-	func() {
-		if resultErr != nil {
-			resultErr = errors.Join(resultErr, unix.Close(int(fd)))
-		}
-	}()
+	d.owned = append(d.owned, fd)
 	if hasComm == 1 {
-		comm, err := p.TakeOwnedFileDescriptor()
+		comm, err := reader.TakeOwnedFileDescriptor()
 		if err != nil {
-			return -1, err
+			return parcel.AbsentFileDescriptor, err
 		}
 		if err = unix.Close(int(comm)); err != nil {
-			return -1, err
+			return parcel.AbsentFileDescriptor, err
 		}
 	}
 	return fd, nil

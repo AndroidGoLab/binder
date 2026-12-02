@@ -132,5 +132,6 @@ func ReadTypedList[T Parcelable](
 		}
 	}
 
+	scope.Commit()
 	return items, nil
 }

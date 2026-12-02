@@ -176,6 +176,7 @@ func decodeCaptureReply(
 	if result.Buffer == nil {
 		return nil, errors.New("capture returned no buffer")
 	}
+	scope.Commit()
 	return result, nil
 }
 

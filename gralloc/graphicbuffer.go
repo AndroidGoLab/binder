@@ -45,38 +45,44 @@ func ReadOwnedNativeGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
 	return readEnrolledGraphicBuffer(p, graphicBufferNativeReadback)
 }
 
-// TakeOwnedGraphicBuffer acquires a buffer for an enclosing semantic owner without enrolling it separately.
+// graphicBufferDecode owns the result and its acquisition mode during decode.
 //
-// Example: a capture result closes its buffer on partial decode or enclosing discard.
-func TakeOwnedGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
-	return readGraphicBuffer(p, graphicBufferOwnDescriptors)
+// Example: nested capture decoding adopts the completed buffer as its child.
+type graphicBufferDecode struct {
+	buffer *Buffer
+	mode   graphicBufferMode
 }
 
-// TakeOwnedNativeGraphicBuffer acquires a lazy native buffer for an enclosing semantic owner.
+// DecodeFDs builds one GraphicBuffer using the invocation-bound descriptor reader.
 //
-// Example: a structured capture adopts the buffer and enrolls the completed result.
-func TakeOwnedNativeGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
-	return readGraphicBuffer(p, graphicBufferNativeReadback)
+// Example: decode a buffer without giving its inner FDs a second owner.
+func (d *graphicBufferDecode) DecodeFDs(
+	p *parcel.Parcel,
+	reader parcel.SemanticFDReader,
+) error {
+	var err error
+	d.buffer, err = readGraphicBuffer(p, reader, d.mode)
+	return err
 }
 
-// readEnrolledGraphicBuffer enrolls only the complete FD-owning buffer.
+// ReleaseFDDecode closes the GraphicBuffer if its enclosing decode aborts.
+//
+// Example: release a valid buffer rejected by a later aggregate field.
+func (d *graphicBufferDecode) ReleaseFDDecode() error { return d.buffer.Close() }
+
+// readEnrolledGraphicBuffer constructs and hands off a single completed owner.
 //
 // Example: a failed enclosing frame releases the buffer once.
 func readEnrolledGraphicBuffer(
 	p *parcel.Parcel,
 	mode graphicBufferMode,
 ) (*Buffer, error) {
-	b, err := readGraphicBuffer(p, mode)
-	if err == nil && len(b.owner.fds) != 0 {
-		p.EnrollFDDecodeRelease(b)
+	d := &graphicBufferDecode{mode: mode}
+	if err := p.DecodeFDSemanticOwner(d); err != nil {
+		return nil, err
 	}
-	return b, err
+	return d.buffer, nil
 }
-
-// ReleaseFDDecode releases a buffer discarded by its enclosing Parcel decode.
-//
-// Example: close the owned descriptors on aggregate rollback.
-func (b *Buffer) ReleaseFDDecode() error { return b.Close() }
 
 // graphicBufferMode specifies how to acquire and interpret received descriptors.
 //
@@ -103,8 +109,9 @@ const (
 // Example: an owned decode duplicates borrowed FDs before returning.
 func readGraphicBuffer(
 	p *parcel.Parcel,
+	reader parcel.SemanticFDReader,
 	mode graphicBufferMode,
-) (*Buffer, error) {
+) (_ *Buffer, resultErr error) {
 	flattenedSize, err := p.ReadInt32()
 	if err != nil {
 		return nil, fmt.Errorf("reading flattenedSize: %w", err)
@@ -148,17 +155,26 @@ func readGraphicBuffer(
 	// Read FDs from parcel (as flat_binder_objects).
 	fds := make([]int32, numFds)
 	var acquired []int32
+	complete := false
+	defer // Release the partial descriptor set unless its buffer was constructed.
+	//
+	// Example: unwind even if the buffer construction panics.
+	func() {
+		if !complete {
+			resultErr = errors.Join(resultErr, closeGraphicBufferFDs(acquired))
+		}
+	}()
 	for i := range fds {
 		var fd int32
 		var transferred bool
 		if mode != graphicBufferPreserveOwnership {
-			fd, err = p.TakeOwnedFileDescriptor()
+			fd, err = reader.TakeOwnedFileDescriptor()
 			transferred = err == nil
 		} else {
-			fd, transferred, err = p.TakeFileDescriptorWithOwnership()
+			fd, transferred, err = reader.TakeFileDescriptorWithOwnership()
 		}
 		if err != nil {
-			return nil, errors.Join(fmt.Errorf("reading fd %d: %w", i, err), closeGraphicBufferFDs(acquired))
+			return nil, fmt.Errorf("reading fd %d: %w", i, err)
 		}
 		fds[i] = fd
 		if transferred {
@@ -178,6 +194,7 @@ func readGraphicBuffer(
 		b.owner.captureRaw = append([]byte(nil), raw...)
 		b.owner.captureView = fds
 	}
+	complete = true
 	return b, nil
 }
 

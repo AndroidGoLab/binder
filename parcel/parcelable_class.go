@@ -41,6 +41,8 @@ var parcelableClasses sync.Map
 // RegisterParcelableClass makes VAL_PARCELABLE values whose creator class is
 // javaClass decode into *T. Registering one class with two different Go
 // types is a generator bug and panics.
+// Registered decoders read raw FD or PFD fields with the typed read APIs.
+// Completed values that own native resources use DecodeFDSemanticOwner instead.
 //
 // Example: generated code calls RegisterParcelableClass[Intent]("android.content.Intent") from init.
 func RegisterParcelableClass[T any, PT interface {
