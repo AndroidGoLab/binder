@@ -150,8 +150,8 @@ func (p *Parcel) ReadBinderReference() (BinderReference, error) {
 		return r, err
 	}
 	kind := binderObjectType(binary.LittleEndian.Uint32(b))
-	value := binary.LittleEndian.Uint64(b[8:])
-	cookie := binary.LittleEndian.Uint64(b[16:])
+	value := binary.LittleEndian.Uint64(b[flatBinderValueOffset:])
+	cookie := binary.LittleEndian.Uint64(b[flatBinderCookieOffset:])
 	if api != 29 {
 		level, e := p.ReadInt32()
 		if e != nil {

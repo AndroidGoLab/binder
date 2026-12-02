@@ -21,7 +21,8 @@ func (p *Parcel) RequiresBinderNamespace() bool {
 		case binderTypeFD:
 			continue
 		case binderTypeBinder:
-			if binary.LittleEndian.Uint64(object[8:]) == 0 && binary.LittleEndian.Uint64(object[16:]) == 0 {
+			if binary.LittleEndian.Uint64(object[flatBinderValueOffset:]) == 0 &&
+				binary.LittleEndian.Uint64(object[flatBinderCookieOffset:]) == 0 {
 				continue
 			}
 		}
@@ -52,12 +53,10 @@ func (p *Parcel) LocalDescriptorTransfer() (*Parcel, error) {
 		if object == nil || binderObjectType(binary.LittleEndian.Uint32(object)) != binderTypeFD {
 			continue
 		}
-		if received != nil {
-			if _, alreadyDuplicated := received.receivedFDs[int(offset)]; alreadyDuplicated {
-				continue
-			}
+		if received.tracksLocalFD(int(offset)) {
+			continue
 		}
-		word := int(offset) + flatFDValueOffset
+		word := int(offset) + flatBinderValueOffset
 		fd, tracked := p.receivedFDs[int(offset)]
 		if !tracked {
 			fd = int32(binary.LittleEndian.Uint32(p.data[word:]))
@@ -73,10 +72,8 @@ func (p *Parcel) LocalDescriptorTransfer() (*Parcel, error) {
 		if fd < 0 {
 			continue
 		}
-		if received != nil {
-			if _, alreadyDuplicated := received.receivedFDs[offset]; alreadyDuplicated {
-				continue
-			}
+		if received.tracksLocalFD(offset) {
+			continue
 		}
 		if err := p.duplicateLocalDescriptor(&received, offset, offset, fd); err != nil {
 			return nil, err
@@ -92,10 +89,16 @@ func (p *Parcel) LocalDescriptorTransfer() (*Parcel, error) {
 	return received, nil
 }
 
-// flatFDValueOffset locates the descriptor number inside a flat Binder object.
+// tracksLocalFD reports whether the optional receive view already tracks a descriptor.
 //
-// Example: replace only the borrowed descriptor number on local delivery.
-const flatFDValueOffset = 8
+// Example: avoid duplicating a received flat descriptor again as offset-only data.
+func (p *Parcel) tracksLocalFD(offset int) bool {
+	if p == nil {
+		return false
+	}
+	_, tracked := p.receivedFDs[offset]
+	return tracked
+}
 
 // duplicateLocalDescriptor lazily creates the owned copy and unwinds on failure.
 //
@@ -115,20 +118,27 @@ func (p *Parcel) duplicateLocalDescriptor(
 		return err
 	}
 	if *received == nil {
-		view := *p
-		view.data = slices.Clone(p.data)
-		view.objects = slices.Clone(p.objects)
-		view.receivedFDs = make(map[int]int32)
-		for offset, fd := range p.receivedFDs {
-			if fd < 0 {
-				view.receivedFDs[offset] = fd
-			}
-		}
-		view.binderLeases = nil
-		view.squash = parcelSquash{}
-		*received = &view
+		*received = p.newLocalReceiveView()
 	}
 	binary.LittleEndian.PutUint32((*received).data[word:], uint32(dup))
 	(*received).receivedFDs[offset] = dup
 	return nil
+}
+
+// newLocalReceiveView copies descriptor-bearing data without taking source ownership.
+//
+// Example: keep a consumed descriptor marked without closing it a second time.
+func (p *Parcel) newLocalReceiveView() *Parcel {
+	view := *p
+	view.data = slices.Clone(p.data)
+	view.objects = slices.Clone(p.objects)
+	view.receivedFDs = make(map[int]int32)
+	for offset, fd := range p.receivedFDs {
+		if fd < 0 {
+			view.receivedFDs[offset] = fd
+		}
+	}
+	view.binderLeases = nil
+	view.squash = parcelSquash{}
+	return &view
 }

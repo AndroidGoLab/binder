@@ -37,6 +37,16 @@ const (
 
 	// flatBinderObjectSize is the size of a flat_binder_object (24 bytes on 64-bit).
 	flatBinderObjectSize = 24
+
+	// flatBinderValueOffset locates the pointer, handle or descriptor union field.
+	//
+	// Example: read a 32-bit file descriptor without including the union padding.
+	flatBinderValueOffset = 8
+
+	// flatBinderCookieOffset locates the separate node dispatch cookie field.
+	//
+	// Example: check both identity fields before treating a local object as null.
+	flatBinderCookieOffset = 16
 	// binderFlagsWeakLegacy are Android 10 weak Binder flags.
 	binderFlagsWeakLegacy = binderFlags(0x7f) | binderFlags(0x100)
 )
@@ -80,10 +90,10 @@ func (p *Parcel) WriteLocalBinder(
 	binary.LittleEndian.PutUint32(buf[4:], uint32(binderFlagsAcceptFDs))
 
 	// binder (binder_uintptr_t, offset 8) — kernel node identity
-	binary.LittleEndian.PutUint64(buf[8:], uint64(binderPtr))
+	binary.LittleEndian.PutUint64(buf[flatBinderValueOffset:], uint64(binderPtr))
 
 	// cookie (binder_uintptr_t, offset 16) — dispatch key
-	binary.LittleEndian.PutUint64(buf[16:], uint64(cookie))
+	binary.LittleEndian.PutUint64(buf[flatBinderCookieOffset:], uint64(cookie))
 
 	// Stability level — Android writes this via finishFlattenBinder.
 	// System-level binders use SYSTEM stability (12).
@@ -110,13 +120,13 @@ func (p *Parcel) WriteStrongBinder(
 	binary.LittleEndian.PutUint32(buf[4:], uint32(binderFlagsSchedBits))
 
 	// handle (uint32, offset 8)
-	binary.LittleEndian.PutUint32(buf[8:], handle)
+	binary.LittleEndian.PutUint32(buf[flatBinderValueOffset:], handle)
 
 	// pad (uint32, offset 12)
 	binary.LittleEndian.PutUint32(buf[12:], 0)
 
 	// cookie (uint64, offset 16)
-	binary.LittleEndian.PutUint64(buf[16:], 0)
+	binary.LittleEndian.PutUint64(buf[flatBinderCookieOffset:], 0)
 
 	// Stability level — system-level for handle references.
 	p.WriteInt32(int32(StabilitySystem))
@@ -141,7 +151,7 @@ func (p *Parcel) ReadStrongBinder() (uint32, error) {
 			binderTypeHandle, binderTypeBinder, objType)
 	}
 
-	handle := binary.LittleEndian.Uint32(b[8:])
+	handle := binary.LittleEndian.Uint32(b[flatBinderValueOffset:])
 
 	// Read and discard the stability level (finishUnflattenBinder).
 	if _, err := p.ReadInt32(); err != nil {
@@ -221,7 +231,7 @@ func (p *Parcel) readNullableStrongBinder(stability bool) (uint32, bool, error) 
 			binderTypeHandle, binderTypeBinder, objType)
 	}
 
-	handle := binary.LittleEndian.Uint32(b[8:])
+	handle := binary.LittleEndian.Uint32(b[flatBinderValueOffset:])
 
 	// BINDER_TYPE_BINDER with binder==0 is Android's null IBinder.
 	if objType == binderTypeBinder && handle == 0 {
@@ -281,6 +291,6 @@ func (p *Parcel) writeBinderLegacy(
 	buf := p.grow(flatBinderObjectSize)
 	binary.LittleEndian.PutUint32(buf, uint32(kind))
 	binary.LittleEndian.PutUint32(buf[4:], uint32(flags))
-	binary.LittleEndian.PutUint64(buf[8:], value)
-	binary.LittleEndian.PutUint64(buf[16:], cookie)
+	binary.LittleEndian.PutUint64(buf[flatBinderValueOffset:], value)
+	binary.LittleEndian.PutUint64(buf[flatBinderCookieOffset:], cookie)
 }

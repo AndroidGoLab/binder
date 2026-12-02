@@ -31,7 +31,9 @@ func (r *profiledReceiver) ResolveMethod(
 	return binder.MethodMetadata{}, binder.MethodResolutionError{Err: fmt.Errorf("binder: local receiver %q has no compiled method metadata", r.Descriptor())}
 }
 
-// OnTransaction attaches the target profile to the request and reply.
+// OnTransaction applies the target profile without hiding reply provenance.
+//
+// Example: keep a forwarded Binder reply's namespace visible to local dispatch.
 func (r *profiledReceiver) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
@@ -59,7 +61,9 @@ func (r *profiledReceiver) OnTransaction(
 		if reply.WireFeatures() == nil {
 			reply.SetWireFeatures(features)
 		}
-		reply.SetBinderSerializationContext(binder.NewBinderSerializationContext(r.transport))
+		if reply.BinderSerializationContext() == nil && !reply.RequiresBinderNamespace() {
+			reply.SetBinderSerializationContext(binder.NewBinderSerializationContext(r.transport))
+		}
 	}
 	return reply, err
 }

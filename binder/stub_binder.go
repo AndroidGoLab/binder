@@ -12,6 +12,13 @@ import (
 	"github.com/facebookincubator/go-belt/tool/logger"
 )
 
+const (
+	// maxBinderTransportLayers bounds traversal of cyclic namespace wrappers.
+	//
+	// Example: refuse a wrapper that returns itself as its underlying transport.
+	maxBinderTransportLayers = 64
+)
+
 // StubBinder is a server-side IBinder that wraps a TransactionReceiver.
 // When passed as a binder parameter in a proxy method, it is written
 // as a local binder object (BINDER_TYPE_BINDER) instead of a handle
@@ -201,28 +208,50 @@ func sameBinderTransport(
 //
 // Example: resolve a version-aware transport to its driver.
 func canonicalBinderTransport(t Transport) Transport {
-	// Bound traversal also rejects malformed cyclic wrappers.
-	for range 64 {
-		if t == nil {
+	for range maxBinderTransportLayers {
+		value := reflect.ValueOf(t)
+		if isNilBinderTransport(value) {
 			return nil
 		}
-		value := reflect.ValueOf(t)
-		switch value.Kind() {
-		case reflect.Chan, reflect.Func, reflect.Map, reflect.Pointer, reflect.Slice:
-			if value.IsNil() {
-				return nil
-			}
-		}
 		wrapper, ok := t.(BinderTransportUnwrapper)
-		if !ok {
-			if !value.Comparable() {
-				return nil
-			}
-			return t
+		if ok {
+			t = wrapper.UnderlyingBinderTransport()
+			continue
 		}
-		t = wrapper.UnderlyingBinderTransport()
+		if !value.Comparable() {
+			return nil
+		}
+		return t
 	}
 	return nil
+}
+
+// isNilBinderTransport recognizes a nil transport, including typed nil values.
+//
+// Example: an absent pointer must not establish a Binder namespace.
+func isNilBinderTransport(value reflect.Value) bool {
+	switch value.Kind() {
+	case reflect.Invalid:
+		return true
+	case reflect.Chan, reflect.Func, reflect.Map, reflect.Pointer, reflect.Slice:
+		return value.IsNil()
+	default:
+		return false
+	}
+}
+
+// ownsParcelNamespace checks the provenance of any namespace-bearing objects.
+//
+// Example: reject a foreign handle before a receiver can reinterpret its number.
+func ownsParcelNamespace(
+	data *parcel.Parcel,
+	transport Transport,
+) bool {
+	if !data.RequiresBinderNamespace() {
+		return true
+	}
+	source, ok := data.BinderSerializationContext().(binderSerializationContext)
+	return ok && sameBinderTransport(source.transport, transport)
 }
 
 // nextLocalBinderIdentity assigns process-unique opaque Binder identities.
@@ -257,6 +286,7 @@ func NewStubBinder(
 
 // Transact calls the registered receiver directly, including for one-way calls.
 // One-way calls discard the reply rather than scheduling an asynchronous RPC.
+// Synchronous aliases and replies with unproven Binder provenance are rejected.
 //
 // Example: call a service retrieved from ServiceManager by its publisher.
 func (s *StubBinder) Transact(
@@ -274,11 +304,8 @@ func (s *StubBinder) Transact(
 	}
 	defer s.endLocalCall()
 
-	if data.RequiresBinderNamespace() {
-		source, ok := data.BinderSerializationContext().(binderSerializationContext)
-		if !ok || !sameBinderTransport(source.transport, transport) {
-			return nil, fmt.Errorf("binder: local request objects require the registration's Binder namespace")
-		}
+	if !ownsParcelNamespace(data, transport) {
+		return nil, fmt.Errorf("binder: local request objects require the registration's Binder namespace")
 	}
 	incoming, err := data.LocalDescriptorTransfer()
 	if err != nil {
@@ -298,18 +325,22 @@ func (s *StubBinder) Transact(
 	}
 	incoming.SetPosition(0)
 	reply, err := DispatchTransaction(ctx, receiver, code, flags, incoming)
-	// Do not consume the request when a receiver returns it as its reply.
-	if reply == incoming {
-		reply = data
+	if reply == nil {
+		return nil, err
 	}
-	if reply == nil || reply == data {
+	if reply == incoming || reply == data {
 		if flags&FlagOneway != 0 || err != nil {
 			return nil, err
 		}
-		return reply, nil
+		return nil, fmt.Errorf("binder: local synchronous transaction returned an aliased reply")
 	}
 	if flags&FlagOneway != 0 || err != nil {
 		ReportParcelRecycleError(ctx, &err, "local Transact", "discarded reply", reply.Recycle())
+		return nil, err
+	}
+	if !ownsParcelNamespace(reply, transport) {
+		err = fmt.Errorf("binder: local reply objects require the registration's Binder namespace")
+		ReportParcelRecycleError(ctx, &err, "local Transact", "rejected reply", reply.Recycle())
 		return nil, err
 	}
 	delivered, err := reply.LocalDescriptorTransfer()
@@ -323,7 +354,8 @@ func (s *StubBinder) Transact(
 	return delivered, nil
 }
 
-// beginLocalCall pins a live registration and returns its profiled receiver.
+// beginLocalCall pins a live registration and snapshots its profiled receiver
+// and transport so validation and dispatch use the same namespace.
 //
 // Example: release the registry lock before invoking a callback.
 func (s *StubBinder) beginLocalCall() (TransactionReceiver, Transport, error) {

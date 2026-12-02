@@ -27,7 +27,7 @@ func FromReceivedBytes(
 		if binderObjectType(binary.LittleEndian.Uint32(data[offset:])) != binderTypeFD {
 			continue
 		}
-		fd := int32(binary.LittleEndian.Uint32(data[offset+8:]))
+		fd := int32(binary.LittleEndian.Uint32(data[offset+flatBinderValueOffset:]))
 		if fd < 0 {
 			continue
 		}
@@ -93,13 +93,13 @@ func (p *Parcel) WriteFileDescriptor(
 	binary.LittleEndian.PutUint32(buf[4:], uint32(binderFlagsAcceptFDs))
 
 	// handle/fd (uint32, offset 8)
-	binary.LittleEndian.PutUint32(buf[8:], uint32(fd))
+	binary.LittleEndian.PutUint32(buf[flatBinderValueOffset:], uint32(fd))
 
 	// pad (uint32, offset 12)
 	binary.LittleEndian.PutUint32(buf[12:], 0)
 
 	// cookie (uint64, offset 16)
-	binary.LittleEndian.PutUint64(buf[16:], 0)
+	binary.LittleEndian.PutUint64(buf[flatBinderCookieOffset:], 0)
 }
 
 // ReadFileDescriptor reads a flat_binder_object with type BINDER_TYPE_FD.
@@ -118,7 +118,7 @@ func (p *Parcel) ReadFileDescriptor() (int32, error) {
 		return 0, fmt.Errorf("parcel: expected binder FD type %#x, got %#x", binderTypeFD, objType)
 	}
 
-	fd := int32(binary.LittleEndian.Uint32(b[8:]))
+	fd := int32(binary.LittleEndian.Uint32(b[flatBinderValueOffset:]))
 	if fd < 0 {
 		return 0, fmt.Errorf("parcel: invalid file descriptor: %d", fd)
 	}

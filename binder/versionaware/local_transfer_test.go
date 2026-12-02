@@ -183,8 +183,10 @@ type localDiscardReceiver struct {
 func (*localDiscardReceiver) Descriptor() string { return "test.ILocalDiscard" }
 
 func (r *localDiscardReceiver) OnTransaction(_ context.Context, _ binder.TransactionCode, p *parcel.Parcel) (*parcel.Parcel, error) {
-	r.incomingFD = int32(binary.LittleEndian.Uint32(p.Data()[p.Objects()[0]+8:]))
-	if r.alias {
+	if offsets := p.Objects(); len(offsets) != 0 {
+		r.incomingFD = int32(binary.LittleEndian.Uint32(p.Data()[offsets[0]+8:]))
+	}
+	if r.alias && r.reply == nil {
 		return p, r.err
 	}
 	return r.reply, r.err
@@ -194,16 +196,18 @@ func TestLocalDescriptorDiscardPaths(t *testing.T) {
 	var pipe [2]int
 	require.NoError(t, unix.Pipe2(pipe[:], unix.O_CLOEXEC))
 	t.Cleanup(func() { require.NoError(t, unix.Close(pipe[0])); require.NoError(t, unix.Close(pipe[1])) })
-	for _, mode := range []string{"alias", "handler error", "oneway"} {
+	for _, mode := range []string{"alias", "caller alias", "plain alias", "failed alias", "oneway alias", "handler error", "oneway"} {
 		t.Run(mode, func(t *testing.T) {
 			var flags binder.TransactionFlags
 			receiver := &localDiscardReceiver{}
 			switch mode {
-			case "alias":
+			case "alias", "caller alias", "plain alias":
 				receiver.alias = true
-			case "handler error":
+			case "failed alias", "handler error":
+				receiver.alias = mode == "failed alias"
 				receiver.err = errors.New("handler error")
-			case "oneway":
+			case "oneway alias", "oneway":
+				receiver.alias = mode == "oneway alias"
 				flags = binder.FlagOneway
 			}
 			ownedReplyFD := -1
@@ -221,19 +225,34 @@ func TestLocalDescriptorDiscardPaths(t *testing.T) {
 			t.Cleanup(func() { require.NoError(t, stub.Release(context.Background())) })
 			p := parcel.New()
 			t.Cleanup(func() { require.NoError(t, p.Recycle()) })
-			p.WriteFileDescriptor(int32(pipe[0]))
-			reply, err := stub.Transact(t.Context(), binder.FirstCallTransaction, flags, p)
-			if receiver.err != nil {
-				require.ErrorIs(t, err, receiver.err)
+			if mode == "caller alias" {
+				receiver.reply = p
+			}
+			if mode == "plain alias" {
+				p.WriteInt32(42)
 			} else {
+				p.WriteFileDescriptor(int32(pipe[0]))
+			}
+			reply, err := stub.Transact(t.Context(), binder.FirstCallTransaction, flags, p)
+			require.Nil(t, reply)
+			switch {
+			case receiver.err != nil:
+				require.ErrorIs(t, err, receiver.err)
+			case receiver.alias && flags == 0:
+				require.ErrorContains(t, err, "aliased")
+			default:
 				require.NoError(t, err)
 			}
-			if receiver.alias {
-				require.Same(t, p, reply)
-			} else {
-				require.Nil(t, reply)
+			if !receiver.alias {
 				_, err := unix.FcntlInt(uintptr(ownedReplyFD), unix.F_GETFD, 0)
 				require.ErrorIs(t, err, unix.EBADF)
+			}
+			if mode == "plain alias" {
+				p.SetPosition(0)
+				got, err := p.ReadInt32()
+				require.NoError(t, err)
+				require.EqualValues(t, 42, got)
+				return
 			}
 			require.NotEqualValues(t, pipe[0], receiver.incomingFD)
 			_, err = unix.FcntlInt(uintptr(receiver.incomingFD), unix.F_GETFD, 0)
@@ -244,6 +263,90 @@ func TestLocalDescriptorDiscardPaths(t *testing.T) {
 			require.EqualValues(t, pipe[0], fd)
 			_, err = unix.FcntlInt(uintptr(fd), unix.F_GETFD, 0)
 			require.NoError(t, err)
+		})
+	}
+}
+
+func TestLocalProfiledReplyRequiresOriginalBinderNamespace(t *testing.T) {
+	var pipe [2]int
+	require.NoError(t, unix.Pipe2(pipe[:], unix.O_CLOEXEC))
+	t.Cleanup(func() { require.NoError(t, unix.Close(pipe[0])); require.NoError(t, unix.Close(pipe[1])) })
+	for _, name := range []string{"foreign", "unbound", "same owner wrapper", "null", "plain"} {
+		t.Run(name, func(t *testing.T) {
+			ctx := t.Context()
+			registry := &localTransferRegistry{}
+			target, err := versionaware.NewTransport(ctx, registry, 34, versionaware.OptionCachePath(""))
+			require.NoError(t, err)
+			out := parcel.New()
+			t.Cleanup(func() { require.NoError(t, out.Recycle()) })
+			var ownedFD = -1
+			switch name {
+			case "foreign", "same owner wrapper":
+				source := registry
+				if name == "foreign" {
+					source = &localTransferRegistry{}
+				}
+				sourceTransport, err := versionaware.NewTransport(ctx, source, 34, versionaware.OptionCachePath(""))
+				require.NoError(t, err)
+				require.NoError(t, binder.WriteBinderToParcel(ctx, out, binder.NewProxyBinder(sourceTransport, binder.DefaultCallerIdentity(), 0), sourceTransport))
+			case "unbound":
+				out.WriteStrongBinder(0)
+			case "null":
+				require.NoError(t, binder.WriteBinderToParcel(ctx, out, nil, nil))
+			case "plain":
+				out.WriteInt32(42)
+			}
+			rejected := name == "foreign" || name == "unbound"
+			if rejected {
+				ownedFD, err = unix.FcntlInt(uintptr(pipe[0]), unix.F_DUPFD_CLOEXEC, 0)
+				require.NoError(t, err)
+				out.WriteFileDescriptor(int32(ownedFD))
+				received := parcel.FromReceivedBytes(out.Data(), out.Objects())
+				received.SetBinderSerializationContext(out.BinderSerializationContext())
+				out = received
+			}
+			receiver := &localDiscardReceiver{reply: out}
+			stub := binder.NewStubBinder(receiver)
+			require.NotZero(t, stub.RegisterWithTransport(ctx, target))
+			t.Cleanup(func() { require.NoError(t, stub.Release(context.Background())) })
+			p := parcel.New()
+			t.Cleanup(func() { require.NoError(t, p.Recycle()) })
+			originalContext := out.BinderSerializationContext()
+			reply, err := stub.Transact(ctx, binder.FirstCallTransaction, 0, p)
+			if reply != nil && reply != p && reply != out {
+				t.Cleanup(func() { require.NoError(t, reply.Recycle()) })
+			}
+			if rejected {
+				require.ErrorContains(t, err, "namespace")
+				require.Nil(t, reply)
+				_, err = unix.FcntlInt(uintptr(ownedFD), unix.F_GETFD, 0)
+				require.ErrorIs(t, err, unix.EBADF)
+				_, err = unix.FcntlInt(uintptr(pipe[0]), unix.F_GETFD, 0)
+				require.NoError(t, err)
+				return
+			}
+			require.NoError(t, err)
+			require.Equal(t, 0, reply.Position())
+			require.Equal(t, target.APILevel(), reply.TargetAPILevel())
+			if originalContext != nil {
+				require.True(t, originalContext == reply.BinderSerializationContext())
+			} else {
+				require.NotNil(t, reply.BinderSerializationContext())
+			}
+			if name == "plain" {
+				got, err := reply.ReadInt32()
+				require.NoError(t, err)
+				require.EqualValues(t, 42, got)
+				return
+			}
+			got, err := binder.ReadBinderFromParcel(reply, target, binder.DefaultCallerIdentity())
+			require.NoError(t, err)
+			if name == "null" {
+				require.Nil(t, got)
+				return
+			}
+			require.NotNil(t, got)
+			require.Zero(t, got.Handle())
 		})
 	}
 }
