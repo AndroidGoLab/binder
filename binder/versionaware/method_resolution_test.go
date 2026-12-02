@@ -5,6 +5,8 @@ import (
 	"encoding/gob"
 	"os"
 	"path/filepath"
+	"strings"
+	"syscall"
 	"testing"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -49,4 +51,58 @@ func TestResolveMethodRetriesIncompleteSources(t *testing.T) {
 	require.ErrorIs(t, err, binder.ErrUnknownMethod)
 	_, err = tr.ResolveMethod(t.Context(), "test.Unknown", "missing")
 	require.ErrorIs(t, err, binder.ErrUnknownDescriptor)
+}
+
+func TestDiscoverMethodDirectoriesSkipsFileMount(t *testing.T) {
+	t.Parallel()
+	root := t.TempDir()
+	fileMount := filepath.Join(root, "inventory.xml")
+	require.NoError(t, os.WriteFile(fileMount, nil, 0600))
+	javaDir := filepath.Join(root, "com.example.active", "javalib")
+	require.NoError(t, os.MkdirAll(javaDir, 0700))
+	jar := filepath.Join(javaDir, "service.jar")
+	file, err := os.Create(jar)
+	require.NoError(t, err)
+	archive := zip.NewWriter(file)
+	_, err = archive.Create("META-INF/MANIFEST.MF")
+	require.NoError(t, err)
+	require.NoError(t, archive.Close())
+	require.NoError(t, file.Close())
+	noJava := filepath.Join(root, "com.example.native")
+	require.NoError(t, os.Mkdir(noJava, 0700))
+
+	mounts := writeMethodMounts(t, fileMount, noJava, filepath.Dir(javaDir))
+	dirs, err := discoverMethodDirectories(mounts, root+string(os.PathSeparator))
+	require.NoError(t, err)
+	require.Equal(t, []string{frameworkJARDir, javaDir}, dirs)
+	paths, _, err := methodSourceInventory(t.Context(), dirs[1:])
+	require.NoError(t, err)
+	require.Equal(t, []string{jar}, paths)
+}
+
+func TestDiscoverMethodDirectoriesRejectsBrokenJavaDir(t *testing.T) {
+	t.Parallel()
+	root := t.TempDir()
+	mount := filepath.Join(root, "com.example.active")
+	require.NoError(t, os.Mkdir(mount, 0700))
+	file := filepath.Join(mount, "regular")
+	require.NoError(t, os.WriteFile(file, nil, 0600))
+	javaDir := filepath.Join(mount, "javalib")
+	require.NoError(t, os.Symlink(filepath.Join(file, "subdir"), javaDir))
+
+	dirs, err := discoverMethodDirectories(writeMethodMounts(t, mount), root+string(os.PathSeparator))
+	require.ErrorIs(t, err, syscall.ENOTDIR)
+	require.ErrorContains(t, err, javaDir)
+	require.Nil(t, dirs)
+}
+
+func writeMethodMounts(t *testing.T, targets ...string) string {
+	t.Helper()
+	var rows strings.Builder
+	for _, target := range targets {
+		rows.WriteString("/dev/loop0 " + target + " ext4 ro 0 0\n")
+	}
+	path := filepath.Join(t.TempDir(), "mounts")
+	require.NoError(t, os.WriteFile(path, []byte(rows.String()), 0600))
+	return path
 }

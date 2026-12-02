@@ -12,6 +12,7 @@ import (
 	"runtime"
 	"slices"
 	"strings"
+	"syscall"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/binder/versionaware/dex"
@@ -94,7 +95,7 @@ func (t *Transport) deviceMethodSource(
 			switch {
 			case t.androidMethodSources || runtime.GOOS == "android" || markerErr == nil:
 				var err error
-				dirs, err = discoverMethodDirectories()
+				dirs, err = discoverMethodDirectories("/proc/mounts", apexMountPrefix)
 				if err != nil {
 					return sourceInterface{}, false, err
 				}
@@ -124,11 +125,14 @@ func (t *Transport) deviceMethodSource(
 	return source, ok, nil
 }
 
-// discoverMethodDirectories finds the framework directory and APEX Java directories.
+// discoverMethodDirectories finds the framework directory and Java directories in the mounted APEX inventory.
 //
-// Example: find Bluetooth's AIDL in its mounted APEX rather than system/framework.
-func discoverMethodDirectories() ([]string, error) {
-	data, err := os.ReadFile("/proc/mounts")
+// Example: scan /proc/mounts for Bluetooth's Java directory under /apex/.
+func discoverMethodDirectories(
+	mountFile string,
+	mountPrefix string,
+) ([]string, error) {
+	data, err := os.ReadFile(mountFile)
 	if err != nil {
 		return nil, fmt.Errorf("read APEX mount inventory: %w", err)
 	}
@@ -140,20 +144,32 @@ func discoverMethodDirectories() ([]string, error) {
 			continue
 		}
 		mount := fields[1]
-		if !strings.HasPrefix(mount, apexMountPrefix) || strings.Contains(mount, "@") || seen[mount] {
+		if !strings.HasPrefix(mount, mountPrefix) || strings.Contains(mount, "@") || seen[mount] {
 			continue
 		}
 		seen[mount] = true
 		dir := filepath.Join(mount, "javalib")
-		if _, err := os.Stat(dir); err != nil {
-			if errors.Is(err, os.ErrNotExist) {
-				continue // not all APEX modules contain Java code
-			}
+		_, err := os.Stat(dir)
+		switch {
+		case err == nil:
+			dirs = append(dirs, dir)
+		case errors.Is(err, os.ErrNotExist):
+			// Not all APEX modules contain Java code.
+		case errors.Is(err, syscall.ENOTDIR) && isNonDirectoryMount(mount):
+			// File bind mounts can appear under /apex/ beside module roots.
+		default:
 			return nil, fmt.Errorf("inspect Java directory %s: %w", dir, err)
 		}
-		dirs = append(dirs, dir)
 	}
 	return dirs, nil
+}
+
+// isNonDirectoryMount reports a mount target confirmed not to be a directory.
+//
+// Example: distinguish a file mount from a broken Java path under a real module.
+func isNonDirectoryMount(mount string) bool {
+	info, err := os.Stat(mount)
+	return err == nil && !info.IsDir()
 }
 
 // methodSourceInventory enumerates every applicable JAR before reading DEX.
