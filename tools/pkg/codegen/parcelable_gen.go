@@ -2066,7 +2066,10 @@ func javaParcelableClass(
 // javaSquashedType reports a source-proved leading squash marker for an exact edge.
 //
 // Example: ComponentInfo calls the ApplicationInfo body without a typed marker.
-func javaSquashedType(typeRef *TypeRefResolver, identity string) bool {
+func javaSquashedType(
+	typeRef *TypeRefResolver,
+	identity string,
+) bool {
 	if typeRef == nil || typeRef.Registry == nil {
 		return false
 	}

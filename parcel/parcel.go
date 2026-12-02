@@ -173,6 +173,8 @@ func (p *Parcel) grow(
 }
 
 // read returns n bytes from the current position, advancing it with 4-byte alignment.
+//
+// Example: a three-byte read needs four bytes inside an active extent.
 func (p *Parcel) read(
 	n int,
 ) ([]byte, error) {
@@ -181,16 +183,17 @@ func (p *Parcel) read(
 			"parcel: invalid read: n=%d, pos=%d", n, p.pos,
 		)
 	}
-	aligned := (n + 3) &^ 3
-	if p.pos+aligned > len(p.data) {
+	end := p.Len()
+	if p.pos > end || n > (end-p.pos)&^3 {
 		return nil, fmt.Errorf(
-			"parcel: read beyond end: need %d bytes at offset %d, have %d",
-			aligned,
+			"parcel: read beyond end: %d bytes with alignment at offset %d, extent %d",
+			n,
 			p.pos,
-			len(p.data),
+			end,
 		)
 	}
 
+	aligned := (n + 3) &^ 3
 	out := p.data[p.pos : p.pos+n]
 	p.pos += aligned
 	return out, nil

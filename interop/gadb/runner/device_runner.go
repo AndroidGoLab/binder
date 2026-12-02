@@ -12,6 +12,24 @@ import (
 	"github.com/facebookincubator/go-belt/tool/logger"
 )
 
+const (
+	// LocalADBHost is the host of the local ADB server used for managed devices.
+	//
+	// Example: managed native children select this host independently of client environment overrides.
+	LocalADBHost = "localhost"
+	// LocalADBPort is the standard port of the managed ADB server.
+	//
+	// Example: forward discovery and managed native children use the same port.
+	LocalADBPort = gadb.AdbServerPort
+)
+
+// NewLocalADBClient connects to the local ADB endpoint used by managed devices.
+//
+// Example: the device runner and forward lookup share the same local server.
+func NewLocalADBClient() (gadb.Client, error) {
+	return gadb.NewClientWith(LocalADBHost, LocalADBPort)
+}
+
 // DeviceRunner executes commands and transfers files on a single Android device
 // via the gadb (pure-Go ADB) client library.
 type DeviceRunner struct {
@@ -24,7 +42,7 @@ type DeviceRunner struct {
 func NewDeviceRunner(
 	serial string,
 ) (*DeviceRunner, error) {
-	client, err := gadb.NewClient()
+	client, err := NewLocalADBClient()
 	if err != nil {
 		return nil, fmt.Errorf("connecting to ADB server: %w", err)
 	}

@@ -11,12 +11,15 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"strconv"
 	"strings"
 	"time"
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/spf13/pflag"
+
+	"github.com/AndroidGoLab/binder/interop/gadb/runner"
 )
 
 const (
@@ -64,10 +67,46 @@ func attachedNativeReadSerial(flags *pflag.FlagSet) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if serial == "" || strings.ContainsAny(serial, " \t\r\n\x00") {
+	if !validADBSerial(serial) {
 		return "", fmt.Errorf("--%s requires a nonempty ADB serial without whitespace", nativeReadSerialFlag)
 	}
 	return serial, nil
+}
+
+// validADBSerial accepts a nonempty literal selector without whitespace or NUL.
+//
+// Example: a network device's host:port is passed through unchanged.
+func validADBSerial(value string) bool {
+	return value != "" && !strings.ContainsAny(value, " \t\r\n\x00")
+}
+
+// nativeADBTarget holds one admitted serial and its ADB server authority.
+//
+// Example: attached tools leave the independently configured ADB endpoint intact.
+type nativeADBTarget struct {
+	serial      string
+	independent bool
+}
+
+// selectors returns the arguments that bind the ADB client before selecting a shell.
+//
+// Example: managed mode pins the same local TCP server as its forward lookup.
+func (t nativeADBTarget) selectors() []string {
+	if t.independent {
+		return []string{"-s", t.serial}
+	}
+	return []string{"-H", runner.LocalADBHost, "-P", strconv.Itoa(runner.LocalADBPort), "-s", t.serial}
+}
+
+// command opens a command handle for the fixed local native stdio client mode.
+//
+// Example: user-supplied paths and tags are transported as typed stdin, not shell arguments.
+func (t nativeADBTarget) command(
+	ctx context.Context,
+	mode string,
+) *exec.Cmd {
+	args := append(t.selectors(), "shell", "-T", "-e", "none", "exec", deviceNativeReadPath, "--mode", mode)
+	return exec.CommandContext(ctx, "adb", args...)
 }
 
 // nativeReadRequest is a closed union: exactly one typed payload is present.
@@ -202,10 +241,10 @@ func (b *nativeReadOutput) Write(p []byte) (int, error) {
 // Example: cancellation closes this read's streams, not a managed Binder session.
 func runRemoteNativeRead(
 	ctx context.Context,
-	serial string,
+	target nativeADBTarget,
 	req nativeReadRequest,
 ) (string, error) {
-	if serial == "" {
+	if target.serial == "" {
 		return "", fmt.Errorf("no selected ADB device for native read")
 	}
 	req.Version = nativeReadProtocol
@@ -218,21 +257,21 @@ func runRemoteNativeRead(
 	}
 	ctx, cancel := context.WithTimeout(ctx, nativeReadTimeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "adb", "-s", serial, "shell", "-T", "-e", "none", "exec", deviceNativeReadPath, "--mode", string(modeNativeReadStdio))
+	cmd := target.command(ctx, string(modeNativeReadStdio))
 	cmd.WaitDelay = time.Second
 	cmd.Stdin = bytes.NewReader(data)
 	stdout := nativeReadOutput{limit: nativeReadResponseLimit}
 	cmd.Stdout = &stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
-		return "", fmt.Errorf("native read on ADB device %q failed (requires a matching binder-mcp at %s): %w", serial, deviceNativeReadPath, errors.Join(err, ctx.Err()))
+		return "", fmt.Errorf("native read on ADB device %q failed (requires a matching binder-mcp at %s): %w", target.serial, deviceNativeReadPath, errors.Join(err, ctx.Err()))
 	}
 	response, err := decodeNativeReadJSON[nativeReadResponse](&stdout.buffer, nativeReadResponseLimit)
 	if err != nil {
-		return "", fmt.Errorf("invalid native read reply from ADB device %q (install matching binder-mcp at %s): %w", serial, deviceNativeReadPath, err)
+		return "", fmt.Errorf("invalid native read reply from ADB device %q (install matching binder-mcp at %s): %w", target.serial, deviceNativeReadPath, err)
 	}
 	if response.Version != nativeReadProtocol {
-		return "", fmt.Errorf("incompatible native read peer on ADB device %q: protocol %d, want %d (install matching binder-mcp at %s)", serial, response.Version, nativeReadProtocol, deviceNativeReadPath)
+		return "", fmt.Errorf("incompatible native read peer on ADB device %q: protocol %d, want %d (install matching binder-mcp at %s)", target.serial, response.Version, nativeReadProtocol, deviceNativeReadPath)
 	}
 	if response.Error != "" {
 		return response.Text, errors.New(response.Error)
@@ -255,7 +294,7 @@ func registerRemoteNativeReads(
 	if independent {
 		target = fmt.Sprintf(" Reads the independently configured ADB device %q; its identity is not verified against the Binder peer.", serial)
 	}
-	selected := selectedNativeReads{serial: serial}
+	selected := selectedNativeReads{target: nativeADBTarget{serial: serial, independent: independent}}
 	registerGetLogcat(s, target, selected.getLogcat)
 	registerListDirectory(s, target, selected.listDirectory)
 }
@@ -264,7 +303,7 @@ func registerRemoteNativeReads(
 //
 // Example: the directory tool cannot fall back to the host filesystem.
 type selectedNativeReads struct {
-	serial string
+	target nativeADBTarget
 }
 
 // getLogcat reads a typed finite log snapshot from the selected device.
@@ -274,10 +313,11 @@ func (s selectedNativeReads) getLogcat(
 	ctx context.Context,
 	request mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	text, err := runRemoteNativeRead(ctx, s.serial, nativeReadRequest{Logcat: &nativeLogcatRequest{
-		Lines: request.GetInt("lines", defaultLogcatLines),
-		Tag:   request.GetString("tag", ""),
-	}})
+	query, err := parseLogcatArguments(request.GetRawArguments())
+	if err != nil {
+		return mcp.NewToolResultError(err.Error()), nil
+	}
+	text, err := runRemoteNativeRead(ctx, s.target, nativeReadRequest{Logcat: &query})
 	return nativeReadToolResult("logcat", text, err), nil
 }
 
@@ -292,7 +332,7 @@ func (s selectedNativeReads) listDirectory(
 	if err != nil {
 		return mcp.NewToolResultError(err.Error()), nil
 	}
-	text, err := runRemoteNativeRead(ctx, s.serial, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: path}})
+	text, err := runRemoteNativeRead(ctx, s.target, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: path}})
 	return nativeReadToolResult("list directory", text, err), nil
 }
 

@@ -4,6 +4,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -23,7 +24,7 @@ func registerGetLogcat(
 	target string,
 	handler server.ToolHandlerFunc,
 ) {
-	tool := mcp.NewTool("get_logcat",
+	tool := mcp.NewTool(getLogcatTool,
 		mcp.WithDescription(
 			"Read a finite snapshot of recent Android log entries. "+
 				"The entry limit is applied before the optional exact tag filter. "+
@@ -31,7 +32,7 @@ func registerGetLogcat(
 				"brief, long, process, raw, tag, thread, threadtime, time; usec, nsec, year, zone, epoch, UTC."+target,
 		),
 		mcp.WithNumber("lines",
-			mcp.Description("Maximum recent entries to read (default: 100; range: 1–10000)"),
+			mcp.Description(fmt.Sprintf("Maximum recent entries to read (default: %d; range: 1–%d)", defaultLogcatLines, logcatMaxEntries)),
 		),
 		mcp.WithString("tag",
 			mcp.Description("Filter by log tag (e.g. 'ActivityManager', 'System.err')"),
@@ -57,9 +58,11 @@ func handleGetLogcat(
 	// Example: a failed logdr read still gets a terminal trace.
 	defer func() { logger.Tracef(ctx, "/handleGetLogcat") }()
 
-	lines := request.GetInt("lines", defaultLogcatLines)
-	tag := request.GetString("tag", "")
+	query, err := parseLogcatArguments(request.GetRawArguments())
+	if err != nil {
+		return mcp.NewToolResultError(err.Error()), nil
+	}
 
-	out, err := readLocalLogcat(ctx, lines, tag)
+	out, err := readLocalLogcat(ctx, query.Lines, query.Tag)
 	return nativeReadToolResult("logcat", out, err), nil
 }

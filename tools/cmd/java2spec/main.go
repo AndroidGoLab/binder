@@ -33,7 +33,7 @@ func main() {
 	thirdpartyDir := flag.String("3rdparty", "", "Path to the 3rdparty directory containing AOSP submodules")
 	configPath := flag.String("config", "", "Path to the constants YAML config file")
 	outputDir := flag.String("output", "specs/", "Output directory for spec files (must already contain aidl2spec output)")
-	codecPolicy := flag.String("codec-confinement", "", "Source-guarded Java codec policy")
+	codecPolicy := flag.String("codec-confinement", "", "Source-guarded Java codec policy; existing Java projections are retained unless selected by this policy")
 	corpusVersion := flag.String("corpus-version", "", "Corpus version expected by the codec policy")
 	flag.Parse()
 
@@ -262,15 +262,19 @@ func recordJavaWireSource[K comparable](
 	winners[key] = current
 }
 
-// mergeJavaWireFormats walks Java sources in the 3rdparty directory tree,
-// extracts writeToParcel wire format specs, and merges them into matching
-// parcelables in the existing AIDL specs.
+// mergeJavaWireFormats projects Java writers into matching AIDL parcelables.
+// Only an admitted policy record can replace a previously saved projection.
+//
+// Example: policy-free extraction fills fresh AIDL entries without replacing a reviewed layout.
 func mergeJavaWireFormats(
 	frameworksBase string,
 	specs map[string]*spec.PackageSpec,
 	records map[string]codecSourceRecord,
 ) error {
 	// Build a lookup index: "android.location" + "Location" -> pointer to ParcelableSpec.
+	// parcelKey identifies one indexed AIDL or exact Java package member.
+	//
+	// Example: android.location and Location select the Location parcelable.
 	type parcelKey struct {
 		aidlPackage string
 		name        string
@@ -404,6 +408,10 @@ func mergeJavaWireFormats(
 		target := index[key]
 		canonical := key.aidlPackage + "." + key.name
 		record, selected := records[canonical]
+		if !selected && (len(target.JavaWireFormat) != 0 || len(target.JavaWireNotes) != 0 ||
+			target.JavaBodyOnly || target.JavaNominalOnly || target.ConfinedJavaCodec) {
+			continue
+		}
 		// Reviewed layouts may replace a wider legacy approximation.
 		if record.ExactWire || len(winner.Fields) >= len(target.JavaWireFormat) {
 			if selected {
@@ -526,7 +534,7 @@ type javaSourceWalk struct {
 	visitor javaSourceVisitor
 }
 
-// walkJavaSources visits every production Java source in the corpus.
+// walkJavaSources visits Java sources admitted by the corpus module discovery policy.
 //
 // Example: the declaration pass visits writer-free superclass files too.
 func walkJavaSources(
@@ -537,7 +545,7 @@ func walkJavaSources(
 	return filepath.Walk(root, walk.visit)
 }
 
-// visit identifies production Java files and delivers their bytes to the pass.
+// visit identifies admitted Java files and delivers their bytes to the pass.
 //
 // Example: a source read error stops the walk rather than hiding a declaration.
 func (w javaSourceWalk) visit(

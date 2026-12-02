@@ -21,7 +21,7 @@ func registerClearLogcat(
 	target string,
 	handler server.ToolHandlerFunc,
 ) {
-	tool := mcp.NewTool("clear_logcat",
+	tool := mcp.NewTool(clearLogcatTool,
 		mcp.WithDescription(
 			"Ask Android to clear default log buffers under the current credentials. "+
 				"Reports the daemon's acknowledgement for each buffer; affected UIDs are not reported."+target,
@@ -38,7 +38,7 @@ func registerClearLogcat(
 // Example: arguments are rejected before contacting logd.
 func handleClearLogcat(
 	ctx context.Context,
-	request mcp.CallToolRequest,
+	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	logger.Tracef(ctx, "handleClearLogcat")
 	// Trace completion whether or not the request is valid.
@@ -46,9 +46,6 @@ func handleClearLogcat(
 	// Example: unknown per-buffer outcomes still produce a terminal trace.
 	defer func() { logger.Tracef(ctx, "/handleClearLogcat") }()
 
-	if len(request.GetArguments()) != 0 {
-		return mcp.NewToolResultError("clear_logcat does not accept arguments"), nil
-	}
 	return logcatClearToolResult(clearLocalLogcat(ctx, &net.Dialer{})), nil
 }
 

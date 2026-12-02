@@ -125,6 +125,30 @@ class Neighbor {
 	}
 }
 
+func TestPolicyFreeJavaMergePreservesExistingProjection(t *testing.T) {
+	t.Parallel()
+	root := t.TempDir()
+	const source = `package fixture;
+class Projected {
+  int id;
+  void writeToParcel(Parcel p, int flags) { p.writeInt(id); }
+}
+class Fresh {
+  int id;
+  void writeToParcel(Parcel p, int flags) { p.writeInt(id); }
+}`
+	require.NoError(t, os.WriteFile(filepath.Join(root, "Fixtures.java"), []byte(source), 0o600))
+	saved := spec.ParcelableSpec{
+		Name:           "Projected",
+		JavaWireFormat: []spec.JavaWireField{{Name: "Id", WriteMethod: "int32", Binding: &spec.JavaWireBinding{Declaration: "fixture.Owner"}}},
+		JavaWireNotes:  []string{"reviewed projection"},
+	}
+	pkg := &spec.PackageSpec{AIDLPackage: "fixture", Parcelables: []spec.ParcelableSpec{saved, {Name: "Fresh"}}}
+	require.NoError(t, mergeJavaWireFormats(root, map[string]*spec.PackageSpec{"fixture": pkg}, nil))
+	require.Equal(t, saved, pkg.Parcelables[0])
+	require.Equal(t, []spec.JavaWireField{{Name: "Id", WriteMethod: "int32"}}, pkg.Parcelables[1].JavaWireFormat)
+}
+
 // TestOriginalJavaEffectsBlockCodecEnrollment checks effects before projection.
 //
 // Example: fetch(dest).mId still projects a field but cannot prove its wire codec.

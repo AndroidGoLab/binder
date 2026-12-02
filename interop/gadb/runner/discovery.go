@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/electricbubble/gadb"
 	"github.com/facebookincubator/go-belt/tool/logger"
 )
 
@@ -14,7 +13,7 @@ func DiscoverDevices(
 ) ([]DeviceInfo, error) {
 	logger.Tracef(ctx, "DiscoverDevices")
 
-	client, err := gadb.NewClient()
+	client, err := NewLocalADBClient()
 	if err != nil {
 		return nil, fmt.Errorf("connecting to ADB server: %w", err)
 	}

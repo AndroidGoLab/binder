@@ -49,7 +49,11 @@ func (s *VersionedPackage) IsString8Null(field VersionedPackageString8Field) boo
 // cannot distinguish unchanged decoded null from a request to clear it.
 //
 // Example: pass an empty string and false to write a present empty value.
-func (s *VersionedPackage) SetString8Value(field VersionedPackageString8Field, value string, isNull bool) {
+func (s *VersionedPackage) SetString8Value(
+	field VersionedPackageString8Field,
+	value string,
+	isNull bool,
+) {
 	dst := s.string8Field(field)
 	if isNull {
 		*dst = ""

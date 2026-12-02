@@ -640,14 +640,13 @@ func (p *Parcel) readSizeF() (Value, error) {
 	return SizeFValue{Width: w, Height: h}, err
 }
 
-// readWordArray reads an array whose elements are one int32 each: boolean,
-// int, short or char arrays, as tag says.
+// readArrayWords reads the shared nullable one-word array body.
 //
-// Example: a VAL_INTARRAY value.
-func (p *Parcel) readWordArray(tag int32) (Value, error) {
+// Example: VAL_INTARRAY stores its elements as signed int32 values.
+func (p *Parcel) readArrayWords() ([]int32, error) {
 	count, err := p.readArrayCount(4)
 	if err != nil || count < 0 {
-		return nullWordArray(tag), err
+		return nil, err
 	}
 	words := make([]int32, count)
 	for i := range words {
@@ -655,6 +654,19 @@ func (p *Parcel) readWordArray(tag int32) (Value, error) {
 			return nil, err
 		}
 	}
+	return words, nil
+}
+
+// readWordArray reads an array whose elements are one int32 each: boolean,
+// int, short or char arrays, as tag says.
+//
+// Example: a VAL_INTARRAY value.
+func (p *Parcel) readWordArray(tag int32) (Value, error) {
+	words, err := p.readArrayWords()
+	if err != nil || words == nil {
+		return nullWordArray(tag), err
+	}
+	count := len(words)
 	switch tag {
 	case ValBooleanArray:
 		out := make(BoolArrayValue, count)

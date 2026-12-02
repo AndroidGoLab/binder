@@ -62,12 +62,7 @@ func runDevice(cmd *cobra.Command, _ []string) error {
 		sm: sm,
 	}
 
-	mcpServer := server.NewMCPServer(
-		"binder-mcp",
-		"1.0.0",
-		server.WithToolCapabilities(false),
-		server.WithRecovery(),
-	)
+	mcpServer := newNativeMCPServer()
 
 	tools.Register(mcpServer)
 	RegisterShellTools(mcpServer)

@@ -52,7 +52,10 @@ type javaClassDeclaration struct {
 // Finish indexing the corpus before using it concurrently for layout extraction.
 //
 // Example: index files without writeToParcel to retain their member declarations.
-func (e *JavaExtractor) IndexDeclarations(javaSrc string, declarations *JavaDeclarations) {
+func (e *JavaExtractor) IndexDeclarations(
+	javaSrc string,
+	declarations *JavaDeclarations,
+) {
 	unit := e.parseCompilationUnit(javaSrc)
 	declaration := unit.PackageDeclaration()
 	if declaration == nil || declaration.QualifiedName() == nil {
@@ -220,7 +223,10 @@ func (l *parcelableListener) bindWireValue(
 //
 // Example: a SharedLibraryInfo typed list selects its own class, not an inherited writer.
 func (l *parcelableListener) bindDeclaredCreator(
-	name, operation, spelling, condition string,
+	name string,
+	operation string,
+	spelling string,
+	condition string,
 ) *FieldSpec {
 	result := &FieldSpec{Name: name, Type: operation, Condition: condition}
 	if l.declarations == nil {

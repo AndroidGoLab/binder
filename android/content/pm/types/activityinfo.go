@@ -113,7 +113,11 @@ func (s *ActivityInfo) IsString8Null(field ActivityInfoString8Field) bool {
 // cannot distinguish unchanged decoded null from a request to clear it.
 //
 // Example: pass an empty string and false to write a present empty value.
-func (s *ActivityInfo) SetString8Value(field ActivityInfoString8Field, value string, isNull bool) {
+func (s *ActivityInfo) SetString8Value(
+	field ActivityInfoString8Field,
+	value string,
+	isNull bool,
+) {
 	dst := s.string8Field(field)
 	if isNull {
 		*dst = ""

@@ -25,7 +25,12 @@ func javaCreatorListFraming(method string) string {
 // emitJavaCreatorField declares an exact nominal edge separately from its envelope.
 //
 // Example: SharedLibraryInfo's declaring package is a pointer to VersionedPackage.
-func emitJavaCreatorField(f *GoFile, wf parser.JavaWireField, resolver *TypeRefResolver, opts GenOptions) error {
+func emitJavaCreatorField(
+	f *GoFile,
+	wf parser.JavaWireField,
+	resolver *TypeRefResolver,
+	opts GenOptions,
+) error {
 	typ := resolveJavaWireGoType(resolver, wf.GoType)
 	if typ == "" || opts.IncompleteCodecs[wf.GoType] {
 		return fmt.Errorf("%s.%s lacks exact creator %s", opts.CurrentDef, wf.Name, wf.GoType)
@@ -42,7 +47,10 @@ func emitJavaCreatorField(f *GoFile, wf parser.JavaWireField, resolver *TypeRefR
 // emitJavaCreatorWrite writes an exact named or list envelope for a creator edge.
 //
 // Example: an absent named creator writes a null class string, not a typed marker.
-func emitJavaCreatorWrite(f *GoFile, wf parser.JavaWireField) {
+func emitJavaCreatorWrite(
+	f *GoFile,
+	wf parser.JavaWireField,
+) {
 	field := AIDLToGoName(wf.Name)
 	if framing := javaCreatorListFraming(wf.WriteMethod); framing != "" {
 		f.P("\tif _err := parcel.WriteJavaCreatorList(ctx, p, %s, %q, s.%s); _err != nil { return _err }", framing, wf.GoType, field)
@@ -54,7 +62,11 @@ func emitJavaCreatorWrite(f *GoFile, wf parser.JavaWireField) {
 // emitJavaCreatorRead selects the exact declared creator before entering its body.
 //
 // Example: a VersionedPackage list cannot use an unrelated registered class.
-func emitJavaCreatorRead(f *GoFile, wf parser.JavaWireField, resolver *TypeRefResolver) {
+func emitJavaCreatorRead(
+	f *GoFile,
+	wf parser.JavaWireField,
+	resolver *TypeRefResolver,
+) {
 	typ := resolveJavaWireGoType(resolver, wf.GoType)
 	field := AIDLToGoName(wf.Name)
 	if framing := javaCreatorListFraming(wf.WriteMethod); framing != "" {

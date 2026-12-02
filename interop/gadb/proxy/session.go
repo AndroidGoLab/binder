@@ -240,7 +240,7 @@ func (s *Session) cleanup(ctx context.Context) {
 
 // findDevice connects to the ADB server and finds the device by serial.
 func findDevice(serial string) (gadb.Device, error) {
-	client, err := gadb.NewClient()
+	client, err := runner.NewLocalADBClient()
 	if err != nil {
 		return gadb.Device{}, fmt.Errorf("connecting to ADB server: %w", err)
 	}

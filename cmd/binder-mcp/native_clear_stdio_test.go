@@ -97,7 +97,7 @@ case "$PROOF_CLEAR_MODE" in
 esac
 `
 	require.NoError(t, os.WriteFile(filepath.Join(dir, "adb"), []byte(script), 0o700))
-	s := server.NewMCPServer("test", "1")
+	s := newNativeMCPServer()
 	registerRemoteNativeClear(s, "chosen", true)
 	call := func(args string) string {
 		input := `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"clear_logcat","arguments":` + args + `}}`

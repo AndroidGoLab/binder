@@ -5,7 +5,10 @@ import "github.com/AndroidGoLab/binder/tools/pkg/parser"
 // scalarString8Fields identifies existing value-shaped, nullable Java String8 slots.
 //
 // Example: ActivityInfo.Permission remains a string even when its wire value is null.
-func scalarString8Fields(identity string, fields []parser.JavaWireField) map[string]bool {
+func scalarString8Fields(
+	identity string,
+	fields []parser.JavaWireField,
+) map[string]bool {
 	switch identity {
 	case "android.content.pm.ActivityInfo", "android.content.pm.ApplicationInfo",
 		"android.content.pm.SharedLibraryInfo", "android.content.pm.VersionedPackage":
@@ -24,7 +27,12 @@ func scalarString8Fields(identity string, fields []parser.JavaWireField) map[str
 // emitScalarString8State emits a typed selector and value-owned null state access.
 //
 // Example: explicit empty clears a decoded null bit without changing the exported string.
-func emitScalarString8State(f *GoFile, name string, wire []parser.JavaWireField, fields map[string]bool) {
+func emitScalarString8State(
+	f *GoFile,
+	name string,
+	wire []parser.JavaWireField,
+	fields map[string]bool,
+) {
 	selector := name + "String8Field"
 	f.P("// %s selects one nullable String8 field.", selector)
 	f.P("//")
@@ -66,7 +74,11 @@ func emitScalarString8State(f *GoFile, name string, wire []parser.JavaWireField,
 	f.P("// cannot distinguish unchanged decoded null from a request to clear it.")
 	f.P("//")
 	f.P("// Example: pass an empty string and false to write a present empty value.")
-	f.P("func (s *%s) SetString8Value(field %s, value string, isNull bool) {", name, selector)
+	f.P("func (s *%s) SetString8Value(", name)
+	f.P("field %s,", selector)
+	f.P("value string,")
+	f.P("isNull bool,")
+	f.P(") {")
 	f.P("dst := s.string8Field(field)")
 	f.P("if isNull { *dst = \"\"; s.string8Nulls[field/8] |= 1<<(field%%8); return }")
 	f.P("*dst = value; s.string8Nulls[field/8] &^= 1<<(field%%8)")

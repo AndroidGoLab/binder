@@ -23,11 +23,6 @@ import (
 // Example: report a reader which fails to close its snapshot.
 const logcatTimeout = 3 * time.Second
 
-// logcatMaxEntries bounds the finite tail and retained presentation.
-//
-// Example: reject a limit that exceeds 10000 entries before contacting logd.
-const logcatMaxEntries = 10000
-
 // logcatBuffer names the Android buffers selected by default logcat.
 //
 // Example: buffer 3 prints the system divider.
@@ -61,6 +56,44 @@ type logcatPacketReader interface {
 		data []byte,
 		oob []byte,
 	) (int, int, int, *net.UnixAddr, error)
+}
+
+// logcatInterrupt reports one request socket interrupt to its owning handler.
+//
+// Example: socket deadline errors are logged in the original read context.
+type logcatInterrupt struct {
+	conn net.Conn
+	done chan error
+}
+
+// expire interrupts pending read I/O without taking ownership of final close.
+//
+// Example: cancel a finite logdr snapshot while the socket waits for a packet.
+func (i logcatInterrupt) expire() {
+	i.done <- i.conn.SetDeadline(time.Now())
+}
+
+// close interrupts a control exchange by closing the request socket.
+//
+// Example: cancel a pending logd acknowledgement without replay.
+func (i logcatInterrupt) close() {
+	i.done <- i.conn.Close()
+}
+
+// report logs an unexpected interrupt error in the original request context.
+//
+// Example: a connection already closed by the owner needs no warning.
+func (i logcatInterrupt) report(
+	ctx context.Context,
+	stop func() bool,
+	operation string,
+) {
+	if stop() {
+		return
+	}
+	if err := <-i.done; err != nil && !errors.Is(err, net.ErrClosed) {
+		logger.Warnf(ctx, "interrupt %s: %v", operation, err)
+	}
 }
 
 // readLocalLogcat opens the fixed local read-only logd endpoint and requests a snapshot.
@@ -98,16 +131,9 @@ func readLocalLogcat(
 	if err := reader.SetDeadline(deadline); err != nil {
 		return "", fmt.Errorf("set logdr deadline: %w", err)
 	}
-	stop := context.AfterFunc(ctx,
-		// Interrupt blocked socket I/O while leaving final close with the request.
-		//
-		// Example: client disconnect does not leave a pending logcat read.
-		func() {
-			if err := reader.SetDeadline(time.Now()); err != nil && !errors.Is(err, net.ErrClosed) {
-				logger.Warnf(ctx, "interrupt logdr I/O: %v", err)
-			}
-		})
-	defer stop()
+	interrupt := logcatInterrupt{conn: reader, done: make(chan error)}
+	stop := context.AfterFunc(ctx, interrupt.expire)
+	defer interrupt.report(ctx, stop, "logdr I/O")
 	request := logcatDumpRequest(tail)
 	n, err := io.WriteString(reader, request)
 	if err != nil {

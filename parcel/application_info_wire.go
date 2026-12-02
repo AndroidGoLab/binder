@@ -87,16 +87,19 @@ func (p *Parcel) ReadSparseInt32Arrays() ([]SparseInt32ArrayEntry, error) {
 			return nil, err
 		}
 		out[i].Key = k
-		v, err := p.ReadValue()
+		tag, err := p.ReadInt32()
 		if err != nil {
 			return nil, err
 		}
-		switch x := v.(type) {
-		case NullValue:
-		case IntArrayValue:
-			out[i].Value = x
+		switch tag {
+		case ValNull:
+		case ValIntArray:
+			out[i].Value, err = p.readArrayWords()
+			if err != nil {
+				return nil, err
+			}
 		default:
-			return nil, fmt.Errorf("parcel: sparse integer array %d has value %T", k, v)
+			return nil, fmt.Errorf("parcel: sparse integer array %d has value tag %d", k, tag)
 		}
 	}
 	return out, nil

@@ -113,16 +113,9 @@ func clearOneLogcatBuffer(
 			logger.Warnf(ctx, "close logd control: %v", err)
 		}
 	}()
-	stop := context.AfterFunc(ctx,
-		// Interrupt a pending exchange when the owner cancels this request.
-		//
-		// Example: no later buffer is opened after cancellation.
-		func() {
-			if err := conn.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
-				logger.Warnf(ctx, "interrupt logd control: %v", err)
-			}
-		})
-	defer stop()
+	interrupt := logcatInterrupt{conn: conn, done: make(chan error)}
+	stop := context.AfterFunc(ctx, interrupt.close)
+	defer interrupt.report(ctx, stop, "logd control")
 	if err := conn.SetDeadline(deadline); err != nil {
 		return logcatClearRejected, fmt.Errorf("set control deadline: %w", err)
 	}

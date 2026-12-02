@@ -15,7 +15,6 @@ import (
 	"sync"
 	"unicode/utf16"
 
-	"github.com/electricbubble/gadb"
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/spf13/cobra"
@@ -23,6 +22,7 @@ import (
 	"github.com/AndroidGoLab/binder/binder"
 	internalOS "github.com/AndroidGoLab/binder/com/android/internal_/os"
 	"github.com/AndroidGoLab/binder/interop/gadb/proxy"
+	"github.com/AndroidGoLab/binder/interop/gadb/runner"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
@@ -74,12 +74,7 @@ func runRemoteMode(
 
 	tools := &ToolSet{sm: sm}
 
-	mcpServer := server.NewMCPServer(
-		"binder-mcp",
-		"1.0.0",
-		server.WithToolCapabilities(false),
-		server.WithRecovery(),
-	)
+	mcpServer := newNativeMCPServer()
 
 	tools.Register(mcpServer)
 	RegisterShellTools(mcpServer)
@@ -169,7 +164,7 @@ func connectRemote(
 // discoverDeviceSerial connects to the ADB server and returns the serial
 // of the first connected device.
 func discoverDeviceSerial() (string, error) {
-	client, err := gadb.NewClient()
+	client, err := runner.NewLocalADBClient()
 	if err != nil {
 		return "", fmt.Errorf("connecting to ADB server: %w", err)
 	}
