@@ -238,81 +238,7 @@ func (p *PackageInstallerProxy) UpdateSessionAppIcon(
 	sessionId int32,
 	appIcon graphics.Bitmap,
 ) (_err error) {
-	if true {
-		return fmt.Errorf("android.graphics.Bitmap appIcon: %w", parcel.ErrIncompleteCodec)
-	}
-	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstaller, MethodIPackageInstallerUpdateSessionAppIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstaller+"."+MethodIPackageInstallerUpdateSessionAppIcon, _err)
-	}
-	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Bitmap;"}, _method.Signature, false)
-	if _err != nil {
-		return fmt.Errorf("%s: %w", DescriptorIPackageInstaller+"."+MethodIPackageInstallerUpdateSessionAppIcon, _err)
-	}
-	var _adaptedAPI int
-	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
-		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
-		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return fmt.Errorf("%s: %w", DescriptorIPackageInstaller+"."+MethodIPackageInstallerUpdateSessionAppIcon, _err)
-		}
-	}
-	_data := parcel.New()
-	defer // Recycle the owned request parcel when the transaction returns.
-	//
-	// Example: preserve a request cleanup error even if the transaction fails.
-	func() {
-		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
-			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstaller+"."+MethodIPackageInstallerUpdateSessionAppIcon, "request", _cleanupErr)
-		}
-	}()
-	if _adaptedAPI != 0 {
-		_data.SetTargetAPILevel(_adaptedAPI)
-	}
-	_data.WriteInterfaceToken(DescriptorIPackageInstaller)
-	if _paramMap == nil {
-		_data.WriteInt32(sessionId)
-		_data.WriteInt32(0)
-	} else {
-		for _di, _pi := range _paramMap {
-			switch _pi {
-			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstaller+"."+MethodIPackageInstallerUpdateSessionAppIcon, _di, _err)
-				}
-			case 0:
-				_data.WriteInt32(sessionId)
-			case 1:
-				_data.WriteInt32(0)
-			}
-		}
-	}
-	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
-	_replyOwned := _reply != nil && _reply != _data
-	if _replyOwned {
-		defer // Recycle the owned reply parcel when the transaction returns.
-		//
-		// Example: preserve a reply cleanup error even if the transaction fails.
-		func() {
-			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
-				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstaller+"."+MethodIPackageInstallerUpdateSessionAppIcon, "reply", _cleanupErr)
-			}
-		}()
-	}
-	if _err != nil {
-		return _err
-	}
-	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageInstaller+"."+MethodIPackageInstallerUpdateSessionAppIcon)
-	}
-
-	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
-	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
-
-	return nil
+	return fmt.Errorf("android.graphics.Bitmap appIcon: %w", parcel.ErrIncompleteCodec)
 }
 
 // UpdateSessionAppLabel invokes updateSessionAppLabel on the Binder endpoint and processes its reply.
@@ -2828,23 +2754,10 @@ func (s *PackageInstallerStub) OnTransaction(
 	case TransactionIPackageInstallerUpdateSessionAppIcon:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)
-		_arg_sessionId, _err := _data.ReadInt32()
-		if _err != nil {
+		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		var _arg_appIcon graphics.Bitmap
-		if _err := fmt.Errorf("android.graphics.Bitmap _arg_appIcon: %w", parcel.ErrIncompleteCodec); _err != nil {
-			return nil, _err
-		}
-		_decodeScope.Commit()
-		_err = s.Impl.UpdateSessionAppIcon(ctx, _arg_sessionId, _arg_appIcon)
-		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		return _reply, nil
+		return nil, fmt.Errorf("android.graphics.Bitmap _arg_appIcon: %w", parcel.ErrIncompleteCodec)
 	case TransactionIPackageInstallerUpdateSessionAppLabel:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)

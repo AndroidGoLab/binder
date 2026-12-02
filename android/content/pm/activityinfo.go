@@ -135,6 +135,9 @@ var _ parcel.Parcelable = (*ActivityInfo)(nil)
 // Example: a Bundle extra holding this Parcelable.
 func init() { parcel.RegisterParcelableClass[ActivityInfo]("android.content.pm.ActivityInfo") }
 
+// MarshalParcel writes the Java package-manager layout of ActivityInfo.
+//
+// Example: write a typed object's presence marker before invoking this codec.
 func (s *ActivityInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -210,6 +213,9 @@ func (s *ActivityInfo) MarshalParcel(
 	return nil
 }
 
+// UnmarshalParcel reads the Java package-manager layout into this ActivityInfo.
+//
+// Example: read the enclosing typed object marker before invoking this codec.
 func (s *ActivityInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {

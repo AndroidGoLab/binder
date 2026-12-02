@@ -71,6 +71,9 @@ var _ parcel.Parcelable = (*VersionedPackage)(nil)
 // Example: a Bundle extra holding this Parcelable.
 func init() { parcel.RegisterParcelableClass[VersionedPackage]("android.content.pm.VersionedPackage") }
 
+// MarshalParcel writes the Java package-manager layout of VersionedPackage.
+//
+// Example: write a typed object's presence marker before invoking this codec.
 func (s *VersionedPackage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -84,6 +87,9 @@ func (s *VersionedPackage) MarshalParcel(
 	return nil
 }
 
+// UnmarshalParcel reads the Java package-manager layout into this VersionedPackage.
+//
+// Example: read the enclosing typed object marker before invoking this codec.
 func (s *VersionedPackage) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {

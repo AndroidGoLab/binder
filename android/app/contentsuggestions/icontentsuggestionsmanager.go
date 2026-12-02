@@ -153,77 +153,7 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	bitmap graphics.Bitmap,
 	imageContextRequestExtras os.Bundle,
 ) (_err error) {
-	if true {
-		return fmt.Errorf("android.graphics.Bitmap bitmap: %w", parcel.ErrIncompleteCodec)
-	}
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
-	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap)
-	if _err != nil {
-		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, _err)
-	}
-	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Bitmap;", "Landroid/os/Bundle;"}, _method.Signature, false)
-	if _err != nil {
-		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, _err)
-	}
-	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
-		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, _err)
-		}
-	}
-	_identity := p.Remote.Identity()
-	_data := parcel.New()
-	defer // Recycle the owned request parcel when the transaction returns.
-	//
-	// Example: preserve a request cleanup error even if the transaction fails.
-	func() {
-		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
-			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, "request", _cleanupErr)
-		}
-	}()
-	_data.SetTargetAPILevel(_capabilities.APILevel)
-	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetWireFeatures(_capabilities.WireFeatures)
-	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	if _paramMap == nil {
-		_data.WriteInt32(_identity.UserID)
-		_data.WriteInt32(0)
-		_data.WriteInt32(1)
-		if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
-			return _err
-		}
-	} else {
-		for _di, _pi := range _paramMap {
-			switch _pi {
-			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, _di, _err)
-				}
-			case 0:
-				_data.WriteInt32(_identity.UserID)
-			case 1:
-				_data.WriteInt32(0)
-			case 2:
-				_data.WriteInt32(1)
-				if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
-					return _err
-				}
-			}
-		}
-	}
-	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
-	_replyOwned := _reply != nil && _reply != _data
-	if _replyOwned {
-		defer // Recycle the owned reply parcel when the transaction returns.
-		//
-		// Example: preserve a reply cleanup error even if the transaction fails.
-		func() {
-			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
-				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, "reply", _cleanupErr)
-			}
-		}()
-	}
-	return _err
+	return fmt.Errorf("android.graphics.Bitmap bitmap: %w", parcel.ErrIncompleteCodec)
 }
 
 // SuggestContentSelections invokes suggestContentSelections on the Binder endpoint without a service reply.
@@ -836,26 +766,7 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		var _arg_bitmap graphics.Bitmap
-		if _err := fmt.Errorf("android.graphics.Bitmap _arg_bitmap: %w", parcel.ErrIncompleteCodec); _err != nil {
-			return nil, _err
-		}
-		var _arg_imageContextRequestExtras os.Bundle
-		{
-			_nullInd, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _nullInd != 0 {
-				if _err = _arg_imageContextRequestExtras.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
-			}
-		}
-		var _err error
-		_decodeScope.Commit()
-		_err = s.Impl.ProvideContextBitmap(ctx, _arg_bitmap, _arg_imageContextRequestExtras)
-		return nil, _err
+		return nil, fmt.Errorf("android.graphics.Bitmap _arg_bitmap: %w", parcel.ErrIncompleteCodec)
 	case TransactionIContentSuggestionsManagerSuggestContentSelections:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)

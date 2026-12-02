@@ -95,6 +95,9 @@ func init() {
 	parcel.RegisterParcelableClass[SharedLibraryInfo]("android.content.pm.SharedLibraryInfo")
 }
 
+// MarshalParcel writes the Java package-manager layout of SharedLibraryInfo.
+//
+// Example: write a typed object's presence marker before invoking this codec.
 func (s *SharedLibraryInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -138,6 +141,9 @@ func (s *SharedLibraryInfo) MarshalParcel(
 	return nil
 }
 
+// UnmarshalParcel reads the Java package-manager layout into this SharedLibraryInfo.
+//
+// Example: read the enclosing typed object marker before invoking this codec.
 func (s *SharedLibraryInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {

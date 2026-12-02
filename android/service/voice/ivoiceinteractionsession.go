@@ -331,64 +331,7 @@ func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 	ctx context.Context,
 	screenshot graphics.Bitmap,
 ) (_err error) {
-	if true {
-		return fmt.Errorf("android.graphics.Bitmap screenshot: %w", parcel.ErrIncompleteCodec)
-	}
-	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionSession, MethodIVoiceInteractionSessionHandleScreenshot)
-	if _err != nil {
-		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, _err)
-	}
-	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/graphics/Bitmap;"}, _method.Signature, false)
-	if _err != nil {
-		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, _err)
-	}
-	var _adaptedAPI int
-	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
-		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
-		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, _err)
-		}
-	}
-	_data := parcel.New()
-	defer // Recycle the owned request parcel when the transaction returns.
-	//
-	// Example: preserve a request cleanup error even if the transaction fails.
-	func() {
-		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
-			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, "request", _cleanupErr)
-		}
-	}()
-	if _adaptedAPI != 0 {
-		_data.SetTargetAPILevel(_adaptedAPI)
-	}
-	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSession)
-	if _paramMap == nil {
-		_data.WriteInt32(0)
-	} else {
-		for _di, _pi := range _paramMap {
-			switch _pi {
-			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, _di, _err)
-				}
-			case 0:
-				_data.WriteInt32(0)
-			}
-		}
-	}
-	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
-	_replyOwned := _reply != nil && _reply != _data
-	if _replyOwned {
-		defer // Recycle the owned reply parcel when the transaction returns.
-		//
-		// Example: preserve a reply cleanup error even if the transaction fails.
-		func() {
-			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
-				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, "reply", _cleanupErr)
-			}
-		}()
-	}
-	return _err
+	return fmt.Errorf("android.graphics.Bitmap screenshot: %w", parcel.ErrIncompleteCodec)
 }
 
 // TaskStarted invokes taskStarted on the Binder endpoint without a service reply.
@@ -960,14 +903,7 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 	case TransactionIVoiceInteractionSessionHandleScreenshot:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)
-		var _arg_screenshot graphics.Bitmap
-		if _err := fmt.Errorf("android.graphics.Bitmap _arg_screenshot: %w", parcel.ErrIncompleteCodec); _err != nil {
-			return nil, _err
-		}
-		var _err error
-		_decodeScope.Commit()
-		_err = s.Impl.HandleScreenshot(ctx, _arg_screenshot)
-		return nil, _err
+		return nil, fmt.Errorf("android.graphics.Bitmap _arg_screenshot: %w", parcel.ErrIncompleteCodec)
 	case TransactionIVoiceInteractionSessionTaskStarted:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)

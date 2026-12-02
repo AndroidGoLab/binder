@@ -23769,87 +23769,7 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 	admin content.ComponentName,
 	icon graphics.Bitmap,
 ) (_err error) {
-	if true {
-		return fmt.Errorf("android.graphics.Bitmap icon: %w", parcel.ErrIncompleteCodec)
-	}
-	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, _err)
-	}
-	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Landroid/graphics/Bitmap;"}, _method.Signature, false)
-	if _err != nil {
-		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, _err)
-	}
-	var _adaptedAPI int
-	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
-		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
-		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, _err)
-		}
-	}
-	_data := parcel.New()
-	defer // Recycle the owned request parcel when the transaction returns.
-	//
-	// Example: preserve a request cleanup error even if the transaction fails.
-	func() {
-		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
-			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, "request", _cleanupErr)
-		}
-	}()
-	if _adaptedAPI != 0 {
-		_data.SetTargetAPILevel(_adaptedAPI)
-	}
-	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
-	if _paramMap == nil {
-		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-			return _err
-		}
-		_data.WriteInt32(0)
-	} else {
-		for _di, _pi := range _paramMap {
-			switch _pi {
-			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, _di, _err)
-				}
-			case 0:
-				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
-					return _err
-				}
-			case 1:
-				_data.WriteInt32(0)
-			}
-		}
-	}
-	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
-	_replyOwned := _reply != nil && _reply != _data
-	if _replyOwned {
-		defer // Recycle the owned reply parcel when the transaction returns.
-		//
-		// Example: preserve a reply cleanup error even if the transaction fails.
-		func() {
-			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
-				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, "reply", _cleanupErr)
-			}
-		}()
-	}
-	if _err != nil {
-		return _err
-	}
-	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon)
-	}
-
-	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
-	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
-
-	return nil
+	return fmt.Errorf("android.graphics.Bitmap icon: %w", parcel.ErrIncompleteCodec)
 }
 
 // SetSystemUpdatePolicy invokes setSystemUpdatePolicy on the Binder endpoint and processes its reply.
@@ -48142,20 +48062,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_icon graphics.Bitmap
-		if _err := fmt.Errorf("android.graphics.Bitmap _arg_icon: %w", parcel.ErrIncompleteCodec); _err != nil {
-			return nil, _err
-		}
-		var _err error
-		_decodeScope.Commit()
-		_err = s.Impl.SetUserIcon(ctx, _arg_admin, _arg_icon)
-		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		return _reply, nil
+		return nil, fmt.Errorf("android.graphics.Bitmap _arg_icon: %w", parcel.ErrIncompleteCodec)
 	case TransactionIDevicePolicyManagerSetSystemUpdatePolicy:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)

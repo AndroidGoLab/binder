@@ -1086,12 +1086,7 @@ func (p *TunerProxy) GetImage(
 		_result = _zero_result
 	}()
 
-	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
-		return _result, _err
-	}
-	_decodeScope.Commit()
-
-	return _result, nil
+	return _result, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult)
 }
 
 // StartBackgroundScan invokes startBackgroundScan on the Binder endpoint and processes its reply.
@@ -2172,7 +2167,7 @@ func (s *TunerStub) OnTransaction(
 		}
 		_decodeScope.Commit()
 		_, _err = s.Impl.GetImage(ctx, _arg_id)
-		if _err == nil && true {
+		if _err == nil {
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()

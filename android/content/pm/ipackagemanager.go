@@ -16009,12 +16009,7 @@ func (p *PackageManagerProxy) GetInstantAppIcon(
 		_result = _zero_result
 	}()
 
-	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
-		return _result, _err
-	}
-	_decodeScope.Commit()
-
-	return _result, nil
+	return _result, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult)
 }
 
 // IsInstantApp invokes isInstantApp on the Binder endpoint and processes its reply.
@@ -22453,12 +22448,7 @@ func (p *PackageManagerProxy) GetArchivedAppIcon(
 		_result = _zero_result
 	}()
 
-	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
-		return _result, _err
-	}
-	_decodeScope.Commit()
-
-	return _result, nil
+	return _result, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult)
 }
 
 // IsAppArchivable invokes isAppArchivable on the Binder endpoint and processes its reply.
@@ -27878,7 +27868,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_decodeScope.Commit()
 		_, _err = s.Impl.GetInstantAppIcon(ctx, _arg_packageName)
-		if _err == nil && true {
+		if _err == nil {
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()
@@ -29555,7 +29545,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_decodeScope.Commit()
 		_, _err = s.Impl.GetArchivedAppIcon(ctx, _arg_packageName, _arg_user, _arg_callingPackageName)
-		if _err == nil && true {
+		if _err == nil {
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()

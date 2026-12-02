@@ -1659,82 +1659,7 @@ func (p *UserManagerProxy) SetUserIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
 ) (_err error) {
-	if true {
-		return fmt.Errorf("android.graphics.Bitmap icon: %w", parcel.ErrIncompleteCodec)
-	}
-	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetUserIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _err)
-	}
-	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Bitmap;"}, _method.Signature, false)
-	if _err != nil {
-		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _err)
-	}
-	var _adaptedAPI int
-	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
-		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
-		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _err)
-		}
-	}
-	_identity := p.Remote.Identity()
-	_data := parcel.New()
-	defer // Recycle the owned request parcel when the transaction returns.
-	//
-	// Example: preserve a request cleanup error even if the transaction fails.
-	func() {
-		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
-			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, "request", _cleanupErr)
-		}
-	}()
-	if _adaptedAPI != 0 {
-		_data.SetTargetAPILevel(_adaptedAPI)
-	}
-	_data.WriteInterfaceToken(DescriptorIUserManager)
-	if _paramMap == nil {
-		_data.WriteInt32(_identity.UserID)
-		_data.WriteInt32(0)
-	} else {
-		for _di, _pi := range _paramMap {
-			switch _pi {
-			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _di, _err)
-				}
-			case 0:
-				_data.WriteInt32(_identity.UserID)
-			case 1:
-				_data.WriteInt32(0)
-			}
-		}
-	}
-	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
-	_replyOwned := _reply != nil && _reply != _data
-	if _replyOwned {
-		defer // Recycle the owned reply parcel when the transaction returns.
-		//
-		// Example: preserve a reply cleanup error even if the transaction fails.
-		func() {
-			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
-				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, "reply", _cleanupErr)
-			}
-		}()
-	}
-	if _err != nil {
-		return _err
-	}
-	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon)
-	}
-
-	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
-	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
-
-	return nil
+	return fmt.Errorf("android.graphics.Bitmap icon: %w", parcel.ErrIncompleteCodec)
 }
 
 // GetUserIcon invokes getUserIcon on the Binder endpoint and processes its reply.
@@ -6322,122 +6247,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 	accountType string,
 	accountOptions PersistableBundle,
 ) (_result UserHandle, _err error) {
-	if true {
-		return _result, fmt.Errorf("android.graphics.Bitmap userIcon: %w", parcel.ErrIncompleteCodec)
-	}
-	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithAttributes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _err)
-	}
-	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/graphics/Bitmap;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/PersistableBundle;"}, _method.Signature, false)
-	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _err)
-	}
-	var _adaptedAPI int
-	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
-		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
-		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _err)
-		}
-	}
-	_data := parcel.New()
-	defer // Recycle the owned request parcel when the transaction returns.
-	//
-	// Example: preserve a request cleanup error even if the transaction fails.
-	func() {
-		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
-			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, "request", _cleanupErr)
-		}
-	}()
-	if _adaptedAPI != 0 {
-		_data.SetTargetAPILevel(_adaptedAPI)
-	}
-	_data.WriteInterfaceToken(DescriptorIUserManager)
-	if _paramMap == nil {
-		_data.WriteString16(userName)
-		_data.WriteString16(userType)
-		_data.WriteInt32(flags)
-		_data.WriteInt32(0)
-		_data.WriteString16(accountName)
-		_data.WriteString16(accountType)
-		_data.WriteInt32(1)
-		if _err := accountOptions.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
-		}
-	} else {
-		for _di, _pi := range _paramMap {
-			switch _pi {
-			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _di, _err)
-				}
-			case 0:
-				_data.WriteString16(userName)
-			case 1:
-				_data.WriteString16(userType)
-			case 2:
-				_data.WriteInt32(flags)
-			case 3:
-				_data.WriteInt32(0)
-			case 4:
-				_data.WriteString16(accountName)
-			case 5:
-				_data.WriteString16(accountType)
-			case 6:
-				_data.WriteInt32(1)
-				if _err := accountOptions.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
-				}
-			}
-		}
-	}
-	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
-	_replyOwned := _reply != nil && _reply != _data
-	if _replyOwned {
-		defer // Recycle the owned reply parcel when the transaction returns.
-		//
-		// Example: preserve a reply cleanup error even if the transaction fails.
-		func() {
-			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
-				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, "reply", _cleanupErr)
-			}
-		}()
-	}
-	if _err != nil {
-		return _result, _err
-	}
-	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes)
-	}
-
-	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
-	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result UserHandle
-		_result = _zero_result
-	}()
-
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
-		}
-	}
-	_decodeScope.Commit()
-
-	return _result, nil
+	return _result, fmt.Errorf("android.graphics.Bitmap userIcon: %w", parcel.ErrIncompleteCodec)
 }
 
 // SetSeedAccountData invokes setSeedAccountData on the Binder endpoint and processes its reply.
@@ -10686,20 +10496,7 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		var _arg_icon graphics.Bitmap
-		if _err := fmt.Errorf("android.graphics.Bitmap _arg_icon: %w", parcel.ErrIncompleteCodec); _err != nil {
-			return nil, _err
-		}
-		var _err error
-		_decodeScope.Commit()
-		_err = s.Impl.SetUserIcon(ctx, _arg_icon)
-		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		return _reply, nil
+		return nil, fmt.Errorf("android.graphics.Bitmap _arg_icon: %w", parcel.ErrIncompleteCodec)
 	case TransactionIUserManagerGetUserIcon:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)
@@ -11779,56 +11576,16 @@ func (s *UserManagerStub) OnTransaction(
 	case TransactionIUserManagerCreateUserWithAttributes:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)
-		_arg_userName, _err := _data.ReadString16()
-		if _err != nil {
+		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_arg_userType, _err := _data.ReadString16()
-		if _err != nil {
+		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_arg_flags, _err := _data.ReadInt32()
-		if _err != nil {
+		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		var _arg_userIcon graphics.Bitmap
-		if _err := fmt.Errorf("android.graphics.Bitmap _arg_userIcon: %w", parcel.ErrIncompleteCodec); _err != nil {
-			return nil, _err
-		}
-		_arg_accountName, _err := _data.ReadString16()
-		if _err != nil {
-			return nil, _err
-		}
-		_arg_accountType, _err := _data.ReadString16()
-		if _err != nil {
-			return nil, _err
-		}
-		var _arg_accountOptions PersistableBundle
-		{
-			_nullInd, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _nullInd != 0 {
-				if _err = _arg_accountOptions.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
-			}
-		}
-		var _result UserHandle
-		_decodeScope.Commit()
-		_result, _err = s.Impl.CreateUserWithAttributes(ctx, _arg_userName, _arg_userType, _arg_flags, _arg_userIcon, _arg_accountName, _arg_accountType, _arg_accountOptions)
-		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
-			return nil, _err
-		}
-		return _reply, nil
+		return nil, fmt.Errorf("android.graphics.Bitmap _arg_userIcon: %w", parcel.ErrIncompleteCodec)
 	case TransactionIUserManagerSetSeedAccountData:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)

@@ -6019,12 +6019,7 @@ func (p *WindowManagerProxy) ScreenshotWallpaper(
 		_result = _zero_result
 	}()
 
-	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
-		return _result, _err
-	}
-	_decodeScope.Commit()
-
-	return _result, nil
+	return _result, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult)
 }
 
 // MirrorWallpaperSurface invokes mirrorWallpaperSurface on the Binder endpoint and processes its reply.
@@ -13016,12 +13011,7 @@ func (p *WindowManagerProxy) SnapshotTaskForRecents(
 		_result = _zero_result
 	}()
 
-	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
-		return _result, _err
-	}
-	_decodeScope.Commit()
-
-	return _result, nil
+	return _result, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult)
 }
 
 // SetRecentsAppBehindSystemBars invokes setRecentsAppBehindSystemBars on the Binder endpoint and processes its reply.
@@ -16519,7 +16509,7 @@ func (s *WindowManagerStub) OnTransaction(
 		var _err error
 		_decodeScope.Commit()
 		_, _err = s.Impl.ScreenshotWallpaper(ctx)
-		if _err == nil && true {
+		if _err == nil {
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()
@@ -18524,7 +18514,7 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_decodeScope.Commit()
 		_, _err = s.Impl.SnapshotTaskForRecents(ctx, _arg_taskId)
-		if _err == nil && true {
+		if _err == nil {
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()

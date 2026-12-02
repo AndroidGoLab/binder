@@ -4838,126 +4838,7 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 	description ActivityManagerTaskDescription,
 	thumbnail graphics.Bitmap,
 ) (_result int32, _err error) {
-	if true {
-		return _result, fmt.Errorf("android.graphics.Bitmap thumbnail: %w", parcel.ErrIncompleteCodec)
-	}
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
-	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAddAppTask)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask, _err)
-	}
-	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/content/Intent;", "Landroid/app/ActivityManager$TaskDescription;", "Landroid/graphics/Bitmap;"}, _method.Signature, false)
-	if _err != nil {
-		return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask, _err)
-	}
-	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
-		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
-			return _result, fmt.Errorf("%s: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask, _err)
-		}
-	}
-	_data := parcel.New()
-	defer // Recycle the owned request parcel when the transaction returns.
-	//
-	// Example: preserve a request cleanup error even if the transaction fails.
-	func() {
-		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
-			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask, "request", _cleanupErr)
-		}
-	}()
-	_data.SetTargetAPILevel(_capabilities.APILevel)
-	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
-	_data.SetWireFeatures(_capabilities.WireFeatures)
-	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
-	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
-	if _paramMap == nil {
-		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
-			return _result, _err
-		}
-		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
-		}
-		_data.WriteInt32(1)
-		if _err := description.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
-		}
-		_data.WriteInt32(0)
-	} else {
-		for _di, _pi := range _paramMap {
-			switch _pi {
-			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask, _di, _err)
-				}
-			case 0:
-				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
-					return _result, _err
-				}
-			case 1:
-				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
-				}
-			case 2:
-				_data.WriteInt32(1)
-				if _err := description.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
-				}
-			case 3:
-				_data.WriteInt32(0)
-			}
-		}
-	}
-	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
-	_replyOwned := _reply != nil && _reply != _data
-	if _replyOwned {
-		defer // Recycle the owned reply parcel when the transaction returns.
-		//
-		// Example: preserve a reply cleanup error even if the transaction fails.
-		func() {
-			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
-				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask, "reply", _cleanupErr)
-			}
-		}()
-	}
-	if _err != nil {
-		return _result, _err
-	}
-	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityTaskManager+"."+MethodIActivityTaskManagerAddAppTask)
-	}
-	_reply.SetTargetAPILevel(_data.TargetAPILevel())
-	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
-		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-	}
-	if _reply.WireFeatures() == nil {
-		_reply.SetWireFeatures(_data.WireFeatures())
-	}
-	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
-
-	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
-	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	defer // Remove provisional values when reply decoding fails.
-	//
-	// Example: preserve the caller's inout arguments after a later field fails.
-	func() {
-		if _err == nil {
-			return
-		}
-		var _zero_result int32
-		_result = _zero_result
-	}()
-
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	_decodeScope.Commit()
-
-	return _result, nil
+	return _result, fmt.Errorf("android.graphics.Bitmap thumbnail: %w", parcel.ErrIncompleteCodec)
 }
 
 // GetAppTaskThumbnailSize invokes getAppTaskThumbnailSize on the Binder endpoint and processes its reply.
@@ -11966,13 +11847,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 	case TransactionIActivityTaskManagerAddAppTask:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)
-		var _arg_activityToken binder.IBinder
-		{
-			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
-			if _err != nil {
-				return nil, _err
-			}
-			_arg_activityToken = _activityTokenBinder
+		if _, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{}); _err != nil {
+			return nil, _err
 		}
 		var _arg_intent androidContent.Intent
 		{
@@ -11998,34 +11874,7 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_thumbnail graphics.Bitmap
-		if _err := fmt.Errorf("android.graphics.Bitmap _arg_thumbnail: %w", parcel.ErrIncompleteCodec); _err != nil {
-			return nil, _err
-		}
-		var _result int32
-		var _err error
-		_decodeScope.Commit()
-		_result, _err = s.Impl.AddAppTask(ctx, _arg_activityToken, _arg_intent, _arg_description, _arg_thumbnail)
-		_reply := parcel.New()
-		_replyOwned := true
-		defer func() {
-			if _replyOwned {
-				_ = _reply.Recycle()
-			}
-		}()
-		_reply.SetTargetAPILevel(_data.TargetAPILevel())
-		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
-		_reply.SetWireFeatures(_data.WireFeatures())
-		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			_replyOwned = false
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(_result)
-		_replyOwned = false
-		return _reply, nil
+		return nil, fmt.Errorf("android.graphics.Bitmap _arg_thumbnail: %w", parcel.ErrIncompleteCodec)
 	case TransactionIActivityTaskManagerGetAppTaskThumbnailSize:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)

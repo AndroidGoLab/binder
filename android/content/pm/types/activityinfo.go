@@ -130,6 +130,9 @@ func (s *ActivityInfo) SetString8Value(
 
 var _ parcel.Parcelable = (*ActivityInfo)(nil)
 
+// MarshalParcel writes the Java package-manager layout of ActivityInfo.
+//
+// Example: write a typed object's presence marker before invoking this codec.
 func (s *ActivityInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -205,6 +208,9 @@ func (s *ActivityInfo) MarshalParcel(
 	return nil
 }
 
+// UnmarshalParcel reads the Java package-manager layout into this ActivityInfo.
+//
+// Example: read the enclosing typed object marker before invoking this codec.
 func (s *ActivityInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
