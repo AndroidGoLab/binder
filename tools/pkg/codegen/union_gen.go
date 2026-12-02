@@ -348,7 +348,7 @@ func writeUnionUnmarshalParcel(
 				f.P("\t\tif _, _err = p.ReadInt32(); _err != nil {")
 				f.P("\t\t\treturn _err")
 				f.P("\t\t}")
-				f.P("\t\tif _err = u.%s.UnmarshalParcel(p); _err != nil {", goFieldName)
+				f.P("\t\tif _err = parcel.ReadTypedInlineChild(p, &u.%s); _err != nil {", goFieldName)
 				f.P("\t\t\treturn _err")
 				f.P("\t\t}")
 			}

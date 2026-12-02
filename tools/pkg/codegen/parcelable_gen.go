@@ -678,7 +678,7 @@ func writeUnmarshalParcel(
 				f.P("\tif _, _err = p.ReadInt32(); _err != nil { // non-null indicator")
 				f.P("\t\treturn _err")
 				f.P("\t}")
-				f.P("\tif _err = s.%s.UnmarshalParcel(p); _err != nil {", goFieldName)
+				f.P("\tif _err = parcel.ReadTypedInlineChild(p, &s.%s); _err != nil {", goFieldName)
 				f.P("\t\treturn _err")
 				f.P("\t}")
 			}
@@ -730,10 +730,17 @@ func emitCompositeFDDecode(
 	receiver string,
 ) {
 	f.P("\t_fdScope := p.BeginFDDecode()")
+	emitCompositeStage(f, receiver)
+	f.P("\tdefer _fdScope.Finish(&_err)")
+}
+
+// emitCompositeStage isolates a receiver's changes until explicit publication.
+//
+// Example: preserve a Java point when its second coordinate cannot be decoded.
+func emitCompositeStage(f *GoFile, receiver string) {
 	f.P("\t_original := %s", receiver)
 	f.P("\t_staged := *%s", receiver)
 	f.P("\t%s = &_staged", receiver)
-	f.P("\tdefer _fdScope.Finish(&_err)")
 }
 
 // emitCompositeFDCommit settles an owning body before updating its receiver.
@@ -1587,6 +1594,15 @@ func writeJavaWireUnmarshalParcel(
 	ownsFD := javaFieldsMayOwnFD(wireFields)
 	if ownsFD {
 		emitCompositeFDDecode(f, "s")
+	} else if len(wireFields) != 0 {
+		emitCompositeStage(f, "s")
+	}
+	publish := func(indent string) {
+		if ownsFD {
+			emitCompositeFDCommit(f, indent, true)
+		} else if len(wireFields) != 0 {
+			f.P("%s*_original = _staged", indent)
+		}
 	}
 
 	bailedOut := false
@@ -1683,7 +1699,7 @@ fieldLoop:
 				f.P("\t\t}")
 				f.P("\t}")
 			} else {
-				f.P("\tif _err := s.%s.UnmarshalParcel(p); _err != nil {", goName)
+				f.P("\tif _err := parcel.ReadTypedInlineChild(p, &s.%s); _err != nil {", goName)
 				f.P("\t\treturn _err")
 				f.P("\t}")
 			}
@@ -1852,7 +1868,7 @@ fieldLoop:
 					if elem.GoType != "" {
 						identity = elem.GoType
 					}
-					emitCompositeFDCommit(f, "\t\t\t\t\t", ownsFD)
+					publish("\t\t\t\t\t")
 					f.P("\t\t\t\t\treturn nil // non-null %s: cannot skip", identity)
 					f.P("\t\t\t\t}")
 					f.P("\t\t\t}")
@@ -1946,7 +1962,7 @@ fieldLoop:
 				f.P("\t\t\treturn _arrErr")
 				f.P("\t\t}")
 				f.P("\t\tif _arrLen > 0 {")
-				emitCompositeFDCommit(f, "\t\t\t", ownsFD)
+				publish("\t\t\t")
 				f.P("\t\t\treturn nil // non-empty typed_array %s: cannot skip", wf.Name)
 				f.P("\t\t}")
 				f.P("\t}")
@@ -1993,7 +2009,7 @@ fieldLoop:
 				f.P("\t\t\treturn _opaqueErr")
 				f.P("\t\t}")
 				f.P("\t\tif _opaqueFlag != 0 {")
-				emitCompositeFDCommit(f, "\t\t\t", ownsFD)
+				publish("\t\t\t")
 				f.P("\t\t\treturn nil // non-null %s: cannot skip unknown-size typed object", wf.Name)
 				f.P("\t\t}")
 				f.P("\t}")
@@ -2012,7 +2028,7 @@ fieldLoop:
 				// TODO: Intent.UnmarshalParcel stops here at SourceBounds
 				// because Rect is not modeled, returning a partial Intent
 				// with no error.
-				emitCompositeFDCommit(f, "\t", ownsFD)
+				publish("\t")
 				f.P("\treturn nil // opaque %s: cannot skip without known wire format", wf.Name)
 				bailedOut = true
 				break fieldLoop
@@ -2077,7 +2093,7 @@ fieldLoop:
 	// Omit trailing return nil when the loop ended with an opaque bail-out
 	// return, since the bail-out already returns.
 	if !bailedOut || bailedInGate {
-		emitCompositeFDCommit(f, "\t", ownsFD)
+		publish("\t")
 		f.P("\treturn nil")
 	}
 	f.P("}")
@@ -2089,11 +2105,13 @@ fieldLoop:
 // Example: strings and integer arrays have no descriptor handoff.
 func javaFieldsMayOwnFD(fields []parser.JavaWireField) bool {
 	for _, field := range fields {
+		if _, ok := javaWireMethodMap[field.WriteMethod]; ok {
+			continue
+		}
 		switch field.WriteMethod {
-		case "int", "long", "float", "double", "byte", "boolean", "string8", "string16",
-			"int_array", "long_array", "float_array", "double_array", "byte_array", "boolean_array",
+		case "int_array", "long_array", "string_array", "string_list",
 			"string8_array", "string16_set", "flagged_string8_array", "string16_entries",
-			"required_int_array", "required_float_array", "nullable_uuid128", "sparse_int32_arrays":
+			"nullable_uuid128", "sparse_int32_arrays", "component_name":
 			continue
 		default:
 			return true
