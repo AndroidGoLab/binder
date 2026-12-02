@@ -54,7 +54,9 @@ func ReadNamedCreator[T any, PT interface {
 }](
 	p *Parcel,
 	class string,
-) (PT, error) {
+) (_ PT, err error) {
+	scope := p.BeginFDDecode()
+	defer scope.Finish(&err)
 	name, err := p.ReadNullableString16()
 	if err != nil || name == nil {
 		return nil, err
@@ -143,7 +145,9 @@ func ReadJavaCreatorList[T any, PT interface {
 	p *Parcel,
 	framing JavaListFraming,
 	class string,
-) ([]PT, error) {
+) (_ []PT, err error) {
+	scope := p.BeginFDDecode()
+	defer scope.Finish(&err)
 	if err := framing.validate(); err != nil {
 		return nil, err
 	}

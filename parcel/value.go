@@ -404,7 +404,9 @@ func (SerializableValue) Tag() valueTag { return valueTag(ValSerializable) }
 // ReadValue reads one Parcel.writeValue value, tag included.
 //
 // Example: decode a writeList element.
-func (p *Parcel) ReadValue() (Value, error) {
+func (p *Parcel) ReadValue() (_ Value, err error) {
+	scope := p.BeginFDDecode()
+	defer scope.Finish(&err)
 	return p.readValue(0)
 }
 
@@ -412,18 +414,27 @@ func (p *Parcel) ReadValue() (Value, error) {
 // whose tag the caller has already read.
 //
 // Example: step over an unmodelled field written with writeValue.
-func (p *Parcel) SkipWriteValue(typeTag int32) error {
-	_, err := p.readValueBody(typeTag, 0)
-	return err
+func (p *Parcel) SkipWriteValue(typeTag int32) (err error) {
+	scope := p.BeginFDDecode()
+	defer scope.Finish(&err)
+	if _, err := p.readValueBody(typeTag, 0); err != nil {
+		return err
+	}
+	return p.rollbackFDActionsSince(scope.mark.index)
 }
 
 // ReadValueSpan reads one Parcel.writeValue value, tag included, and
-// returns a copy of its raw bytes.
+// returns a copy of its raw bytes, not transferable descriptors or object offsets.
 //
-// Example: keep a value to write back verbatim.
-func (p *Parcel) ReadValueSpan() ([]byte, error) {
+// Example: keep an object-free value to write back verbatim.
+func (p *Parcel) ReadValueSpan() (_ []byte, err error) {
+	scope := p.BeginFDDecode()
+	defer scope.Finish(&err)
 	start := p.Position()
-	if _, err := p.ReadValue(); err != nil {
+	if _, err := p.readValue(0); err != nil {
+		return nil, err
+	}
+	if err := p.rollbackFDActionsSince(scope.mark.index); err != nil {
 		return nil, err
 	}
 	return append([]byte(nil), p.Data()[start:p.Position()]...), nil
@@ -432,9 +443,13 @@ func (p *Parcel) ReadValueSpan() ([]byte, error) {
 // SkipWriteList reads and discards a Parcel.writeList list.
 //
 // Example: step over an unmodelled List field.
-func (p *Parcel) SkipWriteList() error {
-	_, err := p.readValueList(0)
-	return err
+func (p *Parcel) SkipWriteList() (err error) {
+	scope := p.BeginFDDecode()
+	defer scope.Finish(&err)
+	if _, err := p.readValueList(0); err != nil {
+		return err
+	}
+	return p.rollbackFDActionsSince(scope.mark.index)
 }
 
 // WriteValue writes v as Parcel.writeValue does: the tag, a length prefix
@@ -494,6 +509,9 @@ func (p *Parcel) readValueBody(
 	}
 	start := p.Position()
 	end := start + int(length)
+	previous := p.ReadLimit()
+	p.SetReadLimit(end)
+	defer p.SetReadLimit(previous)
 	v, err := p.readValueContent(tag, depth, end)
 	if err != nil {
 		return nil, err

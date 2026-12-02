@@ -87,6 +87,11 @@ func (s *ScreenCaptureResults) Close() error {
 	return err
 }
 
+// ReleaseFDDecode releases a completed capture discarded by an enclosing decode.
+//
+// Example: a late callback validation failure releases both buffer and fence.
+func (s *ScreenCaptureResults) ReleaseFDDecode() error { return s.Close() }
+
 // UnmarshalParcel decodes a capture result and takes ownership of its descriptors.
 // On failure it releases descriptors already read; received parcels retain unread ones.
 //
@@ -114,6 +119,10 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 	func() {
 		if _err != nil {
 			_err = errors.Join(_err, s.Close())
+			return
+		}
+		if s.Buffer != nil || s.GainMap != nil || s.owner.fenceOwned {
+			p.EnrollFDDecodeRelease(s)
 		}
 	}()
 
@@ -123,9 +132,9 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 	}
 	if hasBuffer {
 		if structuredCaptureArgs(profile) {
-			s.Buffer, err = gralloc.ReadOwnedNativeGraphicBuffer(p)
+			s.Buffer, err = gralloc.TakeOwnedNativeGraphicBuffer(p)
 		} else {
-			s.Buffer, err = gralloc.ReadOwnedGraphicBuffer(p)
+			s.Buffer, err = gralloc.TakeOwnedGraphicBuffer(p)
 		}
 		if err != nil {
 			return fmt.Errorf("reading GraphicBuffer: %w", err)
@@ -150,7 +159,7 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 		if _, err := p.Read(int(size)); err != nil {
 			return fmt.Errorf("reading fence data: %w", err)
 		}
-		s.FenceFD, err = p.ReadOwnedFileDescriptor()
+		s.FenceFD, err = p.TakeOwnedFileDescriptor()
 		if err != nil {
 			return fmt.Errorf("reading fence fd: %w", err)
 		}
@@ -187,7 +196,7 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 		return fmt.Errorf("reading hasGainMap: %w", err)
 	}
 	if hasGainMap {
-		s.GainMap, err = gralloc.ReadOwnedGraphicBuffer(p)
+		s.GainMap, err = gralloc.TakeOwnedGraphicBuffer(p)
 		if err != nil {
 			return fmt.Errorf("reading gain map: %w", err)
 		}

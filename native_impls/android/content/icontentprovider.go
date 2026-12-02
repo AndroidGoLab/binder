@@ -77,9 +77,14 @@ func (p *ContentProviderProxy) Call(
 	if err != nil {
 		return nil, fmt.Errorf("IContentProvider.call(%q): %w", method, err)
 	}
+	if reply == nil || reply == data {
+		return nil, fmt.Errorf("IContentProvider.call(%q): missing distinct reply", method)
+	}
 	if err := binder.ReadStatus(reply); err != nil {
 		return nil, fmt.Errorf("IContentProvider.call(%q): %w", method, err)
 	}
+	scope := reply.BeginTypedFDDecode()
+	defer scope.Finish(&_err)
 	result, err := reply.ReadBaseBundle()
 	if err != nil {
 		return nil, fmt.Errorf("IContentProvider.call(%q): decoding reply bundle: %w", method, err)

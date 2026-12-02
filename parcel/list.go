@@ -98,7 +98,9 @@ func WriteTypedList[T Parcelable](
 func ReadTypedList[T Parcelable](
 	p *Parcel,
 	factory func() T,
-) ([]T, error) {
+) (_ []T, err error) {
+	scope := p.BeginFDDecode()
+	defer scope.Finish(&err)
 	count, err := p.ReadInt32()
 	if err != nil {
 		return nil, err

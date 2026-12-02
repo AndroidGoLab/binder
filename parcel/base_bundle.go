@@ -101,7 +101,9 @@ func (b *BaseBundle) UnmarshalParcel(p *Parcel) error {
 // -1 is a null bundle (nil).
 //
 // Example: read Intent extras.
-func (p *Parcel) ReadBaseBundle() (*BaseBundle, error) {
+func (p *Parcel) ReadBaseBundle() (_ *BaseBundle, err error) {
+	scope := p.BeginFDDecode()
+	defer scope.Finish(&err)
 	return p.readBaseBundle(0)
 }
 
@@ -167,10 +169,13 @@ func (p *Parcel) readBaseBundle(depth int) (*BaseBundle, error) {
 		return nil, fmt.Errorf("parcel: bad bundle magic %#x", uint32(magic))
 	}
 	start := p.Position()
-	end := start + int(length)
-	if end > p.Len() {
+	if int(length) > p.Len()-start {
 		return nil, fmt.Errorf("parcel: bundle length %d exceeds the %d remaining bytes", length, p.Len()-start)
 	}
+	end := start + int(length)
+	previous := p.ReadLimit()
+	p.SetReadLimit(end)
+	defer p.SetReadLimit(previous)
 	count, err := p.readArrayCount(8)
 	if err != nil {
 		return nil, fmt.Errorf("parcel: bundle: %w", err)

@@ -278,8 +278,9 @@ func sendCaptureFrame(ctx context.Context, receiver binder.TransactionReceiver) 
 		return err
 	}
 	p := captureFrameParcel(int32(fds[0]))
-	defer func() { resultErr = errors.Join(resultErr, p.Recycle(), unix.Close(fds[0]), unix.Close(fds[1])) }()
-	_, err := receiver.OnTransaction(ctx, TransactionIScreenCaptureListenerOnScreenCaptureCompleted, p)
+	received := parcel.FromReceivedBytes(p.Data(), p.Objects())
+	defer func() { resultErr = errors.Join(resultErr, received.Recycle(), p.Recycle(), unix.Close(fds[1])) }()
+	_, err := receiver.OnTransaction(ctx, TransactionIScreenCaptureListenerOnScreenCaptureCompleted, received)
 	return err
 }
 

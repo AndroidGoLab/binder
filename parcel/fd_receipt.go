@@ -143,3 +143,17 @@ func (p *Parcel) TakeParcelFileDescriptor() (int32, error) {
 	}
 	return p.readParcelFileDescriptor(mode)
 }
+
+// TakeFileDescriptorWithOwnership transfers exact typed receipts or preserves standalone borrowing.
+//
+// Example: a buffer owner closes transferred FDs but leaves standalone borrowed FDs alone.
+func (p *Parcel) TakeFileDescriptorWithOwnership() (int32, bool, error) {
+	if p.fdDecode.strict == 0 {
+		return p.ReadFileDescriptorWithOwnership()
+	}
+	fd, err := p.readFileDescriptor(fdReadStrict)
+	if err != nil {
+		return AbsentFileDescriptor, false, err
+	}
+	return fd, true, nil
+}

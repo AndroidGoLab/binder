@@ -11,7 +11,15 @@ import (
 type parcelSquash struct {
 	writing bool
 	written map[Parcelable]int
-	read    map[int]Parcelable
+	read    map[int]squashedValue
+}
+
+// squashedValue couples a decoded identity to any provisional resource group.
+//
+// Example: refuse a back-reference after the underlying descriptor is disposed.
+type squashedValue struct {
+	value Parcelable
+	group *FDDecodeGroup
 }
 
 // EnableSquashing begins an identity-preserving write scope and returns its previous state.
@@ -86,28 +94,37 @@ func ReadSquashed[T any, PT interface {
 	p *Parcel,
 	destination PT,
 	reader SquashBodyReader[PT],
-) (PT, error) {
+) (_ PT, err error) {
+	scope := p.BeginFDDecode()
+	defer scope.Finish(&err)
 	offset, err := p.ReadInt32()
 	if err != nil {
 		return nil, err
 	}
 	body := p.Position()
 	if offset != 0 {
-		prior, ok := p.squash.read[body-int(offset)].(PT)
+		priorBody := body - int(offset)
+		entry := p.squash.read[priorBody]
+		prior, ok := entry.value.(PT)
 		if offset < 4 || offset%4 != 0 || !ok {
 			return nil, fmt.Errorf("parcel: invalid squash read offset %d at %d", offset, body-4)
+		}
+		if _, err := entry.group.Share(p); err != nil {
+			delete(p.squash.read, priorBody)
+			return nil, fmt.Errorf("parcel: squash offset %d: %w", offset, err)
 		}
 		return prior, nil
 	}
 	if destination == nil {
 		destination = new(T)
 	}
+	mark := p.MarkFDDecode()
 	if err := reader.ReadUnsquashed(destination, p); err != nil {
 		return nil, err
 	}
 	if p.squash.read == nil {
-		p.squash.read = make(map[int]Parcelable)
+		p.squash.read = make(map[int]squashedValue)
 	}
-	p.squash.read[body] = destination
+	p.squash.read[body] = squashedValue{value: destination, group: p.GroupFDDecode(mark)}
 	return destination, nil
 }

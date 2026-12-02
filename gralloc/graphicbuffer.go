@@ -25,7 +25,7 @@ const graphicBufferMagic uint32 = 0x47423031
 //
 // Example: decode a GraphicBuffer while preserving its parcel's FD semantics.
 func ReadGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
-	return readGraphicBuffer(p, graphicBufferPreserveOwnership)
+	return readEnrolledGraphicBuffer(p, graphicBufferPreserveOwnership)
 }
 
 // ReadOwnedGraphicBuffer returns a buffer whose descriptors the caller owns.
@@ -34,7 +34,7 @@ func ReadGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
 //
 // Example: decode a capture result that can outlive its source parcel.
 func ReadOwnedGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
-	return readGraphicBuffer(p, graphicBufferOwnDescriptors)
+	return readEnrolledGraphicBuffer(p, graphicBufferOwnDescriptors)
 }
 
 // ReadOwnedNativeGraphicBuffer owns a structured capture's transported descriptors.
@@ -42,8 +42,41 @@ func ReadOwnedGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
 //
 // Example: retain a GPU-only frame without opening a native mapper.
 func ReadOwnedNativeGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
+	return readEnrolledGraphicBuffer(p, graphicBufferNativeReadback)
+}
+
+// TakeOwnedGraphicBuffer acquires a buffer for an enclosing semantic owner without enrolling it separately.
+//
+// Example: a capture result closes its buffer on partial decode or enclosing discard.
+func TakeOwnedGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
+	return readGraphicBuffer(p, graphicBufferOwnDescriptors)
+}
+
+// TakeOwnedNativeGraphicBuffer acquires a lazy native buffer for an enclosing semantic owner.
+//
+// Example: a structured capture adopts the buffer and enrolls the completed result.
+func TakeOwnedNativeGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
 	return readGraphicBuffer(p, graphicBufferNativeReadback)
 }
+
+// readEnrolledGraphicBuffer enrolls only the complete FD-owning buffer.
+//
+// Example: a failed enclosing frame releases the buffer once.
+func readEnrolledGraphicBuffer(
+	p *parcel.Parcel,
+	mode graphicBufferMode,
+) (*Buffer, error) {
+	b, err := readGraphicBuffer(p, mode)
+	if err == nil && len(b.owner.fds) != 0 {
+		p.EnrollFDDecodeRelease(b)
+	}
+	return b, err
+}
+
+// ReleaseFDDecode releases a buffer discarded by its enclosing Parcel decode.
+//
+// Example: close the owned descriptors on aggregate rollback.
+func (b *Buffer) ReleaseFDDecode() error { return b.Close() }
 
 // graphicBufferMode specifies how to acquire and interpret received descriptors.
 //
@@ -119,10 +152,10 @@ func readGraphicBuffer(
 		var fd int32
 		var transferred bool
 		if mode != graphicBufferPreserveOwnership {
-			fd, err = p.ReadOwnedFileDescriptor()
+			fd, err = p.TakeOwnedFileDescriptor()
 			transferred = err == nil
 		} else {
-			fd, transferred, err = p.ReadFileDescriptorWithOwnership()
+			fd, transferred, err = p.TakeFileDescriptorWithOwnership()
 		}
 		if err != nil {
 			return nil, errors.Join(fmt.Errorf("reading fd %d: %w", i, err), closeGraphicBufferFDs(acquired))

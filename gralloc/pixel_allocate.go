@@ -81,6 +81,8 @@ func AllocatePixelRGBA(ctx context.Context, sm *servicemanager.ServiceManager, a
 	if err = binder.ReadStatus(reply); err != nil {
 		return nil, fmt.Errorf("status from Pixel allocator: %w", err)
 	}
+	scope := reply.BeginTypedFDDecode()
+	defer scope.Finish(&resultErr)
 	present, err := reply.ReadInt32()
 	if err != nil || present != 1 {
 		return nil, errors.Join(errors.New("invalid Pixel allocation result"), err)
@@ -215,7 +217,7 @@ func readOwnedParcelDescriptor(p *parcel.Parcel) (_ int32, resultErr error) {
 	if hasComm != 0 && hasComm != 1 {
 		return -1, errors.New("invalid communication descriptor flag")
 	}
-	fd, err := p.ReadOwnedFileDescriptor()
+	fd, err := p.TakeOwnedFileDescriptor()
 	if err != nil {
 		return -1, err
 	}
@@ -228,7 +230,7 @@ func readOwnedParcelDescriptor(p *parcel.Parcel) (_ int32, resultErr error) {
 		}
 	}()
 	if hasComm == 1 {
-		comm, err := p.ReadOwnedFileDescriptor()
+		comm, err := p.TakeOwnedFileDescriptor()
 		if err != nil {
 			return -1, err
 		}
