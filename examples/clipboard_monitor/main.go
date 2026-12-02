@@ -137,6 +137,8 @@ func setPrimaryClipText(
 
 // getPrimaryClipText reads the primary clip from the clipboard and extracts
 // text content using the generated ClipData.UnmarshalParcel.
+//
+// Example: read the active clipboard while honoring the target method signature.
 func getPrimaryClipText(
 	ctx context.Context,
 	remote binder.IBinder,

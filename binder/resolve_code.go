@@ -5,11 +5,10 @@ import (
 	"errors"
 )
 
-// ErrUnknownDescriptor reports that the transport has no transaction table
-// for an interface descriptor at all: no framework JAR scanned on the device
-// and no compiled version table defines it. That alone does not prove the
-// interface is stable; only callers that know it is (see
-// ResolveMethodOrCompiled) may then use compiled codes.
+// ErrUnknownDescriptor reports that authoritative target metadata does not define the interface.
+// Only callers that know the interface is stable may then use compiled codes.
+//
+// Example: ResolveMethodOrCompiled can use a frozen AIDL declaration after authoritative absence.
 var ErrUnknownDescriptor = errors.New("binder: no device transaction table for interface descriptor")
 
 // ErrUnknownMethod reports a method missing from a known interface descriptor.

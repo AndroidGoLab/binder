@@ -232,7 +232,10 @@ func scanMethodSources(
 // sameParameterSignature compares parameter layouts including completeness.
 //
 // Example: unknown is not the same declaration as zero arguments.
-func sameParameterSignature(a, b []string) bool {
+func sameParameterSignature(
+	a []string,
+	b []string,
+) bool {
 	return (a == nil) == (b == nil) && slices.Equal(a, b)
 }
 

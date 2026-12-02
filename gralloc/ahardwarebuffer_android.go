@@ -183,7 +183,8 @@ func (o *ahbOwner) copyInto(dst []byte) (result error) {
 //
 // Example: return a batch whose native handles survive Binder transport.
 func allocateNativeRGBA(
-	width, height int32,
+	width int32,
+	height int32,
 	count int,
 ) (_ []*Buffer, result error) {
 	if width <= 0 || height <= 0 || count < 1 || count > ahbMaxBufferCount {

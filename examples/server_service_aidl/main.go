@@ -96,7 +96,12 @@ func run(ctx context.Context) (resultErr error) {
 }
 
 // remoteTest looks up the service and calls it through binder IPC.
-func remoteTest(ctx context.Context, sm *servicemanager.ServiceManager) error {
+//
+// Example: verify a published PingService responds to Ping and Echo.
+func remoteTest(
+	ctx context.Context,
+	sm *servicemanager.ServiceManager,
+) error {
 	remote, err := sm.GetService(ctx, servicemanager.ServiceName(serviceName))
 	if err != nil {
 		return fmt.Errorf("get service: %w", err)
@@ -121,7 +126,12 @@ func remoteTest(ctx context.Context, sm *servicemanager.ServiceManager) error {
 }
 
 // inProcessTest calls the stub directly (no binder IPC).
-func inProcessTest(ctx context.Context, stub example.IPingService) error {
+//
+// Example: verify the service logic directly when shell policy denies publication.
+func inProcessTest(
+	ctx context.Context,
+	stub example.IPingService,
+) error {
 	result, err := stub.Ping(ctx)
 	if err != nil {
 		return fmt.Errorf("ping: %w", err)

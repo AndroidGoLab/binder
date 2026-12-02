@@ -9,6 +9,11 @@ import (
 	aidlerrors "github.com/AndroidGoLab/binder/errors"
 )
 
+// statusExtentWidth is the byte width of an inclusive int32 extent.
+//
+// Example: a size of four represents an empty payload.
+const statusExtentWidth = 4
+
 // skipFatReplyHeader reads the header size from the current position
 // and advances past the header data. The headerSize field is measured
 // from its own start, so we record the position before reading headerSize,
@@ -43,15 +48,11 @@ func skipStatusExtent(
 	if size == 0 {
 		return nil
 	}
-	// sizeWidth is the byte width of the inclusive int32 extent.
-	//
-	// Example: a size of four represents an empty payload.
-	const sizeWidth = 4
 	pos := p.Position()
-	if size < sizeWidth || int(size)-sizeWidth > p.Len()-pos || size%sizeWidth != 0 {
+	if size < statusExtentWidth || int(size)-statusExtentWidth > p.Len()-pos || size%statusExtentWidth != 0 {
 		return fmt.Errorf("binder: invalid %s size %d with %d payload bytes remaining", field, size, p.Len()-pos)
 	}
-	p.SetPosition(pos + (int(size) - sizeWidth))
+	p.SetPosition(pos + (int(size) - statusExtentWidth))
 	return nil
 }
 

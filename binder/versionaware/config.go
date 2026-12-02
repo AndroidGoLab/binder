@@ -15,6 +15,9 @@ func defaultCachePath() string {
 	return filepath.Join(os.TempDir(), ".binder_cache", "codes.gob")
 }
 
+// config selects transaction metadata sources, cache and capture capabilities.
+//
+// Example: restrict source discovery to the Android inventory for a target daemon.
 type config struct {
 	// CachePath is the file path where the resolved VersionTable
 	// is cached. Empty string disables caching.

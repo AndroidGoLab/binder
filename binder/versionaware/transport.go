@@ -617,7 +617,10 @@ func (t *Transport) RegisterReceiver(
 // RegisterLocalBinder records the owning stub alongside its profiled receiver.
 //
 // Example: local calls observe the same parcel profile as kernel callbacks.
-func (t *Transport) RegisterLocalBinder(ctx context.Context, reg binder.LocalBinderRegistration) uintptr {
+func (t *Transport) RegisterLocalBinder(
+	ctx context.Context,
+	reg binder.LocalBinderRegistration,
+) uintptr {
 	if registry, ok := t.inner.(binder.LocalBinderRegistry); ok {
 		reg.Receiver = &profiledReceiver{receiver: reg.Receiver, transport: t}
 		return registry.RegisterLocalBinder(ctx, reg)

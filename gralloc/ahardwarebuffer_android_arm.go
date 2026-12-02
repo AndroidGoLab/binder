@@ -56,12 +56,12 @@ func allocateAHB(d ahbMetadata) (ahbHandle, error) {
 // arm32CloneSymbol caches optional native import capability independently of allocation.
 //
 // Example: report a missing system symbol without disabling AllocateRGBA.
-var arm32CloneSymbol = sync.OnceValue(
-	// Resolve through the linker namespace that loaded the public Android library.
-	//
-	// Example: leave import unavailable when the system symbol is not exported here.
-	func() unsafe.Pointer { return C.resolve_ahb_clone() },
-)
+var arm32CloneSymbol = sync.OnceValue(resolveARM32CloneSymbol)
+
+// resolveARM32CloneSymbol looks up clone in the current linker namespace.
+//
+// Example: leave import unavailable when the namespace does not export the system symbol.
+func resolveARM32CloneSymbol() unsafe.Pointer { return C.resolve_ahb_clone() }
 
 // importAHB clones the borrowed native handle without transferring Go-owned descriptors.
 //

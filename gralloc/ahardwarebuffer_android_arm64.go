@@ -118,23 +118,23 @@ func prepareAHBFunction(
 // ahbCloneFunction caches the optional system API separately from allocation.
 //
 // Example: allocation remains available on an image that does not export clone.
-var ahbCloneFunction = sync.OnceValues(
-	// Load the clone entry point only when importing a received buffer.
-	//
-	// Example: the first screen capture pays lookup, not every frame.
-	func() (ahbFunction, error) {
-		lib, err := loadAHB()
-		if err != nil {
-			return ahbFunction{}, err
-		}
-		p, i := types.PointerTypeDescriptor, types.SInt32TypeDescriptor
-		f, err := prepareAHBFunction(lib.handle, "AHardwareBuffer_createFromHandle", i, p, p, i, p)
-		if err != nil {
-			return ahbFunction{}, fmt.Errorf("AHardwareBuffer_createFromHandle: %w", err)
-		}
-		return f, nil
-	},
-)
+var ahbCloneFunction = sync.OnceValues(loadAHBCloneFunction)
+
+// loadAHBCloneFunction resolves the clone entry point only when importing a buffer.
+//
+// Example: the first screen capture pays lookup, not every frame.
+func loadAHBCloneFunction() (ahbFunction, error) {
+	lib, err := loadAHB()
+	if err != nil {
+		return ahbFunction{}, err
+	}
+	p, i := types.PointerTypeDescriptor, types.SInt32TypeDescriptor
+	f, err := prepareAHBFunction(lib.handle, "AHardwareBuffer_createFromHandle", i, p, p, i, p)
+	if err != nil {
+		return ahbFunction{}, fmt.Errorf("AHardwareBuffer_createFromHandle: %w", err)
+	}
+	return f, nil
+}
 
 // importAHB clones the platform handle while leaving caller FDs owned by Go.
 //
