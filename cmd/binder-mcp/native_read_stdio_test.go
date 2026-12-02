@@ -46,7 +46,7 @@ func TestNativeReadStdioOnlyAcceptsTypedRequests(t *testing.T) {
 func TestRemoteNativeReadUsesFixedSelectedProcessAndTypedStdin(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
-	_, err := runRemoteNativeRead(t.Context(), nativeADBTarget{attachedSerial: "chosen-device"}, nativeReadRequest{Logcat: &nativeLogcatRequest{Lines: 3}})
+	_, err := runRemoteNativeRead(t.Context(), attachedReadRoute("chosen-device"), nativeReadRequest{Logcat: &nativeLogcatRequest{Lines: 3}})
 	require.Error(t, err)
 	script := `#!/bin/sh
 [ "$#" -eq 10 ] && [ "$1" = -s ] && [ "$2" = chosen-device ] && [ "$3" = shell ] && [ "$4" = -T ] && [ "$5" = -e ] && [ "$6" = none ] && [ "$7" = exec ] && [ "$8" = /data/local/tmp/binder-mcp ] && [ "$9" = --mode ] && [ "${10}" = native-read-stdio ] || exit 91
@@ -57,10 +57,10 @@ printf 'isolated diagnostic\n' >&2
 printf '%s' '{"version":1,"text":"device reply"}'
 `
 	require.NoError(t, os.WriteFile(filepath.Join(dir, "adb"), []byte(script), 0o700))
-	got, err := runRemoteNativeRead(t.Context(), nativeADBTarget{attachedSerial: "chosen-device"}, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: "/a literal;$(false)"}})
+	got, err := runRemoteNativeRead(t.Context(), attachedReadRoute("chosen-device"), nativeReadRequest{Directory: &nativeDirectoryRequest{Path: "/a literal;$(false)"}})
 	require.NoError(t, err)
 	require.Equal(t, "device reply", got)
-	got, err = runRemoteNativeRead(t.Context(), nativeADBTarget{attachedSerial: "wrong-device"}, nativeReadRequest{Directory: &nativeDirectoryRequest{Path: "/a literal;$(false)"}})
+	got, err = runRemoteNativeRead(t.Context(), attachedReadRoute("wrong-device"), nativeReadRequest{Directory: &nativeDirectoryRequest{Path: "/a literal;$(false)"}})
 	require.ErrorContains(t, err, "exit status 91")
 	require.Empty(t, got)
 }
@@ -104,7 +104,7 @@ esac
 		require.NoError(t, err)
 		require.Equal(t, trial.want, serial)
 		s := server.NewMCPServer("test", "1")
-		registerRemoteNativeReads(s, nativeADBTarget{attachedSerial: serial})
+		registerRemoteNativeReads(s, attachedReadRoute(serial))
 		if serial == "" {
 			require.Empty(t, s.ListTools())
 			continue
@@ -162,7 +162,7 @@ exit 92
 	ctx, cancel := context.WithCancel(t.Context())
 	finished := make(chan error, 1)
 	go func() {
-		_, err := runRemoteNativeRead(ctx, nativeADBTarget{attachedSerial: "chosen-device"}, nativeReadRequest{Logcat: &nativeLogcatRequest{Lines: 1}})
+		_, err := runRemoteNativeRead(ctx, attachedReadRoute("chosen-device"), nativeReadRequest{Logcat: &nativeLogcatRequest{Lines: 1}})
 		finished <- err
 	}()
 	defer func() {
@@ -211,7 +211,7 @@ func TestLogcatPartialRemainsMCPErrorThroughNativePeer(t *testing.T) {
 printf '%s' "$PROOF_READ_REPLY"
 `), 0o700))
 	server := server.NewMCPServer("test", "1")
-	registerRemoteNativeReads(server, nativeADBTarget{attachedSerial: "chosen-device"})
+	registerRemoteNativeReads(server, attachedReadRoute("chosen-device"))
 
 	for _, trial := range []struct {
 		name        string

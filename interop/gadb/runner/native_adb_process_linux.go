@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"os"
 	"os/exec"
 	"time"
@@ -42,24 +43,46 @@ const (
 	NativeADBClear
 )
 
-// Run starts the current binary's fixed host helper with one preselected socket and reaps it.
+// ReadNativeStdio runs the registered MCP helper for one read on the selected transport.
 //
-// Example: a failure before Start cannot submit a clear; a failure after Start is ambiguous.
-func (b *NativeADBBinding) Run(
+// Example: a log snapshot cannot select the helper's clear mode.
+func (r MCPNativeRead) ReadNativeStdio(
+	ctx context.Context,
+	in io.Reader,
+	out io.Writer,
+	diagnostic io.Writer,
+) error {
+	_, err := r.binding.runMCPNativeStdio(ctx, NativeADBRead, in, out, diagnostic)
+	return err
+}
+
+// ClearNativeStdio runs the registered MCP helper for one explicitly admitted clear.
+//
+// Example: a caller distinguishes an ambiguous failure after start from refusal before start.
+func (c MCPNativeClear) ClearNativeStdio(
+	ctx context.Context,
+	in io.Reader,
+	out io.Writer,
+	diagnostic io.Writer,
+) (bool, error) {
+	return c.binding.runMCPNativeStdio(ctx, NativeADBClear, in, out, diagnostic)
+}
+
+// runMCPNativeStdio supervises exactly one child implementing the registered fixed MCP helper.
+//
+// Example: an exchange started before cancellation is still waited and reaped once.
+func (b *nativeADBBinding) runMCPNativeStdio(
 	ctx context.Context,
 	op NativeADBOperation,
 	in io.Reader,
 	out io.Writer,
 	diagnostic io.Writer,
 ) (bool, error) {
-	if b.err != nil {
-		return false, fmt.Errorf("managed ADB binding unavailable: %w", b.err)
-	}
-	if b.anchor == nil {
+	if b == nil {
 		return false, fmt.Errorf("missing managed ADB binding")
 	}
-	if op != NativeADBRead && op != NativeADBClear {
-		return false, fmt.Errorf("invalid managed native operation %d", op)
+	if b.err != nil {
+		return false, fmt.Errorf("managed ADB binding unavailable: %w", b.err)
 	}
 	file, err := b.prepare(ctx)
 	if err != nil {
@@ -84,7 +107,11 @@ func (b *NativeADBBinding) Run(
 // prepare selects one transport on the same connection later used by the helper.
 //
 // Example: the helper cannot reconnect when its inherited socket stops working.
-func (b *NativeADBBinding) prepare(ctx context.Context) (*os.File, error) {
+func (b *nativeADBBinding) prepare(ctx context.Context) (*os.File, error) {
+	anchor := b.anchor.Load()
+	if anchor == nil {
+		return nil, fmt.Errorf("managed ADB binding has no live continuity socket")
+	}
 	conn, err := dialNativeADB(ctx, b.endpoint)
 	if err != nil {
 		return nil, fmt.Errorf("borrowing selected ADB endpoint %s: %w", b.endpoint, err)
@@ -94,7 +121,7 @@ func (b *NativeADBBinding) prepare(ctx context.Context) (*os.File, error) {
 	}
 	// Check after the new connection has received its identity. A closed original
 	// socket invalidates the binding even if a replacement reused the numeric ID.
-	if err := b.checkAnchor(); err != nil {
+	if err := anchorCheck(anchor); err != nil {
 		return nil, errors.Join(err, conn.Close())
 	}
 	file, dupErr := conn.File()
@@ -107,33 +134,41 @@ func (b *NativeADBBinding) prepare(ctx context.Context) (*os.File, error) {
 	return file, nil
 }
 
-// checkAnchor verifies that the original server socket has not observably retired.
+// anchorCheck verifies that the original server socket has not observably retired.
 //
 // Example: an ordinary restart cannot be passed off as the original by reusing its transport ID.
-func (b *NativeADBBinding) checkAnchor() error {
-	raw, err := b.anchor.SyscallConn()
+func anchorCheck(anchor *net.TCPConn) error {
+	raw, err := anchor.SyscallConn()
 	if err != nil {
 		return fmt.Errorf("checking original ADB connection: %w", err)
 	}
-	var pollErr error
-	controlErr := raw.Control(
-		// Check for unexpected data, peer shutdown, or a socket error without consuming any bytes.
-		//
-		// Example: a TCP FIN is readable even when the new connection returned the original ID.
-		func(fd uintptr) {
-			poll := [1]unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN | unix.POLLRDHUP}}
-			for {
-				n, err := unix.Poll(poll[:], 0)
-				switch {
-				case errors.Is(err, unix.EINTR):
-					continue
-				case err != nil:
-					pollErr = err
-				case n != 0:
-					pollErr = fmt.Errorf("original ADB connection is no longer valid")
-				}
-				return
-			}
-		})
-	return errors.Join(controlErr, pollErr)
+	var check nativeADBAnchorCheck
+	controlErr := raw.Control(check.poll)
+	return errors.Join(controlErr, check.err)
+}
+
+// nativeADBAnchorCheck observes socket readiness without reading or closing the anchor.
+//
+// Example: unexpected input or peer shutdown invalidates continuity without consuming bytes.
+type nativeADBAnchorCheck struct {
+	err error
+}
+
+// poll checks the anchored socket without blocking after a transient syscall interruption.
+//
+// Example: peer FIN invalidates the original socket even if a new connection returned the original ID.
+func (c *nativeADBAnchorCheck) poll(fd uintptr) {
+	poll := [1]unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN | unix.POLLRDHUP}}
+	for {
+		n, err := unix.Poll(poll[:], 0)
+		switch {
+		case errors.Is(err, unix.EINTR):
+			continue
+		case err != nil:
+			c.err = err
+		case n != 0:
+			c.err = fmt.Errorf("original ADB connection is no longer valid")
+		}
+		return
+	}
 }

@@ -88,8 +88,8 @@ func runRemoteMode(
 type remoteConnection struct {
 	transport   *proxy.RemoteTransport
 	session     *proxy.Session
-	readTarget  nativeADBTarget
-	clearTarget nativeADBTarget
+	readTarget  nativeReadTarget
+	clearTarget nativeClearTarget
 }
 
 // Close releases the managed session or only the attached socket.
@@ -137,8 +137,8 @@ func connectRemote(
 		}
 		return remoteConnection{
 			transport:   transport,
-			readTarget:  nativeADBTarget{attachedSerial: readSerial},
-			clearTarget: nativeADBTarget{attachedSerial: clearSerial},
+			readTarget:  attachedReadRoute(readSerial),
+			clearTarget: attachedClearRoute(clearSerial),
 		}, nil
 	}
 	serial, err := flags.GetString("serial")
@@ -149,15 +149,15 @@ func connectRemote(
 	if err != nil {
 		return remoteConnection{}, fmt.Errorf("creating proxy session: %w", err)
 	}
-	binding := session.NativeADB()
-	readTarget := nativeADBTarget{managed: binding}
-	var clearTarget nativeADBTarget
+	var clearTarget nativeClearTarget
 	if clearSerial != "" {
-		if clearSerial != binding.Serial() {
-			return remoteConnection{}, errors.Join(fmt.Errorf("managed clear serial differs from the selected device"), session.Close(ctx))
+		clear, err := session.BorrowMCPNativeClear(clearSerial)
+		if err != nil {
+			return remoteConnection{}, errors.Join(err, session.Close(ctx))
 		}
-		clearTarget = readTarget
+		clearTarget = managedNativeClear{clear}
 	}
+	readTarget := managedNativeRead{session.BorrowMCPNativeRead()}
 	return remoteConnection{
 		transport: session.Transport(), session: session, readTarget: readTarget, clearTarget: clearTarget,
 	}, nil

@@ -80,7 +80,7 @@ func dialLocalADB(
 // Example: deployment and native operations select the same device without discovery at dispatch.
 type DeviceRunner struct {
 	device gadb.Device
-	native *NativeADBBinding
+	native *nativeADBBinding
 }
 
 // NewDeviceRunner connects to the local ADB server and selects the specified device.
@@ -164,10 +164,32 @@ func selectDeviceRunner(
 // Example: establish a forward without looking up the serial a second time.
 func (r *DeviceRunner) Device() gadb.Device { return r.device }
 
-// NativeADB returns the borrowed native binding, if requested at device selection.
+// BorrowMCPNativeRead borrows the fixed MCP stdio read route without exposing its owner.
 //
-// Example: a managed session retains the binding but does not pass its runner to the MCP launcher.
-func (r *DeviceRunner) NativeADB() *NativeADBBinding { return r.native }
+// Example: the caller hosts the registered ManagedNativeMode entrypoint and lends this value to read handlers.
+func (r *DeviceRunner) BorrowMCPNativeRead() MCPNativeRead {
+	return MCPNativeRead{binding: r.native}
+}
+
+// BorrowMCPNativeClear borrows the fixed MCP stdio clear route only for an explicitly matched serial.
+//
+// Example: an MCP command calls this after its separate clear opt-in check.
+func (r *DeviceRunner) BorrowMCPNativeClear(explicitSerial string) (MCPNativeClear, error) {
+	if explicitSerial == "" || r.native == nil || explicitSerial != r.native.serial {
+		return MCPNativeClear{}, fmt.Errorf("managed clear serial differs from the selected device")
+	}
+	return MCPNativeClear{binding: r.native}, nil
+}
+
+// CloseNativeADB releases only the native continuity socket owned by this runner.
+//
+// Example: a Session closes its own socket without exposing release to native tool handlers.
+func (r *DeviceRunner) CloseNativeADB() error {
+	if r.native == nil {
+		return nil
+	}
+	return r.native.close()
+}
 
 // PushBinary transfers a local file to remotePath on the device and marks it
 // executable (0755).

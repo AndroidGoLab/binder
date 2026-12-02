@@ -10,6 +10,7 @@ import (
 	"net/netip"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/electricbubble/gadb"
@@ -26,30 +27,59 @@ const (
 	nativeADBSelectPrefix = "host:tport:serial:"
 )
 
-// NativeADBBinding borrows one server lifetime and the runner's selected transport.
+// nativeADBBinding owns one continuity socket and records the selected transport.
 //
-// Example: a native request must match the transport from managed device selection, not rediscover it.
-type NativeADBBinding struct {
+// Example: native requests reuse the managed device selection, never rediscover it.
+type nativeADBBinding struct {
 	endpoint netip.AddrPort
 	serial   string
 	id       uint64
-	anchor   *net.TCPConn
+	anchor   atomic.Pointer[net.TCPConn]
 	err      error
 }
 
-// Serial returns the literal device already selected for the managed route.
+// close detaches and closes the exact continuity socket, if one was acquired.
 //
-// Example: clear admission can match its explicit serial to the managed binding.
-func (b *NativeADBBinding) Serial() string { return b.serial }
-
-// Close closes only the borrowed continuity socket, not the ADB server or its forwards.
-//
-// Example: session shutdown retires this native binding before deployment cleanup.
-func (b *NativeADBBinding) Close() error {
-	if b.anchor == nil {
-		return nil
+// Example: repeated owner release cannot close any newer connection.
+func (b *nativeADBBinding) close() error {
+	if anchor := b.anchor.Swap(nil); anchor != nil {
+		return anchor.Close()
 	}
-	return b.anchor.Close()
+	return nil
+}
+
+// MCPNativeRead borrows the selected device for the fixed MCP read stdio operation.
+//
+// Example: a log reader borrows neither shutdown nor clear authority.
+type MCPNativeRead struct {
+	binding *nativeADBBinding
+}
+
+// Serial returns the managed device already selected for reads, or empty when absent.
+//
+// Example: report the selected serial without querying the server.
+func (r MCPNativeRead) Serial() string {
+	if r.binding == nil {
+		return ""
+	}
+	return r.binding.serial
+}
+
+// MCPNativeClear borrows only the fixed MCP clear stdio operation for an explicitly matched device.
+//
+// Example: read registration cannot issue or exercise this independently admitted borrow.
+type MCPNativeClear struct {
+	binding *nativeADBBinding
+}
+
+// Serial returns the managed device explicitly matched for clear, or empty when absent.
+//
+// Example: identify the device whose outcome the caller must report.
+func (c MCPNativeClear) Serial() string {
+	if c.binding == nil {
+		return ""
+	}
+	return c.binding.serial
 }
 
 // dialNativeADB opens only a numeric loopback socket with no ambient selectors.
@@ -80,8 +110,8 @@ func bindNativeADBAnchor(
 	device gadb.Device,
 	anchor *net.TCPConn,
 	openErr error,
-) *NativeADBBinding {
-	binding := &NativeADBBinding{endpoint: endpoint, serial: device.Serial()}
+) *nativeADBBinding {
+	binding := &nativeADBBinding{endpoint: endpoint, serial: device.Serial()}
 	if openErr != nil {
 		binding.err = openErr
 		return binding
@@ -97,8 +127,24 @@ func bindNativeADBAnchor(
 		binding.err = errors.Join(err, anchor.Close())
 		return binding
 	}
-	binding.id, binding.anchor = id, anchor
+	binding.id = id
+	binding.anchor.Store(anchor)
 	return binding
+}
+
+// nativeADBAdmissionInterrupt owns cancellation notification for one pending handshake.
+//
+// Example: it wakes a blocked acknowledgement without touching the continuity socket or closing the exchange.
+type nativeADBAdmissionInterrupt struct {
+	conn   *net.TCPConn
+	result chan error
+}
+
+// expire interrupts handshake I/O and records any deadline-setting error for its caller.
+//
+// Example: cancellation during transport selection wakes the pending admission.
+func (i nativeADBAdmissionInterrupt) expire() {
+	i.result <- i.conn.SetDeadline(time.Now())
 }
 
 // verifyNativeADBTransport selects the literal serial on conn and compares the returned transport ID.
@@ -120,19 +166,15 @@ func verifyNativeADBTransport(
 	if err := conn.SetDeadline(deadline); err != nil {
 		return err
 	}
-	cancelDeadline := make(chan error, 1)
-	stop := context.AfterFunc(ctx,
-		// Interrupt I/O on only the pending socket if admission is cancelled.
-		//
-		// Example: a blocked transport acknowledgement wakes on request cancellation.
-		func() { cancelDeadline <- conn.SetDeadline(time.Now()) })
+	interrupt := nativeADBAdmissionInterrupt{conn: conn, result: make(chan error, 1)}
+	stop := context.AfterFunc(ctx, interrupt.expire)
 	defer
 	// Account for an admission cancellation without closing its caller-owned socket.
 	//
 	// Example: a deadline-setting failure is returned before the exchange can be passed on.
 	func() {
 		if !stop() {
-			_err = errors.Join(_err, <-cancelDeadline, ctx.Err())
+			_err = errors.Join(_err, <-interrupt.result, ctx.Err())
 		}
 	}()
 

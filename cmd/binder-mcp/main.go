@@ -30,9 +30,68 @@ const (
 	ModeRemote Mode = "remote"
 )
 
+// rootCommandConfig holds flag values used by the named root command callbacks.
+//
+// Example: each independently constructed command dispatches its own selected mode.
+type rootCommandConfig struct {
+	logLevel logger.Level
+	mode     Mode
+}
+
+// configureLogger installs the command-specific context logger before dispatch.
+//
+// Example: --log-level controls SDK diagnostics as well as native tool traces.
+func (c *rootCommandConfig) configureLogger(
+	cmd *cobra.Command,
+	_ []string,
+) error {
+	l := logrus.Default().WithLevel(c.logLevel)
+	ctx := belt.CtxWithBelt(cmd.Context(), belt.New())
+	cmd.SetContext(logger.CtxWithLogger(ctx, l))
+	return nil
+}
+
+// run dispatches one selected mode without mixing remote and fixed stdio options.
+//
+// Example: the managed helper accepts no command or transport selector.
+func (c *rootCommandConfig) run(
+	cmd *cobra.Command,
+	args []string,
+) error {
+	flags := cmd.Flags()
+	if c.mode != ModeRemote && flags.Changed("proxy") {
+		return fmt.Errorf("--proxy requires --mode remote")
+	}
+	if c.mode != ModeRemote && flags.Changed(nativeReadSerialFlag) {
+		return fmt.Errorf("--%s requires --mode remote with --proxy", nativeReadSerialFlag)
+	}
+	if c.mode != ModeRemote && (flags.Changed(enableNativeClearFlag) || flags.Changed(nativeClearSerialFlag)) {
+		return fmt.Errorf("native clear options require --mode remote")
+	}
+	switch c.mode {
+	case ModeDevice:
+		return runDevice(cmd, args)
+	case ModeRemote:
+		return runRemoteMode(cmd, args)
+	case modeNativeReadStdio:
+		return serveNativeReadStdio(cmd.Context(), os.Stdin, os.Stdout)
+	case modeNativeClearStdio:
+		return serveSelectedLogcatClear(cmd.Context())
+	case runner.ManagedNativeMode:
+		if len(args) != 0 || flags.Changed("serial") {
+			return fmt.Errorf("managed native stdio accepts no arguments or serial override")
+		}
+		return serveManagedNativeStdio(cmd.Context())
+	default:
+		return fmt.Errorf("unknown mode %q; supported: device, remote", c.mode)
+	}
+}
+
+// newRootCmd registers device, remote and fixed stdio modes with independent flag state.
+//
+// Example: the runner's MCP native borrows re-execute the registered ManagedNativeMode.
 func newRootCmd() *cobra.Command {
-	logLevel := logger.LevelWarning
-	mode := ModeDevice
+	cfg := rootCommandConfig{logLevel: logger.LevelWarning, mode: ModeDevice}
 
 	cmd := &cobra.Command{
 		Use:   "binder-mcp",
@@ -48,57 +107,17 @@ With --proxy, the two tools are unavailable unless --native-read-serial
 names an independent ADB target. Its identity is not verified against the Binder peer.
 Remote clear requires --enable-native-clear with explicit managed --serial,
 or a separate --native-clear-serial alongside --proxy.`,
-		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
-			l := logrus.Default().WithLevel(logLevel)
-			ctx := belt.CtxWithBelt(cmd.Context(), belt.New())
-			ctx = logger.CtxWithLogger(ctx, l)
-			cmd.SetContext(ctx)
-			return nil
-		},
-		RunE:
-		// Dispatch one selected mode without mixing remote and fixed stdio options.
-		//
-		// Example: the managed helper accepts no command or transport selector.
-		func(
-			cmd *cobra.Command,
-			args []string,
-		) error {
-			if mode != ModeRemote && cmd.Flags().Changed("proxy") {
-				return fmt.Errorf("--proxy requires --mode remote")
-			}
-			if mode != ModeRemote && cmd.Flags().Changed(nativeReadSerialFlag) {
-				return fmt.Errorf("--%s requires --mode remote with --proxy", nativeReadSerialFlag)
-			}
-			if mode != ModeRemote && (cmd.Flags().Changed(enableNativeClearFlag) || cmd.Flags().Changed(nativeClearSerialFlag)) {
-				return fmt.Errorf("native clear options require --mode remote")
-			}
-			switch mode {
-			case ModeDevice:
-				return runDevice(cmd, args)
-			case ModeRemote:
-				return runRemoteMode(cmd, args)
-			case modeNativeReadStdio:
-				return serveNativeReadStdio(cmd.Context(), os.Stdin, os.Stdout)
-			case modeNativeClearStdio:
-				return serveSelectedLogcatClear(cmd.Context())
-			case runner.ManagedNativeMode:
-				if len(args) != 0 || cmd.Flags().Changed("serial") {
-					return fmt.Errorf("managed native stdio accepts no arguments or serial override")
-				}
-				return serveManagedNativeStdio(cmd.Context())
-			default:
-				return fmt.Errorf("unknown mode %q; supported: device, remote", mode)
-			}
-		},
+		PersistentPreRunE: cfg.configureLogger,
+		RunE:              cfg.run,
 	}
 
 	cmd.PersistentFlags().Var(
-		&logLevel,
+		&cfg.logLevel,
 		"log-level",
 		"log level: trace, debug, info, warning, error, fatal, panic",
 	)
 	cmd.Flags().StringVar(
-		(*string)(&mode),
+		(*string)(&cfg.mode),
 		"mode",
 		string(ModeDevice),
 		"operating mode: device (on-device binder) or remote (adb bridge via gadb)",

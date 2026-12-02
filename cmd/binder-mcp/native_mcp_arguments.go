@@ -15,6 +15,7 @@ import (
 	"strings"
 	"syscall"
 
+	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 )
@@ -55,8 +56,22 @@ func serveNativeMCPStdio(
 	defer stop()
 
 	stdio := server.NewStdioServer(mcpServer)
-	server.WithErrorLogger(log.New(os.Stderr, "binder-mcp: ", log.LstdFlags))(stdio)
+	sink := stdioErrorSink(logger.FromCtx(ctx).Errorf)
+	server.WithErrorLogger(log.New(sink, "", 0))(stdio)
 	return stdio.Listen(ctx, os.Stdin, os.Stdout)
+}
+
+// stdioErrorSink adapts the contextual error method to the SDK's stdlib logger.
+//
+// Example: a failed JSON-RPC write goes to the configured diagnostics, never the reply stream.
+type stdioErrorSink func(format string, args ...any)
+
+// Write forwards one stdlib log record without adding a separate prefix or timestamp.
+//
+// Example: the context logger supplies the usual level and record metadata.
+func (sink stdioErrorSink) Write(record []byte) (int, error) {
+	sink("%s", bytes.TrimSuffix(record, []byte{'\n'}))
+	return len(record), nil
 }
 
 // validateNativeMCPArguments checks native log tool requests before SDK normalization.

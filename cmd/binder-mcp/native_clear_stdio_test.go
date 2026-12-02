@@ -48,17 +48,18 @@ func TestRemoteNativeClearRequiresExplicitMatchingTarget(t *testing.T) {
 		}
 		require.NoError(t, err)
 		require.Equal(t, trial.serial, got)
+		if !flags.Changed("proxy") && got != "" {
+			continue
+		}
 		s := server.NewMCPServer("test", "1")
-		registerRemoteNativeClear(s, nativeADBTarget{attachedSerial: got})
+		registerRemoteNativeClear(s, attachedClearRoute(got))
 		if got == "" {
 			require.Nil(t, s.GetTool("clear_logcat"))
 			continue
 		}
 		tool := s.GetTool("clear_logcat").Tool
 		require.Contains(t, tool.Description, `"chosen"`)
-		if flags.Changed("proxy") {
-			require.Contains(t, tool.Description, "not verified against the Binder peer")
-		}
+		require.Contains(t, tool.Description, "not verified against the Binder peer")
 	}
 }
 
@@ -114,12 +115,12 @@ esac
 	}
 	serial, err := remoteClearSerial(flags, "")
 	require.NoError(t, err)
-	registerRemoteNativeClear(s, nativeADBTarget{attachedSerial: serial})
+	registerRemoteNativeClear(s, attachedClearRoute(serial))
 	require.Contains(t, call(`{}`), "not found")
 	require.NoError(t, flags.Parse([]string{"--proxy", "peer:7", "--native-clear-serial", "chosen"}))
 	serial, err = remoteClearSerial(flags, "")
 	require.NoError(t, err)
-	registerRemoteNativeClear(s, nativeADBTarget{attachedSerial: serial})
+	registerRemoteNativeClear(s, attachedClearRoute(serial))
 	require.Contains(t, call(`{"buffer":0}`), "does not accept arguments")
 	_, err = os.Stat(count)
 	require.ErrorIs(t, err, os.ErrNotExist)

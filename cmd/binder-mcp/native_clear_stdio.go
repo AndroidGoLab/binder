@@ -3,6 +3,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -15,8 +16,6 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/spf13/pflag"
-
-	"github.com/AndroidGoLab/binder/interop/gadb/runner"
 )
 
 const (
@@ -187,9 +186,9 @@ func decodeNativeClearResponse(in io.Reader) ([]logcatClearOutcome, error) {
 // Example: if a child starts but returns no complete reply, the result is unknown.
 func runRemoteLogcatClear(
 	ctx context.Context,
-	target nativeADBTarget,
+	target nativeClearTarget,
 ) ([]logcatClearOutcome, error) {
-	if target.serial() == "" {
+	if target == nil {
 		return nil, fmt.Errorf("no selected ADB device for native clear")
 	}
 	data, err := json.Marshal(nativeClearRequest{Version: nativeClearProtocol})
@@ -199,16 +198,17 @@ func runRemoteLogcatClear(
 	ctx, cancel := context.WithTimeout(ctx, nativeClearTimeout)
 	defer cancel()
 	stdout := nativeReadOutput{limit: nativeReadRequestLimit}
-	started, err := target.run(ctx, runner.NativeADBClear, data, &stdout)
+	serial := target.Serial()
+	started, err := target.ClearNativeStdio(ctx, bytes.NewReader(data), &stdout, os.Stderr)
 	switch {
 	case !started:
-		return nil, fmt.Errorf("native clear not started on ADB device %q: %w", target.serial(), err)
+		return nil, fmt.Errorf("native clear not started on ADB device %q: %w", serial, err)
 	case err != nil:
-		return nil, fmt.Errorf("native clear outcome unknown on ADB device %q; do not retry automatically (matching binder-mcp required at %s): %w", target.serial(), deviceNativeReadPath, err)
+		return nil, fmt.Errorf("native clear outcome unknown on ADB device %q; do not retry automatically (matching binder-mcp required at %s): %w", serial, deviceNativeReadPath, err)
 	}
 	outcomes, err := decodeNativeClearResponse(&stdout.buffer)
 	if err != nil {
-		return nil, fmt.Errorf("native clear outcome unknown on ADB device %q; do not retry automatically (ensure matching binder-mcp at %s): %w", target.serial(), deviceNativeReadPath, err)
+		return nil, fmt.Errorf("native clear outcome unknown on ADB device %q; do not retry automatically (ensure matching binder-mcp at %s): %w", serial, deviceNativeReadPath, err)
 	}
 	return outcomes, nil
 }
@@ -218,24 +218,19 @@ func runRemoteLogcatClear(
 // Example: attached read-only binding never enables this tool.
 func registerRemoteNativeClear(
 	s *server.MCPServer,
-	target nativeADBTarget,
+	target nativeClearTarget,
 ) {
-	serial := target.serial()
-	if serial == "" {
+	if target == nil {
 		return
 	}
-	description := fmt.Sprintf(" Clears default buffers on the managed ADB device %q.", serial)
-	if target.managed == nil {
-		description = fmt.Sprintf(" Clears default buffers on independently configured ADB device %q, not verified against the Binder peer.", serial)
-	}
-	registerClearLogcat(s, description, selectedNativeClear{target: target}.clearLogcat)
+	registerClearLogcat(s, target.clearDescription(), selectedNativeClear{target: target}.clearLogcat)
 }
 
 // selectedNativeClear binds the destructive handler separately from read authority.
 //
 // Example: an independently selected read serial cannot enable this handler.
 type selectedNativeClear struct {
-	target nativeADBTarget
+	target nativeClearTarget
 }
 
 // clearLogcat dispatches once only after the client requests a valid clear.

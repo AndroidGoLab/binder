@@ -135,14 +135,12 @@ func NewSession(
 		localPort: cfg.LocalPort,
 	}
 	defer
-	// Release the native borrow and existing deployment resources on setup failure.
+	// Release the native continuity socket and existing deployment resources on setup failure.
 	//
 	// Example: a failed daemon push cannot retain the native continuity socket.
 	func() {
 		if _err != nil {
-			if binding := dr.NativeADB(); binding != nil {
-				_err = errors.Join(_err, binding.Close())
-			}
+			_err = errors.Join(_err, dr.CloseNativeADB())
 			s.cleanup(ctx)
 		}
 	}()
@@ -219,10 +217,19 @@ func (s *Session) Transport() *RemoteTransport {
 	return s.transport
 }
 
-// NativeADB returns the immutable native-operation binding selected with this session.
+// BorrowMCPNativeRead lends only the fixed MCP read operation on the selected device.
 //
-// Example: native operations borrow the selected transport without borrowing its forward.
-func (s *Session) NativeADB() *runner.NativeADBBinding { return s.runner.NativeADB() }
+// Example: a registered read handler receives no session shutdown or clear authority.
+func (s *Session) BorrowMCPNativeRead() runner.MCPNativeRead {
+	return s.runner.BorrowMCPNativeRead()
+}
+
+// BorrowMCPNativeClear lends only the fixed MCP clear operation for an explicitly matched device.
+//
+// Example: MCP calls this after checking its separate clear opt-in flag.
+func (s *Session) BorrowMCPNativeClear(explicitSerial string) (runner.MCPNativeClear, error) {
+	return s.runner.BorrowMCPNativeClear(explicitSerial)
+}
 
 // Close releases the native borrow and Binder transport, then tears down the managed deployment.
 //
@@ -234,10 +241,8 @@ func (s *Session) Close(
 	defer func() { logger.Tracef(ctx, "/Session.Close") }()
 
 	var errs []error
-	if binding := s.NativeADB(); binding != nil {
-		if err := binding.Close(); err != nil {
-			errs = append(errs, fmt.Errorf("closing native ADB binding: %w", err))
-		}
+	if err := s.runner.CloseNativeADB(); err != nil {
+		errs = append(errs, fmt.Errorf("closing native ADB binding: %w", err))
 	}
 
 	if s.transport != nil {

@@ -4,6 +4,7 @@ go 1.25.0
 
 require (
 	github.com/antlr4-go/antlr/v4 v4.13.1
+	github.com/buger/jsonparser v1.1.1
 	github.com/creack/pty v1.1.23
 	github.com/electricbubble/gadb v0.1.0
 	github.com/facebookincubator/go-belt v0.0.0-20250308011339-62fb7027b11f
@@ -25,7 +26,6 @@ require (
 require (
 	github.com/DataDog/gostackparse v0.7.0 // indirect
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
-	github.com/buger/jsonparser v1.1.1 // indirect
 	github.com/cyphar/filepath-securejoin v0.5.1 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/go-ng/slices v0.0.0-20230703171042-6195d35636a2 // indirect
