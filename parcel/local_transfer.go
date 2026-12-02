@@ -49,6 +49,9 @@ func (p *Parcel) flatLocalObject(offset uint64) []byte {
 //
 // Example: hand a local generated stub its own copy of an outgoing FD.
 func (p *Parcel) LocalDescriptorTransfer() (*Parcel, error) {
+	if p.fdDecode.depth != 0 {
+		return nil, fmt.Errorf("parcel: cannot transfer a parcel during an active FD decode scope")
+	}
 	var received *Parcel
 	for _, offset := range p.objects {
 		object := p.flatLocalObject(offset)
@@ -59,25 +62,26 @@ func (p *Parcel) LocalDescriptorTransfer() (*Parcel, error) {
 			continue
 		}
 		word := int(offset) + flatBinderValueOffset
-		fd, tracked := p.receivedFDs[int(offset)]
+		receipt, tracked := p.receivedFDs[int(offset)]
+		if tracked && (receipt.state != fdReceiptUnread || receipt.kind != fdReceiptFlat) {
+			continue
+		}
+		fd := receipt.fd
 		if !tracked {
 			fd = int32(binary.LittleEndian.Uint32(p.data[word:]))
 		}
-		if tracked && fd < 0 {
-			continue
-		}
-		if err := p.duplicateLocalDescriptor(&received, int(offset), word, fd); err != nil {
+		if err := p.duplicateLocalDescriptor(&received, int(offset), word, fd, fdReceiptFlat); err != nil {
 			return nil, err
 		}
 	}
-	for offset, fd := range p.receivedFDs {
-		if fd < 0 {
+	for offset, receipt := range p.receivedFDs {
+		if receipt.state != fdReceiptUnread {
 			continue
 		}
 		if received.tracksLocalFD(offset) {
 			continue
 		}
-		if err := p.duplicateLocalDescriptor(&received, offset, offset, fd); err != nil {
+		if err := p.duplicateLocalDescriptor(&received, offset, offset, receipt.fd, receipt.kind); err != nil {
 			return nil, err
 		}
 	}
@@ -110,6 +114,7 @@ func (p *Parcel) duplicateLocalDescriptor(
 	offset int,
 	word int,
 	fd int32,
+	kind fdReceiptKind,
 ) error {
 	dup, err := duplicateFileDescriptor(fd)
 	if err != nil {
@@ -123,7 +128,7 @@ func (p *Parcel) duplicateLocalDescriptor(
 		*received = p.newLocalReceiveView()
 	}
 	binary.LittleEndian.PutUint32((*received).data[word:], uint32(dup))
-	(*received).receivedFDs[offset] = dup
+	(*received).receivedFDs[offset] = fdReceipt{fd: dup, kind: kind}
 	return nil
 }
 
@@ -134,13 +139,14 @@ func (p *Parcel) newLocalReceiveView() *Parcel {
 	view := *p
 	view.data = slices.Clone(p.data)
 	view.objects = slices.Clone(p.objects)
-	view.receivedFDs = make(map[int]int32)
-	for offset, fd := range p.receivedFDs {
-		if fd < 0 {
-			view.receivedFDs[offset] = fd
+	view.receivedFDs = make(map[int]fdReceipt)
+	for offset, receipt := range p.receivedFDs {
+		if receipt.state != fdReceiptUnread {
+			view.receivedFDs[offset] = receipt
 		}
 	}
 	view.binderLeases = nil
+	view.fdDecode = fdDecodeJournal{}
 	view.squash = parcelSquash{}
 	return &view
 }

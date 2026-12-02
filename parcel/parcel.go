@@ -1,6 +1,7 @@
 package parcel
 
 import (
+	"errors"
 	"fmt"
 )
 
@@ -19,12 +20,13 @@ type Parcel struct {
 	binderLeases           []*sharedBinderLease
 	targetAPILevel         int
 	data                   []byte
-	pos                    int           // current read position
-	objects                []uint64      // offsets of flat_binder_objects
-	parcelableDepth        int           // current nesting depth for parcelable unmarshal
-	readLimit              int           // when > 0, Len() returns min(len(data), readLimit)
-	interfaceTokenEnd      int           // end of a token written at byte zero, or zero if absent
-	receivedFDs            map[int]int32 // received descriptor offsets still owned by this parcel; -1 after transfer
+	pos                    int      // current read position
+	objects                []uint64 // offsets of flat_binder_objects
+	parcelableDepth        int      // current nesting depth for parcelable unmarshal
+	readLimit              int      // when > 0, Len() returns min(len(data), readLimit)
+	interfaceTokenEnd      int      // end of a token written at byte zero, or zero if absent
+	receivedFDs            map[int]fdReceipt
+	fdDecode               fdDecodeJournal
 	squash                 parcelSquash
 }
 
@@ -129,7 +131,8 @@ func (p *Parcel) SetPosition(
 //
 // Example: release a request parcel after a transaction.
 func (p *Parcel) Recycle() error {
-	err := p.Close()
+	err := errors.Join(p.rollbackFDActionsSince(0), p.Close())
+	p.fdDecode = fdDecodeJournal{epoch: p.fdDecode.epoch + 1}
 	for _, lease := range p.binderLeases {
 		lease.release()
 	}
