@@ -78,7 +78,8 @@ func (p *Parcel) Android10RequestBytes() (first, second []byte) {
 // Android10Request returns a copy with the marked leading interface token
 // encoded for Android 10 and adjusted object offsets. Without a valid marker,
 // or if an object offset lies inside the token or beyond the data, it returns
-// p unchanged. The original parcel is never modified.
+// p unchanged, with no separately owned result. The original parcel is never
+// modified. The caller must recycle a distinct result after use.
 //
 // Example: adapt a generated AIDL request before sending it to API 29.
 func (p *Parcel) Android10Request() *Parcel {

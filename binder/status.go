@@ -95,7 +95,7 @@ func ReadStatus(p *parcel.Parcel) error {
 			return err
 		}
 		// TODO: Preserve the payload position of Java StrictMode success replies.
-		// Read the real exception code after the StrictMode header.
+		// Interpret the following word as the exception code.
 		code, err = p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("binder: reading status exception code after reply header: %w", err)

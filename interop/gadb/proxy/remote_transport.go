@@ -85,6 +85,8 @@ func (rt *RemoteTransport) Transact(
 	// Example: correlate a remote failure with its request trace.
 	func() { logger.Tracef(ctx, "/RemoteTransport.Transact: %v", _err) }()
 
+	// Projection depends only on the caller's parcel and the immutable negotiated
+	// API level. Reject oversized requests locally without waiting for the exchange.
 	var first, second []byte
 	if data != nil {
 		if rt.capabilities.APILevel == binder.APILevelAndroid10 {
@@ -202,7 +204,7 @@ func (rt *RemoteTransport) ResolveMethod(
 
 // retireAndReturnError retires the stream and returns its stored failure; caller holds mu.
 //
-// Example: stop all later requests after a short frame write.
+// Example: stop further stream I/O after a short frame write; local validation still runs.
 func (rt *RemoteTransport) retireAndReturnError(cause error) error {
 	rt.retireStream(cause)
 	return rt.retired
