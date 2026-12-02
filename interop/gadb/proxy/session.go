@@ -55,9 +55,9 @@ func (opts SessionOptions) config() sessionConfig {
 }
 
 type sessionConfig struct {
-	LocalPort   int
-	RemotePort  int
-	DaemonBin   string // path to pre-built daemon binary; empty means cross-compile
+	LocalPort  int
+	RemotePort int
+	DaemonBin  string // path to pre-built daemon binary; empty means cross-compile
 }
 
 func defaultSessionConfig() sessionConfig {
@@ -218,6 +218,7 @@ func (s *Session) Close(
 // cleanup kills the daemon process, removes the binary, and tears down
 // port forwarding. Safe to call multiple times.
 func (s *Session) cleanup(ctx context.Context) {
+	// TODO: Rollback and Close should remove only resources acquired by this session.
 	// Kill daemon process.
 	if _, err := s.runner.Run(ctx, "pkill -f binder-proxyd", 5*time.Second); err != nil {
 		logger.Debugf(ctx, "killing daemon: %v", err)

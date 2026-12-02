@@ -211,21 +211,35 @@ func newRemoteServiceManager(
 	}
 }
 
+// ListServices returns names from the attached target's service manager.
+//
+// Example: list registered services without consulting a host method table.
 func (rsm *remoteServiceManager) ListServices(
 	ctx context.Context,
 ) (_ []servicemanager.ServiceName, _err error) {
 	logger.Tracef(ctx, "remoteServiceManager.ListServices")
-	defer func() { logger.Tracef(ctx, "/remoteServiceManager.ListServices: %v", _err) }()
+	defer
+	// Trace the outcome of the service listing.
+	//
+	// Example: distinguish a failed target query from an empty list.
+	func() { logger.Tracef(ctx, "/remoteServiceManager.ListServices: %v", _err) }()
 
 	return rsm.rt.ListServices(ctx)
 }
 
+// CheckService returns a lazy Binder endpoint for a name present on the target.
+//
+// Example: look up a service before querying its interface descriptor.
 func (rsm *remoteServiceManager) CheckService(
 	ctx context.Context,
 	name servicemanager.ServiceName,
 ) (_ binder.IBinder, _err error) {
 	logger.Tracef(ctx, "remoteServiceManager.CheckService(%q)", name)
-	defer func() { logger.Tracef(ctx, "/remoteServiceManager.CheckService(%q): %v", name, _err) }()
+	defer
+	// Trace the outcome of the presence query.
+	//
+	// Example: distinguish service absence from a discovery failure.
+	func() { logger.Tracef(ctx, "/remoteServiceManager.CheckService(%q): %v", name, _err) }()
 
 	// Verify the service is registered via CheckService RPC.
 	registered, err := rsm.rt.HasService(ctx, name)

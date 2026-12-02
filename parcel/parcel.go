@@ -70,6 +70,14 @@ func (p *Parcel) Objects() []uint64 {
 	return p.objects
 }
 
+// HasTransferMetadata reports whether the parcel carries object or received FD
+// offsets that a bytes-only transport cannot preserve.
+//
+// Example: reject a file descriptor before encoding a TCP request.
+func (p *Parcel) HasTransferMetadata() bool {
+	return len(p.objects) != 0 || len(p.receivedFDs) != 0
+}
+
 // Len returns the effective length of the data buffer. When a read
 // limit is set (via SetReadLimit), returns the limit instead of the
 // full buffer length, causing all read operations to stop at the limit.

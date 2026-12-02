@@ -305,6 +305,8 @@ const statusTransactFailed = 1
 
 // executeTransaction resolves the service for the descriptor and
 // executes the binder transaction.
+//
+// Example: forward an object-free request and return its reply bytes.
 func (d *Daemon) executeTransaction(
 	ctx context.Context,
 	descriptor string,
@@ -350,6 +352,10 @@ func (d *Daemon) executeTransaction(
 			return nil, 0
 		}
 		logger.Warnf(ctx, "transact %s code=%d: missing or aliased reply", descriptor, code)
+		return nil, statusTransactFailed
+	}
+	if reply.HasTransferMetadata() {
+		logger.Warnf(ctx, "transact %s code=%d: remote transaction cannot transfer Binder objects or file descriptors", descriptor, code)
 		return nil, statusTransactFailed
 	}
 

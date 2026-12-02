@@ -19,6 +19,8 @@ import (
 
 const dropBoxPeerDescriptor = "com.android.internal.os.IDropBoxManagerService"
 
+const dropBoxPeerToken = "android.os.IServiceManager"
+
 func serveDropBoxInfoFixture(conn net.Conn) error {
 	if err := conn.SetDeadline(time.Now().Add(3 * time.Second)); err != nil {
 		return err
@@ -69,7 +71,7 @@ func serveDropBoxInfoFixture(conn net.Conn) error {
 				return err
 			}
 		case 1:
-			if code != uint32(binder.FirstCallTransaction) || desc != dropBoxPeerDescriptor {
+			if code != uint32(binder.FirstCallTransaction) || desc != dropBoxPeerToken {
 				return fmt.Errorf("unexpected token-bearing route %s:%d", desc, code)
 			}
 			token, err := parcel.FromBytes(data).ReadInterfaceToken()
@@ -109,7 +111,7 @@ func TestRemoteDropBoxServiceInfoUsesGeneratedDescriptor(t *testing.T) {
 	service := &remoteIBinder{rsm: manager, serviceName: "dropbox"}
 	data := parcel.New()
 	defer data.Recycle()
-	data.WriteInterfaceToken(dropBoxPeerDescriptor)
+	data.WriteInterfaceToken(dropBoxPeerToken)
 	reply, txErr := service.Transact(t.Context(), binder.FirstCallTransaction, 0, data)
 	require.NoError(t, <-done)
 	require.NoError(t, txErr)

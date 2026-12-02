@@ -69,7 +69,10 @@ func decodeServiceList(reply []byte) ([]servicemanager.ServiceName, error) {
 // HasService checks presence on the target without exporting a Binder handle.
 //
 // Example: distinguish a missing service from a target-side discovery error.
-func (rt *RemoteTransport) HasService(ctx context.Context, name servicemanager.ServiceName) (bool, error) {
+func (rt *RemoteTransport) HasService(
+	ctx context.Context,
+	name servicemanager.ServiceName,
+) (bool, error) {
 	if len(name) == 0 || len(name) > maxServiceNameBytes {
 		return false, fmt.Errorf("invalid service name length: %d", len(name))
 	}

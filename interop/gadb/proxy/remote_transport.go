@@ -89,6 +89,9 @@ func (rt *RemoteTransport) Transact(
 	// API level. Reject oversized requests locally without waiting for the exchange.
 	var first, second []byte
 	if data != nil {
+		if data.HasTransferMetadata() {
+			return nil, fmt.Errorf("remote transaction cannot transfer Binder objects or file descriptors")
+		}
 		if rt.capabilities.APILevel == binder.APILevelAndroid10 {
 			first, second = data.Android10RequestBytes()
 		} else {
@@ -225,6 +228,8 @@ func (rt *RemoteTransport) ProtocolCapabilities() binder.ProtocolCapabilities {
 }
 
 // Close closes the TCP connection to the daemon.
+//
+// Example: detach from a borrowed daemon without stopping it.
 func (rt *RemoteTransport) Close() error {
 	err := rt.conn.Close()
 	if errors.Is(err, net.ErrClosed) {
@@ -234,12 +239,17 @@ func (rt *RemoteTransport) Close() error {
 }
 
 // TransactError indicates that the daemon returned a non-zero status code.
+//
+// Example: distinguish a target transaction refusal from transport I/O failure.
 type TransactError struct {
 	Descriptor string
 	Code       binder.TransactionCode
 	StatusCode uint32
 }
 
+// Error describes the rejected transaction and its daemon status.
+//
+// Example: report the target descriptor and transaction code to the caller.
 func (e *TransactError) Error() string {
 	return fmt.Sprintf(
 		"remote transact %s code=%d failed: daemon status %d",

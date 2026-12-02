@@ -24,6 +24,8 @@ const (
 	// capabilitiesMarker cannot be a legal legacy request length.
 	capabilitiesMarker uint32 = 0xffffffff
 	// capabilitiesVersion separately negotiates device method metadata and service discovery.
+	//
+	// Example: negotiate semantic service discovery before issuing a presence query.
 	capabilitiesVersion uint32 = 4
 	// capabilitiesRequestLen is the exact control request body size.
 	capabilitiesRequestLen = 8
