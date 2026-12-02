@@ -148,28 +148,41 @@ func discoverMethodDirectories(
 			continue
 		}
 		seen[mount] = true
-		dir := filepath.Join(mount, "javalib")
-		_, err := os.Stat(dir)
-		switch {
-		case err == nil:
+		dir, err := apexJavaDirectory(mount)
+		if err != nil {
+			return nil, err
+		}
+		if dir != "" {
 			dirs = append(dirs, dir)
-		case errors.Is(err, os.ErrNotExist):
-			// Not all APEX modules contain Java code.
-		case errors.Is(err, syscall.ENOTDIR) && isNonDirectoryMount(mount):
-			// File bind mounts can appear under /apex/ beside module roots.
-		default:
-			return nil, fmt.Errorf("inspect Java directory %s: %w", dir, err)
 		}
 	}
 	return dirs, nil
 }
 
-// isNonDirectoryMount reports a mount target confirmed not to be a directory.
+// apexJavaDirectory returns the Java directory, or an empty path for a mount without Java.
 //
-// Example: distinguish a file mount from a broken Java path under a real module.
-func isNonDirectoryMount(mount string) bool {
-	info, err := os.Stat(mount)
-	return err == nil && !info.IsDir()
+// Example: skip a file bind mount beside active APEX modules without hiding a broken Java path.
+func apexJavaDirectory(mount string) (string, error) {
+	dir := filepath.Join(mount, "javalib")
+	switch _, err := os.Stat(dir); {
+	case err == nil:
+		return dir, nil
+	case errors.Is(err, os.ErrNotExist):
+		return "", nil
+	default:
+		discoveryErr := fmt.Errorf("inspect Java directory %s: %w", dir, err)
+		if !errors.Is(err, syscall.ENOTDIR) {
+			return "", discoveryErr
+		}
+		info, mountErr := os.Stat(mount)
+		if mountErr != nil {
+			return "", errors.Join(discoveryErr, mountErr)
+		}
+		if !info.IsDir() {
+			return "", nil
+		}
+		return "", discoveryErr
+	}
 }
 
 // methodSourceInventory enumerates every applicable JAR before reading DEX.

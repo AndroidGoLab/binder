@@ -8,6 +8,7 @@ import (
 	"strings"
 	"syscall"
 	"testing"
+	"unicode"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/stretchr/testify/require"
@@ -55,7 +56,7 @@ func TestResolveMethodRetriesIncompleteSources(t *testing.T) {
 
 func TestDiscoverMethodDirectoriesSkipsFileMount(t *testing.T) {
 	t.Parallel()
-	root := t.TempDir()
+	root := methodMountRoot(t)
 	fileMount := filepath.Join(root, "inventory.xml")
 	require.NoError(t, os.WriteFile(fileMount, nil, 0600))
 	javaDir := filepath.Join(root, "com.example.active", "javalib")
@@ -82,7 +83,7 @@ func TestDiscoverMethodDirectoriesSkipsFileMount(t *testing.T) {
 
 func TestDiscoverMethodDirectoriesRejectsBrokenJavaDir(t *testing.T) {
 	t.Parallel()
-	root := t.TempDir()
+	root := methodMountRoot(t)
 	mount := filepath.Join(root, "com.example.active")
 	require.NoError(t, os.Mkdir(mount, 0700))
 	file := filepath.Join(mount, "regular")
@@ -94,6 +95,34 @@ func TestDiscoverMethodDirectoriesRejectsBrokenJavaDir(t *testing.T) {
 	require.ErrorIs(t, err, syscall.ENOTDIR)
 	require.ErrorContains(t, err, javaDir)
 	require.Nil(t, dirs)
+}
+
+func TestDiscoverMethodDirectoriesReportsFailedMountConfirmation(t *testing.T) {
+	t.Parallel()
+	root := methodMountRoot(t)
+	file := filepath.Join(root, "regular")
+	require.NoError(t, os.WriteFile(file, nil, 0600))
+	mount := filepath.Join(file, "nested")
+	javaDir := filepath.Join(mount, "javalib")
+
+	dirs, err := discoverMethodDirectories(writeMethodMounts(t, mount), root+string(os.PathSeparator))
+	require.ErrorIs(t, err, syscall.ENOTDIR)
+	require.ErrorContains(t, err, javaDir+":")
+	require.ErrorContains(t, err, mount+":")
+	require.Nil(t, dirs)
+}
+
+func methodMountRoot(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	if !strings.Contains(root, "@") && strings.IndexFunc(root, unicode.IsSpace) == -1 {
+		return root
+	}
+	// Linux mount rows use whitespace delimiters and @ denotes a versioned APEX.
+	root, err := os.MkdirTemp("/tmp", "binder-method-mounts-")
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, os.RemoveAll(root)) })
+	return root
 }
 
 func writeMethodMounts(t *testing.T, targets ...string) string {
