@@ -51,7 +51,7 @@ func (s *Slice) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Uri.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Uri); _err != nil {
 		return _err
 	}
 	{

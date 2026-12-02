@@ -66,7 +66,7 @@ func (s *SensorPose) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Rotation.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Rotation); _err != nil {
 		return _err
 	}
 
@@ -79,7 +79,7 @@ func (s *SensorPose) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Translation.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Translation); _err != nil {
 		return _err
 	}
 

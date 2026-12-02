@@ -577,40 +577,9 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 			return _published_result, _err
 		}
 		if _mapCount >= 0 {
-			_result = make(map[string]HibernationStats, _mapCount)
-			var _mapFDGroups map[string]*parcel.FDDecodeGroup
-			for _mi := int32(0); _mi < _mapCount; _mi++ {
-				_entryMark := _reply.MarkFDDecode()
-				_mk, _err := _reply.ReadString16()
-				if _err != nil {
-					return _published_result, _err
-				}
-				var _mv HibernationStats
-				{
-					_present, _err := _reply.ReadInt32()
-					if _err != nil {
-						return _published_result, _err
-					}
-					if _present != 0 {
-						if _err = _mv.UnmarshalParcel(_reply); _err != nil {
-							return _published_result, _err
-						}
-					}
-				}
-				_entryGroup := _reply.GroupFDDecode(_entryMark)
-				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
-					if _err := _oldGroup.Discard(); _err != nil {
-						return _published_result, _err
-					}
-					delete(_mapFDGroups, _mk)
-				}
-				if _entryGroup != nil {
-					if _mapFDGroups == nil {
-						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
-					}
-					_mapFDGroups[_mk] = _entryGroup
-				}
-				_result[_mk] = _mv
+			_result, _err = parcel.ReadTypedMapEntries(_reply, int(_mapCount), _decodeIAppHibernationServiceMap0{})
+			if _err != nil {
+				return _published_result, _err
 			}
 		}
 	}
@@ -991,4 +960,41 @@ func NewAppHibernationServiceStub(
 	stub := &AppHibernationServiceStub{Impl: wrapper}
 	wrapper.stubBinder = binder.NewStubBinder(stub)
 	return wrapper
+}
+
+// _decodeIAppHibernationServiceMap0 supplies the existing key and value wire codecs to Parcel.
+//
+// Example: replace a duplicate entry without publishing its old descriptor.
+type _decodeIAppHibernationServiceMap0 struct{}
+
+// ReadKey decodes one map component provisionally.
+//
+// Example: a rejected entry leaves its descriptor with the enclosing decode.
+func (_decodeIAppHibernationServiceMap0) ReadKey(p *parcel.Parcel) (string, error) {
+	var _zero string
+	_value, _err := p.ReadString16()
+	if _err != nil {
+		return _zero, _err
+	}
+	return _value, nil
+}
+
+// ReadValue decodes one map component provisionally.
+//
+// Example: a rejected entry leaves its descriptor with the enclosing decode.
+func (_decodeIAppHibernationServiceMap0) ReadValue(p *parcel.Parcel) (HibernationStats, error) {
+	var _zero HibernationStats
+	var _value HibernationStats
+	{
+		_present, _err := p.ReadInt32()
+		if _err != nil {
+			return _zero, _err
+		}
+		if _present != 0 {
+			if _err = _value.UnmarshalParcel(p); _err != nil {
+				return _zero, _err
+			}
+		}
+	}
+	return _value, nil
 }

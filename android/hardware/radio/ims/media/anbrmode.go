@@ -66,7 +66,7 @@ func (s *AnbrMode) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.AnbrUplinkMode.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.AnbrUplinkMode); _err != nil {
 		return _err
 	}
 
@@ -79,7 +79,7 @@ func (s *AnbrMode) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.AnbrDownlinkMode.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.AnbrDownlinkMode); _err != nil {
 		return _err
 	}
 

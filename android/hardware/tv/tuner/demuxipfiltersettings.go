@@ -68,7 +68,7 @@ func (s *DemuxIpFilterSettings) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.IpAddr.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.IpAddr); _err != nil {
 		return _err
 	}
 
@@ -81,7 +81,7 @@ func (s *DemuxIpFilterSettings) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.FilterSettings.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.FilterSettings); _err != nil {
 		return _err
 	}
 

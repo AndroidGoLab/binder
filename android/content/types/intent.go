@@ -98,7 +98,7 @@ func (s *Intent) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Uri.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Uri); _err != nil {
 		return _err
 	}
 	s.Type, _err = p.ReadString()
@@ -125,7 +125,7 @@ func (s *Intent) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.ComponentName.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.ComponentName); _err != nil {
 		return _err
 	}
 	_fdScope.Commit()

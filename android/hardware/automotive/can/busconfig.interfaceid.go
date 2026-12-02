@@ -128,28 +128,28 @@ func (u *BusConfigInterfaceId) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Virtualif.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Virtualif); _err != nil {
 			return _err
 		}
 	case BusConfigInterfaceIdTagNativeif:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Nativeif.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Nativeif); _err != nil {
 			return _err
 		}
 	case BusConfigInterfaceIdTagSlcan:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Slcan.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Slcan); _err != nil {
 			return _err
 		}
 	case BusConfigInterfaceIdTagIndexed:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Indexed.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Indexed); _err != nil {
 			return _err
 		}
 	default:

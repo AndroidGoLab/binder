@@ -388,119 +388,119 @@ func (u *ParameterSpecific) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.VendorEffect.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.VendorEffect); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagAcousticEchoCanceler:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AcousticEchoCanceler.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AcousticEchoCanceler); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagAutomaticGainControlV1:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AutomaticGainControlV1.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AutomaticGainControlV1); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagAutomaticGainControlV2:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AutomaticGainControlV2.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AutomaticGainControlV2); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagBassBoost:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.BassBoost.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.BassBoost); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagDownmix:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Downmix.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Downmix); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagDynamicsProcessing:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DynamicsProcessing.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DynamicsProcessing); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagEnvironmentalReverb:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.EnvironmentalReverb.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.EnvironmentalReverb); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagEqualizer:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Equalizer.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Equalizer); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagHapticGenerator:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.HapticGenerator.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.HapticGenerator); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagLoudnessEnhancer:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LoudnessEnhancer.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LoudnessEnhancer); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagNoiseSuppression:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.NoiseSuppression.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.NoiseSuppression); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagPresetReverb:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.PresetReverb.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.PresetReverb); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagVirtualizer:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Virtualizer.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Virtualizer); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagVisualizer:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Visualizer.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Visualizer); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagVolume:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Volume.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Volume); _err != nil {
 			return _err
 		}
 	case ParameterSpecificTagSpatializer:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Spatializer.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Spatializer); _err != nil {
 			return _err
 		}
 	default:

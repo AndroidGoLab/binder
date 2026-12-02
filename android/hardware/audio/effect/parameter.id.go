@@ -405,112 +405,112 @@ func (u *ParameterId) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.VendorEffectTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.VendorEffectTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagAcousticEchoCancelerTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AcousticEchoCancelerTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AcousticEchoCancelerTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagAutomaticGainControlV1Tag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AutomaticGainControlV1Tag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AutomaticGainControlV1Tag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagAutomaticGainControlV2Tag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AutomaticGainControlV2Tag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AutomaticGainControlV2Tag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagBassBoostTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.BassBoostTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.BassBoostTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagDownmixTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DownmixTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DownmixTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagDynamicsProcessingTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DynamicsProcessingTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DynamicsProcessingTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagEnvironmentalReverbTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.EnvironmentalReverbTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.EnvironmentalReverbTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagEqualizerTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.EqualizerTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.EqualizerTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagHapticGeneratorTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.HapticGeneratorTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.HapticGeneratorTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagLoudnessEnhancerTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LoudnessEnhancerTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LoudnessEnhancerTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagNoiseSuppressionTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.NoiseSuppressionTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.NoiseSuppressionTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagPresetReverbTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.PresetReverbTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.PresetReverbTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagVirtualizerTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.VirtualizerTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.VirtualizerTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagVisualizerTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.VisualizerTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.VisualizerTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagVolumeTag:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.VolumeTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.VolumeTag); _err != nil {
 			return _err
 		}
 	case ParameterIdTagCommonTag:
@@ -523,7 +523,7 @@ func (u *ParameterId) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SpatializerTag.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SpatializerTag); _err != nil {
 			return _err
 		}
 	default:

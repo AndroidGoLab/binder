@@ -29,5 +29,12 @@ func (s *Curve) MarshalParcel(
 func (s *Curve) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := s
+	_staged := *s
+	s = &_staged
+	defer _fdScope.Finish(&_err)
+	_fdScope.Commit()
+	*_original = _staged
 	return nil // opaque X: cannot skip without known wire format
 }

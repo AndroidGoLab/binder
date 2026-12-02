@@ -44,7 +44,7 @@ func (s *ScoredNetwork) UnmarshalParcel(
 	_staged := *s
 	s = &_staged
 	defer _fdScope.Finish(&_err)
-	if _err := s.NetworkKey.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.NetworkKey); _err != nil {
 		return _err
 	}
 	if _, _err = p.ReadInt32(); _err != nil { // skip (byte)1

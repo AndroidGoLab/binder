@@ -32,11 +32,9 @@ func (s *AudioState) MarshalParcel(
 func (s *AudioState) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	if _, _err = p.ReadInt32(); _err != nil { // skip (byte)(isMuted?1:0)
 		return _err
 	}
@@ -48,7 +46,6 @@ func (s *AudioState) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

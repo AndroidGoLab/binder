@@ -206,10 +206,10 @@ func (s *EditorInfo) UnmarshalParcel(
 	if _, _err = p.ReadBool(); _err != nil { // skip InitialSurroundingText!=null
 		return _err
 	}
-	if _err := s.InitialSurroundingText.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.InitialSurroundingText); _err != nil {
 		return _err
 	}
-	if _err := s.HintLocales.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.HintLocales); _err != nil {
 		return _err
 	}
 	{
@@ -223,7 +223,7 @@ func (s *EditorInfo) UnmarshalParcel(
 			}
 		}
 	}
-	if _err := s.UserHandle.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.UserHandle); _err != nil {
 		return _err
 	}
 	_fdScope.Commit()

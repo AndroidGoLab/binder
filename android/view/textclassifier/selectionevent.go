@@ -139,7 +139,7 @@ func (s *SelectionEvent) UnmarshalParcel(
 	if _, _err = p.ReadBool(); _err != nil { // skip SessionId!=null
 		return _err
 	}
-	if _err := s.SessionId.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.SessionId); _err != nil {
 		return _err
 	}
 	s.Start, _err = p.ReadInt32()

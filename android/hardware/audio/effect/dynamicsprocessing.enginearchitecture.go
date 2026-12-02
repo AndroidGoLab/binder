@@ -102,7 +102,7 @@ func (s *DynamicsProcessingEngineArchitecture) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.PreEqStage.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.PreEqStage); _err != nil {
 		return _err
 	}
 
@@ -115,7 +115,7 @@ func (s *DynamicsProcessingEngineArchitecture) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.PostEqStage.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.PostEqStage); _err != nil {
 		return _err
 	}
 
@@ -128,7 +128,7 @@ func (s *DynamicsProcessingEngineArchitecture) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.MbcStage.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.MbcStage); _err != nil {
 		return _err
 	}
 

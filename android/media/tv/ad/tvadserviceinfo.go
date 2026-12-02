@@ -41,7 +41,7 @@ func (s *TvAdServiceInfo) UnmarshalParcel(
 	_staged := *s
 	s = &_staged
 	defer _fdScope.Finish(&_err)
-	if _err := s.Service.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Service); _err != nil {
 		return _err
 	}
 	s.Id, _err = p.ReadString16()

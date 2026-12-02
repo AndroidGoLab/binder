@@ -111,21 +111,21 @@ func (u *BaseBlock) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.NativeBlock.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.NativeBlock); _err != nil {
 			return _err
 		}
 	case BaseBlockTagHwbBlock:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.HwbBlock.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.HwbBlock); _err != nil {
 			return _err
 		}
 	case BaseBlockTagPooledBlock:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.PooledBlock.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.PooledBlock); _err != nil {
 			return _err
 		}
 	default:

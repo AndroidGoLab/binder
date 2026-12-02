@@ -112,10 +112,10 @@ func (s *StatusBarNotification) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Notification.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Notification); _err != nil {
 		return _err
 	}
-	if _err := s.User.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.User); _err != nil {
 		return _err
 	}
 	s.PostTime, _err = p.ReadInt64()

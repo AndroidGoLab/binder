@@ -38,11 +38,9 @@ func (s *Light) MarshalParcel(
 func (s *Light) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.Id, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
@@ -72,7 +70,6 @@ func (s *Light) UnmarshalParcel(
 			p.SetPosition(p.Position() + int(_arrLen)*4)
 		}
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

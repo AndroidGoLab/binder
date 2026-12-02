@@ -3585,9 +3585,7 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
-			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
-				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _published_result, _err
@@ -3595,19 +3593,6 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 				_mv, _err := _reply.ReadString16()
 				if _err != nil {
 					return _published_result, _err
-				}
-				_entryGroup := _reply.GroupFDDecode(_entryMark)
-				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
-					if _err := _oldGroup.Discard(); _err != nil {
-						return _published_result, _err
-					}
-					delete(_mapFDGroups, _mk)
-				}
-				if _entryGroup != nil {
-					if _mapFDGroups == nil {
-						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
-					}
-					_mapFDGroups[_mk] = _entryGroup
 				}
 				_result[_mk] = _mv
 			}
@@ -4034,9 +4019,7 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
-			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
-				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _published_result, _err
@@ -4044,19 +4027,6 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 				_mv, _err := _reply.ReadString16()
 				if _err != nil {
 					return _published_result, _err
-				}
-				_entryGroup := _reply.GroupFDDecode(_entryMark)
-				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
-					if _err := _oldGroup.Discard(); _err != nil {
-						return _published_result, _err
-					}
-					delete(_mapFDGroups, _mk)
-				}
-				if _entryGroup != nil {
-					if _mapFDGroups == nil {
-						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
-					}
-					_mapFDGroups[_mk] = _entryGroup
 				}
 				_result[_mk] = _mv
 			}

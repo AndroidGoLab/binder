@@ -104,7 +104,7 @@ func (s *CameraOutputConfig) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Size.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Size); _err != nil {
 		return _err
 	}
 
@@ -117,7 +117,7 @@ func (s *CameraOutputConfig) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Surface.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Surface); _err != nil {
 		return _err
 	}
 
@@ -174,7 +174,7 @@ func (s *CameraOutputConfig) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.OutputId.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.OutputId); _err != nil {
 		return _err
 	}
 

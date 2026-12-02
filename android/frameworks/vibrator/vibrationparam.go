@@ -68,7 +68,7 @@ func (u *VibrationParam) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Scale.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Scale); _err != nil {
 			return _err
 		}
 	default:

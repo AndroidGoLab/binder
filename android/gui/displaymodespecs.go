@@ -92,7 +92,7 @@ func (s *DisplayModeSpecs) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.PrimaryRanges.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.PrimaryRanges); _err != nil {
 		return _err
 	}
 
@@ -105,7 +105,7 @@ func (s *DisplayModeSpecs) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.AppRequestRanges.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.AppRequestRanges); _err != nil {
 		return _err
 	}
 

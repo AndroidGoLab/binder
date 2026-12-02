@@ -33,6 +33,9 @@ func (s *SessionInfo) MarshalParcel(
 func (s *SessionInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_original := s
+	_staged := *s
+	s = &_staged
 	s.SessionId, _err = p.ReadNullableString16()
 	if _err != nil {
 		return _err
@@ -45,5 +48,6 @@ func (s *SessionInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
+	*_original = _staged
 	return nil
 }

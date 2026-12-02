@@ -36,11 +36,9 @@ func (s *BatteryProperty) MarshalParcel(
 func (s *BatteryProperty) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.ValueLong, _err = p.ReadInt64()
 	if _err != nil {
 		return _err
@@ -53,7 +51,6 @@ func (s *BatteryProperty) UnmarshalParcel(
 			return _err
 		}
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

@@ -110,7 +110,7 @@ func (s *IInputMethodStartInputParams) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.EditorInfo.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.EditorInfo); _err != nil {
 		return _err
 	}
 
@@ -145,7 +145,7 @@ func (s *IInputMethodStartInputParams) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.ImeDispatcher.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.ImeDispatcher); _err != nil {
 		return _err
 	}
 

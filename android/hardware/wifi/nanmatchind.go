@@ -291,7 +291,7 @@ func (s *NanMatchInd) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.PeerPairingConfig.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.PeerPairingConfig); _err != nil {
 		return _err
 	}
 
@@ -304,7 +304,7 @@ func (s *NanMatchInd) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.PeerNira.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.PeerNira); _err != nil {
 		return _err
 	}
 

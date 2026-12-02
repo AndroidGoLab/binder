@@ -103,7 +103,7 @@ func (s *WallpaperInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Service.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Service); _err != nil {
 		return _err
 	}
 	_fdScope.Commit()

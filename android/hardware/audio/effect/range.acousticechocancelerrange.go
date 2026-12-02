@@ -68,7 +68,7 @@ func (s *RangeAcousticEchoCancelerRange) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Min.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Min); _err != nil {
 		return _err
 	}
 
@@ -81,7 +81,7 @@ func (s *RangeAcousticEchoCancelerRange) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Max.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Max); _err != nil {
 		return _err
 	}
 

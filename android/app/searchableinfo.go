@@ -88,7 +88,7 @@ func (s *SearchableInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.SearchActivity.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.SearchActivity); _err != nil {
 		return _err
 	}
 	s.HintId, _err = p.ReadInt32()

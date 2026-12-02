@@ -122,7 +122,7 @@ func (s *HardwareAuthToken) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Timestamp.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Timestamp); _err != nil {
 		return _err
 	}
 

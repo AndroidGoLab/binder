@@ -29,16 +29,13 @@ func (s *MacAddress) MarshalParcel(
 func (s *MacAddress) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.Addr, _err = p.ReadInt64()
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

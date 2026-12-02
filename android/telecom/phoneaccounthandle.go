@@ -44,14 +44,14 @@ func (s *PhoneAccountHandle) UnmarshalParcel(
 	_staged := *s
 	s = &_staged
 	defer _fdScope.Finish(&_err)
-	if _err := s.ComponentName.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.ComponentName); _err != nil {
 		return _err
 	}
 	s.Id, _err = p.ReadString16()
 	if _err != nil {
 		return _err
 	}
-	if _err := s.UserHandle.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.UserHandle); _err != nil {
 		return _err
 	}
 	_fdScope.Commit()

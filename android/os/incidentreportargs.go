@@ -39,11 +39,9 @@ func (s *IncidentReportArgs) MarshalParcel(
 func (s *IncidentReportArgs) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.All, _err = p.ReadBool()
 	if _err != nil {
 		return _err
@@ -68,7 +66,6 @@ func (s *IncidentReportArgs) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

@@ -32,8 +32,15 @@ func (s *AmbientBrightnessDayStats) MarshalParcel(
 func (s *AmbientBrightnessDayStats) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := s
+	_staged := *s
+	s = &_staged
+	defer _fdScope.Finish(&_err)
 	if _, _err = p.ReadString16(); _err != nil { // skip ToString()
 		return _err
 	}
+	_fdScope.Commit()
+	*_original = _staged
 	return nil // opaque BucketBoundaries: cannot skip without known wire format
 }

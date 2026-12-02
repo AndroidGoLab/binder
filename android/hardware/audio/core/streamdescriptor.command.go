@@ -208,14 +208,14 @@ func (u *StreamDescriptorCommand) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.GetStatus.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.GetStatus); _err != nil {
 			return _err
 		}
 	case StreamDescriptorCommandTagStart:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Start.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Start); _err != nil {
 			return _err
 		}
 	case StreamDescriptorCommandTagBurst:
@@ -233,21 +233,21 @@ func (u *StreamDescriptorCommand) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Standby.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Standby); _err != nil {
 			return _err
 		}
 	case StreamDescriptorCommandTagPause:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Pause.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Pause); _err != nil {
 			return _err
 		}
 	case StreamDescriptorCommandTagFlush:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Flush.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Flush); _err != nil {
 			return _err
 		}
 	default:

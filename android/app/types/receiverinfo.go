@@ -102,7 +102,7 @@ func (s *ReceiverInfo) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Intent.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Intent); _err != nil {
 		return _err
 	}
 
@@ -126,7 +126,7 @@ func (s *ReceiverInfo) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Extras.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Extras); _err != nil {
 		return _err
 	}
 
@@ -253,7 +253,7 @@ func (s *ReceiverInfo) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.ActivityInfo.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.ActivityInfo); _err != nil {
 		return _err
 	}
 
@@ -266,7 +266,7 @@ func (s *ReceiverInfo) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.CompatInfo.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.CompatInfo); _err != nil {
 		return _err
 	}
 

@@ -168,42 +168,42 @@ func (u *AudioConfiguration) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.PcmConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.PcmConfig); _err != nil {
 			return _err
 		}
 	case AudioConfigurationTagA2dpConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.A2dpConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.A2dpConfig); _err != nil {
 			return _err
 		}
 	case AudioConfigurationTagLeAudioConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LeAudioConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LeAudioConfig); _err != nil {
 			return _err
 		}
 	case AudioConfigurationTagLeAudioBroadcastConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LeAudioBroadcastConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LeAudioBroadcastConfig); _err != nil {
 			return _err
 		}
 	case AudioConfigurationTagHfpConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.HfpConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.HfpConfig); _err != nil {
 			return _err
 		}
 	case AudioConfigurationTagA2dp:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.A2dp.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.A2dp); _err != nil {
 			return _err
 		}
 	default:

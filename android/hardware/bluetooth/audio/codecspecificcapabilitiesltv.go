@@ -148,35 +148,35 @@ func (u *CodecSpecificCapabilitiesLtv) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SupportedSamplingFrequencies.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SupportedSamplingFrequencies); _err != nil {
 			return _err
 		}
 	case CodecSpecificCapabilitiesLtvTagSupportedFrameDurations:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SupportedFrameDurations.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SupportedFrameDurations); _err != nil {
 			return _err
 		}
 	case CodecSpecificCapabilitiesLtvTagSupportedAudioChannelCounts:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SupportedAudioChannelCounts.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SupportedAudioChannelCounts); _err != nil {
 			return _err
 		}
 	case CodecSpecificCapabilitiesLtvTagSupportedOctetsPerCodecFrame:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SupportedOctetsPerCodecFrame.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SupportedOctetsPerCodecFrame); _err != nil {
 			return _err
 		}
 	case CodecSpecificCapabilitiesLtvTagSupportedMaxCodecFramesPerSDU:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SupportedMaxCodecFramesPerSDU.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SupportedMaxCodecFramesPerSDU); _err != nil {
 			return _err
 		}
 	default:

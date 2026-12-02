@@ -93,7 +93,7 @@ func (s *SignalStrength) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Gsm.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Gsm); _err != nil {
 		return _err
 	}
 
@@ -106,7 +106,7 @@ func (s *SignalStrength) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Cdma.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Cdma); _err != nil {
 		return _err
 	}
 
@@ -119,7 +119,7 @@ func (s *SignalStrength) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Evdo.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Evdo); _err != nil {
 		return _err
 	}
 
@@ -132,7 +132,7 @@ func (s *SignalStrength) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Lte.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Lte); _err != nil {
 		return _err
 	}
 
@@ -145,7 +145,7 @@ func (s *SignalStrength) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Tdscdma.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Tdscdma); _err != nil {
 		return _err
 	}
 
@@ -158,7 +158,7 @@ func (s *SignalStrength) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Wcdma.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Wcdma); _err != nil {
 		return _err
 	}
 
@@ -171,7 +171,7 @@ func (s *SignalStrength) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Nr.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Nr); _err != nil {
 		return _err
 	}
 

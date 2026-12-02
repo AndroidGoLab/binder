@@ -110,14 +110,14 @@ func (u *Qos) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Eps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Eps); _err != nil {
 			return _err
 		}
 	case QosTagNr:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Nr.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Nr); _err != nil {
 			return _err
 		}
 	default:

@@ -5858,9 +5858,7 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_services = make(map[any]any, _mapCount)
-				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
-					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
@@ -5868,19 +5866,6 @@ func (s *ApplicationThreadStub) OnTransaction(
 					_mv, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
-					}
-					_entryGroup := _data.GroupFDDecode(_entryMark)
-					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
-						if _err := _oldGroup.Discard(); _err != nil {
-							return nil, _err
-						}
-						delete(_mapFDGroups, _mk)
-					}
-					if _entryGroup != nil {
-						if _mapFDGroups == nil {
-							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
-						}
-						_mapFDGroups[_mk] = _entryGroup
 					}
 					_arg_services[_mk] = _mv
 				}

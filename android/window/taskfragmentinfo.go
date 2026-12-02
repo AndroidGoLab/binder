@@ -69,7 +69,7 @@ func (s *TaskFragmentInfo) UnmarshalParcel(
 			return nil // non-null Token: cannot skip unknown-size typed object
 		}
 	}
-	if _err := s.Configuration.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Configuration); _err != nil {
 		return _err
 	}
 	s.RunningActivityCount, _err = p.ReadInt32()

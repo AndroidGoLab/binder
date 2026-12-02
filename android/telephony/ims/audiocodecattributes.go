@@ -37,11 +37,9 @@ func (s *AudioCodecAttributes) MarshalParcel(
 func (s *AudioCodecAttributes) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.BitrateKbps, _err = p.ReadFloat32()
 	if _err != nil {
 		return _err
@@ -62,7 +60,6 @@ func (s *AudioCodecAttributes) UnmarshalParcel(
 	if _, _err = p.ReadFloat32(); _err != nil { // skip GetUpper()
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

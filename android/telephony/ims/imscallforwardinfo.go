@@ -41,11 +41,9 @@ func (s *ImsCallForwardInfo) MarshalParcel(
 func (s *ImsCallForwardInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.Condition, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
@@ -70,7 +68,6 @@ func (s *ImsCallForwardInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

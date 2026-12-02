@@ -24,9 +24,13 @@ func (s *LocusId) MarshalParcel(
 func (s *LocusId) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_original := s
+	_staged := *s
+	s = &_staged
 	s.Id, _err = p.ReadString16()
 	if _err != nil {
 		return _err
 	}
+	*_original = _staged
 	return nil
 }

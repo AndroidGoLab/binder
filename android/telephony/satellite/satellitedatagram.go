@@ -30,5 +30,12 @@ func (s *SatelliteDatagram) MarshalParcel(
 func (s *SatelliteDatagram) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := s
+	_staged := *s
+	s = &_staged
+	defer _fdScope.Finish(&_err)
+	_fdScope.Commit()
+	*_original = _staged
 	return nil // opaque Data: cannot skip without known wire format
 }

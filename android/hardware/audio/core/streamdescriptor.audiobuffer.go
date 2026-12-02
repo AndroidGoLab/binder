@@ -89,14 +89,14 @@ func (u *StreamDescriptorAudioBuffer) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Fmq.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Fmq); _err != nil {
 			return _err
 		}
 	case StreamDescriptorAudioBufferTagMmap:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Mmap.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Mmap); _err != nil {
 			return _err
 		}
 	default:

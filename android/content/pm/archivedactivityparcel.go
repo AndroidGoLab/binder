@@ -89,7 +89,7 @@ func (s *ArchivedActivityParcel) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.OriginalComponentName.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.OriginalComponentName); _err != nil {
 		return _err
 	}
 

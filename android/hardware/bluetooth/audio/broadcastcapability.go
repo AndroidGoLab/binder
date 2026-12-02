@@ -104,7 +104,7 @@ func (s *BroadcastCapability) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.LeAudioCodecCapabilities.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.LeAudioCodecCapabilities); _err != nil {
 		return _err
 	}
 

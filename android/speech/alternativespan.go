@@ -33,11 +33,9 @@ func (s *AlternativeSpan) MarshalParcel(
 func (s *AlternativeSpan) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.StartPosition, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
@@ -53,7 +51,6 @@ func (s *AlternativeSpan) UnmarshalParcel(
 		}
 		s.Alternatives = _sl
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

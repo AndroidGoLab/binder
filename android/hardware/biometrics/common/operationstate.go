@@ -88,14 +88,14 @@ func (u *OperationState) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.FingerprintOperationState.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.FingerprintOperationState); _err != nil {
 			return _err
 		}
 	case OperationStateTagFaceOperationState:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.FaceOperationState.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.FaceOperationState); _err != nil {
 			return _err
 		}
 	default:

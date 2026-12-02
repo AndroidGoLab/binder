@@ -255,7 +255,7 @@ func (s *RttResult) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.TxRate.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.TxRate); _err != nil {
 		return _err
 	}
 
@@ -268,7 +268,7 @@ func (s *RttResult) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.RxRate.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.RxRate); _err != nil {
 		return _err
 	}
 
@@ -380,7 +380,7 @@ func (s *RttResult) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Lci.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Lci); _err != nil {
 		return _err
 	}
 
@@ -393,7 +393,7 @@ func (s *RttResult) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Lcr.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Lcr); _err != nil {
 		return _err
 	}
 

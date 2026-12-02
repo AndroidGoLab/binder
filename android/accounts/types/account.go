@@ -28,6 +28,9 @@ func (s *Account) MarshalParcel(
 func (s *Account) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_original := s
+	_staged := *s
+	s = &_staged
 	s.Name, _err = p.ReadString16()
 	if _err != nil {
 		return _err
@@ -40,5 +43,6 @@ func (s *Account) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
+	*_original = _staged
 	return nil
 }

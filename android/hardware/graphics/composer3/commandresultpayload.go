@@ -188,49 +188,49 @@ func (u *CommandResultPayload) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Error.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Error); _err != nil {
 			return _err
 		}
 	case CommandResultPayloadTagChangedCompositionTypes:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.ChangedCompositionTypes.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.ChangedCompositionTypes); _err != nil {
 			return _err
 		}
 	case CommandResultPayloadTagDisplayRequest:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DisplayRequest.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DisplayRequest); _err != nil {
 			return _err
 		}
 	case CommandResultPayloadTagPresentFence:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.PresentFence.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.PresentFence); _err != nil {
 			return _err
 		}
 	case CommandResultPayloadTagReleaseFences:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.ReleaseFences.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.ReleaseFences); _err != nil {
 			return _err
 		}
 	case CommandResultPayloadTagPresentOrValidateResult:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.PresentOrValidateResult.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.PresentOrValidateResult); _err != nil {
 			return _err
 		}
 	case CommandResultPayloadTagClientTargetProperty:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.ClientTargetProperty.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.ClientTargetProperty); _err != nil {
 			return _err
 		}
 	default:

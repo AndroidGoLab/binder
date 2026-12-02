@@ -47,10 +47,10 @@ func (s *PackageRollbackInfo) UnmarshalParcel(
 	_staged := *s
 	s = &_staged
 	defer _fdScope.Finish(&_err)
-	if _err := s.VersionRolledBackFrom.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.VersionRolledBackFrom); _err != nil {
 		return _err
 	}
-	if _err := s.VersionRolledBackTo.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.VersionRolledBackTo); _err != nil {
 		return _err
 	}
 	s.IsApex, _err = p.ReadBool()

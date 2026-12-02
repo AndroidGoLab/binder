@@ -39,11 +39,9 @@ func (s *UsageEventsQuery) MarshalParcel(
 func (s *UsageEventsQuery) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.BeginTimeMillis, _err = p.ReadInt64()
 	if _err != nil {
 		return _err
@@ -84,7 +82,6 @@ func (s *UsageEventsQuery) UnmarshalParcel(
 			}
 		}
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

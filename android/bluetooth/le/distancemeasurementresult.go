@@ -51,11 +51,9 @@ func (s *DistanceMeasurementResult) MarshalParcel(
 func (s *DistanceMeasurementResult) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.Meters, _err = p.ReadFloat64()
 	if _err != nil {
 		return _err
@@ -100,7 +98,6 @@ func (s *DistanceMeasurementResult) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

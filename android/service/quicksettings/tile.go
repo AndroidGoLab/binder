@@ -59,13 +59,13 @@ func (s *Tile) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // skip (byte)1
 		return _err
 	}
-	if _err := s.Icon.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Icon); _err != nil {
 		return _err
 	}
 	if _, _err = p.ReadInt32(); _err != nil { // skip (byte)1
 		return _err
 	}
-	if _err := s.PendingIntent.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.PendingIntent); _err != nil {
 		return _err
 	}
 	s.State, _err = p.ReadInt32()

@@ -88,14 +88,14 @@ func (u *BufferCacheUpdate) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.CacheBuffers.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.CacheBuffers); _err != nil {
 			return _err
 		}
 	case BufferCacheUpdateTagForgetBuffers:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.ForgetBuffers.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.ForgetBuffers); _err != nil {
 			return _err
 		}
 	default:

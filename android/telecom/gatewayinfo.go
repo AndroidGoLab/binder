@@ -47,10 +47,10 @@ func (s *GatewayInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Uri.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Uri); _err != nil {
 		return _err
 	}
-	if _err := s.Uri2.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Uri2); _err != nil {
 		return _err
 	}
 	_fdScope.Commit()

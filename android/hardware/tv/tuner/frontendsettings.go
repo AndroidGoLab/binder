@@ -272,70 +272,70 @@ func (u *FrontendSettings) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Analog.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Analog); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagAtsc:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Atsc.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Atsc); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagAtsc3:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Atsc3.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Atsc3); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagDvbs:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Dvbs.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Dvbs); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagDvbc:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Dvbc.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Dvbc); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagDvbt:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Dvbt.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Dvbt); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagIsdbs:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Isdbs.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Isdbs); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagIsdbs3:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Isdbs3.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Isdbs3); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagIsdbt:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Isdbt.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Isdbt); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagDtmb:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Dtmb.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Dtmb); _err != nil {
 			return _err
 		}
 	case FrontendSettingsTagIptv:

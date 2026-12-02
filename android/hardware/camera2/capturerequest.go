@@ -57,7 +57,7 @@ func (s *CaptureRequest) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.LogicalCameraSettings.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.LogicalCameraSettings); _err != nil {
 		return _err
 	}
 	s.IsReprocess, _err = p.ReadBool()

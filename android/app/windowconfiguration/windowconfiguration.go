@@ -74,7 +74,7 @@ func (s *WindowConfiguration) UnmarshalParcel(
 	_staged := *s
 	s = &_staged
 	defer _fdScope.Finish(&_err)
-	if _err := s.Bounds.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Bounds); _err != nil {
 		return _err
 	}
 	{
@@ -91,7 +91,7 @@ func (s *WindowConfiguration) UnmarshalParcel(
 			s.AppBounds = nil
 		}
 	}
-	if _err := s.MaxBounds.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.MaxBounds); _err != nil {
 		return _err
 	}
 	s.WindowingMode, _err = p.ReadInt32()

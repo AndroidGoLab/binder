@@ -39,11 +39,9 @@ func (s *PreferentialNetworkServiceConfig) MarshalParcel(
 func (s *PreferentialNetworkServiceConfig) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.IsEnabled, _err = p.ReadBool()
 	if _err != nil {
 		return _err
@@ -78,7 +76,6 @@ func (s *PreferentialNetworkServiceConfig) UnmarshalParcel(
 			p.SetPosition(p.Position() + int(_arrLen)*4)
 		}
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

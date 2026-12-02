@@ -38,11 +38,9 @@ func (s *NotificationVisibility) MarshalParcel(
 func (s *NotificationVisibility) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.Key, _err = p.ReadString16()
 	if _err != nil {
 		return _err
@@ -62,7 +60,6 @@ func (s *NotificationVisibility) UnmarshalParcel(
 	if _, _err = p.ReadString16(); _err != nil { // skip Name()
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

@@ -73,7 +73,7 @@ func (s *LeAudioCodecCapabilitiesSetting) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.UnicastEncodeCapability.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.UnicastEncodeCapability); _err != nil {
 		return _err
 	}
 
@@ -86,7 +86,7 @@ func (s *LeAudioCodecCapabilitiesSetting) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.UnicastDecodeCapability.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.UnicastDecodeCapability); _err != nil {
 		return _err
 	}
 
@@ -99,7 +99,7 @@ func (s *LeAudioCodecCapabilitiesSetting) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.BroadcastCapability.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.BroadcastCapability); _err != nil {
 		return _err
 	}
 

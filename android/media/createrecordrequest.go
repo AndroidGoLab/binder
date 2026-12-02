@@ -86,7 +86,7 @@ func (s *CreateRecordRequest) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Attr.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Attr); _err != nil {
 		return _err
 	}
 
@@ -99,7 +99,7 @@ func (s *CreateRecordRequest) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Config.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Config); _err != nil {
 		return _err
 	}
 
@@ -112,7 +112,7 @@ func (s *CreateRecordRequest) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.ClientInfo.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.ClientInfo); _err != nil {
 		return _err
 	}
 

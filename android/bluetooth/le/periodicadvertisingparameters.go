@@ -33,11 +33,9 @@ func (s *PeriodicAdvertisingParameters) MarshalParcel(
 func (s *PeriodicAdvertisingParameters) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.IncludeTxPower, _err = p.ReadBool()
 	if _err != nil {
 		return _err
@@ -46,7 +44,6 @@ func (s *PeriodicAdvertisingParameters) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

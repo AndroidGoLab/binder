@@ -107,7 +107,7 @@ func (u *DemuxIpFilterSettingsFilterSettings) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Section.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Section); _err != nil {
 			return _err
 		}
 	case DemuxIpFilterSettingsFilterSettingsTagBPassthrough:

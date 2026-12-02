@@ -88,7 +88,7 @@ func (s *CreateEffectRequest) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Desc.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Desc); _err != nil {
 		return _err
 	}
 
@@ -149,7 +149,7 @@ func (s *CreateEffectRequest) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Device.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Device); _err != nil {
 		return _err
 	}
 
@@ -162,7 +162,7 @@ func (s *CreateEffectRequest) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.AttributionSource.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.AttributionSource); _err != nil {
 		return _err
 	}
 

@@ -70,10 +70,10 @@ func (s *AudioRecordingConfiguration) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.ClientFormat.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.ClientFormat); _err != nil {
 		return _err
 	}
-	if _err := s.DeviceFormat.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.DeviceFormat); _err != nil {
 		return _err
 	}
 	s.PatchHandle, _err = p.ReadInt32()

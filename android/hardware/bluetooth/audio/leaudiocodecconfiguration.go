@@ -108,21 +108,21 @@ func (u *LeAudioCodecConfiguration) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Lc3Config.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Lc3Config); _err != nil {
 			return _err
 		}
 	case LeAudioCodecConfigurationTagVendorConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.VendorConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.VendorConfig); _err != nil {
 			return _err
 		}
 	case LeAudioCodecConfigurationTagAptxAdaptiveLeConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AptxAdaptiveLeConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AptxAdaptiveLeConfig); _err != nil {
 			return _err
 		}
 	default:

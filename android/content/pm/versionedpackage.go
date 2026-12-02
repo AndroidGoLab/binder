@@ -93,11 +93,9 @@ func (s *VersionedPackage) MarshalParcel(
 func (s *VersionedPackage) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	{
 		_value, _null, _stringErr := p.ReadString8Value()
 		if _stringErr != nil {
@@ -109,7 +107,6 @@ func (s *VersionedPackage) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

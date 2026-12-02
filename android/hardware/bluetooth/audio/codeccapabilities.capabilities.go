@@ -212,49 +212,49 @@ func (u *CodecCapabilitiesCapabilities) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SbcCapabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SbcCapabilities); _err != nil {
 			return _err
 		}
 	case CodecCapabilitiesCapabilitiesTagAacCapabilities:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AacCapabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AacCapabilities); _err != nil {
 			return _err
 		}
 	case CodecCapabilitiesCapabilitiesTagLdacCapabilities:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LdacCapabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LdacCapabilities); _err != nil {
 			return _err
 		}
 	case CodecCapabilitiesCapabilitiesTagAptxCapabilities:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AptxCapabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AptxCapabilities); _err != nil {
 			return _err
 		}
 	case CodecCapabilitiesCapabilitiesTagAptxAdaptiveCapabilities:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AptxAdaptiveCapabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AptxAdaptiveCapabilities); _err != nil {
 			return _err
 		}
 	case CodecCapabilitiesCapabilitiesTagLc3Capabilities:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Lc3Capabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Lc3Capabilities); _err != nil {
 			return _err
 		}
 	case CodecCapabilitiesCapabilitiesTagVendorCapabilities:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.VendorCapabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.VendorCapabilities); _err != nil {
 			return _err
 		}
 	case CodecCapabilitiesCapabilitiesTagOpusCapabilities:

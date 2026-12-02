@@ -245,63 +245,63 @@ func (u *DemuxFilterEvent) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Section.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Section); _err != nil {
 			return _err
 		}
 	case DemuxFilterEventTagMedia:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Media.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Media); _err != nil {
 			return _err
 		}
 	case DemuxFilterEventTagPes:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Pes.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Pes); _err != nil {
 			return _err
 		}
 	case DemuxFilterEventTagTsRecord:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.TsRecord.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.TsRecord); _err != nil {
 			return _err
 		}
 	case DemuxFilterEventTagMmtpRecord:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.MmtpRecord.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.MmtpRecord); _err != nil {
 			return _err
 		}
 	case DemuxFilterEventTagDownload:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Download.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Download); _err != nil {
 			return _err
 		}
 	case DemuxFilterEventTagIpPayload:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.IpPayload.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.IpPayload); _err != nil {
 			return _err
 		}
 	case DemuxFilterEventTagTemi:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Temi.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Temi); _err != nil {
 			return _err
 		}
 	case DemuxFilterEventTagMonitorEvent:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.MonitorEvent.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.MonitorEvent); _err != nil {
 			return _err
 		}
 	case DemuxFilterEventTagStartId:

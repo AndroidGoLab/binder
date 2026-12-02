@@ -33,11 +33,9 @@ func (s *PictureInPictureUiState) MarshalParcel(
 func (s *PictureInPictureUiState) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.IsStashed, _err = p.ReadBool()
 	if _err != nil {
 		return _err
@@ -46,7 +44,6 @@ func (s *PictureInPictureUiState) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

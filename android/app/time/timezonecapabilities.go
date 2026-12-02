@@ -47,7 +47,7 @@ func (s *TimeZoneCapabilities) UnmarshalParcel(
 	_staged := *s
 	s = &_staged
 	defer _fdScope.Finish(&_err)
-	if _err := s.UserHandle.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.UserHandle); _err != nil {
 		return _err
 	}
 	s.ConfigureAutoDetectionEnabledCapability, _err = p.ReadInt32()

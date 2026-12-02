@@ -49,7 +49,7 @@ func (s *RemoteAction) UnmarshalParcel(
 	_staged := *s
 	s = &_staged
 	defer _fdScope.Finish(&_err)
-	if _err := s.Icon.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Icon); _err != nil {
 		return _err
 	}
 	{
@@ -66,7 +66,7 @@ func (s *RemoteAction) UnmarshalParcel(
 		}
 		s.ContentDescription = _cs
 	}
-	if _err := s.ActionIntent.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.ActionIntent); _err != nil {
 		return _err
 	}
 	s.Enabled, _err = p.ReadBool()

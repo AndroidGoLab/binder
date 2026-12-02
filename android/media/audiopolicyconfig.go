@@ -134,7 +134,7 @@ func (s *AudioPolicyConfig) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.SurroundSoundConfig.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.SurroundSoundConfig); _err != nil {
 		return _err
 	}
 
@@ -147,7 +147,7 @@ func (s *AudioPolicyConfig) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.EngineConfig.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.EngineConfig); _err != nil {
 		return _err
 	}
 

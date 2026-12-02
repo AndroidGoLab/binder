@@ -28,15 +28,12 @@ func (s *ApduList) MarshalParcel(
 func (s *ApduList) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	if _, _err = p.ReadInt32(); _err != nil { // skip Size()
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

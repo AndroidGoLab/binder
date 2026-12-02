@@ -88,14 +88,14 @@ func (u *PubKey) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.PlainKey.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.PlainKey); _err != nil {
 			return _err
 		}
 	case PubKeyTagSignedKey:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SignedKey.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SignedKey); _err != nil {
 			return _err
 		}
 	default:

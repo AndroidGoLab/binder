@@ -73,7 +73,7 @@ func (s *CellInfoCdma) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.CellIdentityCdma.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.CellIdentityCdma); _err != nil {
 		return _err
 	}
 
@@ -86,7 +86,7 @@ func (s *CellInfoCdma) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.SignalStrengthCdma.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.SignalStrengthCdma); _err != nil {
 		return _err
 	}
 
@@ -99,7 +99,7 @@ func (s *CellInfoCdma) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.SignalStrengthEvdo.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.SignalStrengthEvdo); _err != nil {
 		return _err
 	}
 

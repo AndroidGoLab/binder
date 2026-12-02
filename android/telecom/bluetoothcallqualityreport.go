@@ -43,11 +43,9 @@ func (s *BluetoothCallQualityReport) MarshalParcel(
 func (s *BluetoothCallQualityReport) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.SentTimestampMillis, _err = p.ReadInt64()
 	if _err != nil {
 		return _err
@@ -76,7 +74,6 @@ func (s *BluetoothCallQualityReport) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

@@ -108,21 +108,21 @@ func (u *DeviceProductInfoManufactureOrModelDate) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.ModelYear.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.ModelYear); _err != nil {
 			return _err
 		}
 	case DeviceProductInfoManufactureOrModelDateTagManufactureYear:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.ManufactureYear.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.ManufactureYear); _err != nil {
 			return _err
 		}
 	case DeviceProductInfoManufactureOrModelDateTagManufactureWeekAndYear:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.ManufactureWeekAndYear.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.ManufactureWeekAndYear); _err != nil {
 			return _err
 		}
 	default:

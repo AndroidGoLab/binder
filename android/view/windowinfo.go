@@ -100,7 +100,7 @@ func (s *WindowInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.RegionInScreen.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.RegionInScreen); _err != nil {
 		return _err
 	}
 	_fdScope.Commit()

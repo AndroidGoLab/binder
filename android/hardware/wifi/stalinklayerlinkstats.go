@@ -177,7 +177,7 @@ func (s *StaLinkLayerLinkStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.WmeBePktStats.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.WmeBePktStats); _err != nil {
 		return _err
 	}
 
@@ -190,7 +190,7 @@ func (s *StaLinkLayerLinkStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.WmeBkPktStats.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.WmeBkPktStats); _err != nil {
 		return _err
 	}
 
@@ -203,7 +203,7 @@ func (s *StaLinkLayerLinkStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.WmeViPktStats.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.WmeViPktStats); _err != nil {
 		return _err
 	}
 
@@ -216,7 +216,7 @@ func (s *StaLinkLayerLinkStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.WmeVoPktStats.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.WmeVoPktStats); _err != nil {
 		return _err
 	}
 
@@ -240,7 +240,7 @@ func (s *StaLinkLayerLinkStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.WmeBeContentionTimeStats.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.WmeBeContentionTimeStats); _err != nil {
 		return _err
 	}
 
@@ -253,7 +253,7 @@ func (s *StaLinkLayerLinkStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.WmeBkContentionTimeStats.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.WmeBkContentionTimeStats); _err != nil {
 		return _err
 	}
 
@@ -266,7 +266,7 @@ func (s *StaLinkLayerLinkStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.WmeViContentionTimeStats.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.WmeViContentionTimeStats); _err != nil {
 		return _err
 	}
 
@@ -279,7 +279,7 @@ func (s *StaLinkLayerLinkStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.WmeVoContentionTimeStats.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.WmeVoContentionTimeStats); _err != nil {
 		return _err
 	}
 

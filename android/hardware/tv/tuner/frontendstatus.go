@@ -975,7 +975,7 @@ func (u *FrontendStatus) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.ModulationStatus.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.ModulationStatus); _err != nil {
 			return _err
 		}
 	case FrontendStatusTagInversion:
@@ -1130,21 +1130,21 @@ func (u *FrontendStatus) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Bandwidth.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Bandwidth); _err != nil {
 			return _err
 		}
 	case FrontendStatusTagInterval:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Interval.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Interval); _err != nil {
 			return _err
 		}
 	case FrontendStatusTagTransmissionMode:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.TransmissionMode.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.TransmissionMode); _err != nil {
 			return _err
 		}
 	case FrontendStatusTagUec:
@@ -1216,7 +1216,7 @@ func (u *FrontendStatus) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.RollOff.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.RollOff); _err != nil {
 			return _err
 		}
 	case FrontendStatusTagIsMiso:

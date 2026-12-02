@@ -90,7 +90,7 @@ func (u *CaptureMetadataInfo) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Metadata.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Metadata); _err != nil {
 			return _err
 		}
 	default:

@@ -69,7 +69,7 @@ func (s *MicrophoneInfoFw) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Info.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Info); _err != nil {
 		return _err
 	}
 
@@ -82,7 +82,7 @@ func (s *MicrophoneInfoFw) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Dynamic.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Dynamic); _err != nil {
 		return _err
 	}
 

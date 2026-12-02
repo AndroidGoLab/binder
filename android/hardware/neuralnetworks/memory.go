@@ -110,21 +110,21 @@ func (u *Memory) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Ashmem.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Ashmem); _err != nil {
 			return _err
 		}
 	case MemoryTagMappableFile:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.MappableFile.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.MappableFile); _err != nil {
 			return _err
 		}
 	case MemoryTagHardwareBuffer:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.HardwareBuffer.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.HardwareBuffer); _err != nil {
 			return _err
 		}
 	default:

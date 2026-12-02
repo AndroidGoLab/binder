@@ -170,35 +170,35 @@ func (u *DemuxMmtpFilterSettingsFilterSettings) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Section.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Section); _err != nil {
 			return _err
 		}
 	case DemuxMmtpFilterSettingsFilterSettingsTagAv:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Av.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Av); _err != nil {
 			return _err
 		}
 	case DemuxMmtpFilterSettingsFilterSettingsTagPesData:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.PesData.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.PesData); _err != nil {
 			return _err
 		}
 	case DemuxMmtpFilterSettingsFilterSettingsTagRecord:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Record.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Record); _err != nil {
 			return _err
 		}
 	case DemuxMmtpFilterSettingsFilterSettingsTagDownload:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Download.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Download); _err != nil {
 			return _err
 		}
 	default:

@@ -108,21 +108,21 @@ func (u *CodecInfoTransport) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LeAudio.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LeAudio); _err != nil {
 			return _err
 		}
 	case CodecInfoTransportTagA2dp:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.A2dp.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.A2dp); _err != nil {
 			return _err
 		}
 	case CodecInfoTransportTagHfp:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Hfp.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Hfp); _err != nil {
 			return _err
 		}
 	default:

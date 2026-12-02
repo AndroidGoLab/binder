@@ -29,18 +29,15 @@ func (s *ParcelUuid) MarshalParcel(
 func (s *ParcelUuid) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	if _, _err = p.ReadInt64(); _err != nil { // skip GetMostSignificantBits()
 		return _err
 	}
 	if _, _err = p.ReadInt64(); _err != nil { // skip GetLeastSignificantBits()
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

@@ -91,14 +91,14 @@ func (u *AdditionalInfoAdditionalInfoPayload) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DataInt32.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DataInt32); _err != nil {
 			return _err
 		}
 	case AdditionalInfoAdditionalInfoPayloadTagDataFloat:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DataFloat.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DataFloat); _err != nil {
 			return _err
 		}
 	default:

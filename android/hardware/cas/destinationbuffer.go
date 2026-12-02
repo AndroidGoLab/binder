@@ -89,14 +89,14 @@ func (u *DestinationBuffer) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.NonsecureMemory.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.NonsecureMemory); _err != nil {
 			return _err
 		}
 	case DestinationBufferTagSecureMemory:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SecureMemory.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SecureMemory); _err != nil {
 			return _err
 		}
 	default:

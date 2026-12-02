@@ -30,8 +30,12 @@ func (s *InputMethodSubtypeHandle) MarshalParcel(
 func (s *InputMethodSubtypeHandle) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_original := s
+	_staged := *s
+	s = &_staged
 	if _, _err = p.ReadString(); _err != nil { // skip ToStringHandle()
 		return _err
 	}
+	*_original = _staged
 	return nil
 }

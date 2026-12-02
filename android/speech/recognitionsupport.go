@@ -35,11 +35,9 @@ func (s *RecognitionSupport) MarshalParcel(
 func (s *RecognitionSupport) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	{
 		_sl, _slErr := p.ReadStringList()
 		if _slErr != nil {
@@ -68,7 +66,6 @@ func (s *RecognitionSupport) UnmarshalParcel(
 		}
 		s.OnlineLanguages = _sl
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

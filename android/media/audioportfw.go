@@ -67,7 +67,7 @@ func (s *AudioPortFw) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Hal.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Hal); _err != nil {
 		return _err
 	}
 
@@ -80,7 +80,7 @@ func (s *AudioPortFw) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Sys.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Sys); _err != nil {
 		return _err
 	}
 

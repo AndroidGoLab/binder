@@ -82,7 +82,7 @@ func (s *EuiccProfileInfo) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // skip (byte)1
 		return _err
 	}
-	if _err := s.CarrierIdentifier.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.CarrierIdentifier); _err != nil {
 		return _err
 	}
 	s.PolicyRules, _err = p.ReadInt32()

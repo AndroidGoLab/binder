@@ -272,70 +272,70 @@ func (u *FrontendCapabilities) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AnalogCaps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AnalogCaps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagAtscCaps:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AtscCaps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AtscCaps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagAtsc3Caps:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Atsc3Caps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Atsc3Caps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagDtmbCaps:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DtmbCaps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DtmbCaps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagDvbsCaps:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DvbsCaps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DvbsCaps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagDvbcCaps:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DvbcCaps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DvbcCaps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagDvbtCaps:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.DvbtCaps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.DvbtCaps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagIsdbsCaps:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.IsdbsCaps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.IsdbsCaps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagIsdbs3Caps:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Isdbs3Caps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Isdbs3Caps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagIsdbtCaps:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.IsdbtCaps.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.IsdbtCaps); _err != nil {
 			return _err
 		}
 	case FrontendCapabilitiesTagIptvCaps:

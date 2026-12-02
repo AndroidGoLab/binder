@@ -76,7 +76,7 @@ func (s *SessionInitiationInfo) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Key.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Key); _err != nil {
 		return _err
 	}
 
@@ -89,7 +89,7 @@ func (s *SessionInitiationInfo) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Identity.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Identity); _err != nil {
 		return _err
 	}
 

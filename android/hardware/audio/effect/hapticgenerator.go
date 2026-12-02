@@ -113,7 +113,7 @@ func (u *HapticGenerator) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Vendor.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Vendor); _err != nil {
 			return _err
 		}
 	case HapticGeneratorTagHapticScales:
@@ -143,7 +143,7 @@ func (u *HapticGenerator) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.VibratorInfo.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.VibratorInfo); _err != nil {
 			return _err
 		}
 	default:

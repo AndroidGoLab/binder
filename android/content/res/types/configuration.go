@@ -201,7 +201,7 @@ func (s *Configuration) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.WindowConfiguration.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.WindowConfiguration); _err != nil {
 		return _err
 	}
 	s.AssetsSeq, _err = p.ReadInt32()

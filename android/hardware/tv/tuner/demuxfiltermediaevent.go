@@ -173,7 +173,7 @@ func (s *DemuxFilterMediaEvent) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.AvMemory.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.AvMemory); _err != nil {
 		return _err
 	}
 
@@ -230,7 +230,7 @@ func (s *DemuxFilterMediaEvent) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.ExtraMetaData.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.ExtraMetaData); _err != nil {
 		return _err
 	}
 
@@ -243,7 +243,7 @@ func (s *DemuxFilterMediaEvent) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.ScIndexMask.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.ScIndexMask); _err != nil {
 		return _err
 	}
 

@@ -1091,40 +1091,9 @@ func (s *SessionProcessorImplStub) OnTransaction(
 				return nil, _err
 			}
 			if _mapCount >= 0 {
-				_arg_charsMap = make(map[string]impl.CameraMetadataNative, _mapCount)
-				var _mapFDGroups map[string]*parcel.FDDecodeGroup
-				for _mi := int32(0); _mi < _mapCount; _mi++ {
-					_entryMark := _data.MarkFDDecode()
-					_mk, _err := _data.ReadString16()
-					if _err != nil {
-						return nil, _err
-					}
-					var _mv impl.CameraMetadataNative
-					{
-						_present, _err := _data.ReadInt32()
-						if _err != nil {
-							return nil, _err
-						}
-						if _present != 0 {
-							if _err = _mv.UnmarshalParcel(_data); _err != nil {
-								return nil, _err
-							}
-						}
-					}
-					_entryGroup := _data.GroupFDDecode(_entryMark)
-					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
-						if _err := _oldGroup.Discard(); _err != nil {
-							return nil, _err
-						}
-						delete(_mapFDGroups, _mk)
-					}
-					if _entryGroup != nil {
-						if _mapFDGroups == nil {
-							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
-						}
-						_mapFDGroups[_mk] = _entryGroup
-					}
-					_arg_charsMap[_mk] = _mv
+				_arg_charsMap, _err = parcel.ReadTypedMapEntries(_data, int(_mapCount), _decodeISessionProcessorImplMap0{})
+				if _err != nil {
+					return nil, _err
 				}
 			}
 		}
@@ -1563,4 +1532,41 @@ func NewSessionProcessorImplStub(
 	stub := &SessionProcessorImplStub{Impl: wrapper}
 	wrapper.stubBinder = binder.NewStubBinder(stub)
 	return wrapper
+}
+
+// _decodeISessionProcessorImplMap0 supplies the existing key and value wire codecs to Parcel.
+//
+// Example: replace a duplicate entry without publishing its old descriptor.
+type _decodeISessionProcessorImplMap0 struct{}
+
+// ReadKey decodes one map component provisionally.
+//
+// Example: a rejected entry leaves its descriptor with the enclosing decode.
+func (_decodeISessionProcessorImplMap0) ReadKey(p *parcel.Parcel) (string, error) {
+	var _zero string
+	_value, _err := p.ReadString16()
+	if _err != nil {
+		return _zero, _err
+	}
+	return _value, nil
+}
+
+// ReadValue decodes one map component provisionally.
+//
+// Example: a rejected entry leaves its descriptor with the enclosing decode.
+func (_decodeISessionProcessorImplMap0) ReadValue(p *parcel.Parcel) (impl.CameraMetadataNative, error) {
+	var _zero impl.CameraMetadataNative
+	var _value impl.CameraMetadataNative
+	{
+		_present, _err := p.ReadInt32()
+		if _err != nil {
+			return _zero, _err
+		}
+		if _present != 0 {
+			if _err = _value.UnmarshalParcel(p); _err != nil {
+				return _zero, _err
+			}
+		}
+	}
+	return _value, nil
 }

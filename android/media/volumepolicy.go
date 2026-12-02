@@ -35,11 +35,9 @@ func (s *VolumePolicy) MarshalParcel(
 func (s *VolumePolicy) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.VolumeDownToEnterSilent, _err = p.ReadBool()
 	if _err != nil {
 		return _err
@@ -56,7 +54,6 @@ func (s *VolumePolicy) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

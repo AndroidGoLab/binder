@@ -24,9 +24,13 @@ func (s *LocaleList) MarshalParcel(
 func (s *LocaleList) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_original := s
+	_staged := *s
+	s = &_staged
 	s.StringRepresentation, _err = p.ReadString()
 	if _err != nil {
 		return _err
 	}
+	*_original = _staged
 	return nil
 }

@@ -53,17 +53,17 @@ func (s *InputContentInfo) UnmarshalParcel(
 	_staged := *s
 	s = &_staged
 	defer _fdScope.Finish(&_err)
-	if _err := s.Uri.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Uri); _err != nil {
 		return _err
 	}
 	s.ContentUriOwnerUserId, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Description.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Description); _err != nil {
 		return _err
 	}
-	if _err := s.Uri2.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Uri2); _err != nil {
 		return _err
 	}
 	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {

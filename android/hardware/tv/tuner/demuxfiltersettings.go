@@ -148,35 +148,35 @@ func (u *DemuxFilterSettings) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Ts.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Ts); _err != nil {
 			return _err
 		}
 	case DemuxFilterSettingsTagMmtp:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Mmtp.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Mmtp); _err != nil {
 			return _err
 		}
 	case DemuxFilterSettingsTagIp:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Ip.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Ip); _err != nil {
 			return _err
 		}
 	case DemuxFilterSettingsTagTlv:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Tlv.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Tlv); _err != nil {
 			return _err
 		}
 	case DemuxFilterSettingsTagAlp:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Alp.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Alp); _err != nil {
 			return _err
 		}
 	default:

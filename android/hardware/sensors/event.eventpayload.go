@@ -345,28 +345,28 @@ func (u *EventEventPayload) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Vec3.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Vec3); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagVec4:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Vec4.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Vec4); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagUncal:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Uncal.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Uncal); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagMeta:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Meta.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Meta); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagScalar:
@@ -383,63 +383,63 @@ func (u *EventEventPayload) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.HeartRate.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.HeartRate); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagPose6DOF:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Pose6DOF.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Pose6DOF); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagDynamic:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Dynamic.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Dynamic); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagAdditional:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Additional.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Additional); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagData:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Data.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Data); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagHeadTracker:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.HeadTracker.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.HeadTracker); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagLimitedAxesImu:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LimitedAxesImu.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LimitedAxesImu); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagLimitedAxesImuUncal:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LimitedAxesImuUncal.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LimitedAxesImuUncal); _err != nil {
 			return _err
 		}
 	case EventEventPayloadTagHeading:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Heading.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Heading); _err != nil {
 			return _err
 		}
 	default:

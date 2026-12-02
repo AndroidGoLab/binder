@@ -104,7 +104,7 @@ func (s *SatellitePvt) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.SatPosEcef.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.SatPosEcef); _err != nil {
 		return _err
 	}
 
@@ -117,7 +117,7 @@ func (s *SatellitePvt) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.SatVelEcef.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.SatVelEcef); _err != nil {
 		return _err
 	}
 
@@ -130,7 +130,7 @@ func (s *SatellitePvt) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.SatClockInfo.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.SatClockInfo); _err != nil {
 		return _err
 	}
 

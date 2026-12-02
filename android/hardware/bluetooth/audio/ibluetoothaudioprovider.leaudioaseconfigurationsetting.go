@@ -98,7 +98,7 @@ func (s *IBluetoothAudioProviderLeAudioAseConfigurationSetting) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.AudioContext.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.AudioContext); _err != nil {
 		return _err
 	}
 

@@ -29,9 +29,13 @@ func (s *CallInfo) MarshalParcel(
 func (s *CallInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_original := s
+	_staged := *s
+	s = &_staged
 	s.Handle, _err = p.ReadString16()
 	if _err != nil {
 		return _err
 	}
+	*_original = _staged
 	return nil
 }

@@ -88,14 +88,14 @@ func (u *DemuxFilterSectionSettingsCondition) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SectionBits.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SectionBits); _err != nil {
 			return _err
 		}
 	case DemuxFilterSectionSettingsConditionTagTableInfo:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.TableInfo.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.TableInfo); _err != nil {
 			return _err
 		}
 	default:

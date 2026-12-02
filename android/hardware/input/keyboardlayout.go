@@ -66,7 +66,7 @@ func (s *KeyboardLayout) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Locales.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Locales); _err != nil {
 		return _err
 	}
 	if _, _err = p.ReadInt32(); _err != nil { // skip GetValue()

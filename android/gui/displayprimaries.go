@@ -76,7 +76,7 @@ func (s *DisplayPrimaries) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Red.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Red); _err != nil {
 		return _err
 	}
 
@@ -89,7 +89,7 @@ func (s *DisplayPrimaries) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Green.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Green); _err != nil {
 		return _err
 	}
 
@@ -102,7 +102,7 @@ func (s *DisplayPrimaries) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Blue.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Blue); _err != nil {
 		return _err
 	}
 
@@ -115,7 +115,7 @@ func (s *DisplayPrimaries) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.White.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.White); _err != nil {
 		return _err
 	}
 

@@ -97,6 +97,13 @@ func (s *ScreenCaptureResults) UnmarshalParcel(
 	return s.unmarshalCaptureByID(p, binder.SurfaceComposerCaptureUnknown)
 }
 
+// UnmarshalParcelReplacement decodes a fresh result without closing the staged preimage.
+//
+// Example: replace a capture field in a reused parcelable while preserving the old caller alias.
+func (s *ScreenCaptureResults) UnmarshalParcelReplacement(p *parcel.Parcel) error {
+	return s.readCaptureReplacement(p, binder.SurfaceComposerCaptureUnknown)
+}
+
 // unmarshalCaptureByID reads a result using the profile of its capture request.
 //
 // Example: read Samsung's extra boolean without changing layer-capture decoding.
@@ -108,6 +115,16 @@ func (s *ScreenCaptureResults) unmarshalCaptureByID(
 		return fmt.Errorf("closing previous result: %w", err)
 	}
 	*s = ScreenCaptureResults{FenceFD: parcel.AbsentFileDescriptor}
+	return s.readCaptureReplacement(p, profile)
+}
+
+// readCaptureReplacement publishes the private result only after its complete decode.
+//
+// Example: a decode error leaves a staged embedded field untouched.
+func (s *ScreenCaptureResults) readCaptureReplacement(
+	p *parcel.Parcel,
+	profile binder.SurfaceComposerCapture,
+) error {
 	d := &screenCaptureDecode{profile: profile}
 	if err := p.DecodeFDSemanticOwner(d); err != nil {
 		return err
@@ -154,12 +171,7 @@ func (d *screenCaptureDecode) DecodeFDs(
 		return fmt.Errorf("reading hasBuffer: %w", err)
 	}
 	if hasBuffer {
-		if structuredCaptureArgs(profile) {
-			s.Buffer, err = gralloc.ReadOwnedNativeGraphicBuffer(p)
-		} else {
-			s.Buffer, err = gralloc.ReadOwnedGraphicBuffer(p)
-		}
-		if err != nil {
+		if err := gralloc.ReadGraphicBufferChild(reader, &s.Buffer, structuredCaptureArgs(profile)); err != nil {
 			return fmt.Errorf("reading GraphicBuffer: %w", err)
 		}
 	}
@@ -220,8 +232,7 @@ func (d *screenCaptureDecode) DecodeFDs(
 		return fmt.Errorf("reading hasGainMap: %w", err)
 	}
 	if hasGainMap {
-		s.GainMap, err = gralloc.ReadOwnedGraphicBuffer(p)
-		if err != nil {
+		if err := gralloc.ReadGraphicBufferChild(reader, &s.GainMap, false); err != nil {
 			return fmt.Errorf("reading gain map: %w", err)
 		}
 	}

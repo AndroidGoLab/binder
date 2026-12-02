@@ -123,7 +123,7 @@ func (s *BatteryUsageStats) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.BatteryConsumersCursorWindow.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.BatteryConsumersCursorWindow); _err != nil {
 		return _err
 	}
 	{

@@ -471,7 +471,7 @@ func (u *FrontendScanMessage) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Std.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Std); _err != nil {
 			return _err
 		}
 	case FrontendScanMessageTagAtsc3PlpInfos:
@@ -501,7 +501,7 @@ func (u *FrontendScanMessage) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Modulation.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Modulation); _err != nil {
 			return _err
 		}
 	case FrontendScanMessageTagAnnex:

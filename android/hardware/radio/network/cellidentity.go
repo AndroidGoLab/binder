@@ -190,42 +190,42 @@ func (u *CellIdentity) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Gsm.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Gsm); _err != nil {
 			return _err
 		}
 	case CellIdentityTagWcdma:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Wcdma.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Wcdma); _err != nil {
 			return _err
 		}
 	case CellIdentityTagTdscdma:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Tdscdma.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Tdscdma); _err != nil {
 			return _err
 		}
 	case CellIdentityTagCdma:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Cdma.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Cdma); _err != nil {
 			return _err
 		}
 	case CellIdentityTagLte:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Lte.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Lte); _err != nil {
 			return _err
 		}
 	case CellIdentityTagNr:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Nr.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Nr); _err != nil {
 			return _err
 		}
 	default:

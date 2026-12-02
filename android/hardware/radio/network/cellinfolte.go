@@ -68,7 +68,7 @@ func (s *CellInfoLte) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.CellIdentityLte.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.CellIdentityLte); _err != nil {
 		return _err
 	}
 
@@ -81,7 +81,7 @@ func (s *CellInfoLte) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.SignalStrengthLte.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.SignalStrengthLte); _err != nil {
 		return _err
 	}
 

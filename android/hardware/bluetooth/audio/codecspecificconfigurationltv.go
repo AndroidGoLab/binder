@@ -142,7 +142,7 @@ func (u *CodecSpecificConfigurationLtv) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.CodecFrameBlocksPerSDU.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.CodecFrameBlocksPerSDU); _err != nil {
 			return _err
 		}
 	case CodecSpecificConfigurationLtvTagSamplingFrequency:
@@ -161,14 +161,14 @@ func (u *CodecSpecificConfigurationLtv) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AudioChannelAllocation.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AudioChannelAllocation); _err != nil {
 			return _err
 		}
 	case CodecSpecificConfigurationLtvTagOctetsPerCodecFrame:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.OctetsPerCodecFrame.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.OctetsPerCodecFrame); _err != nil {
 			return _err
 		}
 	default:

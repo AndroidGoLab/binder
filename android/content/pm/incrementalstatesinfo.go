@@ -35,11 +35,9 @@ func (s *IncrementalStatesInfo) MarshalParcel(
 func (s *IncrementalStatesInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.IsLoading, _err = p.ReadBool()
 	if _err != nil {
 		return _err
@@ -52,7 +50,6 @@ func (s *IncrementalStatesInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

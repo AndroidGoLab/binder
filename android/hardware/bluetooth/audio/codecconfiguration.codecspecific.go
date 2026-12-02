@@ -212,49 +212,49 @@ func (u *CodecConfigurationCodecSpecific) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.SbcConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.SbcConfig); _err != nil {
 			return _err
 		}
 	case CodecConfigurationCodecSpecificTagAacConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AacConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AacConfig); _err != nil {
 			return _err
 		}
 	case CodecConfigurationCodecSpecificTagLdacConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LdacConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LdacConfig); _err != nil {
 			return _err
 		}
 	case CodecConfigurationCodecSpecificTagAptxConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AptxConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AptxConfig); _err != nil {
 			return _err
 		}
 	case CodecConfigurationCodecSpecificTagAptxAdaptiveConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.AptxAdaptiveConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.AptxAdaptiveConfig); _err != nil {
 			return _err
 		}
 	case CodecConfigurationCodecSpecificTagLc3Config:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.Lc3Config.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.Lc3Config); _err != nil {
 			return _err
 		}
 	case CodecConfigurationCodecSpecificTagVendorConfig:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.VendorConfig.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.VendorConfig); _err != nil {
 			return _err
 		}
 	case CodecConfigurationCodecSpecificTagOpusConfig:

@@ -67,11 +67,9 @@ func (s *UserProperties) MarshalParcel(
 func (s *UserProperties) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.PropertiesPresent, _err = p.ReadInt64()
 	if _err != nil {
 		return _err
@@ -152,7 +150,6 @@ func (s *UserProperties) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

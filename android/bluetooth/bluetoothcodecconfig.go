@@ -66,7 +66,7 @@ func (s *BluetoothCodecConfig) UnmarshalParcel(
 			return nil // non-null True: cannot skip unknown-size typed object
 		}
 	}
-	if _err := s.CodecType.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.CodecType); _err != nil {
 		return _err
 	}
 	s.CodecPriority, _err = p.ReadInt32()

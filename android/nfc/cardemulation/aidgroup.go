@@ -32,11 +32,9 @@ func (s *AidGroup) MarshalParcel(
 func (s *AidGroup) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.Category, _err = p.ReadString()
 	if _err != nil {
 		return _err
@@ -51,7 +49,6 @@ func (s *AidGroup) UnmarshalParcel(
 		}
 		s.Aids = _sl
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

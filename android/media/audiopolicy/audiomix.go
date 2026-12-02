@@ -69,10 +69,10 @@ func (s *AudioMix) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Format.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Format); _err != nil {
 		return _err
 	}
-	if _err := s.Rule.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.Rule); _err != nil {
 		return _err
 	}
 	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {

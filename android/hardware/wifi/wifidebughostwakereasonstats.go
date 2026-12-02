@@ -168,7 +168,7 @@ func (s *WifiDebugHostWakeReasonStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.RxPktWakeDetails.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.RxPktWakeDetails); _err != nil {
 		return _err
 	}
 
@@ -181,7 +181,7 @@ func (s *WifiDebugHostWakeReasonStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.RxMulticastPkWakeDetails.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.RxMulticastPkWakeDetails); _err != nil {
 		return _err
 	}
 
@@ -194,7 +194,7 @@ func (s *WifiDebugHostWakeReasonStats) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.RxIcmpPkWakeDetails.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.RxIcmpPkWakeDetails); _err != nil {
 		return _err
 	}
 

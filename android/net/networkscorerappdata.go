@@ -51,14 +51,14 @@ func (s *NetworkScorerAppData) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.ComponentName.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.ComponentName); _err != nil {
 		return _err
 	}
 	s.RecommendationServiceLabel, _err = p.ReadString16()
 	if _err != nil {
 		return _err
 	}
-	if _err := s.ComponentName2.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.ComponentName2); _err != nil {
 		return _err
 	}
 	s.NetworkAvailableNotificationChannelId, _err = p.ReadString16()

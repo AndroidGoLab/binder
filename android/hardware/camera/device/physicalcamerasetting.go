@@ -89,7 +89,7 @@ func (s *PhysicalCameraSetting) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Settings.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Settings); _err != nil {
 		return _err
 	}
 

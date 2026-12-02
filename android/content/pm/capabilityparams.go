@@ -33,11 +33,9 @@ func (s *CapabilityParams) MarshalParcel(
 func (s *CapabilityParams) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	s.Name, _err = p.ReadString16()
 	if _err != nil {
 		return _err
@@ -53,7 +51,6 @@ func (s *CapabilityParams) UnmarshalParcel(
 		}
 		s.Aliases = _sl
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

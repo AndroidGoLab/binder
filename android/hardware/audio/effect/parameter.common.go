@@ -95,7 +95,7 @@ func (s *ParameterCommon) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Input.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Input); _err != nil {
 		return _err
 	}
 
@@ -108,7 +108,7 @@ func (s *ParameterCommon) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Output.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Output); _err != nil {
 		return _err
 	}
 

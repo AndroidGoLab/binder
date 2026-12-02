@@ -37,11 +37,9 @@ func (s *SearchTargetEvent) MarshalParcel(
 func (s *SearchTargetEvent) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
-	_fdScope := p.BeginFDDecode()
 	_original := s
 	_staged := *s
 	s = &_staged
-	defer _fdScope.Finish(&_err)
 	{
 		_sl, _slErr := p.ReadStringList()
 		if _slErr != nil {
@@ -61,7 +59,6 @@ func (s *SearchTargetEvent) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	_fdScope.Commit()
 	*_original = _staged
 	return nil
 }

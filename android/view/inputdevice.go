@@ -99,7 +99,7 @@ func (s *InputDevice) UnmarshalParcel(
 	_staged := *s
 	s = &_staged
 	defer _fdScope.Finish(&_err)
-	if _err := s.KeyCharacterMap.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.KeyCharacterMap); _err != nil {
 		return _err
 	}
 	s.Id, _err = p.ReadInt32()
@@ -174,7 +174,7 @@ func (s *InputDevice) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.HostUsiVersion.UnmarshalParcel(p); _err != nil {
+	if _err := parcel.ReadTypedInlineChild(p, &s.HostUsiVersion); _err != nil {
 		return _err
 	}
 	s.AssociatedDisplayId, _err = p.ReadInt32()

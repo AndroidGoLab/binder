@@ -165,7 +165,7 @@ func (s *GetOutputForAttrResponse) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.ConfigBase.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.ConfigBase); _err != nil {
 		return _err
 	}
 
@@ -189,7 +189,7 @@ func (s *GetOutputForAttrResponse) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.Attr.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.Attr); _err != nil {
 		return _err
 	}
 

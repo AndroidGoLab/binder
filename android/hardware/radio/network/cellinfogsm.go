@@ -68,7 +68,7 @@ func (s *CellInfoGsm) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.CellIdentityGsm.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.CellIdentityGsm); _err != nil {
 		return _err
 	}
 
@@ -81,7 +81,7 @@ func (s *CellInfoGsm) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.SignalStrengthGsm.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.SignalStrengthGsm); _err != nil {
 		return _err
 	}
 

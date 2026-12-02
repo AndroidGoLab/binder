@@ -108,21 +108,21 @@ func (u *AudioCapabilities) UnmarshalParcel(
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.PcmCapabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.PcmCapabilities); _err != nil {
 			return _err
 		}
 	case AudioCapabilitiesTagA2dpCapabilities:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.A2dpCapabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.A2dpCapabilities); _err != nil {
 			return _err
 		}
 	case AudioCapabilitiesTagLeAudioCapabilities:
 		if _, _err = p.ReadInt32(); _err != nil {
 			return _err
 		}
-		if _err = u.LeAudioCapabilities.UnmarshalParcel(p); _err != nil {
+		if _err = parcel.ReadTypedInlineChild(p, &u.LeAudioCapabilities); _err != nil {
 			return _err
 		}
 	default:

@@ -208,7 +208,7 @@ func (s *QosCharacteristics) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.MsduDeliveryInfo.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.MsduDeliveryInfo); _err != nil {
 		return _err
 	}
 

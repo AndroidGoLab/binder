@@ -31,6 +31,9 @@ func (s *EuiccRulesAuthTable) MarshalParcel(
 func (s *EuiccRulesAuthTable) UnmarshalParcel(
 	p *parcel.Parcel,
 ) (_err error) {
+	_original := s
+	_staged := *s
+	s = &_staged
 	{
 		_arrLen, _arrErr := p.ReadInt32()
 		if _arrErr != nil {
@@ -49,5 +52,6 @@ func (s *EuiccRulesAuthTable) UnmarshalParcel(
 			p.SetPosition(p.Position() + int(_arrLen)*4)
 		}
 	}
+	*_original = _staged
 	return nil
 }

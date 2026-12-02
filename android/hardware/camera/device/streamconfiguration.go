@@ -121,7 +121,7 @@ func (s *StreamConfiguration) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // non-null indicator
 		return _err
 	}
-	if _err = s.SessionParams.UnmarshalParcel(p); _err != nil {
+	if _err = parcel.ReadTypedInlineChild(p, &s.SessionParams); _err != nil {
 		return _err
 	}
 
