@@ -41,9 +41,9 @@ type observedWallpaperEndpoint struct {
 func (e *observedWallpaperEndpoint) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
 	metadata, err := e.IBinder.ResolveMethod(ctx, descriptor, method)
 	if err == nil && e.mapped {
-		// The extra trailing boolean selects the mapped request/reply branch;
-		// the compiled test stub still reads its unchanged prefix.
-		metadata.Signature = append(metadata.Signature, "Z")
+		// Model an endpoint without either int slot. Keeping one would be
+		// ambiguous: the compiled which and user ID have the same type.
+		metadata.Signature = []string{"Ljava/lang/String;", "Landroid/app/IWallpaperManagerCallback;", "Landroid/os/Bundle;"}
 	}
 	return metadata, err
 }
@@ -51,6 +51,9 @@ func (e *observedWallpaperEndpoint) ResolveMethod(ctx context.Context, descripto
 func (e *observedWallpaperEndpoint) Transact(ctx context.Context, code binder.TransactionCode, flags binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
 	if e.releaseStdin {
 		require.NoError(e.t, unix.Close(0))
+	}
+	if e.mapped {
+		e.supplyCompiledWallpaperDefaults(data)
 	}
 	reply, err := e.IBinder.Transact(ctx, code, flags, data)
 	if err != nil || reply == nil || len(reply.Objects()) == 0 {
@@ -64,6 +67,25 @@ func (e *observedWallpaperEndpoint) Transact(ctx context.Context, code binder.Tr
 	e.receivedFD, err = view.ReadFileDescriptor()
 	require.NoError(e.t, err)
 	return reply, nil
+}
+
+func (e *observedWallpaperEndpoint) supplyCompiledWallpaperDefaults(data *parcel.Parcel) {
+	e.t.Helper()
+	data.SetPosition(0)
+	token, err := data.ReadInterfaceToken()
+	require.NoError(e.t, err)
+	require.Equal(e.t, app.DescriptorIWallpaperManager, token)
+	pkg, err := data.ReadString16()
+	require.NoError(e.t, err)
+	require.Equal(e.t, "example", pkg)
+	callback, err := binder.ReadBinderFromParcel(data, e.Transport(), e.Identity())
+	require.NoError(e.t, err)
+	require.Nil(e.t, callback)
+	require.Equal(e.t, data.Len(), data.Position())
+	// Bridge the valid adapted request to the ordinary generated local stub,
+	// supplying defaults for the fields absent from the negotiated layout.
+	data.WriteInt32(1)
+	data.WriteInt32(e.Identity().UserID)
 }
 
 func (e *observedWallpaperEndpoint) ProtocolCapabilities() binder.ProtocolCapabilities {
