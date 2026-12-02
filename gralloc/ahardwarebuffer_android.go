@@ -277,11 +277,15 @@ func receiveAHBExport(
 		return nil, nil, fmt.Errorf("receive AHardwareBuffer export: %w", err)
 	}
 	messages, parseErr := unix.ParseSocketControlMessage(control[:on])
+	var errs []error
+	if parseErr != nil {
+		errs = append(errs, parseErr)
+	}
 	var fds []int32
 	for _, message := range messages {
 		rights, err := unix.ParseUnixRights(&message)
 		if err != nil {
-			parseErr = errors.Join(parseErr, err)
+			errs = append(errs, err)
 			continue
 		}
 		for _, fd := range rights {
@@ -289,10 +293,10 @@ func receiveAHBExport(
 		}
 	}
 	if flags&(unix.MSG_TRUNC|unix.MSG_CTRUNC) != 0 {
-		parseErr = errors.Join(parseErr, errors.New("truncated AHardwareBuffer export"))
+		errs = append(errs, errors.New("truncated AHardwareBuffer export"))
 	}
-	if parseErr != nil {
-		return nil, fds, fmt.Errorf("validate AHardwareBuffer export: %w", parseErr)
+	if len(errs) != 0 {
+		return nil, fds, fmt.Errorf("validate AHardwareBuffer export: %w", errors.Join(errs...))
 	}
 	if len(fds) == 0 {
 		return nil, nil, errors.New("AHardwareBuffer export contained no descriptors")

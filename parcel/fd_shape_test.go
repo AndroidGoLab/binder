@@ -126,14 +126,16 @@ func TestFDCustodyRegisteredSemanticChild(t *testing.T) {
 }
 
 type custodyChildCase struct {
-	mode    string
-	child   *custodyChildFD
-	owned   *custodyChildFD
-	foreign *custodyChildCase
+	mode      string
+	child     *custodyChildFD
+	owned     *custodyChildFD
+	foreign   *custodyChildCase
+	unsettled *custodyChildFD
 }
 type custodyChildFD struct {
-	fd       int32
-	releases int
+	fd         int32
+	releases   int
+	releaseErr error
 }
 
 func (o *custodyChildFD) DecodeFDs(_ *Parcel, r SemanticFDReader) error {
@@ -141,7 +143,13 @@ func (o *custodyChildFD) DecodeFDs(_ *Parcel, r SemanticFDReader) error {
 	o.fd = fd
 	return err
 }
-func (o *custodyChildFD) ReleaseFDDecode() error { o.releases++; return closeFileDescriptor(o.fd) }
+func (o *custodyChildFD) ReleaseFDDecode() error {
+	o.releases++
+	if err := closeFileDescriptor(o.fd); err != nil {
+		return err
+	}
+	return o.releaseErr
+}
 
 type custodyChildView struct{ child *custodyChildFD }
 
@@ -210,6 +218,10 @@ func (o *custodyChildCase) DecodeFDs(p *Parcel, r SemanticFDReader) error {
 	case "panic":
 		panic("parent decode")
 	}
+	if o.unsettled != nil {
+		_, err := r.DecodeChild(o.unsettled)
+		return err
+	}
 	return nil
 }
 
@@ -274,4 +286,44 @@ func TestFDCustodyExplicitSemanticChildSettlement(t *testing.T) {
 			released = true
 		})
 	}
+}
+
+func TestFDCustodyJoinsParentAndPendingCleanupErrors(t *testing.T) {
+	parentErr := errors.New("parent cleanup")
+	pendingErr := errors.New("pending cleanup")
+	owner := &custodyChildCase{
+		mode:      "adopt",
+		child:     &custodyChildFD{releaseErr: parentErr},
+		unsettled: &custodyChildFD{releaseErr: pendingErr},
+	}
+	wire := New()
+	defer func() { require.NoError(t, wire.Recycle()) }()
+	sender, _ := fdDecodePipe(t)
+	var received [2]int32
+	for i := range received {
+		fd, err := duplicateFileDescriptor(sender)
+		require.NoError(t, err)
+		received[i] = fd
+		wire.WriteFileDescriptor(fd)
+	}
+	p := FromReceivedBytes(wire.Data(), wire.Objects())
+	defer func() { require.NoError(t, p.Recycle()) }()
+	scope := p.BeginTypedFDDecode()
+	err := p.DecodeFDSemanticOwner(owner)
+	defer scope.Finish(&err)
+	require.ErrorContains(t, err, "semantic FD child not adopted or discarded")
+	require.ErrorIs(t, err, parentErr)
+	require.ErrorIs(t, err, pendingErr)
+	var causes interface{ Unwrap() []error }
+	require.ErrorAs(t, err, &causes)
+	parts := causes.Unwrap()
+	require.Len(t, parts, 3)
+	require.Same(t, parentErr, parts[1])
+	require.Same(t, pendingErr, parts[2])
+	require.Equal(t, 1, owner.child.releases)
+	require.Equal(t, 1, owner.unsettled.releases)
+	for _, fd := range received {
+		requireDecodeFD(t, fd, false)
+	}
+	requireDecodeFD(t, sender, true)
 }

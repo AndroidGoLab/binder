@@ -78,33 +78,35 @@ func (p *Parcel) decodeFDSemanticOwner(
 	d.semanticScope = d.nextScope
 	reader := SemanticFDReader{parcel: p, identity: d.semanticScope}
 	completed := false
+	var errs []error
 	defer
 	// Invalidate the capability, release unresolved children and restore failed decode accounting, including on panic.
 	//
 	// Example: a saved reader cannot detach more descriptors after returning to a registry.
 	func() {
-		if d.semanticScope != reader.identity {
-			return
+		var children *pendingFDChild
+		if d.semanticScope == reader.identity {
+			children = d.semanticChildren
+			d.semanticScope = parent
+			d.semanticOwner = parentOwner
+			d.semanticChildren = parentChildren
+			d.semanticTaken = before
+			if !completed || nested {
+				d.borrowed = borrowed
+			}
 		}
-		children := d.semanticChildren
-		d.semanticScope = parent
-		d.semanticOwner = parentOwner
-		d.semanticChildren = parentChildren
-		d.semanticTaken = before
-		if !completed || nested {
-			d.borrowed = borrowed
-		}
-		var errs []error
 		for child := children; child != nil; child = child.next {
 			if child.owner == nil {
 				continue
 			}
-			if cleanupErr := child.release(); cleanupErr != nil {
-				if len(errs) == 0 && err != nil {
-					errs = append(errs, err)
-				}
-				errs = append(errs, cleanupErr)
+			cleanupErr := child.release()
+			if cleanupErr == nil {
+				continue
 			}
+			if len(errs) == 0 && err != nil {
+				errs = append(errs, err)
+			}
+			errs = append(errs, cleanupErr)
 		}
 		if len(errs) != 0 {
 			err = errors.Join(errs...)
@@ -119,7 +121,9 @@ func (p *Parcel) decodeFDSemanticOwner(
 		}
 		err := fmt.Errorf("parcel: semantic FD child not adopted or discarded")
 		if d.semanticTaken != before {
-			err = errors.Join(err, owner.ReleaseFDDecode())
+			if cleanupErr := owner.ReleaseFDDecode(); cleanupErr != nil {
+				errs = append(errs, err, cleanupErr)
+			}
 		}
 		return false, false, err
 	}
