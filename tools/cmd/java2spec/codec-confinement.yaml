@@ -12,6 +12,7 @@ records:
     body_package: android.content.pm
     body_writer_arity: 1
     exact_wire: true
+  # TODO: ApplicationInfo exact wire follows AOSP android-14.0.0_r65 only. On API 36 husky userdebug 2026062100, typed decode fails string8_length after PackageItemInfo; a 20-byte post-superclass insertion matching GrapheneOS AppInfoExt is a hypothesis, and that firmware's writer is unverified. AOSP 16 also adds mPageSizeAppCompatFlags before knownActivityEmbeddingCerts. Fix: verify the target firmware's writer, then add a feature-gated authored overlay for it.
   - canonical: android.content.pm.ApplicationInfo
     source: frameworks-base/core/java/android/content/pm/ApplicationInfo.java
     source_sha256: a47079f92be121a23ca98865aee998e0384392767739e96c3f770eb4c9720caf
