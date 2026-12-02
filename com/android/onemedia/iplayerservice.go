@@ -487,6 +487,9 @@ func (*PlayerServiceStub) ResolveMethod(
 	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
+// OnTransaction reads the request envelope and dispatches supported calls.
+//
+// Example: reject an unsupported Bitmap input before invoking the implementation.
 func (s *PlayerServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
