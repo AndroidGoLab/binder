@@ -47,9 +47,19 @@ import (
  "golang.org/x/sys/unix"
 )
 
-type registry struct{ binder.Transport }
-func (registry) RegisterReceiver(context.Context,binder.TransactionReceiver) uintptr {return 1}
-func (registry) UnregisterReceiver(context.Context,uintptr) {}
+type registry struct{
+ binder.Transport
+ reg binder.LocalBinderRegistration
+}
+func (r *registry) RegisterLocalBinder(_ context.Context, reg binder.LocalBinderRegistration) uintptr {
+ r.reg=reg
+ return 1
+}
+func (r *registry) LookupLocalBinder(id parcel.LocalBinderIdentity) binder.LocalBinderRegistration {
+ if r.reg.Stub!=nil && id.Cookie==1 && id.Pointer==r.reg.Stub.BinderPtr(){return r.reg}
+ return binder.LocalBinderRegistration{}
+}
+func (r *registry) UnregisterReceiver(context.Context,uintptr) {r.reg=binder.LocalBinderRegistration{}}
 
 type implementation struct {
  t *testing.T
@@ -62,7 +72,7 @@ func (s *implementation) Exchange(_ context.Context, input int32, n int) (int32,
  require.NotEqual(s.t,s.write,input)
  require.NoError(s.t,unix.Close(int(input)))
  require.Equal(s.t,1,n)
- return -1,s.read,s.write,[]int32{42},s.failure
+ return -1,s.write,s.read,[]int32{42},s.failure
 }
 
 func TestGeneratedTransfer(t *testing.T) {
@@ -76,7 +86,7 @@ func TestGeneratedTransfer(t *testing.T) {
    impl:=&implementation{t:t,read:int32(pipe[0]),write:int32(pipe[1])}
    if name=="business-error" {impl.failure=errors.New("business failure")}
    stub:=NewFDsStub(impl).AsBinder().(*binder.StubBinder)
-   tr:=registry{}
+   tr:=&registry{}
    require.NotZero(t,stub.RegisterWithTransport(t.Context(),tr))
    defer func(){require.NoError(t,stub.Release(t.Context()))}()
    if name=="late-request" {
@@ -87,7 +97,7 @@ func TestGeneratedTransfer(t *testing.T) {
     data.WriteInt32(1_000_001)
     reply,err:=stub.Transact(t.Context(),TransactionIFDsExchange,0,data)
     require.Nil(t,reply)
-    require.Error(t,err)
+    require.ErrorContains(t,err,"out array length too large")
     require.Zero(t,impl.calls)
     require.NoError(t,unix.Close(pipe[1])); senderOpen=false
     var b [1]byte
