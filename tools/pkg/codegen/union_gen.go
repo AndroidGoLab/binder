@@ -261,10 +261,11 @@ func writeUnionUnmarshalParcel(
 	f.P("func (u *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")
 	f.P(") (_err error) {")
-	ownsFD := fieldsMayOwnFD(fields)
-	if ownsFD {
-		emitCompositeFDDecode(f, "u")
+	publication := compositeUnstaged
+	if fieldsMayOwnFD(fields) {
+		publication = compositeStagedWithCustody
 	}
+	emitCompositeStage(f, "u", publication)
 	// C++ AIDL unions do NOT have a parcelable size prefix.
 	// They read only: [tag: int32][variant data].
 	f.P("")
@@ -384,7 +385,7 @@ func writeUnionUnmarshalParcel(
 	f.P("\t\treturn fmt.Errorf(\"unknown union tag %%d for %s\", u.Tag)", structName)
 	f.P("\t}")
 	f.P("")
-	emitCompositePublication(f, "\t", ownsFD, ownsFD)
+	emitCompositePublication(f, "\t", publication)
 	f.P("\treturn nil")
 	f.P("}")
 	f.P("")

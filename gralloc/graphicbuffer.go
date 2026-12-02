@@ -58,30 +58,44 @@ func ReadGraphicBufferChild[Field ~uint8](
 	if native {
 		mode = graphicBufferNativeReadback
 	}
-	child, err := reader.DecodeChild(&GraphicBufferDecode{mode: mode})
+	child, err := reader.DecodeChild(&graphicBufferDecode{mode: mode})
 	if err != nil {
 		return err
 	}
-	return parcel.AdoptFDChild[Field, *GraphicBufferDecode](child, field)
+	return parcel.AdoptFDChild[Field, GraphicBufferChild](child, field)
 }
 
-// GraphicBufferDecode owns the result and its acquisition mode during decode.
+// graphicBufferDecode owns the result and its acquisition mode during decode.
 //
-// Example: nested capture decoding adopts the completed buffer as its child.
-type GraphicBufferDecode struct {
+// Example: each nested capture field gets an independent pending owner.
+type graphicBufferDecode struct {
 	buffer *Buffer
 	mode   graphicBufferMode
+}
+
+// GraphicBufferChild is a completed buffer view for installation by the active aggregate owner.
+//
+// Example: a capture installer places the buffer in its gain map field.
+type GraphicBufferChild struct {
+	buffer *Buffer
 }
 
 // Buffer views the completed child for installation by its active aggregate owner.
 //
 // Example: place the buffer in the capture field that will release it after adoption.
-func (d *GraphicBufferDecode) Buffer() *Buffer { return d.buffer }
+func (c GraphicBufferChild) Buffer() *Buffer { return c.buffer }
+
+// FDChildView projects the completed buffer without exposing its pending decoder.
+//
+// Example: pass a completed frame to the active capture's installer.
+func (d *graphicBufferDecode) FDChildView() GraphicBufferChild {
+	return GraphicBufferChild{buffer: d.buffer}
+}
 
 // DecodeFDs builds one GraphicBuffer using the invocation-bound descriptor reader.
 //
 // Example: decode a buffer without giving its inner FDs a second owner.
-func (d *GraphicBufferDecode) DecodeFDs(
+func (d *graphicBufferDecode) DecodeFDs(
 	p *parcel.Parcel,
 	reader parcel.SemanticFDReader,
 ) error {
@@ -93,7 +107,7 @@ func (d *GraphicBufferDecode) DecodeFDs(
 // ReleaseFDDecode closes the GraphicBuffer if its enclosing decode aborts.
 //
 // Example: release a valid buffer rejected by a later aggregate field.
-func (d *GraphicBufferDecode) ReleaseFDDecode() error { return d.buffer.Close() }
+func (d *graphicBufferDecode) ReleaseFDDecode() error { return d.buffer.Close() }
 
 // readEnrolledGraphicBuffer constructs and hands off a single completed owner.
 //
@@ -102,7 +116,7 @@ func readEnrolledGraphicBuffer(
 	p *parcel.Parcel,
 	mode graphicBufferMode,
 ) (*Buffer, error) {
-	d := &GraphicBufferDecode{mode: mode}
+	d := &graphicBufferDecode{mode: mode}
 	if err := p.DecodeFDSemanticOwner(d); err != nil {
 		return nil, err
 	}

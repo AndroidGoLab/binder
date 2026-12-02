@@ -583,10 +583,11 @@ func writeUnmarshalParcel(
 	f.P("func (s *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")
 	f.P(") (_err error) {")
-	ownsFD := fieldsMayOwnFD(fields)
-	if ownsFD {
-		emitCompositeFDDecode(f, "s")
+	publication := compositeUnstaged
+	if fieldsMayOwnFD(fields) {
+		publication = compositeStagedWithCustody
 	}
+	emitCompositeStage(f, "s", publication)
 	f.P("\t_endPos, _err := parcel.ReadParcelableHeader(p)")
 	f.P("\tif _err != nil {")
 	f.P("\t\treturn _err")
@@ -612,7 +613,7 @@ func writeUnmarshalParcel(
 		// reach _endPos so the remaining fields keep their Go zero values.
 		f.P("")
 		f.P("\tif p.Position() >= _endPos {")
-		emitCompositePublication(f, "\t\t", ownsFD, ownsFD)
+		emitCompositePublication(f, "\t\t", publication)
 		f.P("\t\treturn nil")
 		f.P("\t}")
 
@@ -715,24 +716,31 @@ func writeUnmarshalParcel(
 
 	f.P("")
 	f.P("\tp.SetPosition(_endPos)")
-	emitCompositePublication(f, "\t", ownsFD, ownsFD)
+	emitCompositePublication(f, "\t", publication)
 	f.P("\treturn nil")
 	f.P("}")
 	f.P("")
 }
 
-// emitCompositeFDDecode gives an owning body one provisional decode scope and a
-// private receiver value. The preimage keeps omitted or unaffected fields.
+// compositePublicationMode selects when a composite receiver and custody are published.
 //
-// Example: publish a handwritten delegate's newly decoded value only on success.
-func emitCompositeFDDecode(
-	f *GoFile,
-	receiver string,
-) {
-	f.P("\t_fdScope := p.BeginFDDecode()")
-	emitCompositeStage(f, receiver)
-	f.P("\tdefer _fdScope.Finish(&_err)")
-}
+// Example: a Java creator-list receiver stages fields and commits custody together.
+type compositePublicationMode uint8
+
+const (
+	// compositeUnstaged reads the receiver in place.
+	//
+	// Example: an empty body has no staged changes.
+	compositeUnstaged compositePublicationMode = iota
+	// compositeStaged publishes staged fields without descriptor custody.
+	//
+	// Example: a Java point publishes both scalar coordinates together.
+	compositeStaged
+	// compositeStagedWithCustody publishes staged fields after committing custody.
+	//
+	// Example: a union variant can contain an owning descriptor.
+	compositeStagedWithCustody
+)
 
 // emitCompositeStage isolates a receiver's changes until explicit publication.
 //
@@ -740,10 +748,20 @@ func emitCompositeFDDecode(
 func emitCompositeStage(
 	f *GoFile,
 	receiver string,
+	mode compositePublicationMode,
 ) {
+	if mode == compositeUnstaged {
+		return
+	}
+	if mode == compositeStagedWithCustody {
+		f.P("\t_fdScope := p.BeginFDDecode()")
+	}
 	f.P("\t_original := %s", receiver)
 	f.P("\t_staged := *%s", receiver)
 	f.P("\t%s = &_staged", receiver)
+	if mode == compositeStagedWithCustody {
+		f.P("\tdefer _fdScope.Finish(&_err)")
+	}
 }
 
 // emitCompositePublication settles custody, if active, before publishing a staged receiver.
@@ -752,13 +770,12 @@ func emitCompositeStage(
 func emitCompositePublication(
 	f *GoFile,
 	indent string,
-	staged bool,
-	ownsFD bool,
+	mode compositePublicationMode,
 ) {
-	if ownsFD {
+	if mode == compositeStagedWithCustody {
 		f.P("%s_fdScope.Commit()", indent)
 	}
-	if staged {
+	if mode != compositeUnstaged {
 		f.P("%s*_original = _staged", indent)
 	}
 }
@@ -1594,14 +1611,14 @@ func writeJavaWireUnmarshalParcel(
 		f.P(") (_err error) {")
 		wireFields = wireFields[1:]
 	}
-	ownsFD := javaFieldsMayOwnFD(wireFields)
-	staged := len(wireFields) != 0
+	publication := compositeUnstaged
 	switch {
-	case ownsFD:
-		emitCompositeFDDecode(f, "s")
-	case staged:
-		emitCompositeStage(f, "s")
+	case javaFieldsMayOwnFD(wireFields):
+		publication = compositeStagedWithCustody
+	case len(wireFields) != 0:
+		publication = compositeStaged
 	}
+	emitCompositeStage(f, "s", publication)
 
 	bailedOut := false
 	gate := featureGate{f: f, structName: structName}
@@ -1866,7 +1883,7 @@ fieldLoop:
 					if elem.GoType != "" {
 						identity = elem.GoType
 					}
-					emitCompositePublication(f, "\t\t\t\t\t", staged, ownsFD)
+					emitCompositePublication(f, "\t\t\t\t\t", publication)
 					f.P("\t\t\t\t\treturn nil // non-null %s: cannot skip", identity)
 					f.P("\t\t\t\t}")
 					f.P("\t\t\t}")
@@ -1960,7 +1977,7 @@ fieldLoop:
 				f.P("\t\t\treturn _arrErr")
 				f.P("\t\t}")
 				f.P("\t\tif _arrLen > 0 {")
-				emitCompositePublication(f, "\t\t\t", staged, ownsFD)
+				emitCompositePublication(f, "\t\t\t", publication)
 				f.P("\t\t\treturn nil // non-empty typed_array %s: cannot skip", wf.Name)
 				f.P("\t\t}")
 				f.P("\t}")
@@ -2007,7 +2024,7 @@ fieldLoop:
 				f.P("\t\t\treturn _opaqueErr")
 				f.P("\t\t}")
 				f.P("\t\tif _opaqueFlag != 0 {")
-				emitCompositePublication(f, "\t\t\t", staged, ownsFD)
+				emitCompositePublication(f, "\t\t\t", publication)
 				f.P("\t\t\treturn nil // non-null %s: cannot skip unknown-size typed object", wf.Name)
 				f.P("\t\t}")
 				f.P("\t}")
@@ -2026,7 +2043,7 @@ fieldLoop:
 				// TODO: Intent.UnmarshalParcel stops here at SourceBounds
 				// because Rect is not modeled, returning a partial Intent
 				// with no error.
-				emitCompositePublication(f, "\t", staged, ownsFD)
+				emitCompositePublication(f, "\t", publication)
 				f.P("\treturn nil // opaque %s: cannot skip without known wire format", wf.Name)
 				bailedOut = true
 				break fieldLoop
@@ -2091,7 +2108,7 @@ fieldLoop:
 	// Omit trailing return nil when the loop ended with an opaque bail-out
 	// return, since the bail-out already returns.
 	if !bailedOut || bailedInGate {
-		emitCompositePublication(f, "\t", staged, ownsFD)
+		emitCompositePublication(f, "\t", publication)
 		f.P("\treturn nil")
 	}
 	f.P("}")

@@ -94,10 +94,20 @@ func (p *Parcel) decodeFDSemanticOwner(
 		if !completed || nested {
 			d.borrowed = borrowed
 		}
+		var errs []error
 		for child := children; child != nil; child = child.next {
-			if child.owner != nil {
-				err = errors.Join(err, child.release())
+			if child.owner == nil {
+				continue
 			}
+			if cleanupErr := child.release(); cleanupErr != nil {
+				if len(errs) == 0 && err != nil {
+					errs = append(errs, err)
+				}
+				errs = append(errs, cleanupErr)
+			}
+		}
+		if len(errs) != 0 {
+			err = errors.Join(errs...)
 		}
 	}()
 	if err := owner.DecodeFDs(p, reader); err != nil {

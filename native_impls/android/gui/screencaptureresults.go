@@ -167,7 +167,7 @@ const (
 // Example: reject a second gain map without claiming its pending ownership.
 func (d *screenCaptureDecode) InstallFDChild(
 	field captureBufferField,
-	child *gralloc.GraphicBufferDecode,
+	child gralloc.GraphicBufferChild,
 ) error {
 	switch field {
 	case captureMainBuffer:

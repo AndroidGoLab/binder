@@ -143,20 +143,24 @@ func (o *custodyChildFD) DecodeFDs(_ *Parcel, r SemanticFDReader) error {
 }
 func (o *custodyChildFD) ReleaseFDDecode() error { o.releases++; return closeFileDescriptor(o.fd) }
 
+type custodyChildView struct{ child *custodyChildFD }
+
+func (o *custodyChildFD) FDChildView() custodyChildView { return custodyChildView{child: o} }
+
 type custodyField uint8
 
 const custodyOwnedField custodyField = 1
 
-func (o *custodyChildCase) InstallFDChild(field custodyField, child *custodyChildFD) error {
+func (o *custodyChildCase) InstallFDChild(field custodyField, view custodyChildView) error {
 	if field != custodyOwnedField || o.owned != nil {
 		return errors.New("invalid or occupied owned field")
 	}
-	o.owned = child
+	o.owned = view.child
 	return nil
 }
 
 func (o *custodyChildCase) installPending(pending semanticFDChild) error {
-	return AdoptFDChild[custodyField, *custodyChildFD](pending, custodyOwnedField)
+	return AdoptFDChild[custodyField, custodyChildView](pending, custodyOwnedField)
 }
 func (o *custodyChildCase) ReleaseFDDecode() error {
 	if o.owned != nil {
@@ -187,7 +191,7 @@ func (o *custodyChildCase) DecodeFDs(p *Parcel, r SemanticFDReader) error {
 	switch o.mode {
 	case "adopt", "deliver", "foreign", "bad field":
 		if o.mode == "bad field" {
-			return AdoptFDChild[custodyField, *custodyChildFD](pending, 0)
+			return AdoptFDChild[custodyField, custodyChildView](pending, 0)
 		}
 		installer := o
 		if o.foreign != nil {

@@ -8,11 +8,21 @@ import (
 // fdSemanticChildInstaller selects a child slot on the active semantic owner.
 //
 // Example: install a decoded graphic buffer in one of a capture's owned fields.
-type fdSemanticChildInstaller[Field ~uint8, Child FDSemanticOwner] interface {
+type fdSemanticChildInstaller[Field ~uint8, View any] interface {
 	// InstallFDChild validates the field before changing it and does no fallible work after installation.
 	//
 	// Example: reject an occupied gain map while pending custody still belongs to the decoder.
-	InstallFDChild(Field, Child) error
+	InstallFDChild(Field, View) error
+}
+
+// fdSemanticChildViewer projects a completed child without transferring its cleanup authority.
+//
+// Example: expose a result-only GraphicBuffer view to its active capture owner.
+type fdSemanticChildViewer[View any] interface {
+	// FDChildView returns the completed result without changing pending acquisition state.
+	//
+	// Example: wrap the existing buffer rather than decoding another one.
+	FDChildView() View
 }
 
 // semanticFDChild identifies an unresolved completed child of a single parent invocation.
@@ -57,7 +67,7 @@ func (r SemanticFDReader) DecodeChild(owner FDSemanticOwner) (semanticFDChild, e
 // AdoptFDChild installs the pending child into an owning field of its exact active parent.
 //
 // Example: select a capture buffer field without passing the capture or an independent destination.
-func AdoptFDChild[Field ~uint8, Child FDSemanticOwner](
+func AdoptFDChild[Field ~uint8, View any](
 	c semanticFDChild,
 	field Field,
 ) error {
@@ -65,12 +75,12 @@ func AdoptFDChild[Field ~uint8, Child FDSemanticOwner](
 	if err != nil {
 		return err
 	}
-	installer, ok := p.fdDecode.semanticOwner.(fdSemanticChildInstaller[Field, Child])
+	installer, ok := p.fdDecode.semanticOwner.(fdSemanticChildInstaller[Field, View])
 	if !ok {
 		return fmt.Errorf("parcel: active semantic owner cannot install this child field")
 	}
 	child := c.pending
-	decoded, ok := child.owner.(Child)
+	viewer, ok := child.owner.(fdSemanticChildViewer[View])
 	if !ok {
 		return fmt.Errorf("parcel: pending semantic child has the wrong type for this field")
 	}
@@ -79,7 +89,7 @@ func AdoptFDChild[Field ~uint8, Child FDSemanticOwner](
 	//
 	// Example: only pending cleanup retains authority if a field selector is rejected.
 	func() { child.adopting = false }()
-	if err := installer.InstallFDChild(field, decoded); err != nil {
+	if err := installer.InstallFDChild(field, viewer.FDChildView()); err != nil {
 		return err
 	}
 	child.owner = nil

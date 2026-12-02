@@ -31,6 +31,11 @@ func TestEmittedInlineFDReplacement(t *testing.T) {
 		{Name: "tail", WriteMethod: "string16"},
 	}}, "example", "example.Java", WithRegistry(registry), WithCurrentPkg("example"))
 	require.NoError(t, err)
+	creatorList, err := GenerateParcelable(&parser.ParcelableDecl{ParcName: "CreatorList", Fields: []*parser.FieldDecl{tail}, JavaWireFormat: []parser.JavaWireField{
+		{Name: "captures", WriteMethod: "typed_list", GoType: "example.ScreenCaptureResults"},
+		{Name: "tail", WriteMethod: "int32"},
+	}}, "example", "example.CreatorList", WithRegistry(registry), WithCurrentPkg("example"))
+	require.NoError(t, err)
 	oldSized, err := GenerateParcelable(&parser.ParcelableDecl{ParcName: "OldSized", Fields: []*parser.FieldDecl{{FieldName: "child", Type: &parser.TypeSpecifier{Name: "Sized"}}}}, "example", "example.OldSized")
 	require.NoError(t, err)
 	primitives, err := GenerateParcelable(&parser.ParcelableDecl{
@@ -39,7 +44,7 @@ func TestEmittedInlineFDReplacement(t *testing.T) {
 	}, "example", "example.Primitives")
 	require.NoError(t, err)
 	args := []string{"test", "-p=2", "-count=1", "-v"}
-	for name, data := range map[string][]byte{"sized.go": sized, "union.go": choice, "union_holder.go": unionHolder, "java.go": java, "old.go": oldSized, "primitives.go": primitives, "replace_test.go": []byte(inlineFDReplacementWitness)} {
+	for name, data := range map[string][]byte{"sized.go": sized, "union.go": choice, "union_holder.go": unionHolder, "java.go": java, "creator_list.go": creatorList, "old.go": oldSized, "primitives.go": primitives, "replace_test.go": []byte(inlineFDReplacementWitness)} {
 		path := filepath.Join(dir, name)
 		require.NoError(t, os.WriteFile(path, data, 0600))
 		args = append(args, path)
@@ -47,6 +52,7 @@ func TestEmittedInlineFDReplacement(t *testing.T) {
 	cmd := exec.CommandContext(t.Context(), "go", args...)
 	out, err := cmd.CombinedOutput()
 	require.NoError(t, err, "%s", out)
+	t.Logf("%s", out)
 }
 
 const inlineFDReplacementWitness = `package example
@@ -98,6 +104,34 @@ func TestTruncatedJavaScalarsDoNotPublish(t *testing.T) {
  value:=Primitives{Head:13,Tail:17}
  require.Error(t,value.UnmarshalParcel(p))
  require.Equal(t,Primitives{Head:13,Tail:17},value)
+}
+
+func TestCreatorListOwnsOnlyAfterEnclosingPublication(t *testing.T) {
+ for _,mode:=range []string{"deliver","late-rejection"} {t.Run(mode,func(t *testing.T){
+  var sender [2]int
+  require.NoError(t,unix.Pipe2(sender[:],unix.O_CLOEXEC|unix.O_NONBLOCK))
+  defer unix.Close(sender[0]);defer unix.Close(sender[1])
+  fd,err:=unix.FcntlInt(uintptr(sender[0]),unix.F_DUPFD_CLOEXEC,0);require.NoError(t,err)
+  closed:=false
+  defer func(){if !closed {_=unix.Close(fd)}}()
+  preimage:=&ScreenCaptureResults{FenceFD:parcel.AbsentFileDescriptor}
+  value:=CreatorList{Captures:[]*ScreenCaptureResults{preimage},Tail:17}
+  wire:=parcel.New();defer wire.Recycle()
+  wire.WriteInt32(1);wire.WriteInt32(1);writeCapture(wire,fd)
+  if mode=="deliver" {wire.WriteInt32(41)}
+  received:=parcel.FromReceivedBytes(wire.Data(),wire.Objects())
+  err=value.UnmarshalParcel(received)
+  if mode=="late-rejection" {
+   require.Error(t,err);require.EqualValues(t,17,value.Tail);require.Len(t,value.Captures,1);require.Same(t,preimage,value.Captures[0])
+   _,err=unix.FcntlInt(uintptr(fd),unix.F_GETFD,0);require.ErrorIs(t,err,unix.EBADF,"receipt closed before parcel recycle")
+   closed=true;require.NoError(t,received.Recycle());requirePipeUse(t,sender);return
+  }
+  require.NoError(t,err);require.EqualValues(t,41,value.Tail);require.Len(t,value.Captures,1)
+  require.NotSame(t,preimage,value.Captures[0]);require.EqualValues(t,fd,value.Captures[0].FenceFD)
+  require.NoError(t,received.Recycle());requirePipeUse(t,[2]int{fd,sender[1]})
+  require.NoError(t,value.Captures[0].Close());closed=true
+  _,err=unix.FcntlInt(uintptr(fd),unix.F_GETFD,0);require.ErrorIs(t,err,unix.EBADF);requirePipeUse(t,sender)
+ })}
 }
 
 func requirePipeUse(t *testing.T, pipe [2]int) {
