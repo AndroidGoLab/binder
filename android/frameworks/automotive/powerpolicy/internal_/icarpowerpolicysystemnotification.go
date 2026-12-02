@@ -113,6 +113,18 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result PolicyState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -123,6 +135,7 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -202,6 +215,9 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -305,6 +321,9 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -352,15 +371,18 @@ func (s *CarPowerPolicySystemNotificationStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICarPowerPolicySystemNotificationNotifyCarServiceReady:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result PolicyState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.NotifyCarServiceReady(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -374,6 +396,8 @@ func (s *CarPowerPolicySystemNotificationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policyId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -382,6 +406,7 @@ func (s *CarPowerPolicySystemNotificationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyPowerPolicyChange(ctx, _arg_policyId, _arg_force)
 		_reply := parcel.New()
 		if _err != nil {
@@ -391,6 +416,8 @@ func (s *CarPowerPolicySystemNotificationStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policyId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -433,6 +460,7 @@ func (s *CarPowerPolicySystemNotificationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyPowerPolicyDefinition(ctx, _arg_policyId, _arg_enabledComponents, _arg_disabledComponents)
 		_reply := parcel.New()
 		if _err != nil {

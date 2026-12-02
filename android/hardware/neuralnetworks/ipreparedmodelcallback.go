@@ -127,6 +127,9 @@ func (p *PreparedModelCallbackProxy) Notify(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -170,13 +173,15 @@ func (s *PreparedModelCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPreparedModelCallbackNotify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -192,6 +197,7 @@ func (s *PreparedModelCallbackStub) OnTransaction(
 				_arg_preparedModel = NewPreparedModelProxy(_preparedModelBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Notify(ctx, _arg_status, _arg_preparedModel)
 		_reply := parcel.New()
 		_replyOwned := true

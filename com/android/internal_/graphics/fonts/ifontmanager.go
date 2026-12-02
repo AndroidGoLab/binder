@@ -112,6 +112,18 @@ func (p *FontManagerProxy) GetFontConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result text.FontConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -122,6 +134,7 @@ func (p *FontManagerProxy) GetFontConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -221,11 +234,24 @@ func (p *FontManagerProxy) UpdateFontFamily(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -271,15 +297,18 @@ func (s *FontManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFontManagerGetFontConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result text.FontConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFontConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -293,6 +322,8 @@ func (s *FontManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFontManagerUpdateFontFamily:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request []graphicsFonts.FontUpdateRequest
 		{
 			_count, _err := _data.ReadInt32()
@@ -305,13 +336,15 @@ func (s *FontManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_request = make([]graphicsFonts.FontUpdateRequest, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_request[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_request[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -322,6 +355,7 @@ func (s *FontManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdateFontFamily(ctx, _arg_request, _arg_baseVersion)
 		_reply := parcel.New()
 		if _err != nil {

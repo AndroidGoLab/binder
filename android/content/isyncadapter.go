@@ -319,13 +319,15 @@ func (s *SyncAdapterStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISyncAdapterOnUnsyncableAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb ISyncAdapterUnsyncableAccountCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -337,9 +339,12 @@ func (s *SyncAdapterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnUnsyncableAccount(ctx, _arg_cb)
 		return nil, _err
 	case TransactionISyncAdapterStartSync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_syncContext ISyncContext
 		{
 			_syncContextBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -378,9 +383,12 @@ func (s *SyncAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartSync(ctx, _arg_syncContext, _arg_authority, _arg_account, _arg_extras)
 		return nil, _err
 	case TransactionISyncAdapterCancelSync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_syncContext ISyncContext
 		{
 			_syncContextBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -392,6 +400,7 @@ func (s *SyncAdapterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelSync(ctx, _arg_syncContext)
 		return nil, _err
 	default:

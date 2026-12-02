@@ -297,13 +297,15 @@ func (s *HostapdCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIHostapdCallbackOnApInstanceInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_apInfo ApInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -317,9 +319,12 @@ func (s *HostapdCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnApInstanceInfoChanged(ctx, _arg_apInfo)
 		return nil, _err
 	case TransactionIHostapdCallbackOnConnectedClientsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientInfo ClientInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -333,9 +338,12 @@ func (s *HostapdCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectedClientsChanged(ctx, _arg_clientInfo)
 		return nil, _err
 	case TransactionIHostapdCallbackOnFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifaceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -344,6 +352,7 @@ func (s *HostapdCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_ifaceName, _arg_instanceName)
 		return nil, _err
 	default:

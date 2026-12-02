@@ -128,6 +128,18 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -146,6 +158,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -233,6 +246,20 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outSyncParameters, _outAsyncParameters, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outSyncParameters []core.VendorParameter
+		_outSyncParameters = _zero_outSyncParameters
+		var _zero_outAsyncParameters []core.VendorParameter
+		_outAsyncParameters = _zero_outAsyncParameters
+	}()
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -244,11 +271,16 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 		if _outCount0 >= 0 {
 			_outSyncParameters = make([]core.VendorParameter, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _outSyncParameters, _outAsyncParameters, _err
-				}
-				if _err = _outSyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
-					return _outSyncParameters, _outAsyncParameters, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _outSyncParameters, _outAsyncParameters, _err
+					}
+					if _present != 0 {
+						if _err = _outSyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
+							return _outSyncParameters, _outAsyncParameters, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -264,11 +296,16 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 		if _outCount1 >= 0 {
 			_outAsyncParameters = make([]core.VendorParameter, _outCount1)
 			for _i := int32(0); _i < _outCount1; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _outSyncParameters, _outAsyncParameters, _err
-				}
-				if _err = _outAsyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
-					return _outSyncParameters, _outAsyncParameters, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _outSyncParameters, _outAsyncParameters, _err
+					}
+					if _present != 0 {
+						if _err = _outAsyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
+							return _outSyncParameters, _outAsyncParameters, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -288,11 +325,16 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 				if _outCount2 >= 0 {
 					_outSyncParameters = make([]core.VendorParameter, _outCount2)
 					for _i := int32(0); _i < _outCount2; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _outSyncParameters, _outAsyncParameters, _err
-						}
-						if _err = _outSyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
-							return _outSyncParameters, _outAsyncParameters, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _outSyncParameters, _outAsyncParameters, _err
+							}
+							if _present != 0 {
+								if _err = _outSyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
+									return _outSyncParameters, _outAsyncParameters, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -309,11 +351,16 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 				if _outCount3 >= 0 {
 					_outAsyncParameters = make([]core.VendorParameter, _outCount3)
 					for _i := int32(0); _i < _outCount3; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _outSyncParameters, _outAsyncParameters, _err
-						}
-						if _err = _outAsyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
-							return _outSyncParameters, _outAsyncParameters, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _outSyncParameters, _outAsyncParameters, _err
+							}
+							if _present != 0 {
+								if _err = _outAsyncParameters[_i].UnmarshalParcel(_reply); _err != nil {
+									return _outSyncParameters, _outAsyncParameters, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -322,6 +369,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outSyncParameters, _outAsyncParameters, nil
 }
@@ -397,6 +445,18 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []core.VendorParameter
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -409,17 +469,20 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	if _count >= 0 {
 		_result = make([]core.VendorParameter, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -495,6 +558,18 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []core.VendorParameter
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -507,17 +582,20 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	if _count >= 0 {
 		_result = make([]core.VendorParameter, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -613,11 +691,24 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -669,13 +760,15 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIHalAdapterVendorExtensionParseVendorParameterIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_scope, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -686,6 +779,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ParseVendorParameterIds(ctx, _arg_scope, _arg_rawKeys)
 		_reply := parcel.New()
 		if _err != nil {
@@ -701,6 +795,8 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHalAdapterVendorExtensionParseVendorParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_scope, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -734,6 +830,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 		}
 		var _arg_syncParameters []core.VendorParameter
 		var _arg_asyncParameters []core.VendorParameter
+		_decodeScope.Commit()
 		_arg_syncParameters, _arg_asyncParameters, _err = s.Impl.ParseVendorParameters(ctx, _arg_scope, _arg_rawKeysAndValues, _arg_syncParametersLen, _arg_asyncParametersLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -761,11 +858,14 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rawValue, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []core.VendorParameter
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ParseBluetoothA2dpReconfigureOffload(ctx, _arg_rawValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -784,11 +884,14 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rawValue, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []core.VendorParameter
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ParseBluetoothLeReconfigureOffload(ctx, _arg_rawValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -807,6 +910,8 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHalAdapterVendorExtensionProcessVendorParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_scope, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -824,19 +929,22 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_parameters = make([]core.VendorParameter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_parameters[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_parameters[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ProcessVendorParameters(ctx, _arg_scope, _arg_parameters)
 		_reply := parcel.New()
 		if _err != nil {

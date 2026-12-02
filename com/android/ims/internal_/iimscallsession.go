@@ -215,6 +215,9 @@ func (p *ImsCallSessionProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -286,11 +289,24 @@ func (p *ImsCallSessionProxy) GetCallId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -362,6 +378,18 @@ func (p *ImsCallSessionProxy) GetCallProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ims.ImsCallProfile
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -372,6 +400,7 @@ func (p *ImsCallSessionProxy) GetCallProfile(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -443,6 +472,18 @@ func (p *ImsCallSessionProxy) GetLocalCallProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ims.ImsCallProfile
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -453,6 +494,7 @@ func (p *ImsCallSessionProxy) GetLocalCallProfile(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -524,6 +566,18 @@ func (p *ImsCallSessionProxy) GetRemoteCallProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ims.ImsCallProfile
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -534,6 +588,7 @@ func (p *ImsCallSessionProxy) GetRemoteCallProfile(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -609,11 +664,24 @@ func (p *ImsCallSessionProxy) GetProperty(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -685,11 +753,24 @@ func (p *ImsCallSessionProxy) GetState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -761,11 +842,24 @@ func (p *ImsCallSessionProxy) IsInCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -853,6 +947,9 @@ func (p *ImsCallSessionProxy) SetListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -928,6 +1025,9 @@ func (p *ImsCallSessionProxy) SetMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1013,6 +1113,9 @@ func (p *ImsCallSessionProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1112,6 +1215,9 @@ func (p *ImsCallSessionProxy) StartConference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1197,6 +1303,9 @@ func (p *ImsCallSessionProxy) Accept(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1272,6 +1381,9 @@ func (p *ImsCallSessionProxy) Deflect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1347,6 +1459,9 @@ func (p *ImsCallSessionProxy) Reject(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1426,6 +1541,9 @@ func (p *ImsCallSessionProxy) Transfer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1513,6 +1631,9 @@ func (p *ImsCallSessionProxy) ConsultativeTransfer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1588,6 +1709,9 @@ func (p *ImsCallSessionProxy) Terminate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1669,6 +1793,9 @@ func (p *ImsCallSessionProxy) Hold(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1750,6 +1877,9 @@ func (p *ImsCallSessionProxy) Resume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1821,6 +1951,9 @@ func (p *ImsCallSessionProxy) Merge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1906,6 +2039,9 @@ func (p *ImsCallSessionProxy) Update(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1995,6 +2131,9 @@ func (p *ImsCallSessionProxy) ExtendToConference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2084,6 +2223,9 @@ func (p *ImsCallSessionProxy) InviteParticipants(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2173,6 +2315,9 @@ func (p *ImsCallSessionProxy) RemoveParticipants(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2258,6 +2403,9 @@ func (p *ImsCallSessionProxy) SendDtmf(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2333,6 +2481,9 @@ func (p *ImsCallSessionProxy) StartDtmf(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2404,6 +2555,9 @@ func (p *ImsCallSessionProxy) StopDtmf(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2479,6 +2633,9 @@ func (p *ImsCallSessionProxy) SendUssd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2558,6 +2715,18 @@ func (p *ImsCallSessionProxy) GetVideoCallProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IImsVideoCallProvider
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -2566,6 +2735,7 @@ func (p *ImsCallSessionProxy) GetVideoCallProvider(
 	if _binder != nil {
 		_result = NewImsVideoCallProviderProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2637,11 +2807,24 @@ func (p *ImsCallSessionProxy) IsMultiparty(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2723,6 +2906,9 @@ func (p *ImsCallSessionProxy) SendRttModifyRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2798,6 +2984,9 @@ func (p *ImsCallSessionProxy) SendRttModifyResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2873,6 +3062,9 @@ func (p *ImsCallSessionProxy) SendRttMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2968,6 +3160,9 @@ func (p *ImsCallSessionProxy) SendRtpHeaderExtensions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3051,6 +3246,9 @@ func (p *ImsCallSessionProxy) CallSessionNotifyAnbr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3164,14 +3362,17 @@ func (s *ImsCallSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsCallSessionClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3181,8 +3382,11 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionGetCallId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCallId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3193,8 +3397,11 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIImsCallSessionGetCallProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ims.ImsCallProfile
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCallProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3208,8 +3415,11 @@ func (s *ImsCallSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImsCallSessionGetLocalCallProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ims.ImsCallProfile
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLocalCallProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3223,8 +3433,11 @@ func (s *ImsCallSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImsCallSessionGetRemoteCallProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ims.ImsCallProfile
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemoteCallProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3238,11 +3451,14 @@ func (s *ImsCallSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImsCallSessionGetProperty:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProperty(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3253,8 +3469,11 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIImsCallSessionGetState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3265,8 +3484,11 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsCallSessionIsInCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInCall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3277,6 +3499,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsCallSessionSetListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener types.IImsCallSessionListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3288,6 +3512,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3309,10 +3534,13 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsCallSessionSetMute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_muted, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMute(ctx, _arg_muted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3322,6 +3550,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callee, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3338,6 +3568,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx, _arg_callee, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3347,6 +3578,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionStartConference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_participants []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -3379,6 +3612,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartConference(ctx, _arg_participants, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3388,6 +3622,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionAccept:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3404,6 +3640,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Accept(ctx, _arg_callType, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3413,10 +3650,13 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionDeflect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deflectNumber, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Deflect(ctx, _arg_deflectNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3426,10 +3666,13 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionReject:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Reject(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3439,6 +3682,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionTransfer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_number, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3447,6 +3692,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Transfer(ctx, _arg_number, _arg_isConfirmationRequired)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3456,6 +3702,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionConsultativeTransfer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_transferToSession IImsCallSession
 		{
 			_transferToSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3467,6 +3715,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ConsultativeTransfer(ctx, _arg_transferToSession)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3488,10 +3737,13 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsCallSessionTerminate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Terminate(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3501,6 +3753,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionHold:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_profile ims.ImsStreamMediaProfile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3514,6 +3768,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Hold(ctx, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3523,6 +3778,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionResume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_profile ims.ImsStreamMediaProfile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3536,6 +3793,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Resume(ctx, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3545,7 +3803,10 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionMerge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Merge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3555,6 +3816,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3571,6 +3834,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Update(ctx, _arg_callType, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3580,6 +3844,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionExtendToConference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_participants []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -3600,6 +3866,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ExtendToConference(ctx, _arg_participants)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3609,6 +3876,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionInviteParticipants:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_participants []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -3629,6 +3898,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InviteParticipants(ctx, _arg_participants)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3638,6 +3908,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionRemoveParticipants:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_participants []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -3658,6 +3930,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveParticipants(ctx, _arg_participants)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3667,6 +3940,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionSendDtmf:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_c, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3684,6 +3959,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendDtmf(ctx, _arg_c, _arg_result)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3693,11 +3969,14 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionStartDtmf:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_c, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_c := uint16(_raw_c)
+		_decodeScope.Commit()
 		_err = s.Impl.StartDtmf(ctx, _arg_c)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3707,7 +3986,10 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionStopDtmf:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopDtmf(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3717,10 +3999,13 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionSendUssd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ussdMessage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendUssd(ctx, _arg_ussdMessage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3730,8 +4015,11 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionGetVideoCallProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IImsVideoCallProvider
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVideoCallProvider(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3756,8 +4044,11 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsCallSessionIsMultiparty:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsMultiparty(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3768,6 +4059,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsCallSessionSendRttModifyRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_toProfile ims.ImsCallProfile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3781,6 +4074,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendRttModifyRequest(ctx, _arg_toProfile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3790,10 +4084,13 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionSendRttModifyResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendRttModifyResponse(ctx, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3803,10 +4100,13 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionSendRttMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rttMessage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendRttMessage(ctx, _arg_rttMessage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3816,6 +4116,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionSendRtpHeaderExtensions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_extensions []ims.RtpHeaderExtension
 		{
 			_count, _err := _data.ReadInt32()
@@ -3828,19 +4130,22 @@ func (s *ImsCallSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_extensions = make([]ims.RtpHeaderExtension, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_extensions[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_extensions[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendRtpHeaderExtensions(ctx, _arg_extensions)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3850,6 +4155,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionCallSessionNotifyAnbr:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mediaType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3862,6 +4169,7 @@ func (s *ImsCallSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CallSessionNotifyAnbr(ctx, _arg_mediaType, _arg_direction, _arg_bitsPerSecond)
 		_reply := parcel.New()
 		if _err != nil {

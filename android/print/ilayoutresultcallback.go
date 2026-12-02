@@ -377,13 +377,15 @@ func (s *LayoutResultCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILayoutResultCallbackOnLayoutStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cancellation os.ICancellationSignal
 		{
 			_cancellationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -398,9 +400,12 @@ func (s *LayoutResultCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutStarted(ctx, _arg_cancellation, _arg_sequence)
 		return nil, _err
 	case TransactionILayoutResultCallbackOnLayoutFinished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info PrintDocumentInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -421,9 +426,12 @@ func (s *LayoutResultCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutFinished(ctx, _arg_info, _arg_changed, _arg_sequence)
 		return nil, _err
 	case TransactionILayoutResultCallbackOnLayoutFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -432,13 +440,17 @@ func (s *LayoutResultCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutFailed(ctx, _arg_error_, _arg_sequence)
 		return nil, _err
 	case TransactionILayoutResultCallbackOnLayoutCanceled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutCanceled(ctx, _arg_sequence)
 		return nil, _err
 	default:

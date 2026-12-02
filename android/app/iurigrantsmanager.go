@@ -157,6 +157,9 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -258,6 +261,9 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -375,6 +381,9 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -454,6 +463,18 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -464,6 +485,7 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -543,6 +565,9 @@ func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -626,6 +651,18 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -636,6 +673,7 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -741,11 +779,24 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -801,13 +852,15 @@ func (s *UriGrantsManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIUriGrantsManagerTakePersistableUriPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -831,6 +884,7 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TakePersistableUriPermission(ctx, _arg_uri, _arg_modeFlags, _arg_toPackage)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -852,6 +906,8 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUriGrantsManagerReleasePersistableUriPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -875,6 +931,7 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleasePersistableUriPermission(ctx, _arg_uri, _arg_modeFlags, _arg_toPackage)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -896,6 +953,8 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUriGrantsManagerGrantUriPermissionFromOwner:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_owner binder.IBinder
 		{
 			_ownerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -936,6 +995,7 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GrantUriPermissionFromOwner(ctx, _arg_owner, _arg_fromUid, _arg_targetPkg, _arg_uri, _arg_mode, _arg_sourceUserId, _arg_targetUserId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -957,6 +1017,8 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUriGrantsManagerGetGrantedUriPermissions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -965,6 +1027,7 @@ func (s *UriGrantsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGrantedUriPermissions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -978,6 +1041,8 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUriGrantsManagerClearGrantedUriPermissions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -985,6 +1050,7 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearGrantedUriPermissions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -994,6 +1060,8 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUriGrantsManagerGetUriPermissions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1007,6 +1075,7 @@ func (s *UriGrantsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUriPermissions(ctx, _arg_packageName, _arg_incoming, _arg_persistedOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1020,6 +1089,8 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sourceUid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1048,6 +1119,7 @@ func (s *UriGrantsManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckGrantUriPermission_ignoreNonSystem(ctx, _arg_sourceUid, _arg_targetPkg, _arg_uri, _arg_modeFlags)
 		_reply := parcel.New()
 		_replyOwned := true

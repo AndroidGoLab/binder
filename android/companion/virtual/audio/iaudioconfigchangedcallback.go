@@ -253,13 +253,15 @@ func (s *AudioConfigChangedCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAudioConfigChangedCallbackOnPlaybackConfigChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_configs []media.AudioPlaybackConfiguration
 		{
 			_count, _err := _data.ReadInt32()
@@ -272,22 +274,27 @@ func (s *AudioConfigChangedCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_configs = make([]media.AudioPlaybackConfiguration, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_configs[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_configs[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPlaybackConfigChanged(ctx, _arg_configs)
 		return nil, _err
 	case TransactionIAudioConfigChangedCallbackOnRecordingConfigChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_configs []media.AudioRecordingConfiguration
 		{
 			_count, _err := _data.ReadInt32()
@@ -300,19 +307,22 @@ func (s *AudioConfigChangedCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_configs = make([]media.AudioRecordingConfiguration, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_configs[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_configs[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecordingConfigChanged(ctx, _arg_configs)
 		return nil, _err
 	default:

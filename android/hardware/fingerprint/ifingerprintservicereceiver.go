@@ -883,13 +883,15 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFingerprintServiceReceiverOnEnrollResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_fp Fingerprint
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -906,9 +908,12 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnEnrollResult(ctx, _arg_fp, _arg_remaining)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnAcquired:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_acquiredInfo, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -917,9 +922,12 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAcquired(ctx, _arg_acquiredInfo, _arg_vendorCode)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnAuthenticationSucceeded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_fp Fingerprint
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -939,9 +947,12 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationSucceeded(ctx, _arg_fp, _arg_isStrongBiometric)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnFingerprintDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -953,13 +964,19 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFingerprintDetected(ctx, _arg_sensorId, _arg_isStrongBiometric)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnAuthenticationFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationFailed(ctx)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -968,9 +985,12 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_error_, _arg_vendorCode)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_fp Fingerprint
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -987,9 +1007,12 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRemoved(ctx, _arg_fp, _arg_remaining)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnChallengeGenerated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1001,24 +1024,34 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnChallengeGenerated(ctx, _arg_sensorId, _arg_challenge)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnUdfpsPointerDown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUdfpsPointerDown(ctx, _arg_sensorId)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnUdfpsPointerUp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUdfpsPointerUp(ctx, _arg_sensorId)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnUdfpsOverlayShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnUdfpsOverlayShown(ctx)
 		return nil, _err
 	default:

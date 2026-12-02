@@ -115,6 +115,9 @@ func (p *TunerFrontendCallbackProxy) OnEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -200,6 +203,9 @@ func (p *TunerFrontendCallbackProxy) OnScanMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -245,18 +251,21 @@ func (s *TunerFrontendCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITunerFrontendCallbackOnEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_frontendEventType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_frontendEventType := tvTuner.FrontendEventType(_raw_frontendEventType)
+		_decodeScope.Commit()
 		_err = s.Impl.OnEvent(ctx, _arg_frontendEventType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -266,6 +275,8 @@ func (s *TunerFrontendCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFrontendCallbackOnScanMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_messageType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -283,6 +294,7 @@ func (s *TunerFrontendCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnScanMessage(ctx, _arg_messageType, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {

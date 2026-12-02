@@ -874,13 +874,15 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOnAppsChangedListenerOnPackageRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -897,9 +899,12 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackageRemoved(ctx, _arg_user, _arg_packageName)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnPackageAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -916,9 +921,12 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackageAdded(ctx, _arg_user, _arg_packageName)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnPackageChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -935,9 +943,12 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackageChanged(ctx, _arg_user, _arg_packageName)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnPackagesAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -973,9 +984,12 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackagesAvailable(ctx, _arg_user, _arg_packageNames, _arg_replacing)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnPackagesUnavailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1011,9 +1025,12 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackagesUnavailable(ctx, _arg_user, _arg_packageNames, _arg_replacing)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnPackagesSuspended:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1058,9 +1075,12 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackagesSuspended(ctx, _arg_user, _arg_packageNames, _arg_launcherExtras)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnPackagesUnsuspended:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1093,9 +1113,12 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackagesUnsuspended(ctx, _arg_user, _arg_packageNames)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnShortcutChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1124,9 +1147,12 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnShortcutChanged(ctx, _arg_user, _arg_packageName, _arg_shortcuts)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnPackageLoadingProgressChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1147,6 +1173,7 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackageLoadingProgressChanged(ctx, _arg_user, _arg_packageName, _arg_progress)
 		return nil, _err
 	default:

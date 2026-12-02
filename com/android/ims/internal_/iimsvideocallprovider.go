@@ -876,13 +876,15 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsVideoCallProviderSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IImsVideoCallCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -894,9 +896,12 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetCamera:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -905,9 +910,12 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCamera(ctx, _arg_cameraId, _arg_uid)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetPreviewSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_surface view.Surface
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -921,9 +929,12 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetPreviewSurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetDisplaySurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_surface view.Surface
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -937,23 +948,32 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisplaySurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetDeviceOrientation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rotation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDeviceOrientation(ctx, _arg_rotation)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetZoom:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetZoom(ctx, _arg_value)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSendSessionModifyRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_fromProfile telecom.VideoProfile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -979,9 +999,12 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendSessionModifyRequest(ctx, _arg_fromProfile, _arg_toProfile)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSendSessionModifyResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_responseProfile telecom.VideoProfile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -995,17 +1018,26 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendSessionModifyResponse(ctx, _arg_responseProfile)
 		return nil, _err
 	case TransactionIImsVideoCallProviderRequestCameraCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCameraCapabilities(ctx)
 		return nil, _err
 	case TransactionIImsVideoCallProviderRequestCallDataUsage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCallDataUsage(ctx)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetPauseImage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1019,6 +1051,7 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetPauseImage(ctx, _arg_uri)
 		return nil, _err
 	default:

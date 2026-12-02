@@ -137,6 +137,18 @@ func (p *CameraServiceProxy) AddListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []CameraStatusAndId
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -149,17 +161,20 @@ func (p *CameraServiceProxy) AddListener(
 	if _count >= 0 {
 		_result = make([]CameraStatusAndId, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -251,6 +266,18 @@ func (p *CameraServiceProxy) ConnectDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result device.ICameraDeviceUser
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -259,6 +286,7 @@ func (p *CameraServiceProxy) ConnectDevice(
 	if _binder != nil {
 		_result = device.NewCameraDeviceUserProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -334,6 +362,18 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result device.CameraMetadata
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -344,6 +384,7 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -415,6 +456,18 @@ func (p *CameraServiceProxy) GetCameraVendorTagSections(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.ProviderIdAndVendorTagSections
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -427,17 +480,20 @@ func (p *CameraServiceProxy) GetCameraVendorTagSections(
 	if _count >= 0 {
 		_result = make([]common.ProviderIdAndVendorTagSections, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -525,6 +581,9 @@ func (p *CameraServiceProxy) RemoveListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -576,13 +635,15 @@ func (s *CameraServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICameraServiceAddListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ICameraServiceListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -595,6 +656,7 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		var _result []CameraStatusAndId
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -625,6 +687,8 @@ func (s *CameraServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceConnectDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback device.ICameraDeviceCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -640,6 +704,7 @@ func (s *CameraServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result device.ICameraDeviceUser
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ConnectDevice(ctx, _arg_callback, _arg_cameraId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -664,11 +729,14 @@ func (s *CameraServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceGetCameraCharacteristics:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result device.CameraMetadata
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraCharacteristics(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -682,8 +750,11 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraServiceGetCameraVendorTagSections:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.ProviderIdAndVendorTagSections
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraVendorTagSections(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -702,6 +773,8 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraServiceRemoveListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ICameraServiceListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -713,6 +786,7 @@ func (s *CameraServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true

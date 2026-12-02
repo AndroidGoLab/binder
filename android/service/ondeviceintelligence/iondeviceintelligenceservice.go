@@ -713,13 +713,15 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOnDeviceIntelligenceServiceGetVersion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_remoteCallback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -733,9 +735,12 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetVersion(ctx, _arg_remoteCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceGetFeature:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_featureId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -750,9 +755,12 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 				_arg_featureCallback = appOndeviceintelligence.NewFeatureCallbackProxy(_featureCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetFeature(ctx, _arg_featureId, _arg_featureCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceListFeatures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listFeaturesCallback appOndeviceintelligence.IListFeaturesCallback
 		{
 			_listFeaturesCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -764,9 +772,12 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ListFeatures(ctx, _arg_listFeaturesCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceGetFeatureDetails:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature appOndeviceintelligence.Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -790,9 +801,12 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetFeatureDetails(ctx, _arg_feature, _arg_featureDetailsCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fileName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -809,9 +823,12 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetReadOnlyFileDescriptor(ctx, _arg_fileName, _arg_future)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature appOndeviceintelligence.Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -837,9 +854,12 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetReadOnlyFeatureFileDescriptorMap(ctx, _arg_feature, _arg_remoteCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceRequestFeatureDownload:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature appOndeviceintelligence.Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -873,9 +893,12 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestFeatureDownload(ctx, _arg_feature, _arg_cancellationSignal, _arg_downloadCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceRegisterRemoteServices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_remoteProcessingService IRemoteProcessingService
 		{
 			_remoteProcessingServiceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -887,6 +910,7 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterRemoteServices(ctx, _arg_remoteProcessingService)
 		return nil, _err
 	default:

@@ -132,6 +132,18 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -150,6 +162,7 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -225,6 +238,18 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DomainVerificationInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -235,6 +260,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -314,6 +340,18 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DomainVerificationUserState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -324,6 +362,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -403,6 +442,18 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []DomainOwner
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -415,17 +466,20 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	if _count >= 0 {
 		_result = make([]DomainOwner, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -515,11 +569,24 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -603,6 +670,9 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -696,11 +766,24 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -794,6 +877,9 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -895,6 +981,18 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.Bundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -905,6 +1003,7 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -964,15 +1063,18 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDomainVerificationManagerQueryValidVerificationPackageNames:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryValidVerificationPackageNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -990,11 +1092,14 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDomainVerificationManagerGetDomainVerificationInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DomainVerificationInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDomainVerificationInfo(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1008,6 +1113,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDomainVerificationManagerGetDomainVerificationUserState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1016,6 +1123,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result DomainVerificationUserState
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDomainVerificationUserState(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1029,6 +1137,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDomainVerificationManagerGetOwnersForDomain:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_domain, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1037,6 +1147,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []DomainOwner
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOwnersForDomain(ctx, _arg_domain)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1057,6 +1168,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDomainVerificationManagerSetDomainVerificationStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_domainSetId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1078,6 +1191,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetDomainVerificationStatus(ctx, _arg_domainSetId, _arg_domains, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1088,6 +1202,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1099,6 +1215,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDomainVerificationLinkHandlingAllowed(ctx, _arg_packageName, _arg_allowed)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1108,6 +1225,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDomainVerificationManagerSetDomainVerificationUserSelection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_domainSetId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1132,6 +1251,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetDomainVerificationUserSelection(ctx, _arg_domainSetId, _arg_domains, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1142,6 +1262,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDomainVerificationManagerSetUriRelativeFilterGroups:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1158,6 +1280,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUriRelativeFilterGroups(ctx, _arg_packageName, _arg_domainToGroupsBundle)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1179,6 +1302,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDomainVerificationManagerGetUriRelativeFilterGroups:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1203,6 +1328,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 			}
 		}
 		var _result os.Bundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUriRelativeFilterGroups(ctx, _arg_packageName, _arg_domains)
 		_reply := parcel.New()
 		_replyOwned := true

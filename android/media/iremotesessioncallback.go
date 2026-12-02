@@ -229,13 +229,15 @@ func (s *RemoteSessionCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRemoteSessionCallbackOnVolumeChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken session.MediaSessionToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -252,9 +254,12 @@ func (s *RemoteSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeChanged(ctx, _arg_sessionToken, _arg_flags)
 		return nil, _err
 	case TransactionIRemoteSessionCallbackOnSessionChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken session.MediaSessionToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -268,6 +273,7 @@ func (s *RemoteSessionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionChanged(ctx, _arg_sessionToken)
 		return nil, _err
 	default:

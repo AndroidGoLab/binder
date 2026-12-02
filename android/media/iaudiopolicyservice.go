@@ -496,6 +496,9 @@ func (p *AudioPolicyServiceProxy) SetDeviceConnectionState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -577,12 +580,25 @@ func (p *AudioPolicyServiceProxy) GetDeviceConnectionState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AudioPolicyDeviceState
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = AudioPolicyDeviceState(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -678,6 +694,9 @@ func (p *AudioPolicyServiceProxy) HandleDeviceConfigChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -757,6 +776,9 @@ func (p *AudioPolicyServiceProxy) SetPhoneState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -836,6 +858,9 @@ func (p *AudioPolicyServiceProxy) SetForceUse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -911,12 +936,25 @@ func (p *AudioPolicyServiceProxy) GetForceUse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AudioPolicyForcedConfig
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = AudioPolicyForcedConfig(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -992,11 +1030,24 @@ func (p *AudioPolicyServiceProxy) GetOutput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1118,6 +1169,18 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result GetOutputForAttrResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1128,6 +1191,7 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1203,6 +1267,9 @@ func (p *AudioPolicyServiceProxy) StartOutput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1278,6 +1345,9 @@ func (p *AudioPolicyServiceProxy) StopOutput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1353,6 +1423,9 @@ func (p *AudioPolicyServiceProxy) ReleaseOutput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1482,6 +1555,18 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result GetInputForAttrResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1492,6 +1577,7 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1567,6 +1653,9 @@ func (p *AudioPolicyServiceProxy) StartInput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1642,6 +1731,9 @@ func (p *AudioPolicyServiceProxy) StopInput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1717,6 +1809,9 @@ func (p *AudioPolicyServiceProxy) ReleaseInput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1800,6 +1895,9 @@ func (p *AudioPolicyServiceProxy) InitStreamVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1889,6 +1987,9 @@ func (p *AudioPolicyServiceProxy) SetStreamVolumeIndex(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1974,11 +2075,24 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeIndex(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2074,6 +2188,9 @@ func (p *AudioPolicyServiceProxy) SetVolumeIndexForAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2165,11 +2282,24 @@ func (p *AudioPolicyServiceProxy) GetVolumeIndexForAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2251,11 +2381,24 @@ func (p *AudioPolicyServiceProxy) GetMaxVolumeIndexForAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2337,11 +2480,24 @@ func (p *AudioPolicyServiceProxy) GetMinVolumeIndexForAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2417,11 +2573,24 @@ func (p *AudioPolicyServiceProxy) GetStrategyForStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2507,6 +2676,18 @@ func (p *AudioPolicyServiceProxy) GetDevicesForAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.AudioDevice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2519,17 +2700,20 @@ func (p *AudioPolicyServiceProxy) GetDevicesForAttributes(
 	if _count >= 0 {
 		_result = make([]common.AudioDevice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2611,11 +2795,24 @@ func (p *AudioPolicyServiceProxy) GetOutputForEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2713,6 +2910,9 @@ func (p *AudioPolicyServiceProxy) RegisterEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2788,6 +2988,9 @@ func (p *AudioPolicyServiceProxy) UnregisterEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2867,6 +3070,9 @@ func (p *AudioPolicyServiceProxy) SetEffectEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2956,6 +3162,9 @@ func (p *AudioPolicyServiceProxy) MoveEffectsToIo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3035,11 +3244,24 @@ func (p *AudioPolicyServiceProxy) IsStreamActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3119,11 +3341,24 @@ func (p *AudioPolicyServiceProxy) IsStreamActiveRemotely(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3199,11 +3434,24 @@ func (p *AudioPolicyServiceProxy) IsSourceActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3290,6 +3538,19 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outCount, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []EffectDescriptor
+		_result = _zero_result
+		_outCount = count
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3302,18 +3563,21 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 	if _count >= 0 {
 		_result = make([]EffectDescriptor, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _outCount, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _outCount, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _outCount, _err
+					}
 				}
 			}
 		}
 	}
 	if _paramMap == nil {
+		_outCount = *new(common.Int)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -3329,6 +3593,7 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 1:
+				_outCount = *new(common.Int)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -3343,6 +3608,7 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outCount, nil
 }
@@ -3446,11 +3712,24 @@ func (p *AudioPolicyServiceProxy) AddSourceDefaultEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3554,11 +3833,24 @@ func (p *AudioPolicyServiceProxy) AddStreamDefaultEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3634,6 +3926,9 @@ func (p *AudioPolicyServiceProxy) RemoveSourceDefaultEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3709,6 +4004,9 @@ func (p *AudioPolicyServiceProxy) RemoveStreamDefaultEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3794,6 +4092,9 @@ func (p *AudioPolicyServiceProxy) SetSupportedSystemUsages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3873,6 +4174,9 @@ func (p *AudioPolicyServiceProxy) SetAllowedCapturePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3954,12 +4258,25 @@ func (p *AudioPolicyServiceProxy) GetOffloadSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AudioOffloadMode
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = AudioOffloadMode(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4051,11 +4368,24 @@ func (p *AudioPolicyServiceProxy) IsDirectOutputSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4150,12 +4480,28 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outCount, _outPorts, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		_outCount = count
+		var _zero_outPorts []AudioPortFw
+		_outPorts = _zero_outPorts
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _outCount, _outPorts, _err
 	}
 	if _paramMap == nil {
+		_outCount = *new(common.Int)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -4177,11 +4523,16 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 		if _outCount0 >= 0 {
 			_outPorts = make([]AudioPortFw, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _outCount, _outPorts, _err
-				}
-				if _err = _outPorts[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _outCount, _outPorts, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _outCount, _outPorts, _err
+					}
+					if _present != 0 {
+						if _err = _outPorts[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outCount, _outPorts, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -4191,6 +4542,7 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 2:
+				_outCount = *new(common.Int)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -4213,11 +4565,16 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 				if _outCount1 >= 0 {
 					_outPorts = make([]AudioPortFw, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _outCount, _outPorts, _err
-						}
-						if _err = _outPorts[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _outCount, _outPorts, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _result, _outCount, _outPorts, _err
+							}
+							if _present != 0 {
+								if _err = _outPorts[_i].UnmarshalParcel(_reply); _err != nil {
+									return _result, _outCount, _outPorts, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -4226,6 +4583,7 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outCount, _outPorts, nil
 }
@@ -4301,6 +4659,18 @@ func (p *AudioPolicyServiceProxy) ListDeclaredDevicePorts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []AudioPortFw
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4313,17 +4683,20 @@ func (p *AudioPolicyServiceProxy) ListDeclaredDevicePorts(
 	if _count >= 0 {
 		_result = make([]AudioPortFw, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4399,6 +4772,18 @@ func (p *AudioPolicyServiceProxy) GetAudioPort(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AudioPortFw
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4409,6 +4794,7 @@ func (p *AudioPolicyServiceProxy) GetAudioPort(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4494,11 +4880,24 @@ func (p *AudioPolicyServiceProxy) CreateAudioPatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4574,6 +4973,9 @@ func (p *AudioPolicyServiceProxy) ReleaseAudioPatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4660,12 +5062,28 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outCount, _outPatches, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		_outCount = count
+		var _zero_outPatches []AudioPatchFw
+		_outPatches = _zero_outPatches
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _outCount, _outPatches, _err
 	}
 	if _paramMap == nil {
+		_outCount = *new(common.Int)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -4687,11 +5105,16 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 		if _outCount0 >= 0 {
 			_outPatches = make([]AudioPatchFw, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _outCount, _outPatches, _err
-				}
-				if _err = _outPatches[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _outCount, _outPatches, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _outCount, _outPatches, _err
+					}
+					if _present != 0 {
+						if _err = _outPatches[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outCount, _outPatches, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -4701,6 +5124,7 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_outCount = *new(common.Int)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -4723,11 +5147,16 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 				if _outCount1 >= 0 {
 					_outPatches = make([]AudioPatchFw, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _outCount, _outPatches, _err
-						}
-						if _err = _outPatches[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _outCount, _outPatches, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _result, _outCount, _outPatches, _err
+							}
+							if _present != 0 {
+								if _err = _outPatches[_i].UnmarshalParcel(_reply); _err != nil {
+									return _result, _outCount, _outPatches, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -4736,6 +5165,7 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outCount, _outPatches, nil
 }
@@ -4817,6 +5247,9 @@ func (p *AudioPolicyServiceProxy) SetAudioPortConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4904,6 +5337,9 @@ func (p *AudioPolicyServiceProxy) RegisterClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4979,6 +5415,9 @@ func (p *AudioPolicyServiceProxy) SetAudioPortCallbacksEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5054,6 +5493,9 @@ func (p *AudioPolicyServiceProxy) SetAudioVolumeGroupCallbacksEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5125,6 +5567,18 @@ func (p *AudioPolicyServiceProxy) AcquireSoundTriggerSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SoundTriggerSession
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5135,6 +5589,7 @@ func (p *AudioPolicyServiceProxy) AcquireSoundTriggerSession(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5210,6 +5665,9 @@ func (p *AudioPolicyServiceProxy) ReleaseSoundTriggerSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5281,12 +5739,25 @@ func (p *AudioPolicyServiceProxy) GetPhoneState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.AudioMode
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = common.AudioMode(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5390,6 +5861,9 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5469,6 +5943,18 @@ func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []AudioMix
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5481,17 +5967,20 @@ func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 	if _count >= 0 {
 		_result = make([]AudioMix, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5591,6 +6080,9 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5686,6 +6178,9 @@ func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5761,6 +6256,9 @@ func (p *AudioPolicyServiceProxy) RemoveUidDeviceAffinities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5856,6 +6354,9 @@ func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5931,6 +6432,9 @@ func (p *AudioPolicyServiceProxy) RemoveUserIdDeviceAffinities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6022,11 +6526,24 @@ func (p *AudioPolicyServiceProxy) StartAudioSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6102,6 +6619,9 @@ func (p *AudioPolicyServiceProxy) StopAudioSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6177,6 +6697,9 @@ func (p *AudioPolicyServiceProxy) SetMasterMono(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6248,11 +6771,24 @@ func (p *AudioPolicyServiceProxy) GetMasterMono(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6342,11 +6878,24 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeDB(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6437,7 +6986,23 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outCount, _outFormats, _outFormatsEnabled, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_outCount = count
+		var _zero_outFormats []common.AudioFormatDescription
+		_outFormats = _zero_outFormats
+		var _zero_outFormatsEnabled []bool
+		_outFormatsEnabled = _zero_outFormatsEnabled
+	}()
 	if _paramMap == nil {
+		_outCount = *new(common.Int)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -6459,11 +7024,16 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 		if _outCount0 >= 0 {
 			_outFormats = make([]common.AudioFormatDescription, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _outCount, _outFormats, _outFormatsEnabled, _err
-				}
-				if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
-					return _outCount, _outFormats, _outFormatsEnabled, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _outCount, _outFormats, _outFormatsEnabled, _err
+					}
+					if _present != 0 {
+						if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
+							return _outCount, _outFormats, _outFormatsEnabled, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -6491,6 +7061,7 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_outCount = *new(common.Int)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -6513,11 +7084,16 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 				if _outCount2 >= 0 {
 					_outFormats = make([]common.AudioFormatDescription, _outCount2)
 					for _i := int32(0); _i < _outCount2; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _outCount, _outFormats, _outFormatsEnabled, _err
-						}
-						if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
-							return _outCount, _outFormats, _outFormatsEnabled, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _outCount, _outFormats, _outFormatsEnabled, _err
+							}
+							if _present != 0 {
+								if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
+									return _outCount, _outFormats, _outFormatsEnabled, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -6545,6 +7121,7 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outCount, _outFormats, _outFormatsEnabled, nil
 }
@@ -6631,7 +7208,21 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outCount, _outFormats, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_outCount = count
+		var _zero_outFormats []common.AudioFormatDescription
+		_outFormats = _zero_outFormats
+	}()
 	if _paramMap == nil {
+		_outCount = *new(common.Int)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -6653,11 +7244,16 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 		if _outCount0 >= 0 {
 			_outFormats = make([]common.AudioFormatDescription, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _outCount, _outFormats, _err
-				}
-				if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
-					return _outCount, _outFormats, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _outCount, _outFormats, _err
+					}
+					if _present != 0 {
+						if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
+							return _outCount, _outFormats, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -6667,6 +7263,7 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_outCount = *new(common.Int)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -6689,11 +7286,16 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 				if _outCount1 >= 0 {
 					_outFormats = make([]common.AudioFormatDescription, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _outCount, _outFormats, _err
-						}
-						if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
-							return _outCount, _outFormats, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _outCount, _outFormats, _err
+							}
+							if _present != 0 {
+								if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
+									return _outCount, _outFormats, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -6702,6 +7304,7 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outCount, _outFormats, nil
 }
@@ -6783,6 +7386,18 @@ func (p *AudioPolicyServiceProxy) GetHwOffloadFormatsSupportedForBluetoothMedia(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.AudioFormatDescription
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6795,17 +7410,20 @@ func (p *AudioPolicyServiceProxy) GetHwOffloadFormatsSupportedForBluetoothMedia(
 	if _count >= 0 {
 		_result = make([]common.AudioFormatDescription, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6891,6 +7509,9 @@ func (p *AudioPolicyServiceProxy) SetSurroundFormatEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6976,6 +7597,9 @@ func (p *AudioPolicyServiceProxy) SetAssistantServicesUids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7061,6 +7685,9 @@ func (p *AudioPolicyServiceProxy) SetActiveAssistantServicesUids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7146,6 +7773,9 @@ func (p *AudioPolicyServiceProxy) SetA11yServicesUids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7221,6 +7851,9 @@ func (p *AudioPolicyServiceProxy) SetCurrentImeUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7292,11 +7925,24 @@ func (p *AudioPolicyServiceProxy) IsHapticPlaybackSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7368,11 +8014,24 @@ func (p *AudioPolicyServiceProxy) IsUltrasoundSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7448,11 +8107,24 @@ func (p *AudioPolicyServiceProxy) IsHotwordStreamSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7524,6 +8196,18 @@ func (p *AudioPolicyServiceProxy) ListAudioProductStrategies(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []AudioProductStrategy
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7536,17 +8220,20 @@ func (p *AudioPolicyServiceProxy) ListAudioProductStrategies(
 	if _count >= 0 {
 		_result = make([]AudioProductStrategy, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7632,11 +8319,24 @@ func (p *AudioPolicyServiceProxy) GetProductStrategyFromAudioAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7708,6 +8408,18 @@ func (p *AudioPolicyServiceProxy) ListAudioVolumeGroups(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []AudioVolumeGroup
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7720,17 +8432,20 @@ func (p *AudioPolicyServiceProxy) ListAudioVolumeGroups(
 	if _count >= 0 {
 		_result = make([]AudioVolumeGroup, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7816,11 +8531,24 @@ func (p *AudioPolicyServiceProxy) GetVolumeGroupFromAudioAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7896,6 +8624,9 @@ func (p *AudioPolicyServiceProxy) SetRttEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7967,11 +8698,24 @@ func (p *AudioPolicyServiceProxy) IsCallScreenModeSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8071,6 +8815,9 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8170,6 +8917,9 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8249,6 +8999,9 @@ func (p *AudioPolicyServiceProxy) ClearDevicesRoleForStrategy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8328,6 +9081,18 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndStrategy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.AudioDevice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -8340,17 +9105,20 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndStrategy(
 	if _count >= 0 {
 		_result = make([]common.AudioDevice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8450,6 +9218,9 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8549,6 +9320,9 @@ func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8648,6 +9422,9 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8727,6 +9504,9 @@ func (p *AudioPolicyServiceProxy) ClearDevicesRoleForCapturePreset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8806,6 +9586,18 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndCapturePreset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.AudioDevice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -8818,17 +9610,20 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndCapturePreset(
 	if _count >= 0 {
 		_result = make([]common.AudioDevice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8916,11 +9711,24 @@ func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9008,6 +9816,18 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result GetSpatializerResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -9018,6 +9838,7 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9145,11 +9966,24 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9241,12 +10075,25 @@ func (p *AudioPolicyServiceProxy) GetDirectPlaybackSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AudioDirectMode
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = AudioDirectMode(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9328,6 +10175,18 @@ func (p *AudioPolicyServiceProxy) GetDirectProfilesForAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.AudioProfile
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -9340,17 +10199,20 @@ func (p *AudioPolicyServiceProxy) GetDirectProfilesForAttributes(
 	if _count >= 0 {
 		_result = make([]common.AudioProfile, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9426,6 +10288,18 @@ func (p *AudioPolicyServiceProxy) GetSupportedMixerAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []AudioMixerAttributesInternal
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -9438,17 +10312,20 @@ func (p *AudioPolicyServiceProxy) GetSupportedMixerAttributes(
 	if _count >= 0 {
 		_result = make([]AudioMixerAttributesInternal, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9548,6 +10425,9 @@ func (p *AudioPolicyServiceProxy) SetPreferredMixerAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -9633,6 +10513,18 @@ func (p *AudioPolicyServiceProxy) GetPreferredMixerAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AudioMixerAttributesInternal
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -9643,6 +10535,7 @@ func (p *AudioPolicyServiceProxy) GetPreferredMixerAttributes(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9732,6 +10625,9 @@ func (p *AudioPolicyServiceProxy) ClearPreferredMixerAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -9977,17 +10873,22 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAudioPolicyServiceOnNewAudioModulesAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNewAudioModulesAvailable(ctx)
 		return nil, _err
 	case TransactionIAudioPolicyServiceSetDeviceConnectionState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10017,6 +10918,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDeviceConnectionState(ctx, _arg_state, _arg_port, _arg_encodedFormat)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10026,6 +10928,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetDeviceConnectionState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device common.AudioDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10040,6 +10944,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result AudioPolicyDeviceState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceConnectionState(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10050,6 +10955,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIAudioPolicyServiceHandleDeviceConfigChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device common.AudioDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10078,6 +10985,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HandleDeviceConfigChange(ctx, _arg_device, _arg_deviceName, _arg_encodedFormat)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10087,6 +10995,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetPhoneState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10096,6 +11006,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPhoneState(ctx, _arg_state, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10105,6 +11016,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetForceUse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_usage, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10115,6 +11028,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_config := AudioPolicyForcedConfig(_raw_config)
+		_decodeScope.Commit()
 		_err = s.Impl.SetForceUse(ctx, _arg_usage, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10124,12 +11038,15 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetForceUse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_usage, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_usage := AudioPolicyForceUse(_raw_usage)
 		var _result AudioPolicyForcedConfig
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetForceUse(ctx, _arg_usage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10140,12 +11057,15 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetOutput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_stream, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_stream := common.AudioStreamType(_raw_stream)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOutput(ctx, _arg_stream)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10156,6 +11076,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetOutputForAttr:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10205,6 +11127,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result GetOutputForAttrResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOutputForAttr(ctx, _arg_attr, _arg_session, _arg_attributionSource, _arg_config, _arg_flags, _arg_selectedDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10230,10 +11153,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceStartOutput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartOutput(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10243,10 +11169,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceStopOutput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopOutput(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10256,10 +11185,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceReleaseOutput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseOutput(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10269,6 +11201,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetInputForAttr:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10326,6 +11260,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result GetInputForAttrResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputForAttr(ctx, _arg_attr, _arg_input, _arg_riid, _arg_session, _arg_attributionSource, _arg_config, _arg_flags, _arg_selectedDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10351,10 +11286,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceStartInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartInput(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10364,10 +11302,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceStopInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopInput(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10377,10 +11318,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceReleaseInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseInput(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10390,6 +11334,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceInitStreamVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_stream, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10403,6 +11349,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InitStreamVolume(ctx, _arg_stream, _arg_indexMin, _arg_indexMax)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10412,6 +11359,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetStreamVolumeIndex:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_stream, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10433,6 +11382,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStreamVolumeIndex(ctx, _arg_stream, _arg_device, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10442,6 +11392,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetStreamVolumeIndex:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_stream, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10460,6 +11412,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStreamVolumeIndex(ctx, _arg_stream, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10470,6 +11423,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetVolumeIndexForAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10498,6 +11453,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVolumeIndexForAttributes(ctx, _arg_attr, _arg_device, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10507,6 +11463,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetVolumeIndexForAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10533,6 +11491,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVolumeIndexForAttributes(ctx, _arg_attr, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10543,6 +11502,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetMaxVolumeIndexForAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10557,6 +11518,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxVolumeIndexForAttributes(ctx, _arg_attr)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10567,6 +11529,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetMinVolumeIndexForAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10581,6 +11545,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMinVolumeIndexForAttributes(ctx, _arg_attr)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10591,12 +11556,15 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetStrategyForStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_stream, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_stream := common.AudioStreamType(_raw_stream)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStrategyForStream(ctx, _arg_stream)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10607,6 +11575,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetDevicesForAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10624,6 +11594,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []common.AudioDevice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicesForAttributes(ctx, _arg_attr, _arg_forVolume)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10642,6 +11613,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetOutputForEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_desc EffectDescriptor
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10656,6 +11629,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOutputForEffect(ctx, _arg_desc)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10666,6 +11640,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRegisterEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_desc EffectDescriptor
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10694,6 +11670,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterEffect(ctx, _arg_desc, _arg_io, _arg_strategy, _arg_session, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10703,10 +11680,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceUnregisterEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterEffect(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10716,6 +11696,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetEffectEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10724,6 +11706,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetEffectEnabled(ctx, _arg_id, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10733,6 +11716,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceMoveEffectsToIo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -10756,6 +11741,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.MoveEffectsToIo(ctx, _arg_ids, _arg_io)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10765,6 +11751,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsStreamActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_stream, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10775,6 +11763,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsStreamActive(ctx, _arg_stream, _arg_inPastMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10785,6 +11774,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsStreamActiveRemotely:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_stream, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10795,6 +11786,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsStreamActiveRemotely(ctx, _arg_stream, _arg_inPastMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10805,12 +11797,15 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsSourceActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_source, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_source := common.AudioSource(_raw_source)
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSourceActive(ctx, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10821,6 +11816,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceQueryDefaultPreProcessing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_audioSession, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10838,6 +11835,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			}
 		}
 		var _result []EffectDescriptor
+		_decodeScope.Commit()
 		_result, _arg_count, _err = s.Impl.QueryDefaultPreProcessing(ctx, _arg_audioSession, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10860,6 +11858,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceAddSourceDefaultEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_type_ common.AudioUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10897,6 +11897,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		_arg_source := common.AudioSource(_raw_source)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddSourceDefaultEffect(ctx, _arg_type_, _arg_uuid, _arg_priority, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10907,6 +11908,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceAddStreamDefaultEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_type_ common.AudioUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10944,6 +11947,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		_arg_usage := common.AudioUsage(_raw_usage)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddStreamDefaultEffect(ctx, _arg_type_, _arg_uuid, _arg_priority, _arg_usage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10954,10 +11958,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRemoveSourceDefaultEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveSourceDefaultEffect(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10967,10 +11974,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRemoveStreamDefaultEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveStreamDefaultEffect(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10980,6 +11990,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetSupportedSystemUsages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_systemUsages []common.AudioUsage
 		{
 			_count, _err := _data.ReadInt32()
@@ -11001,6 +12013,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSupportedSystemUsages(ctx, _arg_systemUsages)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11010,6 +12023,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetAllowedCapturePolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11018,6 +12033,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAllowedCapturePolicy(ctx, _arg_uid, _arg_capturePolicy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11027,6 +12043,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetOffloadSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info common.AudioOffloadInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11041,6 +12059,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result AudioOffloadMode
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOffloadSupport(ctx, _arg_info)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11051,6 +12070,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsDirectOutputSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config common.AudioConfigBase
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11077,6 +12098,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDirectOutputSupported(ctx, _arg_config, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11087,6 +12109,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceListAudioPorts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_role, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11122,6 +12146,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _arg_ports []AudioPortFw
+		_decodeScope.Commit()
 		_result, _arg_count, _arg_ports, _err = s.Impl.ListAudioPorts(ctx, _arg_role, _arg_type_, _arg_count, _arg_portsLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11145,12 +12170,15 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceListDeclaredDevicePorts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_role, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_role := AudioPortRole(_raw_role)
 		var _result []AudioPortFw
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListDeclaredDevicePorts(ctx, _arg_role)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11169,11 +12197,14 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetAudioPort:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result AudioPortFw
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioPort(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11187,6 +12218,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceCreateAudioPatch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_patch AudioPatchFw
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11204,6 +12237,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateAudioPatch(ctx, _arg_patch, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11214,10 +12248,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceReleaseAudioPatch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseAudioPatch(ctx, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11227,6 +12264,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceListAudioPatches:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_count common.Int
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11253,6 +12292,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		var _result int32
 		var _arg_patches []AudioPatchFw
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_count, _arg_patches, _err = s.Impl.ListAudioPatches(ctx, _arg_count, _arg_patchesLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11276,6 +12316,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetAudioPortConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config AudioPortConfigFw
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11289,6 +12331,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAudioPortConfig(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11298,6 +12341,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRegisterClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IAudioPolicyServiceClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -11309,6 +12354,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterClient(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11330,10 +12376,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetAudioPortCallbacksEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAudioPortCallbacksEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11343,10 +12392,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetAudioVolumeGroupCallbacksEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAudioVolumeGroupCallbacksEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11356,8 +12408,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceAcquireSoundTriggerSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result SoundTriggerSession
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AcquireSoundTriggerSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11371,10 +12426,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceReleaseSoundTriggerSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_session, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSoundTriggerSession(ctx, _arg_session)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11384,8 +12442,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetPhoneState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result common.AudioMode
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhoneState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11396,6 +12457,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRegisterPolicyMixes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_mixes []AudioMix
 		{
 			_count, _err := _data.ReadInt32()
@@ -11408,13 +12471,15 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_mixes = make([]AudioMix, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_mixes[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_mixes[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -11424,6 +12489,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterPolicyMixes(ctx, _arg_mixes, _arg_registration)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11445,8 +12511,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetRegisteredPolicyMixes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []AudioMix
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRegisteredPolicyMixes(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11477,6 +12546,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceUpdatePolicyMixes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_updates []AudioMixUpdate
 		{
 			_count, _err := _data.ReadInt32()
@@ -11489,19 +12560,22 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_updates = make([]AudioMixUpdate, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_updates[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_updates[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdatePolicyMixes(ctx, _arg_updates)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11523,6 +12597,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetUidDeviceAffinities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11539,18 +12615,21 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_devices = make([]common.AudioDevice, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUidDeviceAffinities(ctx, _arg_uid, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11560,10 +12639,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRemoveUidDeviceAffinities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveUidDeviceAffinities(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11573,6 +12655,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetUserIdDeviceAffinities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -11588,19 +12672,22 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_devices = make([]common.AudioDevice, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetUserIdDeviceAffinities(ctx, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11610,10 +12697,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRemoveUserIdDeviceAffinities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveUserIdDeviceAffinities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11623,6 +12713,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceStartAudioSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_source AudioPortConfigFw
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11649,6 +12741,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartAudioSource(ctx, _arg_source, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11659,10 +12752,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceStopAudioSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopAudioSource(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11672,10 +12768,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetMasterMono:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mono, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMasterMono(ctx, _arg_mono)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11685,8 +12784,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetMasterMono:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMasterMono(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11697,6 +12799,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetStreamVolumeDB:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_stream, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11719,6 +12823,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			}
 		}
 		var _result float32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStreamVolumeDB(ctx, _arg_stream, _arg_index, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11729,6 +12834,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetSurroundFormats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_count common.Int
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11766,6 +12873,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		var _arg_formats []common.AudioFormatDescription
 		var _arg_formatsEnabled []bool
 		var _err error
+		_decodeScope.Commit()
 		_arg_count, _arg_formats, _arg_formatsEnabled, _err = s.Impl.GetSurroundFormats(ctx, _arg_count, _arg_formatsLen, _arg_formatsEnabledLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11794,6 +12902,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetReportedSurroundFormats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_count common.Int
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11819,6 +12929,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _arg_formats []common.AudioFormatDescription
 		var _err error
+		_decodeScope.Commit()
 		_arg_count, _arg_formats, _err = s.Impl.GetReportedSurroundFormats(ctx, _arg_count, _arg_formatsLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11841,6 +12952,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetHwOffloadFormatsSupportedForBluetoothMedia:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device common.AudioDeviceDescription
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11855,6 +12968,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result []common.AudioFormatDescription
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHwOffloadFormatsSupportedForBluetoothMedia(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11873,6 +12987,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetSurroundFormatEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_audioFormat common.AudioFormatDescription
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11889,6 +13005,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSurroundFormatEnabled(ctx, _arg_audioFormat, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11898,6 +13015,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetAssistantServicesUids:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -11918,6 +13037,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAssistantServicesUids(ctx, _arg_uids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11927,6 +13047,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetActiveAssistantServicesUids:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activeUids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -11947,6 +13069,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetActiveAssistantServicesUids(ctx, _arg_activeUids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11956,6 +13079,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetA11yServicesUids:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -11976,6 +13101,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetA11yServicesUids(ctx, _arg_uids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11985,10 +13111,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetCurrentImeUid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCurrentImeUid(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11998,8 +13127,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsHapticPlaybackSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHapticPlaybackSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12010,8 +13142,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsUltrasoundSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUltrasoundSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12022,11 +13157,14 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsHotwordStreamSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lookbackAudio, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHotwordStreamSupported(ctx, _arg_lookbackAudio)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12037,8 +13175,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceListAudioProductStrategies:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []AudioProductStrategy
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListAudioProductStrategies(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12057,6 +13198,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetProductStrategyFromAudioAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_aa common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -12074,6 +13217,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProductStrategyFromAudioAttributes(ctx, _arg_aa, _arg_fallbackOnDefault)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12084,8 +13228,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceListAudioVolumeGroups:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []AudioVolumeGroup
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListAudioVolumeGroups(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12104,6 +13251,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetVolumeGroupFromAudioAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_aa common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -12121,6 +13270,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVolumeGroupFromAudioAttributes(ctx, _arg_aa, _arg_fallbackOnDefault)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12131,10 +13281,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetRttEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRttEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12144,8 +13297,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsCallScreenModeSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCallScreenModeSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12156,6 +13312,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetDevicesRoleForStrategy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strategy, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12177,18 +13335,21 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_devices = make([]common.AudioDevice, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDevicesRoleForStrategy(ctx, _arg_strategy, _arg_role, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12198,6 +13359,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRemoveDevicesRoleForStrategy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strategy, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12219,18 +13382,21 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_devices = make([]common.AudioDevice, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveDevicesRoleForStrategy(ctx, _arg_strategy, _arg_role, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12240,6 +13406,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceClearDevicesRoleForStrategy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strategy, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12249,6 +13417,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_role := DeviceRole(_raw_role)
+		_decodeScope.Commit()
 		_err = s.Impl.ClearDevicesRoleForStrategy(ctx, _arg_strategy, _arg_role)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12258,6 +13427,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetDevicesForRoleAndStrategy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strategy, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12268,6 +13439,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		_arg_role := DeviceRole(_raw_role)
 		var _result []common.AudioDevice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicesForRoleAndStrategy(ctx, _arg_strategy, _arg_role)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12286,6 +13458,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetDevicesRoleForCapturePreset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_audioSource, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12308,18 +13482,21 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_devices = make([]common.AudioDevice, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDevicesRoleForCapturePreset(ctx, _arg_audioSource, _arg_role, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12329,6 +13506,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceAddDevicesRoleForCapturePreset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_audioSource, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12351,18 +13530,21 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_devices = make([]common.AudioDevice, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddDevicesRoleForCapturePreset(ctx, _arg_audioSource, _arg_role, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12372,6 +13554,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRemoveDevicesRoleForCapturePreset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_audioSource, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12394,18 +13578,21 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_devices = make([]common.AudioDevice, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveDevicesRoleForCapturePreset(ctx, _arg_audioSource, _arg_role, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12415,6 +13602,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceClearDevicesRoleForCapturePreset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_audioSource, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12425,6 +13614,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_role := DeviceRole(_raw_role)
+		_decodeScope.Commit()
 		_err = s.Impl.ClearDevicesRoleForCapturePreset(ctx, _arg_audioSource, _arg_role)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12434,6 +13624,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetDevicesForRoleAndCapturePreset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_audioSource, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -12445,6 +13637,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		_arg_role := DeviceRole(_raw_role)
 		var _result []common.AudioDevice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicesForRoleAndCapturePreset(ctx, _arg_audioSource, _arg_role)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12463,6 +13656,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceRegisterSoundTriggerCaptureStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ICaptureStateListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -12475,6 +13670,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterSoundTriggerCaptureStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -12497,6 +13693,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetSpatializer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback INativeSpatializerCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -12509,6 +13707,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result GetSpatializerResponse
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSpatializer(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -12534,6 +13733,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceCanBeSpatialized:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr *common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -12572,13 +13773,15 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_devices = make([]common.AudioDevice, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_devices[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -12586,6 +13789,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CanBeSpatialized(ctx, _arg_attr, _arg_config, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12596,6 +13800,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetDirectPlaybackSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -12622,6 +13828,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result AudioDirectMode
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDirectPlaybackSupport(ctx, _arg_attr, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12632,6 +13839,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetDirectProfilesForAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -12646,6 +13855,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		var _result []common.AudioProfile
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDirectProfilesForAttributes(ctx, _arg_attr)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12664,11 +13874,14 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetSupportedMixerAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []AudioMixerAttributesInternal
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedMixerAttributes(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12687,6 +13900,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetPreferredMixerAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -12719,6 +13934,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPreferredMixerAttributes(ctx, _arg_attr, _arg_portId, _arg_uid, _arg_mixerAttr)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12728,6 +13944,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetPreferredMixerAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -12745,6 +13963,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result AudioMixerAttributesInternal
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreferredMixerAttributes(ctx, _arg_attr, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -12758,6 +13977,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceClearPreferredMixerAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -12778,6 +13999,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearPreferredMixerAttributes(ctx, _arg_attr, _arg_portId, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {

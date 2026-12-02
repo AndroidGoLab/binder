@@ -235,6 +235,18 @@ func (p *FaceServiceProxy) CreateTestSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result biometrics.ITestSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -243,6 +255,7 @@ func (p *FaceServiceProxy) CreateTestSession(
 	if _binder != nil {
 		_result = biometrics.NewTestSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -322,11 +335,24 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -402,6 +428,18 @@ func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []FaceSensorPropertiesInternal
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -414,17 +452,20 @@ func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	if _count >= 0 {
 		_result = make([]FaceSensorPropertiesInternal, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -504,6 +545,18 @@ func (p *FaceServiceProxy) GetSensorProperties(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result FaceSensorPropertiesInternal
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -514,6 +567,7 @@ func (p *FaceServiceProxy) GetSensorProperties(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -623,11 +677,24 @@ func (p *FaceServiceProxy) Authenticate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -733,11 +800,24 @@ func (p *FaceServiceProxy) DetectFace(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -863,6 +943,9 @@ func (p *FaceServiceProxy) PrepareForAuthentication(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -942,6 +1025,9 @@ func (p *FaceServiceProxy) StartPreparedClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1037,6 +1123,9 @@ func (p *FaceServiceProxy) CancelAuthentication(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1132,6 +1221,9 @@ func (p *FaceServiceProxy) CancelFaceDetect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1231,6 +1323,9 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1379,11 +1474,24 @@ func (p *FaceServiceProxy) Enroll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1508,11 +1616,24 @@ func (p *FaceServiceProxy) EnrollRemotely(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1604,6 +1725,9 @@ func (p *FaceServiceProxy) CancelEnrollment(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1710,6 +1834,9 @@ func (p *FaceServiceProxy) Remove(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1812,6 +1939,9 @@ func (p *FaceServiceProxy) RemoveAll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1894,6 +2024,18 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Face
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1906,17 +2048,20 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 	if _count >= 0 {
 		_result = make([]Face, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1996,11 +2141,24 @@ func (p *FaceServiceProxy) IsHardwareDetected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2107,6 +2265,9 @@ func (p *FaceServiceProxy) GenerateChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2209,6 +2370,9 @@ func (p *FaceServiceProxy) RevokeChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2291,11 +2455,24 @@ func (p *FaceServiceProxy) HasEnrolledFaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2375,11 +2552,24 @@ func (p *FaceServiceProxy) GetLockoutModeForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2475,6 +2665,9 @@ func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2554,11 +2747,24 @@ func (p *FaceServiceProxy) GetAuthenticatorId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2661,6 +2867,9 @@ func (p *FaceServiceProxy) ResetLockout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2752,6 +2961,9 @@ func (p *FaceServiceProxy) AddLockoutResetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2866,6 +3078,9 @@ func (p *FaceServiceProxy) SetFeature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2972,6 +3187,9 @@ func (p *FaceServiceProxy) GetFeature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3067,6 +3285,9 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3148,6 +3369,9 @@ func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3235,6 +3459,9 @@ func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3322,6 +3549,9 @@ func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3409,6 +3639,9 @@ func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3496,6 +3729,9 @@ func (p *FaceServiceProxy) RegisterBiometricStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3667,13 +3903,15 @@ func (s *FaceServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFaceServiceCreateTestSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3692,6 +3930,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result biometrics.ITestSession
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateTestSession(ctx, _arg_sensorId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3716,6 +3955,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceDumpSensorServiceStateProto:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3725,6 +3966,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DumpSensorServiceStateProto(ctx, _arg_sensorId, _arg_clearSchedulerBuffer)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3735,11 +3977,14 @@ func (s *FaceServiceStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIFaceServiceGetSensorPropertiesInternal:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result []FaceSensorPropertiesInternal
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorPropertiesInternal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3760,6 +4005,8 @@ func (s *FaceServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFaceServiceGetSensorProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3768,6 +4015,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result FaceSensorPropertiesInternal
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorProperties(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3781,6 +4029,8 @@ func (s *FaceServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFaceServiceAuthenticate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3816,6 +4066,7 @@ func (s *FaceServiceStub) OnTransaction(
 			}
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Authenticate(ctx, _arg_token, _arg_operationId, _arg_receiver, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3838,6 +4089,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceDetectFace:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3870,6 +4123,7 @@ func (s *FaceServiceStub) OnTransaction(
 		}
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DetectFace(ctx, _arg_token, _arg_receiver, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3892,6 +4146,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServicePrepareForAuthentication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requireConfirmation, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -3942,6 +4198,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareForAuthentication(ctx, _arg_requireConfirmation, _arg_token, _arg_operationId, _arg_sensorReceiver, _arg_options, _arg_requestId, _arg_cookie, _arg_allowBackgroundAuthentication)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3963,6 +4220,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceStartPreparedClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3971,6 +4230,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartPreparedClient(ctx, _arg_sensorId, _arg_cookie)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3980,6 +4240,8 @@ func (s *FaceServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFaceServiceCancelAuthentication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3995,6 +4257,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelAuthentication(ctx, _arg_token, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4016,6 +4279,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceCancelFaceDetect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4031,6 +4296,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelFaceDetect(ctx, _arg_token, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4052,6 +4318,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceCancelAuthenticationFromService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4071,6 +4339,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelAuthenticationFromService(ctx, _arg_sensorId, _arg_token, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4092,6 +4361,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceEnroll:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -4172,6 +4443,7 @@ func (s *FaceServiceStub) OnTransaction(
 			}
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Enroll(ctx, _arg_token, _arg_hardwareAuthToken, _arg_receiver, _arg_disabledFeatures, _arg_previewSurface, _arg_debugConsent, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4194,6 +4466,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceEnrollRemotely:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -4247,6 +4521,7 @@ func (s *FaceServiceStub) OnTransaction(
 		}
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.EnrollRemotely(ctx, _arg_token, _arg_hardwareAuthToken, _arg_receiver, _arg_disabledFeatures)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4269,6 +4544,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceCancelEnrollment:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4281,6 +4558,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelEnrollment(ctx, _arg_token, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4302,6 +4580,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceRemove:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4330,6 +4610,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Remove(ctx, _arg_token, _arg_faceId, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4351,6 +4632,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceRemoveAll:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4376,6 +4659,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAll(ctx, _arg_token, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4397,6 +4681,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceGetEnrolledFaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4408,6 +4694,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []Face
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnrolledFaces(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4428,6 +4715,8 @@ func (s *FaceServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFaceServiceIsHardwareDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4436,6 +4725,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHardwareDetected(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4446,6 +4736,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFaceServiceGenerateChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4474,6 +4766,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GenerateChallenge(ctx, _arg_token, _arg_sensorId, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4495,6 +4788,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceRevokeChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4517,6 +4812,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RevokeChallenge(ctx, _arg_token, _arg_sensorId, _arg_challenge)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4538,6 +4834,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceHasEnrolledFaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4549,6 +4847,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasEnrolledFaces(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4559,6 +4858,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFaceServiceGetLockoutModeForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4567,6 +4868,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLockoutModeForUser(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4577,6 +4879,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIFaceServiceInvalidateAuthenticatorId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4594,6 +4898,7 @@ func (s *FaceServiceStub) OnTransaction(
 				_arg_callback = biometrics.NewInvalidationCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InvalidateAuthenticatorId(ctx, _arg_sensorId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4615,6 +4920,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceGetAuthenticatorId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4623,6 +4930,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAuthenticatorId(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4633,6 +4941,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIFaceServiceResetLockout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4659,6 +4969,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetLockout(ctx, _arg_token, _arg_sensorId, _arg_hardwareAuthToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4680,6 +4991,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceAddLockoutResetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback biometrics.IBiometricServiceLockoutResetCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4694,6 +5007,7 @@ func (s *FaceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddLockoutResetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4715,6 +5029,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceSetFeature:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4755,6 +5071,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFeature(ctx, _arg_token, _arg_feature, _arg_enabled, _arg_hardwareAuthToken, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4776,6 +5093,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceGetFeature:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4804,6 +5123,7 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetFeature(ctx, _arg_token, _arg_feature, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4825,6 +5145,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceRegisterAuthenticators:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hidlSensors []FaceSensorPropertiesInternal
 		{
 			_count, _err := _data.ReadInt32()
@@ -4837,19 +5159,22 @@ func (s *FaceServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_hidlSensors = make([]FaceSensorPropertiesInternal, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_hidlSensors[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_hidlSensors[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterAuthenticators(ctx, _arg_hidlSensors)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4859,6 +5184,8 @@ func (s *FaceServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFaceServiceRegisterAuthenticatorsLegacy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_faceSensorConfigurations FaceSensorConfigurations
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4872,6 +5199,7 @@ func (s *FaceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterAuthenticatorsLegacy(ctx, _arg_faceSensorConfigurations)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4881,6 +5209,8 @@ func (s *FaceServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFaceServiceAddAuthenticatorsRegisteredCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IFaceAuthenticatorsRegisteredCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4892,6 +5222,7 @@ func (s *FaceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddAuthenticatorsRegisteredCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4913,6 +5244,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceRegisterAuthenticationStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener biometrics.AuthenticationStateListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4924,6 +5257,7 @@ func (s *FaceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterAuthenticationStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4945,6 +5279,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceUnregisterAuthenticationStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener biometrics.AuthenticationStateListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4956,6 +5292,7 @@ func (s *FaceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterAuthenticationStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4977,6 +5314,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceRegisterBiometricStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener biometrics.IBiometricStateListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4988,6 +5327,7 @@ func (s *FaceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterBiometricStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5009,7 +5349,10 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceScheduleWatchdog:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleWatchdog(ctx)
 		return nil, _err
 	default:

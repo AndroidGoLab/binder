@@ -423,13 +423,15 @@ func (s *StreamingServiceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIStreamingServiceCallbackOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -438,9 +440,12 @@ func (s *StreamingServiceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_errorCode, _arg_message)
 		return nil, _err
 	case TransactionIStreamingServiceCallbackOnStreamStateUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -449,24 +454,34 @@ func (s *StreamingServiceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStreamStateUpdated(ctx, _arg_state, _arg_reason)
 		return nil, _err
 	case TransactionIStreamingServiceCallbackOnMediaDescriptionUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnMediaDescriptionUpdated(ctx)
 		return nil, _err
 	case TransactionIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_signalStrength, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBroadcastSignalStrengthUpdated(ctx, _arg_signalStrength)
 		return nil, _err
 	case TransactionIStreamingServiceCallbackOnStreamMethodUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_methodType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStreamMethodUpdated(ctx, _arg_methodType)
 		return nil, _err
 	default:

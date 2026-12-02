@@ -114,6 +114,18 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ExecutionResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -124,6 +136,7 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -225,6 +238,18 @@ func (p *ExecutionProxy) ExecuteFenced(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result FencedExecutionResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -235,6 +260,7 @@ func (p *ExecutionProxy) ExecuteFenced(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -280,18 +306,21 @@ func (s *ExecutionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIExecutionExecuteSynchronously:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deadlineNs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ExecutionResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteSynchronously(ctx, _arg_deadlineNs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -305,6 +334,8 @@ func (s *ExecutionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIExecutionExecuteFenced:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_waitFor []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -317,7 +348,7 @@ func (s *ExecutionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_waitFor = make([]int32, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_arg_waitFor[_i], _err = _data.ReadParcelFileDescriptor()
+					_arg_waitFor[_i], _err = _data.ReadTypedParcelFileDescriptor()
 					if _err != nil {
 						return nil, _err
 					}
@@ -333,6 +364,7 @@ func (s *ExecutionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result FencedExecutionResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteFenced(ctx, _arg_waitFor, _arg_deadlineNs, _arg_durationNs)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -480,13 +480,15 @@ func (s *BiometricSysuiReceiverStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBiometricSysuiReceiverOnDialogDismissed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -499,32 +501,48 @@ func (s *BiometricSysuiReceiverStub) OnTransaction(
 			}
 			_arg_credentialAttestation = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDialogDismissed(ctx, _arg_reason, _arg_credentialAttestation)
 		return nil, _err
 	case TransactionIBiometricSysuiReceiverOnTryAgainPressed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTryAgainPressed(ctx)
 		return nil, _err
 	case TransactionIBiometricSysuiReceiverOnDeviceCredentialPressed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceCredentialPressed(ctx)
 		return nil, _err
 	case TransactionIBiometricSysuiReceiverOnSystemEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_event, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSystemEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIBiometricSysuiReceiverOnDialogAnimatedIn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_startFingerprintNow, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDialogAnimatedIn(ctx, _arg_startFingerprintNow)
 		return nil, _err
 	case TransactionIBiometricSysuiReceiverOnStartFingerprintNow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStartFingerprintNow(ctx)
 		return nil, _err
 	default:

@@ -110,11 +110,24 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -193,11 +206,24 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -243,15 +269,18 @@ func (s *DeviceIdentifiersPolicyServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDeviceIdentifiersPolicyServiceGetSerial:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSerial(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -262,6 +291,8 @@ func (s *DeviceIdentifiersPolicyServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDeviceIdentifiersPolicyServiceGetSerialForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -270,6 +301,7 @@ func (s *DeviceIdentifiersPolicyServiceStub) OnTransaction(
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSerialForPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {

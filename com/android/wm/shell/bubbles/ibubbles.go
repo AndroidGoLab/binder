@@ -645,13 +645,15 @@ func (s *BubblesStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBubblesRegisterBubbleListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IBubblesListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -663,9 +665,12 @@ func (s *BubblesStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterBubbleListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIBubblesUnregisterBubbleListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IBubblesListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -677,9 +682,12 @@ func (s *BubblesStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterBubbleListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIBubblesShowBubble:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -696,24 +704,36 @@ func (s *BubblesStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowBubble(ctx, _arg_key, _arg_bubbleBarBounds)
 		return nil, _err
 	case TransactionIBubblesRemoveBubble:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveBubble(ctx, _arg_key)
 		return nil, _err
 	case TransactionIBubblesRemoveAllBubbles:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAllBubbles(ctx)
 		return nil, _err
 	case TransactionIBubblesCollapseBubbles:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CollapseBubbles(ctx)
 		return nil, _err
 	case TransactionIBubblesOnBubbleDrag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -722,9 +742,12 @@ func (s *BubblesStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBubbleDrag(ctx, _arg_key, _arg_isBeingDragged)
 		return nil, _err
 	case TransactionIBubblesShowUserEducation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_positionX, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -733,6 +756,7 @@ func (s *BubblesStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowUserEducation(ctx, _arg_positionX, _arg_positionY)
 		return nil, _err
 	default:

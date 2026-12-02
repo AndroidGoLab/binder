@@ -116,6 +116,18 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []VendorSpecificData
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -128,17 +140,20 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	if _count >= 0 {
 		_result = make([]VendorSpecificData, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -210,6 +225,18 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SessionType
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -229,6 +256,7 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 			_result[_i] = SessionType(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -300,12 +328,25 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CsSecurityLevel
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = CsSecurityLevel(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -403,6 +444,18 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IBluetoothChannelSoundingSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -411,6 +464,7 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 	if _binder != nil {
 		_result = NewBluetoothChannelSoundingSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -460,15 +514,18 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothChannelSoundingGetVendorSpecificData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []VendorSpecificData
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVendorSpecificData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -487,8 +544,11 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBluetoothChannelSoundingGetSupportedSessionTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SessionType
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedSessionTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -504,8 +564,11 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CsSecurityLevel
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxSupportedCsSecurityLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -516,6 +579,8 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIBluetoothChannelSoundingOpenSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params BluetoothChannelSoundingParameters
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -540,6 +605,7 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 		}
 		var _result IBluetoothChannelSoundingSession
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenSession(ctx, _arg_params, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

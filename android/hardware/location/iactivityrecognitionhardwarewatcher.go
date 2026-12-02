@@ -123,6 +123,9 @@ func (p *ActivityRecognitionHardwareWatcherProxy) OnInstanceChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -166,13 +169,15 @@ func (s *ActivityRecognitionHardwareWatcherStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIActivityRecognitionHardwareWatcherOnInstanceChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_instance IActivityRecognitionHardware
 		{
 			_instanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -184,6 +189,7 @@ func (s *ActivityRecognitionHardwareWatcherStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnInstanceChanged(ctx, _arg_instance)
 		_reply := parcel.New()
 		_replyOwned := true

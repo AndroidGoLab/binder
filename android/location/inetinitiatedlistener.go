@@ -115,11 +115,24 @@ func (p *NetInitiatedListenerProxy) SendNiResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -163,13 +176,15 @@ func (s *NetInitiatedListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetInitiatedListenerSendNiResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_notifId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -179,6 +194,7 @@ func (s *NetInitiatedListenerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendNiResponse(ctx, _arg_notifId, _arg_userResponse)
 		_reply := parcel.New()
 		if _err != nil {

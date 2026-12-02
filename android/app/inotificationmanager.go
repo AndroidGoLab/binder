@@ -579,6 +579,9 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -662,6 +665,9 @@ func (p *NotificationManagerProxy) ClearData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -777,6 +783,9 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -888,6 +897,9 @@ func (p *NotificationManagerProxy) EnqueueToast(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -979,6 +991,9 @@ func (p *NotificationManagerProxy) CancelToast(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1070,6 +1085,9 @@ func (p *NotificationManagerProxy) FinishToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1179,6 +1197,9 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1270,6 +1291,9 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1349,11 +1373,24 @@ func (p *NotificationManagerProxy) IsInCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1437,6 +1474,9 @@ func (p *NotificationManagerProxy) SetShowBadge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1516,11 +1556,24 @@ func (p *NotificationManagerProxy) CanShowBadge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1600,11 +1653,24 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1684,11 +1750,24 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1768,11 +1847,24 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1856,6 +1948,9 @@ func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1935,11 +2030,24 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2023,6 +2131,9 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2106,6 +2217,9 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForP
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2185,11 +2299,24 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2265,11 +2392,24 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2345,11 +2485,24 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2429,11 +2582,24 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2509,6 +2675,18 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2527,6 +2705,7 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2602,11 +2781,24 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2682,6 +2874,9 @@ func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2765,6 +2960,9 @@ func (p *NotificationManagerProxy) SetBubblesAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2840,11 +3038,24 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2926,11 +3137,24 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3010,11 +3234,24 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3100,6 +3337,9 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3185,6 +3425,9 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3274,6 +3517,9 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3349,6 +3595,18 @@ func (p *NotificationManagerProxy) GetConversations(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3359,6 +3617,7 @@ func (p *NotificationManagerProxy) GetConversations(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3438,6 +3697,18 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3448,6 +3719,7 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3531,6 +3803,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3541,6 +3825,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3624,6 +3909,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NotificationChannelGroup
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3634,6 +3931,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3721,6 +4019,18 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NotificationChannelGroup
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3731,6 +4041,7 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3810,6 +4121,18 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3820,6 +4143,7 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3909,6 +4233,9 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4006,6 +4333,9 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4089,6 +4419,9 @@ func (p *NotificationManagerProxy) UnlockNotificationChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4160,6 +4493,9 @@ func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4255,6 +4591,18 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NotificationChannel
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4265,6 +4613,7 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4368,6 +4717,18 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NotificationChannel
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4378,6 +4739,7 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4479,6 +4841,9 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4578,6 +4943,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NotificationChannel
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4588,6 +4965,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4667,6 +5045,9 @@ func (p *NotificationManagerProxy) DeleteNotificationChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4750,6 +5131,18 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4760,6 +5153,7 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4843,6 +5237,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4853,6 +5259,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4936,11 +5343,24 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5020,11 +5440,24 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5104,11 +5537,24 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5188,6 +5634,9 @@ func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5267,6 +5716,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NotificationChannelGroup
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5277,6 +5738,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5352,6 +5814,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5362,6 +5836,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5441,11 +5916,24 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5517,11 +6005,24 @@ func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5601,6 +6102,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5611,6 +6124,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5686,11 +6200,24 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5774,6 +6301,9 @@ func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5853,11 +6383,24 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5929,6 +6472,9 @@ func (p *NotificationManagerProxy) SilenceNotificationSound(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6012,6 +6558,18 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []serviceNotification.StatusBarNotification
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6024,17 +6582,20 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 	if _count >= 0 {
 		_result = make([]serviceNotification.StatusBarNotification, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6122,6 +6683,18 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []serviceNotification.StatusBarNotification
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6134,17 +6707,20 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 	if _count >= 0 {
 		_result = make([]serviceNotification.StatusBarNotification, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6236,6 +6812,18 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []serviceNotification.StatusBarNotification
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6248,17 +6836,20 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 	if _count >= 0 {
 		_result = make([]serviceNotification.StatusBarNotification, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6354,6 +6945,18 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []serviceNotification.StatusBarNotification
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6366,17 +6969,20 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 	if _count >= 0 {
 		_result = make([]serviceNotification.StatusBarNotification, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6456,6 +7062,18 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NotificationHistory
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6466,6 +7084,7 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6567,6 +7186,9 @@ func (p *NotificationManagerProxy) RegisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6658,6 +7280,9 @@ func (p *NotificationManagerProxy) UnregisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6757,6 +7382,9 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6862,6 +7490,9 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6957,6 +7588,9 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7052,6 +7686,9 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7133,6 +7770,9 @@ func (p *NotificationManagerProxy) RequestBindListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7220,6 +7860,9 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7301,6 +7944,9 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7382,6 +8028,9 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7469,6 +8118,9 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7574,6 +8226,9 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7683,6 +8338,18 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7693,6 +8360,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7784,6 +8452,18 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7794,6 +8474,7 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7881,6 +8562,9 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7972,6 +8656,9 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8059,11 +8746,24 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8135,11 +8835,24 @@ func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8231,6 +8944,9 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8318,11 +9034,24 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8414,6 +9143,9 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8497,6 +9229,9 @@ func (p *NotificationManagerProxy) SetInterruptionFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8608,6 +9343,9 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8719,6 +9457,9 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8820,6 +9561,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -8830,6 +9583,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8931,6 +9685,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -8941,6 +9707,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9038,6 +9805,9 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -9135,6 +9905,9 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -9246,6 +10019,9 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -9337,6 +10113,9 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -9428,6 +10207,9 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -9499,6 +10281,18 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.ComponentName
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -9509,6 +10303,7 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9598,11 +10393,24 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9678,6 +10486,9 @@ func (p *NotificationManagerProxy) CleanUpCallersAfter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -9753,11 +10564,24 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9839,11 +10663,24 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -9929,11 +10766,24 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10015,11 +10865,24 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10109,6 +10972,9 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -10194,6 +11060,9 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -10287,6 +11156,9 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -10376,6 +11248,9 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -10447,6 +11322,18 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -10465,6 +11352,7 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10540,6 +11428,18 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []content.ComponentName
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -10552,17 +11452,20 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	if _count >= 0 {
 		_result = make([]content.ComponentName, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10638,6 +11541,18 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.ComponentName
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -10648,6 +11563,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10719,6 +11635,18 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.ComponentName
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -10729,6 +11657,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10800,6 +11729,18 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.ComponentName
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -10810,6 +11751,7 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -10889,6 +11831,9 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -10968,11 +11913,24 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11044,11 +12002,24 @@ func (p *NotificationManagerProxy) GetZenMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11120,6 +12091,18 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result serviceNotification.ZenModeConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -11130,6 +12113,7 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11201,6 +12185,18 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NotificationManagerPolicy
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -11211,6 +12207,7 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11464,11 +12461,24 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11544,6 +12554,18 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NotificationManagerPolicy
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -11554,6 +12576,7 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11643,6 +12666,9 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -11718,11 +12744,24 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -11802,6 +12841,9 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -11885,6 +12927,9 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -11956,6 +13001,18 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result serviceNotification.ZenPolicy
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -11966,6 +13023,7 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12041,6 +13099,18 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AutomaticZenRule
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -12051,6 +13121,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12122,6 +13193,18 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[string]AutomaticZenRule
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -12130,22 +13213,43 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string]AutomaticZenRule, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
 				}
 				var _mv AutomaticZenRule
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _present != 0 {
+						if _err = _mv.UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
-				if _err = _mv.UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
 				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12217,6 +13321,18 @@ func (p *NotificationManagerProxy) GetZenRules(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []serviceNotification.ZenModeConfigZenRule
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -12229,17 +13345,20 @@ func (p *NotificationManagerProxy) GetZenRules(
 	if _count >= 0 {
 		_result = make([]serviceNotification.ZenModeConfigZenRule, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12329,11 +13448,24 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12423,11 +13555,24 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12507,11 +13652,24 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12591,11 +13749,24 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12677,11 +13848,24 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12757,11 +13941,24 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -12847,6 +14044,9 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -12922,11 +14122,24 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13006,6 +14219,9 @@ func (p *NotificationManagerProxy) ApplyRestore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -13085,6 +14301,18 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -13095,6 +14323,7 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13174,6 +14403,9 @@ func (p *NotificationManagerProxy) SetNotificationDelegate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -13249,11 +14481,24 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13337,11 +14582,24 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13431,11 +14689,24 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13511,6 +14782,9 @@ func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -13582,11 +14856,24 @@ func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13671,6 +14958,20 @@ func (p *NotificationManagerProxy) PullStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outStats, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+		var _zero_outStats []int32
+		_outStats = _zero_outStats
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
@@ -13687,7 +14988,7 @@ func (p *NotificationManagerProxy) PullStats(
 		if _outCount0 >= 0 {
 			_outStats = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				_outStats[_i], _err = _reply.ReadParcelFileDescriptor()
+				_outStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 				if _err != nil {
 					return _result, _outStats, _err
 				}
@@ -13709,7 +15010,7 @@ func (p *NotificationManagerProxy) PullStats(
 				if _outCount1 >= 0 {
 					_outStats = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						_outStats[_i], _err = _reply.ReadParcelFileDescriptor()
+						_outStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 						if _err != nil {
 							return _result, _outStats, _err
 						}
@@ -13720,6 +15021,7 @@ func (p *NotificationManagerProxy) PullStats(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outStats, nil
 }
@@ -13805,6 +15107,18 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result serviceNotification.NotificationListenerFilter
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -13815,6 +15129,7 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -13910,6 +15225,9 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -14019,6 +15337,9 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -14094,6 +15415,9 @@ func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -14195,6 +15519,9 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -14296,6 +15623,9 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -14645,13 +15975,15 @@ func (s *NotificationManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINotificationManagerCancelAllNotifications:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14659,6 +15991,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelAllNotifications(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -14668,6 +16001,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerClearData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14680,6 +16015,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearData(ctx, _arg_pkg, _arg_uid, _arg_fromApp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -14689,6 +16025,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerEnqueueTextToast:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14727,6 +16065,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				_arg_callback = NewTransientNotificationCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnqueueTextToast(ctx, _arg_pkg, _arg_token, _arg_text, _arg_duration, _arg_isUiContext, _arg_displayId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -14748,6 +16087,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerEnqueueToast:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14782,6 +16123,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnqueueToast(ctx, _arg_pkg, _arg_token, _arg_callback, _arg_duration, _arg_isUiContext, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -14803,6 +16145,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelToast:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14815,6 +16159,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelToast(ctx, _arg_pkg, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -14836,6 +16181,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerFinishToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14848,6 +16195,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishToken(ctx, _arg_pkg, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -14869,6 +16217,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerEnqueueNotificationWithTag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14900,6 +16250,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnqueueNotificationWithTag(ctx, _arg_pkg, _arg_opPkg, _arg_tag, _arg_id, _arg_notification)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -14921,6 +16272,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelNotificationWithTag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14940,6 +16293,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelNotificationWithTag(ctx, _arg_pkg, _arg_opPkg, _arg_tag, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -14949,6 +16303,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerIsInCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14958,6 +16314,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInCall(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -14968,6 +16325,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetShowBadge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14980,6 +16339,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetShowBadge(ctx, _arg_pkg, _arg_uid, _arg_showBadge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -14989,6 +16349,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerCanShowBadge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -14998,6 +16360,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CanShowBadge(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15008,6 +16371,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerHasSentValidMsg:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15017,6 +16382,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasSentValidMsg(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15027,6 +16393,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerIsInInvalidMsgState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15036,6 +16404,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInInvalidMsgState(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15046,6 +16415,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerHasUserDemotedInvalidMsgApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15055,6 +16426,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasUserDemotedInvalidMsgApp(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15065,6 +16437,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetInvalidMsgAppDemoted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15077,6 +16451,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInvalidMsgAppDemoted(ctx, _arg_pkg, _arg_uid, _arg_isDemoted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15086,6 +16461,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerHasSentValidBubble:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15095,6 +16472,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasSentValidBubble(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15105,6 +16483,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationsEnabledForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15117,6 +16497,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationsEnabledForPackage(ctx, _arg_pkg, _arg_uid, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15126,6 +16507,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15138,6 +16521,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationsEnabledWithImportanceLockForPackage(ctx, _arg_pkg, _arg_uid, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15147,6 +16531,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerAreNotificationsEnabledForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15156,6 +16542,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AreNotificationsEnabledForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15166,11 +16553,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerAreNotificationsEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AreNotificationsEnabled(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15181,11 +16571,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetPackageImportance:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackageImportance(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15196,6 +16589,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerIsImportanceLocked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15205,6 +16600,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsImportanceLocked(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15215,11 +16611,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetAllowedAssistantAdjustments:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllowedAssistantAdjustments(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15237,11 +16636,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerShouldHideSilentStatusIcons:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldHideSilentStatusIcons(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15252,10 +16654,13 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetHideSilentStatusIcons:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hide, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetHideSilentStatusIcons(ctx, _arg_hide)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15265,6 +16670,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerSetBubblesAllowed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15277,6 +16684,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBubblesAllowed(ctx, _arg_pkg, _arg_uid, _arg_bubblePreference)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15286,11 +16694,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerAreBubblesAllowed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AreBubblesAllowed(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15301,6 +16712,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerAreBubblesEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -15315,6 +16728,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AreBubblesEnabled(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15325,6 +16739,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetBubblePreferenceForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15334,6 +16750,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBubblePreferenceForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15344,6 +16761,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerCreateNotificationChannelGroups:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15360,6 +16779,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateNotificationChannelGroups(ctx, _arg_pkg, _arg_channelGroupList)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15369,6 +16789,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerCreateNotificationChannels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15385,6 +16807,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateNotificationChannels(ctx, _arg_pkg, _arg_channelsList)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15394,6 +16817,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerCreateNotificationChannelsForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15414,6 +16839,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateNotificationChannelsForPackage(ctx, _arg_pkg, _arg_uid, _arg_channelsList)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15423,11 +16849,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetConversations:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_onlyImportant, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConversations(ctx, _arg_onlyImportant)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15441,6 +16870,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetConversationsForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15450,6 +16881,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConversationsForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15463,6 +16895,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroupsForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15476,6 +16910,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelGroupsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15489,6 +16924,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroupForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15502,6 +16939,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannelGroup
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelGroupForPackage(ctx, _arg_groupId, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15515,6 +16953,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetPopulatedNotificationChannelGroupForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15532,6 +16972,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannelGroup
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPopulatedNotificationChannelGroupForPackage(ctx, _arg_pkg, _arg_uid, _arg_groupId, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15545,6 +16986,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15554,6 +16997,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecentBlockedNotificationChannelGroupsForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15567,6 +17011,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerUpdateNotificationChannelGroupForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15587,6 +17033,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateNotificationChannelGroupForPackage(ctx, _arg_pkg, _arg_uid, _arg_group)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15596,6 +17043,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerUpdateNotificationChannelForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15616,6 +17065,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateNotificationChannelForPackage(ctx, _arg_pkg, _arg_uid, _arg_channel)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -15637,6 +17087,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnlockNotificationChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15649,6 +17101,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnlockNotificationChannel(ctx, _arg_pkg, _arg_uid, _arg_channelId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15658,7 +17111,10 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerUnlockAllNotificationChannels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnlockAllNotificationChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15668,6 +17124,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15684,6 +17142,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannel
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannel(ctx, _arg_callingPkg, _arg_pkg, _arg_channelId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -15709,6 +17168,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetConversationNotificationChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15733,6 +17194,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannel
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConversationNotificationChannel(ctx, _arg_callingPkg, _arg_pkg, _arg_channelId, _arg_returnParentIfNoConversationChannel, _arg_conversationId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -15758,6 +17220,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCreateConversationNotificationChannelForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15782,6 +17246,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateConversationNotificationChannelForPackage(ctx, _arg_pkg, _arg_uid, _arg_parentChannel, _arg_conversationId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -15803,6 +17268,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15824,6 +17291,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannel
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelForPackage(ctx, _arg_pkg, _arg_uid, _arg_channelId, _arg_conversationId, _arg_includeDeleted)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -15849,6 +17317,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerDeleteNotificationChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15857,6 +17327,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteNotificationChannel(ctx, _arg_pkg, _arg_channelId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15866,6 +17337,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15878,6 +17351,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannels(ctx, _arg_callingPkg, _arg_targetPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15891,6 +17365,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelsForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15904,6 +17380,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15917,6 +17394,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNumNotificationChannelsForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15930,6 +17409,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNumNotificationChannelsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15940,6 +17420,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetDeletedChannelCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15949,6 +17431,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeletedChannelCount(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15959,6 +17442,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetBlockedChannelCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15968,6 +17453,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBlockedChannelCount(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15978,6 +17464,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerDeleteNotificationChannelGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -15986,6 +17474,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteNotificationChannelGroup(ctx, _arg_pkg, _arg_channelGroupId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -15995,6 +17484,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16004,6 +17495,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationChannelGroup
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelGroup(ctx, _arg_pkg, _arg_channelGroupId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16017,11 +17509,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroups:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelGroups(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16035,6 +17530,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerOnlyHasDefaultChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16044,6 +17541,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnlyHasDefaultChannel(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16054,8 +17552,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerAreChannelsBypassingDnd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AreChannelsBypassingDnd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16066,6 +17567,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelsBypassingDnd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16075,6 +17578,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelsBypassingDnd(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16088,11 +17592,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerIsPackagePaused:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPackagePaused(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16103,6 +17610,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerDeleteNotificationHistoryItem:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16115,6 +17624,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteNotificationHistoryItem(ctx, _arg_pkg, _arg_uid, _arg_postedTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16124,6 +17634,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerIsPermissionFixed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16132,6 +17644,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPermissionFixed(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16142,7 +17655,10 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSilenceNotificationSound:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SilenceNotificationSound(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16152,11 +17668,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetActiveNotifications:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []serviceNotification.StatusBarNotification
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNotifications(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16189,6 +17708,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetActiveNotificationsWithAttribution:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16198,6 +17719,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []serviceNotification.StatusBarNotification
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16230,6 +17752,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHistoricalNotifications:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16243,6 +17767,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []serviceNotification.StatusBarNotification
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHistoricalNotifications(ctx, _arg_callingPkg, _arg_count, _arg_includeSnoozed)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16275,6 +17800,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHistoricalNotificationsWithAttribution:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16292,6 +17819,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []serviceNotification.StatusBarNotification
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHistoricalNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag, _arg_count, _arg_includeSnoozed)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16324,6 +17852,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationHistory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -16333,6 +17863,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result NotificationHistory
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationHistory(ctx, _arg_callingPkg, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16346,6 +17877,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerRegisterListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener serviceNotification.INotificationListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16372,6 +17905,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterListener(ctx, _arg_listener, _arg_component, _arg_userid)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16393,6 +17927,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnregisterListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener serviceNotification.INotificationListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16407,6 +17943,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterListener(ctx, _arg_listener, _arg_userid)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16428,6 +17965,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelNotificationFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16450,6 +17989,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelNotificationFromListener(ctx, _arg_token, _arg_pkg, _arg_tag, _arg_id)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16471,6 +18011,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelNotificationsFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16501,6 +18043,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelNotificationsFromListener(ctx, _arg_token, _arg_keys)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16522,6 +18065,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSnoozeNotificationUntilContextFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16540,6 +18085,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SnoozeNotificationUntilContextFromListener(ctx, _arg_token, _arg_key, _arg_snoozeCriterionId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16561,6 +18107,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSnoozeNotificationUntilFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16579,6 +18127,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SnoozeNotificationUntilFromListener(ctx, _arg_token, _arg_key, _arg_until)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16600,6 +18149,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerRequestBindListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_component content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -16613,6 +18164,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestBindListener(ctx, _arg_component)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16622,6 +18174,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerRequestUnbindListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16633,6 +18187,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestUnbindListener(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16654,6 +18209,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerRequestUnbindListenerComponent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_component content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -16667,6 +18224,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestUnbindListenerComponent(ctx, _arg_component)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16676,6 +18234,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerRequestBindProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_component content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -16689,6 +18249,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestBindProvider(ctx, _arg_component)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16698,6 +18259,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerRequestUnbindProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.IConditionProvider
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16709,6 +18272,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestUnbindProvider(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16730,6 +18294,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationsShownFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16760,6 +18326,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationsShownFromListener(ctx, _arg_token, _arg_keys)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16781,6 +18348,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetActiveNotificationsFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16815,6 +18384,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNotificationsFromListener(ctx, _arg_token, _arg_keys, _arg_trim)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16840,6 +18410,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetSnoozedNotificationsFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16855,6 +18427,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSnoozedNotificationsFromListener(ctx, _arg_token, _arg_trim)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16880,6 +18453,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerClearRequestedListenerHints:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16891,6 +18466,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearRequestedListenerHints(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16912,6 +18488,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerRequestHintsFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16926,6 +18504,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestHintsFromListener(ctx, _arg_token, _arg_hints)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16947,6 +18526,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHintsFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -16959,6 +18540,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHintsFromListener(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -16981,8 +18563,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHintsFromListenerNoToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHintsFromListenerNoToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -16993,6 +18578,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerRequestInterruptionFilterFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17007,6 +18594,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestInterruptionFilterFromListener(ctx, _arg_token, _arg_interruptionFilter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17028,6 +18616,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetInterruptionFilterFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17040,6 +18630,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInterruptionFilterFromListener(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17062,6 +18653,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetOnNotificationPostedTrimFromListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17076,6 +18669,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetOnNotificationPostedTrimFromListener(ctx, _arg_token, _arg_trim)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17097,6 +18691,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetInterruptionFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17109,6 +18705,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInterruptionFilter(ctx, _arg_pkg, _arg_interruptionFilter, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17118,6 +18715,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17156,6 +18755,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateNotificationChannelGroupFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user, _arg_group)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17177,6 +18777,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUpdateNotificationChannelFromPrivilegedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17215,6 +18817,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateNotificationChannelFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user, _arg_channel)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17236,6 +18839,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelsFromPrivilegedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17263,6 +18868,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelsFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17288,6 +18894,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17315,6 +18923,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationChannelGroupsFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17340,6 +18949,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerApplyEnqueuedAdjustmentFromAssistant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17363,6 +18974,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyEnqueuedAdjustmentFromAssistant(ctx, _arg_token, _arg_adjustment)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17384,6 +18996,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerApplyAdjustmentFromAssistant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17407,6 +19021,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyAdjustmentFromAssistant(ctx, _arg_token, _arg_adjustment)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17428,6 +19043,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerApplyAdjustmentsFromAssistant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17450,19 +19067,22 @@ func (s *NotificationManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_adjustments = make([]serviceNotification.Adjustment, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_adjustments[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_adjustments[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyAdjustmentsFromAssistant(ctx, _arg_token, _arg_adjustments)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17484,6 +19104,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnsnoozeNotificationFromAssistant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17498,6 +19120,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnsnoozeNotificationFromAssistant(ctx, _arg_token, _arg_key)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17519,6 +19142,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnsnoozeNotificationFromSystemListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -17533,6 +19158,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnsnoozeNotificationFromSystemListener(ctx, _arg_token, _arg_key)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17554,8 +19180,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetEffectsSuppressor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEffectsSuppressor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17569,6 +19198,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerMatchesCallFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_extras os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -17583,6 +19214,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MatchesCallFilter(ctx, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -17605,10 +19237,13 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCleanUpCallersAfter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeThreshold, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CleanUpCallersAfter(ctx, _arg_timeThreshold)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17618,11 +19253,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerIsSystemConditionProviderEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSystemConditionProviderEnabled(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17633,6 +19271,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerIsNotificationListenerAccessGranted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -17647,6 +19287,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNotificationListenerAccessGranted(ctx, _arg_listener)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17657,6 +19298,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerIsNotificationListenerAccessGrantedForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -17674,6 +19317,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNotificationListenerAccessGrantedForUser(ctx, _arg_listener)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17684,6 +19328,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerIsNotificationAssistantAccessGranted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_assistant content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -17698,6 +19344,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNotificationAssistantAccessGranted(ctx, _arg_assistant)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17708,6 +19355,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationListenerAccessGranted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -17728,6 +19377,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationListenerAccessGranted(ctx, _arg_listener, _arg_enabled, _arg_userSet)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17737,6 +19387,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationAssistantAccessGranted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_assistant content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -17753,6 +19405,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationAssistantAccessGranted(ctx, _arg_assistant, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17762,6 +19415,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationListenerAccessGrantedForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -17785,6 +19440,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationListenerAccessGrantedForUser(ctx, _arg_listener, _arg_enabled, _arg_userSet)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17794,6 +19450,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationAssistantAccessGrantedForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_assistant content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -17813,6 +19471,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationAssistantAccessGrantedForUser(ctx, _arg_assistant, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17822,8 +19481,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetEnabledNotificationListenerPackages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledNotificationListenerPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17841,11 +19503,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetEnabledNotificationListeners:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledNotificationListeners(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17866,11 +19531,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAllowedNotificationAssistantForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllowedNotificationAssistantForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17884,8 +19552,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAllowedNotificationAssistant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllowedNotificationAssistant(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17899,8 +19570,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetDefaultNotificationAssistant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultNotificationAssistant(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17914,6 +19588,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerSetNASMigrationDoneAndResetDefault:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -17921,6 +19597,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNASMigrationDoneAndResetDefault(ctx, _arg_loadFromConfig)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17930,6 +19607,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerHasEnabledNotificationListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -17938,6 +19617,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasEnabledNotificationListener(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17948,8 +19628,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetZenMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetZenMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17960,8 +19643,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetZenModeConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result serviceNotification.ZenModeConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetZenModeConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17975,8 +19661,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetConsolidatedNotificationPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result NotificationManagerPolicy
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConsolidatedNotificationPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -17990,6 +19679,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerSetZenMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -18014,9 +19705,12 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetZenMode(ctx, _arg_mode, _arg_conditionId, _arg_reason, _arg_fromUser)
 		return nil, _err
 	case TransactionINotificationManagerNotifyConditions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18043,26 +19737,32 @@ func (s *NotificationManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_conditions = make([]serviceNotification.Condition, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_conditions[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_conditions[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyConditions(ctx, _arg_pkg, _arg_provider, _arg_conditions)
 		return nil, _err
 	case TransactionINotificationManagerIsNotificationPolicyAccessGranted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNotificationPolicyAccessGranted(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18073,11 +19773,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result NotificationManagerPolicy
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationPolicy(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18091,6 +19794,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18111,6 +19816,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationPolicy(ctx, _arg_pkg, _arg_policy, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18120,11 +19826,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerIsNotificationPolicyAccessGrantedForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNotificationPolicyAccessGrantedForPackage(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18135,6 +19844,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationPolicyAccessGranted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18143,6 +19854,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationPolicyAccessGranted(ctx, _arg_pkg, _arg_granted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18152,6 +19864,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationPolicyAccessGrantedForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18163,6 +19877,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationPolicyAccessGrantedForUser(ctx, _arg_pkg, _arg_granted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18172,8 +19887,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetDefaultZenPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result serviceNotification.ZenPolicy
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultZenPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18187,11 +19905,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAutomaticZenRule:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result AutomaticZenRule
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutomaticZenRule(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18205,8 +19926,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAutomaticZenRules:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result map[string]AutomaticZenRule
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutomaticZenRules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18228,8 +19952,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetZenRules:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []serviceNotification.ZenModeConfigZenRule
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetZenRules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18250,6 +19977,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerAddAutomaticZenRule:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_automaticZenRule AutomaticZenRule
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -18271,6 +20000,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddAutomaticZenRule(ctx, _arg_automaticZenRule, _arg_pkg, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18281,6 +20011,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionINotificationManagerUpdateAutomaticZenRule:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18302,6 +20034,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdateAutomaticZenRule(ctx, _arg_id, _arg_automaticZenRule, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18312,6 +20045,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerRemoveAutomaticZenRule:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18321,6 +20056,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveAutomaticZenRule(ctx, _arg_id, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18331,6 +20067,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerRemoveAutomaticZenRules:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18340,6 +20078,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveAutomaticZenRules(ctx, _arg_packageName, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18350,6 +20089,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetRuleInstanceCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_owner content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -18364,6 +20105,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRuleInstanceCount(ctx, _arg_owner)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18374,11 +20116,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetAutomaticZenRuleState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAutomaticZenRuleState(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18389,6 +20134,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSetAutomaticZenRuleState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18405,6 +20152,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAutomaticZenRuleState(ctx, _arg_id, _arg_condition)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18414,11 +20162,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetBackupPayload:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_user, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackupPayload(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18429,6 +20180,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionINotificationManagerApplyRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_payload []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -18441,6 +20194,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyRestore(ctx, _arg_payload, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18450,6 +20204,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetAppActiveNotifications:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18458,6 +20214,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppActiveNotifications(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18471,6 +20228,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationDelegate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18479,6 +20238,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotificationDelegate(ctx, _arg_callingPkg, _arg_delegate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18488,11 +20248,14 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationDelegate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNotificationDelegate(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18503,6 +20266,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionINotificationManagerCanNotifyAsPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18515,6 +20280,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CanNotifyAsPackage(ctx, _arg_callingPkg, _arg_targetPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18525,6 +20291,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerCanUseFullScreenIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attributionSource content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -18539,6 +20307,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CanUseFullScreenIntent(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -18561,10 +20330,13 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetPrivateNotificationsAllowed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_allow, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPrivateNotificationsAllowed(ctx, _arg_allow)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18574,8 +20346,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetPrivateNotificationsAllowed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrivateNotificationsAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18586,6 +20361,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerPullStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_startNs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -18600,6 +20377,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result int64
 		var _arg_stats []int32
+		_decodeScope.Commit()
 		_result, _arg_stats, _err = s.Impl.PullStats(ctx, _arg_startNs, _arg_report, _arg_doAgg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18618,6 +20396,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetListenerFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cn content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -18635,6 +20415,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _result serviceNotification.NotificationListenerFilter
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetListenerFilter(ctx, _arg_cn)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18648,6 +20429,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerSetListenerFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cn content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -18676,6 +20459,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetListenerFilter(ctx, _arg_cn, _arg_nlf)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18685,6 +20469,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerMigrateNotificationFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token serviceNotification.INotificationListener
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -18718,6 +20504,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.MigrateNotificationFilter(ctx, _arg_token, _arg_defaultTypes, _arg_disallowedPkgs)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -18739,10 +20526,13 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetToastRateLimitingEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetToastRateLimitingEnabled(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -18752,6 +20542,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerRegisterCallNotificationEventListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18778,6 +20570,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				_arg_listener = NewCallNotificationEventCallbackProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallNotificationEventListener(ctx, _arg_packageName, _arg_userHandle, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -18799,6 +20592,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnregisterCallNotificationEventListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -18825,6 +20620,7 @@ func (s *NotificationManagerStub) OnTransaction(
 				_arg_listener = NewCallNotificationEventCallbackProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCallNotificationEventListener(ctx, _arg_packageName, _arg_userHandle, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true

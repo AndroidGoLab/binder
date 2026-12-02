@@ -528,13 +528,15 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIQuickAccessWalletServiceOnWalletCardsRequested:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request GetWalletCardsRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -558,9 +560,12 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnWalletCardsRequested(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceOnWalletCardSelected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request SelectWalletCardRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -574,13 +579,19 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnWalletCardSelected(ctx, _arg_request)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceOnWalletDismissed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnWalletDismissed(ctx)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceRegisterWalletServiceEventListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request WalletServiceEventListenerRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -604,9 +615,12 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterWalletServiceEventListener(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceUnregisterWalletServiceEventListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request WalletServiceEventListenerRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -620,9 +634,12 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterWalletServiceEventListener(ctx, _arg_request)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceOnTargetActivityIntentRequested:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callbacks IQuickAccessWalletServiceCallbacks
 		{
 			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -634,6 +651,7 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTargetActivityIntentRequested(ctx, _arg_callbacks)
 		return nil, _err
 	default:

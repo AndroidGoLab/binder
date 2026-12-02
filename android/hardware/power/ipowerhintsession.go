@@ -533,6 +533,9 @@ func (p *PowerHintSessionProxy) SetThreads(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -672,6 +675,18 @@ func (p *PowerHintSessionProxy) GetSessionConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SessionConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -682,6 +697,7 @@ func (p *PowerHintSessionProxy) GetSessionConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -741,20 +757,25 @@ func (s *PowerHintSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPowerHintSessionUpdateTargetWorkDuration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_targetDurationNanos, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateTargetWorkDuration(ctx, _arg_targetDurationNanos)
 		return nil, _err
 	case TransactionIPowerHintSessionReportActualWorkDuration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_durations []WorkDuration
 		{
 			_count, _err := _data.ReadInt32()
@@ -767,42 +788,59 @@ func (s *PowerHintSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_durations = make([]WorkDuration, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_durations[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_durations[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReportActualWorkDuration(ctx, _arg_durations)
 		return nil, _err
 	case TransactionIPowerHintSessionPause:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Pause(ctx)
 		return nil, _err
 	case TransactionIPowerHintSessionResume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Resume(ctx)
 		return nil, _err
 	case TransactionIPowerHintSessionClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		return nil, _err
 	case TransactionIPowerHintSessionSendHint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_hint, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_hint := SessionHint(_raw_hint)
+		_decodeScope.Commit()
 		_err = s.Impl.SendHint(ctx, _arg_hint)
 		return nil, _err
 	case TransactionIPowerHintSessionSetThreads:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_threadIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -823,6 +861,7 @@ func (s *PowerHintSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetThreads(ctx, _arg_threadIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -832,6 +871,8 @@ func (s *PowerHintSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerHintSessionSetMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -841,11 +882,15 @@ func (s *PowerHintSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMode(ctx, _arg_type_, _arg_enabled)
 		return nil, _err
 	case TransactionIPowerHintSessionGetSessionConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result SessionConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {

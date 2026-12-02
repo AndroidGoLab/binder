@@ -123,6 +123,20 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outHistoric, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+		var _zero_outHistoric []int32
+		_outHistoric = _zero_outHistoric
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
@@ -139,7 +153,7 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 		if _outCount0 >= 0 {
 			_outHistoric = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				_outHistoric[_i], _err = _reply.ReadParcelFileDescriptor()
+				_outHistoric[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 				if _err != nil {
 					return _result, _outHistoric, _err
 				}
@@ -161,7 +175,7 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 				if _outCount1 >= 0 {
 					_outHistoric = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						_outHistoric[_i], _err = _reply.ReadParcelFileDescriptor()
+						_outHistoric[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 						if _err != nil {
 							return _result, _outHistoric, _err
 						}
@@ -172,6 +186,7 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outHistoric, nil
 }
@@ -184,8 +199,6 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	minTime int64,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
@@ -250,10 +263,23 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -325,11 +351,24 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -414,6 +453,20 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outCommittedStats, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+		var _zero_outCommittedStats []int32
+		_outCommittedStats = _zero_outCommittedStats
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
@@ -430,7 +483,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		if _outCount0 >= 0 {
 			_outCommittedStats = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				_outCommittedStats[_i], _err = _reply.ReadParcelFileDescriptor()
+				_outCommittedStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 				if _err != nil {
 					return _result, _outCommittedStats, _err
 				}
@@ -452,7 +505,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 				if _outCount1 >= 0 {
 					_outCommittedStats = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						_outCommittedStats[_i], _err = _reply.ReadParcelFileDescriptor()
+						_outCommittedStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 						if _err != nil {
 							return _result, _outCommittedStats, _err
 						}
@@ -463,6 +516,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outCommittedStats, nil
 }
@@ -548,6 +602,22 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outCommittedStats, _outMergedStats, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+		var _zero_outCommittedStats []int32
+		_outCommittedStats = _zero_outCommittedStats
+		var _zero_outMergedStats ProcessStats
+		_outMergedStats = _zero_outMergedStats
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
@@ -564,7 +634,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		if _outCount0 >= 0 {
 			_outCommittedStats = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				_outCommittedStats[_i], _err = _reply.ReadParcelFileDescriptor()
+				_outCommittedStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 				if _err != nil {
 					return _result, _outCommittedStats, _outMergedStats, _err
 				}
@@ -597,7 +667,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 				if _outCount1 >= 0 {
 					_outCommittedStats = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						_outCommittedStats[_i], _err = _reply.ReadParcelFileDescriptor()
+						_outCommittedStats[_i], _err = _reply.ReadTypedParcelFileDescriptor()
 						if _err != nil {
 							return _result, _outCommittedStats, _outMergedStats, _err
 						}
@@ -620,6 +690,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outCommittedStats, _outMergedStats, nil
 }
@@ -691,11 +762,24 @@ func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -749,16 +833,19 @@ func (s *ProcessStatsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIProcessStatsGetCurrentStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _arg_historic []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_historic, _err = s.Impl.GetCurrentStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -777,11 +864,14 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIProcessStatsGetStatsOverTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_minTime, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStatsOverTime(ctx, _arg_minTime)
 		_reply := parcel.New()
 		if _err != nil {
@@ -792,8 +882,11 @@ func (s *ProcessStatsStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIProcessStatsGetCurrentMemoryState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentMemoryState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -804,6 +897,8 @@ func (s *ProcessStatsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIProcessStatsGetCommittedStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_highWaterMarkMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -818,6 +913,7 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		var _result int64
 		var _arg_committedStats []int32
+		_decodeScope.Commit()
 		_result, _arg_committedStats, _err = s.Impl.GetCommittedStats(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -836,6 +932,8 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIProcessStatsGetCommittedStatsMerged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_highWaterMarkMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -851,6 +949,7 @@ func (s *ProcessStatsStub) OnTransaction(
 		var _result int64
 		var _arg_committedStats []int32
 		var _arg_mergedStats ProcessStats
+		_decodeScope.Commit()
 		_result, _arg_committedStats, _arg_mergedStats, _err = s.Impl.GetCommittedStatsMerged(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -873,8 +972,11 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIProcessStatsGetMinAssociationDumpDuration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMinAssociationDumpDuration(ctx)
 		_reply := parcel.New()
 		if _err != nil {

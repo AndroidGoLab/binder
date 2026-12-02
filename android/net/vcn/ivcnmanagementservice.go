@@ -154,6 +154,9 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -239,6 +242,9 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -314,6 +320,18 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []os.ParcelUuid
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -326,17 +344,20 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	if _count >= 0 {
 		_result = make([]os.ParcelUuid, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -424,6 +445,9 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -511,6 +535,9 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -596,6 +623,18 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result VcnUnderlyingNetworkPolicy
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -606,6 +645,7 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -707,6 +747,9 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -794,6 +837,9 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -851,13 +897,15 @@ func (s *VcnManagementServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVcnManagementServiceSetVcnConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_subscriptionGroup os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -886,6 +934,7 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVcnConfig(ctx, _arg_subscriptionGroup, _arg_config, _arg_opPkgName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -895,6 +944,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVcnManagementServiceClearVcnConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_subscriptionGroup os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -911,6 +962,7 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearVcnConfig(ctx, _arg_subscriptionGroup, _arg_opPkgName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -920,11 +972,14 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVcnManagementServiceGetConfiguredSubscriptionGroups:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_opPkgName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []os.ParcelUuid
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfiguredSubscriptionGroups(ctx, _arg_opPkgName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -945,6 +1000,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IVcnUnderlyingNetworkPolicyListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -956,6 +1013,7 @@ func (s *VcnManagementServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddVcnUnderlyingNetworkPolicyListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -977,6 +1035,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IVcnUnderlyingNetworkPolicyListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -988,6 +1048,7 @@ func (s *VcnManagementServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveVcnUnderlyingNetworkPolicyListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1009,6 +1070,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVcnManagementServiceGetUnderlyingNetworkPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_nc *net.NetworkCapabilities
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1031,6 +1094,7 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		}
 		var _result VcnUnderlyingNetworkPolicy
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUnderlyingNetworkPolicy(ctx, _arg_nc, _arg_lp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1044,6 +1108,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVcnManagementServiceRegisterVcnStatusCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_subscriptionGroup os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1070,6 +1136,7 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterVcnStatusCallback(ctx, _arg_subscriptionGroup, _arg_callback, _arg_opPkgName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1091,6 +1158,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVcnManagementServiceUnregisterVcnStatusCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IVcnStatusCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1102,6 +1171,7 @@ func (s *VcnManagementServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterVcnStatusCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

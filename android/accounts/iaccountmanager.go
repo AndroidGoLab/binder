@@ -254,11 +254,24 @@ func (p *AccountManagerProxy) GetPassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -344,11 +357,24 @@ func (p *AccountManagerProxy) GetUserData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -424,6 +450,18 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []AuthenticatorDescription
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -436,17 +474,20 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 	if _count >= 0 {
 		_result = make([]AuthenticatorDescription, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -530,6 +571,18 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Account
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -542,17 +595,20 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 	if _count >= 0 {
 		_result = make([]Account, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -636,6 +692,18 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Account
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -648,17 +716,20 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 	if _count >= 0 {
 		_result = make([]Account, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -741,6 +812,18 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Account
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -753,17 +836,20 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 	if _count >= 0 {
 		_result = make([]Account, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -886,6 +972,9 @@ func (p *AccountManagerProxy) HasFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -999,6 +1088,9 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1112,6 +1204,9 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1219,11 +1314,24 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1329,6 +1437,9 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1410,11 +1521,24 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1520,6 +1644,9 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1599,6 +1726,9 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1684,11 +1814,24 @@ func (p *AccountManagerProxy) PeekAuthToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1778,6 +1921,9 @@ func (p *AccountManagerProxy) SetAuthToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1863,6 +2009,9 @@ func (p *AccountManagerProxy) SetPassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1944,6 +2093,9 @@ func (p *AccountManagerProxy) ClearPassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2033,6 +2185,9 @@ func (p *AccountManagerProxy) SetUserData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2126,6 +2281,9 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2245,6 +2403,9 @@ func (p *AccountManagerProxy) GetAuthToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2372,6 +2533,9 @@ func (p *AccountManagerProxy) AddAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2503,6 +2667,9 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2618,6 +2785,9 @@ func (p *AccountManagerProxy) UpdateCredentials(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2713,6 +2883,9 @@ func (p *AccountManagerProxy) EditProperties(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2828,6 +3001,9 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2909,11 +3085,24 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3009,6 +3198,9 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3091,6 +3283,9 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3192,6 +3387,9 @@ func (p *AccountManagerProxy) RenameAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3273,11 +3471,24 @@ func (p *AccountManagerProxy) GetPreviousName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3405,6 +3616,9 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3520,6 +3734,9 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3635,6 +3852,9 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3716,11 +3936,24 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3822,6 +4055,9 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3903,6 +4139,18 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[any]any
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -3911,7 +4159,9 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
@@ -3920,10 +4170,24 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 				if _err != nil {
 					return _result, _err
 				}
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
+				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4051,11 +4315,24 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4145,11 +4422,24 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4235,11 +4525,24 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4319,6 +4622,18 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[any]any
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -4327,7 +4642,9 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
@@ -4336,10 +4653,24 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 				if _err != nil {
 					return _result, _err
 				}
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
+				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4433,6 +4764,9 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4526,6 +4860,9 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4621,11 +4958,24 @@ func (p *AccountManagerProxy) HasAccountAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4729,6 +5079,18 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.IntentSender
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4739,6 +5101,7 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4814,6 +5177,9 @@ func (p *AccountManagerProxy) OnAccountAccessed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4947,13 +5313,15 @@ func (s *AccountManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAccountManagerGetPassword:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4968,6 +5336,7 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPassword(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4978,6 +5347,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIAccountManagerGetUserData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4995,6 +5366,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserData(ctx, _arg_account, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5005,11 +5377,14 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIAccountManagerGetAuthenticatorTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []AuthenticatorDescription
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAuthenticatorTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5030,6 +5405,8 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccountManagerGetAccountsForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5042,6 +5419,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []Account
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAccountsForPackage(ctx, _arg_packageName, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5062,6 +5440,8 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccountManagerGetAccountsByTypeForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5074,6 +5454,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []Account
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAccountsByTypeForPackage(ctx, _arg_type_, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5094,6 +5475,8 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccountManagerGetAccountsAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5105,6 +5488,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []Account
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAccountsAsUser(ctx, _arg_accountType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5125,6 +5509,8 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccountManagerHasFeatures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5173,6 +5559,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.HasFeatures(ctx, _arg_response, _arg_account, _arg_features)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5194,6 +5581,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerGetAccountByTypeAndFeatures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5230,6 +5619,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetAccountByTypeAndFeatures(ctx, _arg_response, _arg_accountType, _arg_features)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5251,6 +5641,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerGetAccountsByFeatures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5287,6 +5679,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetAccountsByFeatures(ctx, _arg_response, _arg_accountType, _arg_features)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5308,6 +5701,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAddAccountExplicitly:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5340,6 +5735,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddAccountExplicitly(ctx, _arg_account, _arg_password, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5362,6 +5758,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerRemoveAccountAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5391,6 +5789,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAccountAsUser(ctx, _arg_response, _arg_account, _arg_expectActivityLaunch)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5412,6 +5811,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerRemoveAccountExplicitly:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5426,6 +5827,7 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveAccountExplicitly(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5436,6 +5838,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccountManagerCopyAccountToUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5466,6 +5870,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CopyAccountToUser(ctx, _arg_response, _arg_account, _arg_userFrom, _arg_userTo)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5487,6 +5892,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerInvalidateAuthToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5495,6 +5902,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InvalidateAuthToken(ctx, _arg_accountType, _arg_authToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5504,6 +5912,8 @@ func (s *AccountManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccountManagerPeekAuthToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5521,6 +5931,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PeekAuthToken(ctx, _arg_account, _arg_authTokenType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5531,6 +5942,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIAccountManagerSetAuthToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5551,6 +5964,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAuthToken(ctx, _arg_account, _arg_authTokenType, _arg_authToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5560,6 +5974,8 @@ func (s *AccountManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccountManagerSetPassword:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5576,6 +5992,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPassword(ctx, _arg_account, _arg_password)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5585,6 +6002,8 @@ func (s *AccountManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccountManagerClearPassword:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5598,6 +6017,7 @@ func (s *AccountManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearPassword(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5607,6 +6027,8 @@ func (s *AccountManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccountManagerSetUserData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5627,6 +6049,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUserData(ctx, _arg_account, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5636,6 +6059,8 @@ func (s *AccountManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccountManagerUpdateAppPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5660,6 +6085,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateAppPermission(ctx, _arg_account, _arg_authTokenType, _arg_uid, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5669,6 +6095,8 @@ func (s *AccountManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccountManagerGetAuthToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5715,6 +6143,7 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetAuthToken(ctx, _arg_response, _arg_account, _arg_authTokenType, _arg_notifyOnAuthFailure, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5736,6 +6165,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAddAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5789,6 +6220,7 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddAccount(ctx, _arg_response, _arg_accountType, _arg_authTokenType, _arg_requiredFeatures, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5810,6 +6242,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAddAccountAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5866,6 +6300,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddAccountAsUser(ctx, _arg_response, _arg_accountType, _arg_authTokenType, _arg_requiredFeatures, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5887,6 +6322,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerUpdateCredentials:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5929,6 +6366,7 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCredentials(ctx, _arg_response, _arg_account, _arg_authTokenType, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5950,6 +6388,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerEditProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5968,6 +6408,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EditProperties(ctx, _arg_response, _arg_accountType, _arg_expectActivityLaunch)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5989,6 +6430,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerConfirmCredentialsAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6030,6 +6473,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ConfirmCredentialsAsUser(ctx, _arg_response, _arg_account, _arg_options, _arg_expectActivityLaunch)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6051,6 +6495,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAccountAuthenticated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6065,6 +6511,7 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AccountAuthenticated(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6075,6 +6522,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccountManagerGetAuthTokenLabel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6093,6 +6542,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetAuthTokenLabel(ctx, _arg_response, _arg_accountType, _arg_authTokenType)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6114,6 +6564,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAddSharedAccountsFromParentUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_parentUserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6124,6 +6576,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddSharedAccountsFromParentUser(ctx, _arg_parentUserId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6133,6 +6586,8 @@ func (s *AccountManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccountManagerRenameAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6159,6 +6614,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RenameAccount(ctx, _arg_response, _arg_accountToRename, _arg_newName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6180,6 +6636,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerGetPreviousName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6194,6 +6652,7 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreviousName(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6204,6 +6663,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIAccountManagerStartAddAccountSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6257,6 +6718,7 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartAddAccountSession(ctx, _arg_response, _arg_accountType, _arg_authTokenType, _arg_requiredFeatures, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6278,6 +6740,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerStartUpdateCredentialsSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6320,6 +6784,7 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartUpdateCredentialsSession(ctx, _arg_response, _arg_account, _arg_authTokenType, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6341,6 +6806,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerFinishSessionAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6382,6 +6849,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishSessionAsUser(ctx, _arg_response, _arg_sessionBundle, _arg_expectActivityLaunch, _arg_appInfo)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6403,6 +6871,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerSomeUserHasAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6417,6 +6887,7 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SomeUserHasAccount(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6427,6 +6898,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccountManagerIsCredentialsUpdateSuggested:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountManagerResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6453,6 +6926,7 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.IsCredentialsUpdateSuggested(ctx, _arg_response, _arg_account, _arg_statusToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6474,6 +6948,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerGetPackagesAndVisibilityForAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6488,6 +6964,7 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		var _result map[any]any
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackagesAndVisibilityForAccount(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6506,6 +6983,8 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccountManagerAddAccountExplicitlyWithVisibility:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6542,7 +7021,9 @@ func (s *AccountManagerStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_visibility = make(map[any]any, _mapCount)
+				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
+					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
@@ -6550,6 +7031,19 @@ func (s *AccountManagerStub) OnTransaction(
 					_mv, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
+					}
+					_entryGroup := _data.GroupFDDecode(_entryMark)
+					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+						if _err := _oldGroup.Discard(); _err != nil {
+							return nil, _err
+						}
+						delete(_mapFDGroups, _mk)
+					}
+					if _entryGroup != nil {
+						if _mapFDGroups == nil {
+							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+						}
+						_mapFDGroups[_mk] = _entryGroup
 					}
 					_arg_visibility[_mk] = _mv
 				}
@@ -6559,6 +7053,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddAccountExplicitlyWithVisibility(ctx, _arg_account, _arg_password, _arg_extras, _arg_visibility)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6581,6 +7076,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerSetAccountVisibility:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6602,6 +7099,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetAccountVisibility(ctx, _arg_a, _arg_packageName, _arg_newVisibility)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6612,6 +7110,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccountManagerGetAccountVisibility:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6629,6 +7129,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAccountVisibility(ctx, _arg_a, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6639,6 +7140,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAccountManagerGetAccountsAndVisibilityForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6648,6 +7151,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result map[any]any
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAccountsAndVisibilityForPackage(ctx, _arg_packageName, _arg_accountType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6666,6 +7170,8 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccountManagerRegisterAccountListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accountTypes []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -6689,6 +7195,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterAccountListener(ctx, _arg_accountTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6698,6 +7205,8 @@ func (s *AccountManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccountManagerUnregisterAccountListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accountTypes []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -6721,6 +7230,7 @@ func (s *AccountManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterAccountListener(ctx, _arg_accountTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6730,6 +7240,8 @@ func (s *AccountManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccountManagerHasAccountAccess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6759,6 +7271,7 @@ func (s *AccountManagerStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasAccountAccess(ctx, _arg_account, _arg_packageName, _arg_userHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6769,6 +7282,8 @@ func (s *AccountManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccountManagerCreateRequestAccountAccessIntentSenderAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account Account
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6798,6 +7313,7 @@ func (s *AccountManagerStub) OnTransaction(
 			}
 		}
 		var _result types.IntentSender
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateRequestAccountAccessIntentSenderAsUser(ctx, _arg_account, _arg_packageName, _arg_userHandle)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6823,10 +7339,13 @@ func (s *AccountManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerOnAccountAccessed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAccountAccessed(ctx, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {

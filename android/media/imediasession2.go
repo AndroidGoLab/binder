@@ -414,13 +414,15 @@ func (s *MediaSession2Stub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaSession2Connect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller *Controller2Link
 		{
 			_marker, _err := _data.ReadInt32()
@@ -447,9 +449,12 @@ func (s *MediaSession2Stub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Connect(ctx, _arg_caller, _arg_seq, _arg_connectionRequest)
 		return nil, _err
 	case TransactionIMediaSession2SendSessionCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller *Controller2Link
 		{
 			_marker, _err := _data.ReadInt32()
@@ -498,9 +503,12 @@ func (s *MediaSession2Stub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendSessionCommand(ctx, _arg_caller, _arg_seq, _arg_sessionCommand, _arg_args, _arg_resultReceiver)
 		return nil, _err
 	case TransactionIMediaSession2CancelSessionCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller *Controller2Link
 		{
 			_marker, _err := _data.ReadInt32()
@@ -515,6 +523,7 @@ func (s *MediaSession2Stub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelSessionCommand(ctx, _arg_caller, _arg_seq)
 		return nil, _err
 	default:

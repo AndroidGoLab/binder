@@ -683,13 +683,15 @@ func (s *PrintSpoolerCallbacksStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPrintSpoolerCallbacksOnGetPrintJobInfosResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJob []PrintJobInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -702,13 +704,15 @@ func (s *PrintSpoolerCallbacksStub) OnTransaction(
 			if _count >= 0 {
 				_arg_printJob = make([]PrintJobInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_printJob[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_printJob[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -718,9 +722,12 @@ func (s *PrintSpoolerCallbacksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGetPrintJobInfosResult(ctx, _arg_printJob, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerCallbacksOnCancelPrintJobResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_canceled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -729,9 +736,12 @@ func (s *PrintSpoolerCallbacksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCancelPrintJobResult(ctx, _arg_canceled, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerCallbacksOnSetPrintJobStateResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_success, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -740,9 +750,12 @@ func (s *PrintSpoolerCallbacksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetPrintJobStateResult(ctx, _arg_success, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerCallbacksOnSetPrintJobTagResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_success, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -751,9 +764,12 @@ func (s *PrintSpoolerCallbacksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetPrintJobTagResult(ctx, _arg_success, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerCallbacksOnGetPrintJobInfoResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJob PrintJobInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -770,9 +786,12 @@ func (s *PrintSpoolerCallbacksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGetPrintJobInfoResult(ctx, _arg_printJob, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerCallbacksOnGetCustomPrinterIconResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_icon drawable.Icon
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -789,20 +808,27 @@ func (s *PrintSpoolerCallbacksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGetCustomPrinterIconResult(ctx, _arg_icon, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerCallbacksOnCustomPrinterIconCached:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCustomPrinterIconCached(ctx, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerCallbacksCustomPrinterIconCacheCleared:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CustomPrinterIconCacheCleared(ctx, _arg_sequence)
 		return nil, _err
 	default:

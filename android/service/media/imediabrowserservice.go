@@ -656,13 +656,15 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaBrowserServiceConnect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -689,9 +691,12 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Connect(ctx, _arg_pkg, _arg_rootHints, _arg_callbacks)
 		return nil, _err
 	case TransactionIMediaBrowserServiceDisconnect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callbacks IMediaBrowserServiceCallbacks
 		{
 			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -703,9 +708,12 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Disconnect(ctx, _arg_callbacks)
 		return nil, _err
 	case TransactionIMediaBrowserServiceAddSubscriptionDeprecated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -720,9 +728,12 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddSubscriptionDeprecated(ctx, _arg_uri, _arg_callbacks)
 		return nil, _err
 	case TransactionIMediaBrowserServiceRemoveSubscriptionDeprecated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -737,9 +748,12 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveSubscriptionDeprecated(ctx, _arg_uri, _arg_callbacks)
 		return nil, _err
 	case TransactionIMediaBrowserServiceGetMediaItem:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -766,9 +780,12 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetMediaItem(ctx, _arg_uri, _arg_cb, _arg_callbacks)
 		return nil, _err
 	case TransactionIMediaBrowserServiceAddSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -803,9 +820,12 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddSubscription(ctx, _arg_uri, _arg_token, _arg_options, _arg_callbacks)
 		return nil, _err
 	case TransactionIMediaBrowserServiceRemoveSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -828,6 +848,7 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveSubscription(ctx, _arg_uri, _arg_token, _arg_callbacks)
 		return nil, _err
 	default:

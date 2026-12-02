@@ -1400,13 +1400,15 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputMethodPrivilegedOperationsSetImeWindowStatusAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_vis, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1415,9 +1417,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetImeWindowStatusAsync(ctx, _arg_vis, _arg_backDisposition)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsReportStartInputAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_startInputToken binder.IBinder
 		{
 			_startInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1427,9 +1432,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 			_arg_startInputToken = _startInputTokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReportStartInputAsync(ctx, _arg_startInputToken)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsCreateInputContentUriToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_contentUri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1458,16 +1466,22 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateInputContentUriToken(ctx, _arg_contentUri, _arg_packageName, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsReportFullscreenModeAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fullscreen, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportFullscreenModeAsync(ctx, _arg_fullscreen)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsSetInputMethod:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1484,9 +1498,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInputMethod(ctx, _arg_id, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsSetInputMethodAndSubtype:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1515,9 +1532,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInputMethodAndSubtype(ctx, _arg_id, _arg_subtype, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsHideMySoftInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1550,9 +1570,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HideMySoftInput(ctx, _arg_statsToken, _arg_flags, _arg_reason, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsShowMySoftInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1585,9 +1608,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowMySoftInput(ctx, _arg_statsToken, _arg_flags, _arg_reason, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsUpdateStatusIconAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1596,9 +1622,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateStatusIconAsync(ctx, _arg_packageName, _arg_iconId)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_future infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1612,9 +1641,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SwitchToPreviousInputMethod(ctx, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsSwitchToNextInputMethod:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_onlyCurrentIme, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1631,9 +1663,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SwitchToNextInputMethod(ctx, _arg_onlyCurrentIme, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_future infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1647,13 +1682,19 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ShouldOfferSwitchingToNextInputMethod(ctx, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsNotifyUserActionAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyUserActionAsync(ctx)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsApplyImeVisibilityAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_showOrHideInputToken binder.IBinder
 		{
 			_showOrHideInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1678,9 +1719,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyImeVisibilityAsync(ctx, _arg_showOrHideInputToken, _arg_setVisible, _arg_statsToken)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsOnStylusHandwritingReady:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1689,20 +1733,27 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStylusHandwritingReady(ctx, _arg_requestId, _arg_pid)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsResetStylusHandwriting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetStylusHandwriting(ctx, _arg_requestId)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_direction, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SwitchKeyboardLayoutAsync(ctx, _arg_direction)
 		return nil, _err
 	default:

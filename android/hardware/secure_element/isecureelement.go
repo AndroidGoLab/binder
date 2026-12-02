@@ -140,6 +140,9 @@ func (p *SecureElementProxy) CloseChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -211,11 +214,24 @@ func (p *SecureElementProxy) GetAtr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -303,6 +319,9 @@ func (p *SecureElementProxy) Init(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -374,11 +393,24 @@ func (p *SecureElementProxy) IsCardPresent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -466,11 +498,24 @@ func (p *SecureElementProxy) OpenBasicChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -558,6 +603,18 @@ func (p *SecureElementProxy) OpenLogicalChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LogicalChannelResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -568,6 +625,7 @@ func (p *SecureElementProxy) OpenLogicalChannel(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -639,6 +697,9 @@ func (p *SecureElementProxy) Reset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -722,11 +783,24 @@ func (p *SecureElementProxy) Transmit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -784,17 +858,20 @@ func (s *SecureElementStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISecureElementCloseChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_channelNumber, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CloseChannel(ctx, _arg_channelNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -804,8 +881,11 @@ func (s *SecureElementStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementGetAtr:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAtr(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -820,6 +900,8 @@ func (s *SecureElementStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementInit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientCallback ISecureElementCallback
 		{
 			_clientCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -831,6 +913,7 @@ func (s *SecureElementStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Init(ctx, _arg_clientCallback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -852,8 +935,11 @@ func (s *SecureElementStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISecureElementIsCardPresent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCardPresent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -864,6 +950,8 @@ func (s *SecureElementStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISecureElementOpenBasicChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_aid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -877,6 +965,7 @@ func (s *SecureElementStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenBasicChannel(ctx, _arg_aid, _arg_p2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -891,6 +980,8 @@ func (s *SecureElementStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementOpenLogicalChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_aid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -904,6 +995,7 @@ func (s *SecureElementStub) OnTransaction(
 			return nil, _err
 		}
 		var _result LogicalChannelResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenLogicalChannel(ctx, _arg_aid, _arg_p2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -917,7 +1009,10 @@ func (s *SecureElementStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -927,6 +1022,8 @@ func (s *SecureElementStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementTransmit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -937,6 +1034,7 @@ func (s *SecureElementStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Transmit(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {

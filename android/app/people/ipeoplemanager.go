@@ -161,6 +161,18 @@ func (p *PeopleManagerProxy) GetConversation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ConversationChannel
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -171,6 +183,7 @@ func (p *PeopleManagerProxy) GetConversation(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -242,6 +255,18 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -252,6 +277,7 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -335,6 +361,9 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -406,6 +435,9 @@ func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -489,11 +521,24 @@ func (p *PeopleManagerProxy) IsConversation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -577,11 +622,24 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -675,6 +733,9 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -762,6 +823,9 @@ func (p *PeopleManagerProxy) ClearStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -845,6 +909,9 @@ func (p *PeopleManagerProxy) ClearStatuses(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -928,6 +995,18 @@ func (p *PeopleManagerProxy) GetStatuses(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -938,6 +1017,7 @@ func (p *PeopleManagerProxy) GetStatuses(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1037,6 +1117,9 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1124,6 +1207,9 @@ func (p *PeopleManagerProxy) UnregisterConversationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1189,13 +1275,15 @@ func (s *PeopleManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPeopleManagerGetConversation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1208,6 +1296,7 @@ func (s *PeopleManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ConversationChannel
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConversation(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1233,8 +1322,11 @@ func (s *PeopleManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPeopleManagerGetRecentConversations:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecentConversations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1248,6 +1340,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPeopleManagerRemoveRecentConversation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1259,6 +1353,7 @@ func (s *PeopleManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveRecentConversation(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1268,7 +1363,10 @@ func (s *PeopleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPeopleManagerRemoveAllRecentConversations:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAllRecentConversations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1278,6 +1376,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPeopleManagerIsConversation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1290,6 +1390,7 @@ func (s *PeopleManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsConversation(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1300,6 +1401,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPeopleManagerGetLastInteraction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1312,6 +1415,7 @@ func (s *PeopleManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastInteraction(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1322,6 +1426,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIPeopleManagerAddOrUpdateStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1345,6 +1451,7 @@ func (s *PeopleManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddOrUpdateStatus(ctx, _arg_packageName, _arg_conversationId, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1354,6 +1461,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPeopleManagerClearStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1369,6 +1478,7 @@ func (s *PeopleManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearStatus(ctx, _arg_packageName, _arg_conversationId, _arg_statusId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1378,6 +1488,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPeopleManagerClearStatuses:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1389,6 +1501,7 @@ func (s *PeopleManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearStatuses(ctx, _arg_packageName, _arg_conversationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1398,6 +1511,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPeopleManagerGetStatuses:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1410,6 +1525,7 @@ func (s *PeopleManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStatuses(ctx, _arg_packageName, _arg_conversationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1423,6 +1539,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPeopleManagerRegisterConversationListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1444,6 +1562,7 @@ func (s *PeopleManagerStub) OnTransaction(
 				_arg_callback = NewConversationListenerProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterConversationListener(ctx, _arg_packageName, _arg_shortcutId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1465,6 +1584,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPeopleManagerUnregisterConversationListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IConversationListener
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1476,6 +1597,7 @@ func (s *PeopleManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterConversationListener(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -3042,13 +3042,15 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWifiNanIfaceEventCallbackEventClusterEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanClusterEventInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3062,9 +3064,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventClusterEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDataPathConfirm:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanDataPathConfirmInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3078,9 +3083,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventDataPathConfirm(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDataPathRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanDataPathRequestInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3094,9 +3102,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventDataPathRequest(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanDataPathScheduleUpdateInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3110,16 +3121,22 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventDataPathScheduleUpdate(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDataPathTerminated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ndpInstanceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EventDataPathTerminated(ctx, _arg_ndpInstanceId)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDisabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_status NanStatus
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3133,9 +3150,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventDisabled(ctx, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventFollowupReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanFollowupReceivedInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3149,9 +3169,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventFollowupReceived(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventMatch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanMatchInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3165,9 +3188,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventMatch(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventMatchExpired:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_discoverySessionId, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -3176,9 +3202,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EventMatchExpired(ctx, _arg_discoverySessionId, _arg_peerId)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventPublishTerminated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -3195,9 +3224,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EventPublishTerminated(ctx, _arg_sessionId, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventSubscribeTerminated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -3214,9 +3246,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EventSubscribeTerminated(ctx, _arg_sessionId, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventTransmitFollowup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3234,9 +3269,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EventTransmitFollowup(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventSuspensionModeChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanSuspensionModeChangeInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3250,9 +3288,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventSuspensionModeChanged(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3282,9 +3323,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyCapabilitiesResponse(ctx, _arg_id, _arg_status, _arg_capabilities)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyConfigResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3302,9 +3346,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyConfigResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3322,9 +3369,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyCreateDataInterfaceResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3342,9 +3392,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyDeleteDataInterfaceResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyDisableResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3362,9 +3415,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyDisableResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyEnableResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3382,9 +3438,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyEnableResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3406,9 +3465,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyInitiateDataPathResponse(ctx, _arg_id, _arg_status, _arg_ndpInstanceId)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3426,9 +3488,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRespondToDataPathIndicationResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyStartPublishResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3450,9 +3515,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyStartPublishResponse(ctx, _arg_id, _arg_status, _arg_sessionId)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3474,9 +3542,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyStartSubscribeResponse(ctx, _arg_id, _arg_status, _arg_sessionId)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyStopPublishResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3494,9 +3565,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyStopPublishResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3514,9 +3588,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyStopSubscribeResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3534,9 +3611,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyTerminateDataPathResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifySuspendResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3554,9 +3634,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySuspendResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyResumeResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3574,9 +3657,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyResumeResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3594,9 +3680,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyTransmitFollowupResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventPairingRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanPairingRequestInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3610,9 +3699,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventPairingRequest(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventPairingConfirm:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanPairingConfirmInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3626,9 +3718,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventPairingConfirm(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3650,9 +3745,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyInitiatePairingResponse(ctx, _arg_id, _arg_status, _arg_pairingInstanceId)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3670,9 +3768,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRespondToPairingIndicationResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventBootstrappingRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanBootstrappingRequestInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3686,9 +3787,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventBootstrappingRequest(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventBootstrappingConfirm:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event NanBootstrappingConfirmInd
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3702,9 +3806,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EventBootstrappingConfirm(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3726,9 +3833,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyInitiateBootstrappingResponse(ctx, _arg_id, _arg_status, _arg_bootstrappingInstanceId)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3746,9 +3856,12 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRespondToBootstrappingIndicationResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3766,6 +3879,7 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyTerminatePairingResponse(ctx, _arg_id, _arg_status)
 		return nil, _err
 	default:

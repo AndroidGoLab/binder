@@ -156,6 +156,9 @@ func (p *BluetoothLmpEventProxy) RegisterForLmpEvents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -243,6 +246,9 @@ func (p *BluetoothLmpEventProxy) UnregisterLmpEvents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -288,13 +294,15 @@ func (s *BluetoothLmpEventStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothLmpEventRegisterForLmpEvents:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IBluetoothLmpEventCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -338,6 +346,7 @@ func (s *BluetoothLmpEventStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterForLmpEvents(ctx, _arg_callback, _arg_addressType, _arg_address, _arg_lmpEventIds)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -359,6 +368,8 @@ func (s *BluetoothLmpEventStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLmpEventUnregisterLmpEvents:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_addressType, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -372,6 +383,7 @@ func (s *BluetoothLmpEventStub) OnTransaction(
 			}
 			_arg_address = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterLmpEvents(ctx, _arg_addressType, _arg_address)
 		_reply := parcel.New()
 		if _err != nil {

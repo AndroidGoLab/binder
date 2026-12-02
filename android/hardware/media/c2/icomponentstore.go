@@ -149,6 +149,9 @@ func (p *ComponentStoreProxy) CopyBuffer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -248,6 +251,18 @@ func (p *ComponentStoreProxy) CreateComponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IComponent
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -256,6 +271,7 @@ func (p *ComponentStoreProxy) CreateComponent(
 	if _binder != nil {
 		_result = NewComponentProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -339,6 +355,18 @@ func (p *ComponentStoreProxy) CreateInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IComponentInterface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -347,6 +375,7 @@ func (p *ComponentStoreProxy) CreateInterface(
 	if _binder != nil {
 		_result = NewComponentInterfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -426,6 +455,18 @@ func (p *ComponentStoreProxy) GetConfigurable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IConfigurable
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -434,6 +475,7 @@ func (p *ComponentStoreProxy) GetConfigurable(
 	if _binder != nil {
 		_result = NewConfigurableProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -513,6 +555,18 @@ func (p *ComponentStoreProxy) GetPoolClientManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bufferpool2.IClientManager
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -521,6 +575,7 @@ func (p *ComponentStoreProxy) GetPoolClientManager(
 	if _binder != nil {
 		_result = bufferpool2.NewClientManagerProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -606,6 +661,18 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []StructDescriptor
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -618,17 +685,20 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 	if _count >= 0 {
 		_result = make([]StructDescriptor, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -700,6 +770,18 @@ func (p *ComponentStoreProxy) ListComponents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []IComponentStoreComponentTraits
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -712,17 +794,20 @@ func (p *ComponentStoreProxy) ListComponents(
 	if _count >= 0 {
 		_result = make([]IComponentStoreComponentTraits, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -802,6 +887,18 @@ func (p *ComponentStoreProxy) CreateInputSurface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IInputSurface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -810,6 +907,7 @@ func (p *ComponentStoreProxy) CreateInputSurface(
 	if _binder != nil {
 		_result = NewInputSurfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -867,13 +965,15 @@ func (s *ComponentStoreStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIComponentStoreCopyBuffer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_src Buffer
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -899,6 +999,7 @@ func (s *ComponentStoreStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CopyBuffer(ctx, _arg_src, _arg_dst)
 		_reply := parcel.New()
 		if _err != nil {
@@ -908,6 +1009,8 @@ func (s *ComponentStoreStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentStoreCreateComponent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -933,6 +1036,7 @@ func (s *ComponentStoreStub) OnTransaction(
 			}
 		}
 		var _result IComponent
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateComponent(ctx, _arg_name, _arg_listener, _arg_pool)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -957,11 +1061,14 @@ func (s *ComponentStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentStoreCreateInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IComponentInterface
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateInterface(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -986,8 +1093,11 @@ func (s *ComponentStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentStoreGetConfigurable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IConfigurable
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigurable(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1012,8 +1122,11 @@ func (s *ComponentStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentStoreGetPoolClientManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bufferpool2.IClientManager
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPoolClientManager(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1038,6 +1151,8 @@ func (s *ComponentStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentStoreGetStructDescriptors:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_indices []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1059,6 +1174,7 @@ func (s *ComponentStoreStub) OnTransaction(
 		}
 		var _result []StructDescriptor
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStructDescriptors(ctx, _arg_indices)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1077,8 +1193,11 @@ func (s *ComponentStoreStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComponentStoreListComponents:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []IComponentStoreComponentTraits
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListComponents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1097,8 +1216,11 @@ func (s *ComponentStoreStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComponentStoreCreateInputSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IInputSurface
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateInputSurface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

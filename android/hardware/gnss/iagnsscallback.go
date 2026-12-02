@@ -115,6 +115,9 @@ func (p *AGnssCallbackProxy) AgnssStatusCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -158,13 +161,15 @@ func (s *AGnssCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAGnssCallbackAgnssStatusCb:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -175,6 +180,7 @@ func (s *AGnssCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_status := IAGnssCallbackAGnssStatusValue(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.AgnssStatusCb(ctx, _arg_type_, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {

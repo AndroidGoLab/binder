@@ -127,6 +127,9 @@ func (p *OptionsListenerProxy) GetVersionCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -208,6 +211,9 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -289,6 +295,9 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -384,6 +393,9 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -465,6 +477,9 @@ func (p *OptionsListenerProxy) CmdStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -554,6 +569,9 @@ func (p *OptionsListenerProxy) IncomingOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -607,17 +625,20 @@ func (s *OptionsListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOptionsListenerGetVersionCb:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_version, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetVersionCb(ctx, _arg_version)
 		_reply := parcel.New()
 		if _err != nil {
@@ -627,6 +648,8 @@ func (s *OptionsListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOptionsListenerServiceAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statusCode common.StatusCode
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -640,6 +663,7 @@ func (s *OptionsListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ServiceAvailable(ctx, _arg_statusCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -649,6 +673,8 @@ func (s *OptionsListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOptionsListenerServiceUnavailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statusCode common.StatusCode
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -662,6 +688,7 @@ func (s *OptionsListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ServiceUnavailable(ctx, _arg_statusCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -671,6 +698,8 @@ func (s *OptionsListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOptionsListenerSipResponseReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -699,6 +728,7 @@ func (s *OptionsListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SipResponseReceived(ctx, _arg_uri, _arg_sipResponse, _arg_capInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -708,6 +738,8 @@ func (s *OptionsListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOptionsListenerCmdStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cmdStatus OptionsCmdStatus
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -721,6 +753,7 @@ func (s *OptionsListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CmdStatus(ctx, _arg_cmdStatus)
 		_reply := parcel.New()
 		if _err != nil {
@@ -730,6 +763,8 @@ func (s *OptionsListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOptionsListenerIncomingOptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -750,6 +785,7 @@ func (s *OptionsListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.IncomingOptions(ctx, _arg_uri, _arg_capInfo, _arg_tID)
 		_reply := parcel.New()
 		if _err != nil {

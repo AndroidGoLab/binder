@@ -238,13 +238,15 @@ func (s *PackageInstallObserver2Stub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPackageInstallObserver2OnUserActionRequired:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent content.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -258,9 +260,12 @@ func (s *PackageInstallObserver2Stub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnUserActionRequired(ctx, _arg_intent)
 		return nil, _err
 	case TransactionIPackageInstallObserver2OnPackageInstalled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_basePackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -285,6 +290,7 @@ func (s *PackageInstallObserver2Stub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackageInstalled(ctx, _arg_basePackageName, _arg_returnCode, _arg_msg, _arg_extras)
 		return nil, _err
 	default:

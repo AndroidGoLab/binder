@@ -1133,14 +1133,16 @@ func (s *WearableSensingServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWearableSensingServiceProvideSecureConnection:
-		_arg_parcelFileDescriptor, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_parcelFileDescriptor, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -1156,10 +1158,13 @@ func (s *WearableSensingServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProvideSecureConnection(ctx, _arg_parcelFileDescriptor, _arg_callback)
 		return nil, _err
 	case TransactionIWearableSensingServiceProvideDataStream:
-		_arg_parcelFileDescriptor, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_parcelFileDescriptor, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -1175,9 +1180,12 @@ func (s *WearableSensingServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProvideDataStream(ctx, _arg_parcelFileDescriptor, _arg_callback)
 		return nil, _err
 	case TransactionIWearableSensingServiceProvideData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data os.PersistableBundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1215,9 +1223,12 @@ func (s *WearableSensingServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProvideData(ctx, _arg_data, _arg_sharedMemory, _arg_callback)
 		return nil, _err
 	case TransactionIWearableSensingServiceRegisterDataRequestObserver:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dataType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1254,9 +1265,12 @@ func (s *WearableSensingServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterDataRequestObserver(ctx, _arg_dataType, _arg_dataRequestCallback, _arg_dataRequestObserverId, _arg_packageName, _arg_statusCallback)
 		return nil, _err
 	case TransactionIWearableSensingServiceUnregisterDataRequestObserver:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dataType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1281,9 +1295,12 @@ func (s *WearableSensingServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterDataRequestObserver(ctx, _arg_dataType, _arg_dataRequestObserverId, _arg_packageName, _arg_statusCallback)
 		return nil, _err
 	case TransactionIWearableSensingServiceStartHotwordRecognition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_wearableHotwordCallback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1309,9 +1326,12 @@ func (s *WearableSensingServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartHotwordRecognition(ctx, _arg_wearableHotwordCallback, _arg_statusCallback)
 		return nil, _err
 	case TransactionIWearableSensingServiceStopHotwordRecognition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statusCallback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1325,17 +1345,26 @@ func (s *WearableSensingServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopHotwordRecognition(ctx, _arg_statusCallback)
 		return nil, _err
 	case TransactionIWearableSensingServiceOnValidatedByHotwordDetectionService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnValidatedByHotwordDetectionService(ctx)
 		return nil, _err
 	case TransactionIWearableSensingServiceStopActiveHotwordAudio:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopActiveHotwordAudio(ctx)
 		return nil, _err
 	case TransactionIWearableSensingServiceStartDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request ambientcontext.AmbientContextEventRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1376,16 +1405,22 @@ func (s *WearableSensingServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartDetection(ctx, _arg_request, _arg_packageName, _arg_detectionResultCallback, _arg_statusCallback)
 		return nil, _err
 	case TransactionIWearableSensingServiceStopDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopDetection(ctx, _arg_packageName)
 		return nil, _err
 	case TransactionIWearableSensingServiceQueryServiceStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_eventTypes []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1421,10 +1456,14 @@ func (s *WearableSensingServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.QueryServiceStatus(ctx, _arg_eventTypes, _arg_packageName, _arg_callback)
 		return nil, _err
 	case TransactionIWearableSensingServiceKillProcess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.KillProcess(ctx)
 		return nil, _err
 	default:

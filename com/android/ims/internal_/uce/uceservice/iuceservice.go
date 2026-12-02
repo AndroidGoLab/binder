@@ -165,11 +165,24 @@ func (p *UceServiceProxy) StartService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -241,11 +254,24 @@ func (p *UceServiceProxy) StopService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -317,11 +343,24 @@ func (p *UceServiceProxy) IsServiceStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -420,12 +459,26 @@ func (p *UceServiceProxy) CreateOptionsService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outOptionsServiceListenerHdl, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		_outOptionsServiceListenerHdl = optionsServiceListenerHdl
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _outOptionsServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
+		_outOptionsServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -441,6 +494,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 1:
+				_outOptionsServiceListenerHdl = *new(common.UceLong)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -455,6 +509,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outOptionsServiceListenerHdl, nil
 }
@@ -557,12 +612,26 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outOptionsServiceListenerHdl, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		_outOptionsServiceListenerHdl = optionsServiceListenerHdl
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _outOptionsServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
+		_outOptionsServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -578,6 +647,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 1:
+				_outOptionsServiceListenerHdl = *new(common.UceLong)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -592,6 +662,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outOptionsServiceListenerHdl, nil
 }
@@ -667,6 +738,9 @@ func (p *UceServiceProxy) DestroyOptionsService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -765,12 +839,26 @@ func (p *UceServiceProxy) CreatePresenceService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outPresenceServiceListenerHdl, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		_outPresenceServiceListenerHdl = presenceServiceListenerHdl
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _outPresenceServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
+		_outPresenceServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -786,6 +874,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 1:
+				_outPresenceServiceListenerHdl = *new(common.UceLong)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -800,6 +889,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outPresenceServiceListenerHdl, nil
 }
@@ -902,12 +992,26 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outPresenceServiceListenerHdl, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		_outPresenceServiceListenerHdl = presenceServiceListenerHdl
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _outPresenceServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
+		_outPresenceServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -923,6 +1027,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 1:
+				_outPresenceServiceListenerHdl = *new(common.UceLong)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -937,6 +1042,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outPresenceServiceListenerHdl, nil
 }
@@ -1012,6 +1118,9 @@ func (p *UceServiceProxy) DestroyPresenceService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1083,11 +1192,24 @@ func (p *UceServiceProxy) GetServiceStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1167,6 +1289,18 @@ func (p *UceServiceProxy) GetPresenceService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result presence.IPresenceService
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1175,6 +1309,7 @@ func (p *UceServiceProxy) GetPresenceService(
 	if _binder != nil {
 		_result = presence.NewPresenceServiceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1258,6 +1393,18 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result presence.IPresenceService
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1266,6 +1413,7 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	if _binder != nil {
 		_result = presence.NewPresenceServiceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1345,6 +1493,18 @@ func (p *UceServiceProxy) GetOptionsService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result options.IOptionsService
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1353,6 +1513,7 @@ func (p *UceServiceProxy) GetOptionsService(
 	if _binder != nil {
 		_result = options.NewOptionsServiceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1436,6 +1597,18 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result options.IOptionsService
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1444,6 +1617,7 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	if _binder != nil {
 		_result = options.NewOptionsServiceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1513,13 +1687,15 @@ func (s *UceServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIUceServiceStartService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uceListener IUceListener
 		{
 			_uceListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1532,6 +1708,7 @@ func (s *UceServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartService(ctx, _arg_uceListener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1554,8 +1731,11 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceStopService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StopService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1566,8 +1746,11 @@ func (s *UceServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUceServiceIsServiceStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsServiceStarted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1578,6 +1761,8 @@ func (s *UceServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUceServiceCreateOptionsService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_optionsListener options.IOptionsListener
 		{
 			_optionsListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1602,6 +1787,7 @@ func (s *UceServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_optionsServiceListenerHdl, _err = s.Impl.CreateOptionsService(ctx, _arg_optionsListener, _arg_optionsServiceListenerHdl)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1628,6 +1814,8 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceCreateOptionsServiceForSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_optionsListener options.IOptionsListener
 		{
 			_optionsListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1655,6 +1843,7 @@ func (s *UceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _arg_optionsServiceListenerHdl, _err = s.Impl.CreateOptionsServiceForSubscription(ctx, _arg_optionsListener, _arg_optionsServiceListenerHdl, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1681,10 +1870,13 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceDestroyOptionsService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyOptionsService(ctx, _arg_optionsServiceHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1694,6 +1886,8 @@ func (s *UceServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUceServiceCreatePresenceService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_presenceServiceListener presence.IPresenceListener
 		{
 			_presenceServiceListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1718,6 +1912,7 @@ func (s *UceServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_presenceServiceListenerHdl, _err = s.Impl.CreatePresenceService(ctx, _arg_presenceServiceListener, _arg_presenceServiceListenerHdl)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1744,6 +1939,8 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceCreatePresenceServiceForSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_presenceServiceListener presence.IPresenceListener
 		{
 			_presenceServiceListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1771,6 +1968,7 @@ func (s *UceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _arg_presenceServiceListenerHdl, _err = s.Impl.CreatePresenceServiceForSubscription(ctx, _arg_presenceServiceListener, _arg_presenceServiceListenerHdl, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1797,10 +1995,13 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceDestroyPresenceService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyPresenceService(ctx, _arg_presenceServiceHdl)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1810,8 +2011,11 @@ func (s *UceServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUceServiceGetServiceStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetServiceStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1822,8 +2026,11 @@ func (s *UceServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUceServiceGetPresenceService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result presence.IPresenceService
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPresenceService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1848,11 +2055,14 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetPresenceServiceForSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iccId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result presence.IPresenceService
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPresenceServiceForSubscription(ctx, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1877,8 +2087,11 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetOptionsService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result options.IOptionsService
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOptionsService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1903,11 +2116,14 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetOptionsServiceForSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iccId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result options.IOptionsService
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOptionsServiceForSubscription(ctx, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true

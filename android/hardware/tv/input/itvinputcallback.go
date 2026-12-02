@@ -120,6 +120,9 @@ func (p *TvInputCallbackProxy) Notify(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -201,6 +204,9 @@ func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -246,13 +252,15 @@ func (s *TvInputCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITvInputCallbackNotify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event TvInputEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -266,6 +274,7 @@ func (s *TvInputCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Notify(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
@@ -275,6 +284,8 @@ func (s *TvInputCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITvInputCallbackNotifyTvMessageEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event TvMessageEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -288,6 +299,7 @@ func (s *TvInputCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyTvMessageEvent(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {

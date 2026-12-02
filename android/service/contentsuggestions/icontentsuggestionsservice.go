@@ -415,13 +415,15 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIContentSuggestionsServiceProvideContextImage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -454,9 +456,12 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProvideContextImage(ctx, _arg_taskId, _arg_contextImage, _arg_colorSpaceId, _arg_imageContextRequestExtras)
 		return nil, _err
 	case TransactionIContentSuggestionsServiceSuggestContentSelections:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request appContentsuggestions.SelectionsRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -480,9 +485,12 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SuggestContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIContentSuggestionsServiceClassifyContentSelections:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request appContentsuggestions.ClassificationsRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -506,9 +514,12 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClassifyContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIContentSuggestionsServiceNotifyInteraction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -525,6 +536,7 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyInteraction(ctx, _arg_requestId, _arg_interaction)
 		return nil, _err
 	default:

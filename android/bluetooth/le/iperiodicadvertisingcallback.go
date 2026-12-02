@@ -466,13 +466,15 @@ func (s *PeriodicAdvertisingCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPeriodicAdvertisingCallbackOnSyncEstablished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_syncHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -505,9 +507,12 @@ func (s *PeriodicAdvertisingCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSyncEstablished(ctx, _arg_syncHandle, _arg_device, _arg_advertisingSid, _arg_skip, _arg_timeout, _arg_status)
 		return nil, _err
 	case TransactionIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_report PeriodicAdvertisingReport
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -521,16 +526,22 @@ func (s *PeriodicAdvertisingCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPeriodicAdvertisingReport(ctx, _arg_report)
 		return nil, _err
 	case TransactionIPeriodicAdvertisingCallbackOnSyncLost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_syncHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSyncLost(ctx, _arg_syncHandle)
 		return nil, _err
 	case TransactionIPeriodicAdvertisingCallbackOnSyncTransferred:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device types.BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -547,9 +558,12 @@ func (s *PeriodicAdvertisingCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSyncTransferred(ctx, _arg_device, _arg_status)
 		return nil, _err
 	case TransactionIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_syncHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -558,6 +572,7 @@ func (s *PeriodicAdvertisingCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBigInfoAdvertisingReport(ctx, _arg_syncHandle, _arg_encrypted)
 		return nil, _err
 	default:

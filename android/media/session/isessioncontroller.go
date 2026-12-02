@@ -257,6 +257,9 @@ func (p *SessionControllerProxy) SendCommand(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -342,11 +345,24 @@ func (p *SessionControllerProxy) SendMediaButton(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -438,6 +454,9 @@ func (p *SessionControllerProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -525,6 +544,9 @@ func (p *SessionControllerProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -596,11 +618,24 @@ func (p *SessionControllerProxy) GetPackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -672,11 +707,24 @@ func (p *SessionControllerProxy) GetTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -756,6 +804,18 @@ func (p *SessionControllerProxy) GetSessionInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.Bundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -766,6 +826,7 @@ func (p *SessionControllerProxy) GetSessionInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -845,6 +906,18 @@ func (p *SessionControllerProxy) GetLaunchPendingIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.PendingIntent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -855,6 +928,7 @@ func (p *SessionControllerProxy) GetLaunchPendingIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -926,11 +1000,24 @@ func (p *SessionControllerProxy) GetFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1002,6 +1089,18 @@ func (p *SessionControllerProxy) GetVolumeAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result MediaControllerPlaybackInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1012,6 +1111,7 @@ func (p *SessionControllerProxy) GetVolumeAttributes(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1099,6 +1199,9 @@ func (p *SessionControllerProxy) AdjustVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1186,6 +1289,9 @@ func (p *SessionControllerProxy) SetVolumeTo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1261,6 +1367,9 @@ func (p *SessionControllerProxy) Prepare(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1358,6 +1467,9 @@ func (p *SessionControllerProxy) PrepareFromMediaId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1455,6 +1567,9 @@ func (p *SessionControllerProxy) PrepareFromSearch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1558,6 +1673,9 @@ func (p *SessionControllerProxy) PrepareFromUri(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1633,6 +1751,9 @@ func (p *SessionControllerProxy) Play(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1730,6 +1851,9 @@ func (p *SessionControllerProxy) PlayFromMediaId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1827,6 +1951,9 @@ func (p *SessionControllerProxy) PlayFromSearch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1930,6 +2057,9 @@ func (p *SessionControllerProxy) PlayFromUri(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2009,6 +2139,9 @@ func (p *SessionControllerProxy) SkipToQueueItem(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2084,6 +2217,9 @@ func (p *SessionControllerProxy) Pause(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2159,6 +2295,9 @@ func (p *SessionControllerProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2234,6 +2373,9 @@ func (p *SessionControllerProxy) Next(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2309,6 +2451,9 @@ func (p *SessionControllerProxy) Previous(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2384,6 +2529,9 @@ func (p *SessionControllerProxy) FastForward(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2459,6 +2607,9 @@ func (p *SessionControllerProxy) Rewind(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2538,6 +2689,9 @@ func (p *SessionControllerProxy) SeekTo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2623,6 +2777,9 @@ func (p *SessionControllerProxy) Rate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2702,6 +2859,9 @@ func (p *SessionControllerProxy) SetPlaybackSpeed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2799,6 +2959,9 @@ func (p *SessionControllerProxy) SendCustomAction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2870,6 +3033,18 @@ func (p *SessionControllerProxy) GetMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result mediaTypes.MediaMetadata
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2880,6 +3055,7 @@ func (p *SessionControllerProxy) GetMetadata(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2959,6 +3135,18 @@ func (p *SessionControllerProxy) GetPlaybackState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result PlaybackState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2969,6 +3157,7 @@ func (p *SessionControllerProxy) GetPlaybackState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3040,6 +3229,18 @@ func (p *SessionControllerProxy) GetQueue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pmTypes.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3050,6 +3251,7 @@ func (p *SessionControllerProxy) GetQueue(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3129,11 +3331,24 @@ func (p *SessionControllerProxy) GetQueueTitle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3213,6 +3428,18 @@ func (p *SessionControllerProxy) GetExtras(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.Bundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3223,6 +3450,7 @@ func (p *SessionControllerProxy) GetExtras(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3294,11 +3522,24 @@ func (p *SessionControllerProxy) GetRatingType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3414,13 +3655,15 @@ func (s *SessionControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISessionControllerSendCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3453,6 +3696,7 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendCommand(ctx, _arg_packageName, _arg_command, _arg_args, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3474,6 +3718,8 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerSendMediaButton:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3491,6 +3737,7 @@ func (s *SessionControllerStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendMediaButton(ctx, _arg_packageName, _arg_mediaButton)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3501,6 +3748,8 @@ func (s *SessionControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISessionControllerRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3515,6 +3764,7 @@ func (s *SessionControllerStub) OnTransaction(
 				_arg_cb = NewSessionControllerCallbackProxy(_cbBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_packageName, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3536,6 +3786,8 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerUnregisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb ISessionControllerCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3547,6 +3799,7 @@ func (s *SessionControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3568,8 +3821,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetPackageName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3580,8 +3836,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISessionControllerGetTag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTag(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3592,8 +3851,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISessionControllerGetSessionInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.Bundle
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3619,8 +3881,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetLaunchPendingIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result types.PendingIntent
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLaunchPendingIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3646,8 +3911,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFlags(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3658,8 +3926,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionISessionControllerGetVolumeAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result MediaControllerPlaybackInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVolumeAttributes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3673,6 +3944,8 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISessionControllerAdjustVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3688,6 +3961,7 @@ func (s *SessionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AdjustVolume(ctx, _arg_packageName, _arg_direction, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3697,6 +3971,8 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerSetVolumeTo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3712,6 +3988,7 @@ func (s *SessionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVolumeTo(ctx, _arg_packageName, _arg_value, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3721,10 +3998,13 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerPrepare:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Prepare(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3734,6 +4014,8 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerPrepareFromMediaId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3754,6 +4036,7 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareFromMediaId(ctx, _arg_packageName, _arg_mediaId, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3775,6 +4058,8 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPrepareFromSearch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3795,6 +4080,7 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareFromSearch(ctx, _arg_packageName, _arg_string_, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3816,6 +4102,8 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPrepareFromUri:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3844,6 +4132,7 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareFromUri(ctx, _arg_packageName, _arg_uri, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3865,10 +4154,13 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPlay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Play(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3878,6 +4170,8 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerPlayFromMediaId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3898,6 +4192,7 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PlayFromMediaId(ctx, _arg_packageName, _arg_mediaId, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3919,6 +4214,8 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPlayFromSearch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3939,6 +4236,7 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PlayFromSearch(ctx, _arg_packageName, _arg_string_, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3960,6 +4258,8 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerPlayFromUri:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3988,6 +4288,7 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PlayFromUri(ctx, _arg_packageName, _arg_uri, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4009,6 +4310,8 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerSkipToQueueItem:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4017,6 +4320,7 @@ func (s *SessionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SkipToQueueItem(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4026,10 +4330,13 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerPause:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Pause(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4039,10 +4346,13 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4052,10 +4362,13 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerNext:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Next(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4065,10 +4378,13 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerPrevious:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Previous(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4078,10 +4394,13 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerFastForward:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FastForward(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4091,10 +4410,13 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerRewind:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Rewind(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4104,6 +4426,8 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerSeekTo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4112,6 +4436,7 @@ func (s *SessionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SeekTo(ctx, _arg_packageName, _arg_pos)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4121,6 +4446,8 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerRate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4137,6 +4464,7 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Rate(ctx, _arg_packageName, _arg_rating)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4146,6 +4474,8 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerSetPlaybackSpeed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4154,6 +4484,7 @@ func (s *SessionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPlaybackSpeed(ctx, _arg_packageName, _arg_speed)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4163,6 +4494,8 @@ func (s *SessionControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionControllerSendCustomAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4183,6 +4516,7 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendCustomAction(ctx, _arg_packageName, _arg_action, _arg_args)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4204,8 +4538,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetMetadata:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result mediaTypes.MediaMetadata
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMetadata(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4219,8 +4556,11 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISessionControllerGetPlaybackState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result PlaybackState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPlaybackState(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4246,8 +4586,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetQueue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result pmTypes.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetQueue(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4261,8 +4604,11 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISessionControllerGetQueueTitle:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetQueueTitle(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4285,8 +4631,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetExtras:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.Bundle
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtras(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4312,8 +4661,11 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetRatingType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRatingType(ctx)
 		_reply := parcel.New()
 		if _err != nil {

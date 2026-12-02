@@ -418,13 +418,15 @@ func (s *NetworkStatsProviderCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetworkStatsProviderCallbackNotifyStatsUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -449,22 +451,35 @@ func (s *NetworkStatsProviderCallbackStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.NetworkStats _arg_uidStats: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyStatsUpdated(ctx, _arg_token, _arg_ifaceStats, _arg_uidStats)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackNotifyAlertReached:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAlertReached(ctx)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackNotifyWarningReached:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyWarningReached(ctx)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackNotifyLimitReached:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyLimitReached(ctx)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackUnregister:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Unregister(ctx)
 		return nil, _err
 	default:

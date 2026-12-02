@@ -218,13 +218,15 @@ func (s *RecognitionSupportCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRecognitionSupportCallbackOnSupportResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognitionSupport RecognitionSupport
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -238,13 +240,17 @@ func (s *RecognitionSupportCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSupportResult(ctx, _arg_recognitionSupport)
 		return nil, _err
 	case TransactionIRecognitionSupportCallbackOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_error_)
 		return nil, _err
 	default:

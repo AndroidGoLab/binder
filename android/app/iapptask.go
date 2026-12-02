@@ -121,6 +121,9 @@ func (p *AppTaskProxy) FinishAndRemoveTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -192,6 +195,18 @@ func (p *AppTaskProxy) GetTaskInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ActivityManagerRecentTaskInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -202,6 +217,7 @@ func (p *AppTaskProxy) GetTaskInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -293,6 +309,9 @@ func (p *AppTaskProxy) MoveToFront(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -411,11 +430,24 @@ func (p *AppTaskProxy) StartActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -491,6 +523,9 @@ func (p *AppTaskProxy) SetExcludeFromRecents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -542,14 +577,17 @@ func (s *AppTaskStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAppTaskFinishAndRemoveTask:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FinishAndRemoveTask(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -559,8 +597,11 @@ func (s *AppTaskStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppTaskGetTaskInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ActivityManagerRecentTaskInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTaskInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -574,6 +615,8 @@ func (s *AppTaskStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppTaskMoveToFront:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_appThread IApplicationThread
 		{
 			_appThreadBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -588,6 +631,7 @@ func (s *AppTaskStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.MoveToFront(ctx, _arg_appThread)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -609,6 +653,8 @@ func (s *AppTaskStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppTaskStartActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_whoThread binder.IBinder
 		{
 			_whoThreadBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -652,6 +698,7 @@ func (s *AppTaskStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartActivity(ctx, _arg_whoThread, _arg_intent, _arg_resolvedType, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -674,10 +721,13 @@ func (s *AppTaskStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppTaskSetExcludeFromRecents:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_exclude, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetExcludeFromRecents(ctx, _arg_exclude)
 		_reply := parcel.New()
 		if _err != nil {

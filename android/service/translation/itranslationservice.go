@@ -385,13 +385,15 @@ func (s *TranslationServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITranslationServiceOnConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback binder.IBinder
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -401,13 +403,19 @@ func (s *TranslationServiceStub) OnTransaction(
 			_arg_callback = _callbackBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationServiceOnDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionITranslationServiceOnCreateTranslationSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_translationContext types.TranslationContext
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -434,9 +442,12 @@ func (s *TranslationServiceStub) OnTransaction(
 				_arg_receiver = os.NewResultReceiverProxy(_receiverBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCreateTranslationSession(ctx, _arg_translationContext, _arg_sessionId, _arg_receiver)
 		return nil, _err
 	case TransactionITranslationServiceOnTranslationCapabilitiesRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sourceFormat, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -457,6 +468,7 @@ func (s *TranslationServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTranslationCapabilitiesRequest(ctx, _arg_sourceFormat, _arg_targetFormat, _arg_receiver)
 		return nil, _err
 	default:

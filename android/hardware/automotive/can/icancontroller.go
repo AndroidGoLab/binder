@@ -116,6 +116,18 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []InterfaceType
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -135,6 +147,7 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 			_result[_i] = InterfaceType(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -210,11 +223,24 @@ func (p *CanControllerProxy) GetInterfaceName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -296,11 +322,24 @@ func (p *CanControllerProxy) UpBus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -376,6 +415,9 @@ func (p *CanControllerProxy) DownBus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -425,15 +467,18 @@ func (s *CanControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICanControllerGetSupportedInterfaceTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []InterfaceType
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedInterfaceTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -449,11 +494,14 @@ func (s *CanControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICanControllerGetInterfaceName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_busName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInterfaceName(ctx, _arg_busName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -464,6 +512,8 @@ func (s *CanControllerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionICanControllerUpBus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config BusConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -478,6 +528,7 @@ func (s *CanControllerStub) OnTransaction(
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UpBus(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -488,10 +539,13 @@ func (s *CanControllerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionICanControllerDownBus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DownBus(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {

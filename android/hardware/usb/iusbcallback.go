@@ -724,13 +724,15 @@ func (s *UsbCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIUsbCallbackNotifyPortStatusChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_currentPortStatus []PortStatus
 		{
 			_count, _err := _data.ReadInt32()
@@ -743,13 +745,15 @@ func (s *UsbCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_currentPortStatus = make([]PortStatus, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_currentPortStatus[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_currentPortStatus[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -760,9 +764,12 @@ func (s *UsbCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_retval := Status(_raw_retval)
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyPortStatusChange(ctx, _arg_currentPortStatus, _arg_retval)
 		return nil, _err
 	case TransactionIUsbCallbackNotifyRoleSwitchStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -788,9 +795,12 @@ func (s *UsbCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRoleSwitchStatus(ctx, _arg_portName, _arg_newRole, _arg_retval, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbCallbackNotifyEnableUsbDataStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -808,9 +818,12 @@ func (s *UsbCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyEnableUsbDataStatus(ctx, _arg_portName, _arg_enable, _arg_retval, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbCallbackNotifyEnableUsbDataWhileDockedStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -824,9 +837,12 @@ func (s *UsbCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyEnableUsbDataWhileDockedStatus(ctx, _arg_portName, _arg_retval, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbCallbackNotifyContaminantEnabledStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -844,9 +860,12 @@ func (s *UsbCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyContaminantEnabledStatus(ctx, _arg_portName, _arg_enable, _arg_retval, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbCallbackNotifyQueryPortStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -860,9 +879,12 @@ func (s *UsbCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyQueryPortStatus(ctx, _arg_portName, _arg_retval, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbCallbackNotifyLimitPowerTransferStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -880,9 +902,12 @@ func (s *UsbCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyLimitPowerTransferStatus(ctx, _arg_portName, _arg_limit, _arg_retval, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbCallbackNotifyResetUsbPortStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -896,6 +921,7 @@ func (s *UsbCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyResetUsbPortStatus(ctx, _arg_portName, _arg_retval, _arg_transactionId)
 		return nil, _err
 	default:

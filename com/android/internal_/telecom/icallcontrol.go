@@ -815,13 +815,15 @@ func (s *CallControlStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICallControlSetActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -838,9 +840,12 @@ func (s *CallControlStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetActive(ctx, _arg_callId, _arg_callback)
 		return nil, _err
 	case TransactionICallControlAnswer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_videoState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -861,9 +866,12 @@ func (s *CallControlStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Answer(ctx, _arg_videoState, _arg_callId, _arg_callback)
 		return nil, _err
 	case TransactionICallControlSetInactive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -880,9 +888,12 @@ func (s *CallControlStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInactive(ctx, _arg_callId, _arg_callback)
 		return nil, _err
 	case TransactionICallControlDisconnect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -911,9 +922,12 @@ func (s *CallControlStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Disconnect(ctx, _arg_callId, _arg_disconnectCause, _arg_callback)
 		return nil, _err
 	case TransactionICallControlStartCallStreaming:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -930,9 +944,12 @@ func (s *CallControlStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartCallStreaming(ctx, _arg_callId, _arg_callback)
 		return nil, _err
 	case TransactionICallControlRequestCallEndpointChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callEndpoint androidTelecom.CallEndpoint
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -958,9 +975,12 @@ func (s *CallControlStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCallEndpointChange(ctx, _arg_callEndpoint, _arg_callback)
 		return nil, _err
 	case TransactionICallControlSetMuteState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isMuted, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -977,9 +997,12 @@ func (s *CallControlStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMuteState(ctx, _arg_isMuted, _arg_callback)
 		return nil, _err
 	case TransactionICallControlSendEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1000,9 +1023,12 @@ func (s *CallControlStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendEvent(ctx, _arg_callId, _arg_event, _arg_extras)
 		return nil, _err
 	case TransactionICallControlRequestVideoState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_videoState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1023,6 +1049,7 @@ func (s *CallControlStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestVideoState(ctx, _arg_videoState, _arg_callId, _arg_callback)
 		return nil, _err
 	default:

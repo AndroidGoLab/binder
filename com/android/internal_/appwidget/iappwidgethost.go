@@ -441,13 +441,15 @@ func (s *AppWidgetHostStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAppWidgetHostUpdateAppWidget:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_appWidgetId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -464,9 +466,12 @@ func (s *AppWidgetHostStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateAppWidget(ctx, _arg_appWidgetId, _arg_views)
 		return nil, _err
 	case TransactionIAppWidgetHostProviderChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_appWidgetId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -483,13 +488,19 @@ func (s *AppWidgetHostStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProviderChanged(ctx, _arg_appWidgetId, _arg_info)
 		return nil, _err
 	case TransactionIAppWidgetHostProvidersChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProvidersChanged(ctx)
 		return nil, _err
 	case TransactionIAppWidgetHostViewDataChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_appWidgetId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -498,13 +509,17 @@ func (s *AppWidgetHostStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ViewDataChanged(ctx, _arg_appWidgetId, _arg_viewId)
 		return nil, _err
 	case TransactionIAppWidgetHostAppWidgetRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_appWidgetId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AppWidgetRemoved(ctx, _arg_appWidgetId)
 		return nil, _err
 	default:

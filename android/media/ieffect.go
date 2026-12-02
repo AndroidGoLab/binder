@@ -122,11 +122,24 @@ func (p *EffectProxy) Enable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -198,11 +211,24 @@ func (p *EffectProxy) Disable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -298,6 +324,20 @@ func (p *EffectProxy) Command(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outResponse, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outResponse []byte
+		_outResponse = _zero_outResponse
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -319,6 +359,7 @@ func (p *EffectProxy) Command(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outResponse, nil
 }
@@ -390,6 +431,9 @@ func (p *EffectProxy) Disconnect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -461,6 +505,18 @@ func (p *EffectProxy) GetCblk(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SharedFileRegion
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -471,6 +527,7 @@ func (p *EffectProxy) GetCblk(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -543,6 +600,20 @@ func (p *EffectProxy) GetConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outConfig, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outConfig EffectConfig
+		_outConfig = _zero_outConfig
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -578,6 +649,7 @@ func (p *EffectProxy) GetConfig(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outConfig, nil
 }
@@ -631,15 +703,18 @@ func (s *EffectStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEffectEnable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Enable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -650,8 +725,11 @@ func (s *EffectStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIEffectDisable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Disable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -662,6 +740,8 @@ func (s *EffectStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIEffectCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -691,6 +771,7 @@ func (s *EffectStub) OnTransaction(
 		}
 		var _result int32
 		var _arg_response []byte
+		_decodeScope.Commit()
 		_result, _arg_response, _err = s.Impl.Command(ctx, _arg_cmdCode, _arg_cmdData, _arg_maxResponseSize, _arg_responseLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -706,7 +787,10 @@ func (s *EffectStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEffectDisconnect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -716,8 +800,11 @@ func (s *EffectStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEffectGetCblk:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result SharedFileRegion
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCblk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -731,9 +818,12 @@ func (s *EffectStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEffectGetConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _arg_config EffectConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_config, _err = s.Impl.GetConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {

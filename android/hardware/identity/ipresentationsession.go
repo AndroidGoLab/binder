@@ -119,11 +119,24 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -195,11 +208,24 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -283,6 +309,9 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -366,6 +395,9 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -457,6 +489,18 @@ func (p *PresentationSessionProxy) GetCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IIdentityCredential
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -465,6 +509,7 @@ func (p *PresentationSessionProxy) GetCredential(
 	if _binder != nil {
 		_result = NewIdentityCredentialProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -516,15 +561,18 @@ func (s *PresentationSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPresentationSessionGetEphemeralKeyPair:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEphemeralKeyPair(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -539,8 +587,11 @@ func (s *PresentationSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPresentationSessionGetAuthChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAuthChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -551,6 +602,8 @@ func (s *PresentationSessionStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIPresentationSessionSetReaderEphemeralPublicKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_publicKey []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -560,6 +613,7 @@ func (s *PresentationSessionStub) OnTransaction(
 			_arg_publicKey = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetReaderEphemeralPublicKey(ctx, _arg_publicKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -569,6 +623,8 @@ func (s *PresentationSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresentationSessionSetSessionTranscript:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionTranscript []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -578,6 +634,7 @@ func (s *PresentationSessionStub) OnTransaction(
 			_arg_sessionTranscript = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSessionTranscript(ctx, _arg_sessionTranscript)
 		_reply := parcel.New()
 		if _err != nil {
@@ -587,6 +644,8 @@ func (s *PresentationSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresentationSessionGetCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_credentialData []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -597,6 +656,7 @@ func (s *PresentationSessionStub) OnTransaction(
 		}
 		var _result IIdentityCredential
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredential(ctx, _arg_credentialData)
 		_reply := parcel.New()
 		_replyOwned := true

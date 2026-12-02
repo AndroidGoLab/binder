@@ -220,13 +220,15 @@ func (s *TimeZoneProviderStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITimeZoneProviderStartUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager ITimeZoneProviderManager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -245,10 +247,14 @@ func (s *TimeZoneProviderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartUpdates(ctx, _arg_manager, _arg_initializationTimeoutMillis, _arg_eventFilteringAgeThresholdMillis)
 		return nil, _err
 	case TransactionITimeZoneProviderStopUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopUpdates(ctx)
 		return nil, _err
 	default:

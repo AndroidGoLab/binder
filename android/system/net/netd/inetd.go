@@ -144,6 +144,9 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -231,6 +234,9 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -302,6 +308,18 @@ func (p *NetdProxy) CreateOemNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result INetdOemNetwork
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -312,6 +330,7 @@ func (p *NetdProxy) CreateOemNetwork(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -387,6 +406,9 @@ func (p *NetdProxy) DestroyOemNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -466,6 +488,9 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -553,6 +578,9 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -636,6 +664,9 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -711,6 +742,9 @@ func (p *NetdProxy) SetIpForwardEnable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -768,13 +802,15 @@ func (s *NetdStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetdAddInterfaceToOemNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkHandle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -783,6 +819,7 @@ func (s *NetdStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddInterfaceToOemNetwork(ctx, _arg_networkHandle, _arg_ifname)
 		_reply := parcel.New()
 		if _err != nil {
@@ -792,6 +829,8 @@ func (s *NetdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetdAddRouteToOemNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkHandle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -808,6 +847,7 @@ func (s *NetdStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddRouteToOemNetwork(ctx, _arg_networkHandle, _arg_ifname, _arg_destination, _arg_nexthop)
 		_reply := parcel.New()
 		if _err != nil {
@@ -817,8 +857,11 @@ func (s *NetdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetdCreateOemNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result INetdOemNetwork
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateOemNetwork(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -832,10 +875,13 @@ func (s *NetdStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetdDestroyOemNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkHandle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyOemNetwork(ctx, _arg_networkHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -845,6 +891,8 @@ func (s *NetdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetdRemoveInterfaceFromOemNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkHandle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -853,6 +901,7 @@ func (s *NetdStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveInterfaceFromOemNetwork(ctx, _arg_networkHandle, _arg_ifname)
 		_reply := parcel.New()
 		if _err != nil {
@@ -862,6 +911,8 @@ func (s *NetdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetdRemoveRouteFromOemNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkHandle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -878,6 +929,7 @@ func (s *NetdStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveRouteFromOemNetwork(ctx, _arg_networkHandle, _arg_ifname, _arg_destination, _arg_nexthop)
 		_reply := parcel.New()
 		if _err != nil {
@@ -887,6 +939,8 @@ func (s *NetdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetdSetForwardingBetweenInterfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputIfName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -899,6 +953,7 @@ func (s *NetdStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetForwardingBetweenInterfaces(ctx, _arg_inputIfName, _arg_outputIfName, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -908,10 +963,13 @@ func (s *NetdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetdSetIpForwardEnable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetIpForwardEnable(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {

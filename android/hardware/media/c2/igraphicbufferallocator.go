@@ -123,6 +123,18 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGraphicBufferAllocatorAllocation
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -133,6 +145,7 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -208,11 +221,24 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -224,8 +250,6 @@ func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 	ctx context.Context,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorGetWaitableFd, binder.MethodMetadata{Code: TransactionIGraphicBufferAllocatorGetWaitableFd, Signature: []string{}})
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _err)
@@ -287,10 +311,23 @@ func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -338,13 +375,15 @@ func (s *GraphicBufferAllocatorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGraphicBufferAllocatorAllocate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_desc IGraphicBufferAllocatorDescription
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -359,6 +398,7 @@ func (s *GraphicBufferAllocatorStub) OnTransaction(
 		}
 		var _result IGraphicBufferAllocatorAllocation
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Allocate(ctx, _arg_desc)
 		_reply := parcel.New()
 		if _err != nil {
@@ -372,11 +412,14 @@ func (s *GraphicBufferAllocatorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIGraphicBufferAllocatorDeallocate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Deallocate(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -387,8 +430,11 @@ func (s *GraphicBufferAllocatorStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGraphicBufferAllocatorGetWaitableFd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWaitableFd(ctx)
 		_reply := parcel.New()
 		if _err != nil {

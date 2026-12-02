@@ -567,11 +567,24 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -643,11 +656,24 @@ func (p *SoundDoseProxy) GetCsd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -719,11 +745,24 @@ func (p *SoundDoseProxy) IsSoundDoseHalSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -915,20 +954,25 @@ func (s *SoundDoseStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISoundDoseSetOutputRs2UpperBound:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rs2Value, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetOutputRs2UpperBound(ctx, _arg_rs2Value)
 		return nil, _err
 	case TransactionISoundDoseResetCsd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_currentCsd, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
@@ -945,21 +989,26 @@ func (s *SoundDoseStub) OnTransaction(
 			if _count >= 0 {
 				_arg_records = make([]SoundDoseRecord, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_records[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_records[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetCsd(ctx, _arg_currentCsd, _arg_records)
 		return nil, _err
 	case TransactionISoundDoseUpdateAttenuation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_attenuationDB, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
@@ -968,16 +1017,22 @@ func (s *SoundDoseStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateAttenuation(ctx, _arg_attenuationDB, _arg_device)
 		return nil, _err
 	case TransactionISoundDoseSetCsdEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCsdEnabled(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionISoundDoseInitCachedAudioDeviceCategories:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_audioDevices []ISoundDoseAudioDeviceCategory
 		{
 			_count, _err := _data.ReadInt32()
@@ -990,22 +1045,27 @@ func (s *SoundDoseStub) OnTransaction(
 			if _count >= 0 {
 				_arg_audioDevices = make([]ISoundDoseAudioDeviceCategory, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_audioDevices[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_audioDevices[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InitCachedAudioDeviceCategories(ctx, _arg_audioDevices)
 		return nil, _err
 	case TransactionISoundDoseSetAudioDeviceCategory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_audioDevice ISoundDoseAudioDeviceCategory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1019,11 +1079,15 @@ func (s *SoundDoseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAudioDeviceCategory(ctx, _arg_audioDevice)
 		return nil, _err
 	case TransactionISoundDoseGetOutputRs2UpperBound:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOutputRs2UpperBound(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1034,8 +1098,11 @@ func (s *SoundDoseStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionISoundDoseGetCsd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCsd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1046,8 +1113,11 @@ func (s *SoundDoseStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionISoundDoseIsSoundDoseHalSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSoundDoseHalSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1058,17 +1128,23 @@ func (s *SoundDoseStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISoundDoseForceUseFrameworkMel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_useFrameworkMel, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ForceUseFrameworkMel(ctx, _arg_useFrameworkMel)
 		return nil, _err
 	case TransactionISoundDoseForceComputeCsdOnAllDevices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_computeCsdOnAllDevices, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ForceComputeCsdOnAllDevices(ctx, _arg_computeCsdOnAllDevices)
 		return nil, _err
 	default:

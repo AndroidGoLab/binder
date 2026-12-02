@@ -387,13 +387,15 @@ func (s *WriteResultCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWriteResultCallbackOnWriteStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cancellation os.ICancellationSignal
 		{
 			_cancellationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -408,9 +410,12 @@ func (s *WriteResultCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnWriteStarted(ctx, _arg_cancellation, _arg_sequence)
 		return nil, _err
 	case TransactionIWriteResultCallbackOnWriteFinished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pages []PageRange
 		{
 			_count, _err := _data.ReadInt32()
@@ -423,13 +428,15 @@ func (s *WriteResultCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_pages = make([]PageRange, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_pages[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_pages[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -439,9 +446,12 @@ func (s *WriteResultCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnWriteFinished(ctx, _arg_pages, _arg_sequence)
 		return nil, _err
 	case TransactionIWriteResultCallbackOnWriteFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -450,13 +460,17 @@ func (s *WriteResultCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnWriteFailed(ctx, _arg_error_, _arg_sequence)
 		return nil, _err
 	case TransactionIWriteResultCallbackOnWriteCanceled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnWriteCanceled(ctx, _arg_sequence)
 		return nil, _err
 	default:

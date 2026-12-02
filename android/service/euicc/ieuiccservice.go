@@ -1394,13 +1394,15 @@ func (s *EuiccServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEuiccServiceDownloadSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1451,9 +1453,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewDownloadSubscriptionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DownloadSubscription(ctx, _arg_slotId, _arg_portIndex, _arg_subscription, _arg_switchAfterDownload, _arg_forceDeactivateSim, _arg_resolvedBundle, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceGetDownloadableSubscriptionMetadata:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1492,9 +1497,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewGetDownloadableSubscriptionMetadataCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetDownloadableSubscriptionMetadata(ctx, _arg_slotId, _arg_portIndex, _arg_subscription, _arg_switchAfterDownload, _arg_forceDeactivateSim, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceGetEid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1509,9 +1517,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewGetEidCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetEid(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceGetOtaStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1526,9 +1537,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewGetOtaStatusCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetOtaStatus(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceStartOtaIfNecessary:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1543,9 +1557,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_statusChangedCallback = NewOtaStatusChangedCallbackProxy(_statusChangedCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartOtaIfNecessary(ctx, _arg_slotId, _arg_statusChangedCallback)
 		return nil, _err
 	case TransactionIEuiccServiceGetEuiccProfileInfoList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1560,9 +1577,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewGetEuiccProfileInfoListCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetEuiccProfileInfoList(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceGetDefaultDownloadableSubscriptionList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1581,9 +1601,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewGetDefaultDownloadableSubscriptionListCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetDefaultDownloadableSubscriptionList(ctx, _arg_slotId, _arg_forceDeactivateSim, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceGetEuiccInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1598,9 +1621,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewGetEuiccInfoCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetEuiccInfo(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceDeleteSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1619,9 +1645,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewDeleteSubscriptionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteSubscription(ctx, _arg_slotId, _arg_iccid, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceSwitchToSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1652,9 +1681,12 @@ func (s *EuiccServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SwitchToSubscription(ctx, _arg_slotId, _arg_portIndex, _arg_iccid, _arg_forceDeactivateSim, _arg_callback, _arg_useLegacyApi)
 		return nil, _err
 	case TransactionIEuiccServiceUpdateSubscriptionNickname:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1677,9 +1709,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewUpdateSubscriptionNicknameCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateSubscriptionNickname(ctx, _arg_slotId, _arg_iccid, _arg_nickname, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceEraseSubscriptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1694,9 +1729,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewEraseSubscriptionsCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EraseSubscriptions(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceEraseSubscriptionsWithOptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotIndex, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1715,9 +1753,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewEraseSubscriptionsCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EraseSubscriptionsWithOptions(ctx, _arg_slotIndex, _arg_options, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceRetainSubscriptionsForFactoryReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1732,9 +1773,12 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewRetainSubscriptionsForFactoryResetCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RetainSubscriptionsForFactoryReset(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceDump:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IEuiccServiceDumpResultCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1746,9 +1790,12 @@ func (s *EuiccServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Dump(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceGetAvailableMemoryInBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1763,6 +1810,7 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewGetAvailableMemoryInBytesCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetAvailableMemoryInBytes(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	default:

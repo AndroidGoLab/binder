@@ -743,13 +743,15 @@ func (s *TaskOrganizerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITaskOrganizerAddStartingWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info StartingWindowInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -763,9 +765,12 @@ func (s *TaskOrganizerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddStartingWindow(ctx, _arg_info)
 		return nil, _err
 	case TransactionITaskOrganizerRemoveStartingWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_removalInfo StartingWindowRemovalInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -779,23 +784,32 @@ func (s *TaskOrganizerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveStartingWindow(ctx, _arg_removalInfo)
 		return nil, _err
 	case TransactionITaskOrganizerCopySplashScreenView:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CopySplashScreenView(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionITaskOrganizerOnAppSplashScreenViewRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAppSplashScreenViewRemoved(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionITaskOrganizerOnTaskAppeared:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_taskInfo types.ActivityManagerRunningTaskInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -821,9 +835,12 @@ func (s *TaskOrganizerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTaskAppeared(ctx, _arg_taskInfo, _arg_leash)
 		return nil, _err
 	case TransactionITaskOrganizerOnTaskVanished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_taskInfo types.ActivityManagerRunningTaskInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -837,9 +854,12 @@ func (s *TaskOrganizerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTaskVanished(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskOrganizerOnTaskInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_taskInfo types.ActivityManagerRunningTaskInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -853,9 +873,12 @@ func (s *TaskOrganizerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTaskInfoChanged(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskOrganizerOnBackPressedOnTaskRoot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_taskInfo types.ActivityManagerRunningTaskInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -869,13 +892,17 @@ func (s *TaskOrganizerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBackPressedOnTaskRoot(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskOrganizerOnImeDrawnOnTask:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnImeDrawnOnTask(ctx, _arg_taskId)
 		return nil, _err
 	default:

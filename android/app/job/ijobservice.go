@@ -469,13 +469,15 @@ func (s *JobServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIJobServiceStartJob:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_jobParams JobParameters
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -489,9 +491,12 @@ func (s *JobServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartJob(ctx, _arg_jobParams)
 		return nil, _err
 	case TransactionIJobServiceStopJob:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_jobParams JobParameters
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -505,9 +510,12 @@ func (s *JobServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopJob(ctx, _arg_jobParams)
 		return nil, _err
 	case TransactionIJobServiceOnNetworkChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_jobParams JobParameters
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -521,9 +529,12 @@ func (s *JobServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkChanged(ctx, _arg_jobParams)
 		return nil, _err
 	case TransactionIJobServiceGetTransferredDownloadBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_jobParams JobParameters
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -549,9 +560,12 @@ func (s *JobServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetTransferredDownloadBytes(ctx, _arg_jobParams, _arg_jobWorkItem)
 		return nil, _err
 	case TransactionIJobServiceGetTransferredUploadBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_jobParams JobParameters
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -577,6 +591,7 @@ func (s *JobServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetTransferredUploadBytes(ctx, _arg_jobParams, _arg_jobWorkItem)
 		return nil, _err
 	default:

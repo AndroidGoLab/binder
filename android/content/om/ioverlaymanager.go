@@ -153,6 +153,18 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[string][]OverlayInfo
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -161,7 +173,9 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string][]OverlayInfo, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
@@ -175,19 +189,38 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 					if _arrCount >= 0 {
 						_mv = make([]OverlayInfo, _arrCount)
 						for _ai := int32(0); _ai < _arrCount; _ai++ {
-							if _, _err = _reply.ReadInt32(); _err != nil {
-								return _result, _err
-							}
-							if _err = _mv[_ai].UnmarshalParcel(_reply); _err != nil {
-								return _result, _err
+							{
+								_present, _err := _reply.ReadInt32()
+								if _err != nil {
+									return _result, _err
+								}
+								if _present != 0 {
+									if _err = _mv[_ai].UnmarshalParcel(_reply); _err != nil {
+										return _result, _err
+									}
+								}
 							}
 						}
 					}
+				}
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
 				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -267,6 +300,18 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []OverlayInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -279,17 +324,20 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	if _count >= 0 {
 		_result = make([]OverlayInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -369,6 +417,18 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result OverlayInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -379,6 +439,7 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -464,6 +525,18 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result OverlayInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -474,6 +547,7 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -557,11 +631,24 @@ func (p *OverlayManagerProxy) SetEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -645,11 +732,24 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -729,11 +829,24 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -817,11 +930,24 @@ func (p *OverlayManagerProxy) SetPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -901,11 +1027,24 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -985,11 +1124,24 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1061,6 +1213,18 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1079,6 +1243,7 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1158,6 +1323,9 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1239,6 +1407,9 @@ func (p *OverlayManagerProxy) Commit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1310,11 +1481,24 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1386,11 +1570,24 @@ func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1462,18 +1659,21 @@ func (s *OverlayManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOverlayManagerGetAllOverlays:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result map[string][]OverlayInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllOverlays(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1487,17 +1687,23 @@ func (s *OverlayManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _k, _v := range _result {
 				_reply.WriteString16(_k)
-				_reply.WriteInt32(int32(len(_v)))
-				for _, _arrItem := range _v {
-					_reply.WriteInt32(1)
-					if _err := _arrItem.MarshalParcel(ctx, _reply); _err != nil {
-						return nil, _err
+				if _v == nil {
+					_reply.WriteInt32(-1)
+				} else {
+					_reply.WriteInt32(int32(len(_v)))
+					for _, _arrItem := range _v {
+						_reply.WriteInt32(1)
+						if _err := _arrItem.MarshalParcel(ctx, _reply); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
 		}
 		return _reply, nil
 	case TransactionIOverlayManagerGetOverlayInfosForTarget:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_targetPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1506,6 +1712,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []OverlayInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlayInfosForTarget(ctx, _arg_targetPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1526,6 +1733,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOverlayManagerGetOverlayInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1534,6 +1743,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result OverlayInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlayInfo(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1547,6 +1757,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOverlayManagerGetOverlayInfoByIdentifier:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packageName OverlayIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1564,6 +1776,7 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		var _result OverlayInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlayInfoByIdentifier(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1577,6 +1790,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOverlayManagerSetEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1589,6 +1804,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetEnabled(ctx, _arg_packageName, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1599,6 +1815,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetEnabledExclusive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1611,6 +1829,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetEnabledExclusive(ctx, _arg_packageName, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1621,6 +1840,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetEnabledExclusiveInCategory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1629,6 +1850,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetEnabledExclusiveInCategory(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1639,6 +1861,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1651,6 +1875,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetPriority(ctx, _arg_packageName, _arg_newParentPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1661,6 +1886,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetHighestPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1669,6 +1896,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetHighestPriority(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1679,6 +1907,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerSetLowestPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1687,6 +1917,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetLowestPriority(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1697,8 +1928,11 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerGetDefaultOverlayPackages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultOverlayPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1716,6 +1950,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOverlayManagerInvalidateCachesForOverlay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1723,6 +1959,7 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InvalidateCachesForOverlay(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1732,6 +1969,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOverlayManagerCommit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_transaction OverlayManagerTransaction
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1745,6 +1984,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Commit(ctx, _arg_transaction)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1754,8 +1994,11 @@ func (s *OverlayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOverlayManagerGetPartitionOrder:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPartitionOrder(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1766,8 +2009,11 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerIsDefaultPartitionOrder:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDefaultPartitionOrder(ctx)
 		_reply := parcel.New()
 		if _err != nil {

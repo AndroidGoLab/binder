@@ -285,13 +285,15 @@ func (s *InlineContentProviderStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInlineContentProviderProvideContent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -310,14 +312,21 @@ func (s *InlineContentProviderStub) OnTransaction(
 				_arg_callback = NewInlineContentCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProvideContent(ctx, _arg_width, _arg_height, _arg_callback)
 		return nil, _err
 	case TransactionIInlineContentProviderRequestSurfacePackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestSurfacePackage(ctx)
 		return nil, _err
 	case TransactionIInlineContentProviderOnSurfacePackageReleased:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSurfacePackageReleased(ctx)
 		return nil, _err
 	default:

@@ -131,6 +131,9 @@ func (p *ConfirmationUIProxy) Abort(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -212,6 +215,9 @@ func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -341,6 +347,9 @@ func (p *ConfirmationUIProxy) PromptUserConfirmation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -388,14 +397,17 @@ func (s *ConfirmationUIStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIConfirmationUIAbort:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Abort(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -405,6 +417,8 @@ func (s *ConfirmationUIStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConfirmationUIDeliverSecureInputEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_secureInputToken keymint.HardwareAuthToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -418,6 +432,7 @@ func (s *ConfirmationUIStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeliverSecureInputEvent(ctx, _arg_secureInputToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -427,6 +442,8 @@ func (s *ConfirmationUIStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConfirmationUIPromptUserConfirmation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCB IConfirmationResultCallback
 		{
 			_resultCBBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -477,6 +494,7 @@ func (s *ConfirmationUIStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PromptUserConfirmation(ctx, _arg_resultCB, _arg_promptText, _arg_extraData, _arg_locale, _arg_uiOptions)
 		_reply := parcel.New()
 		_replyOwned := true

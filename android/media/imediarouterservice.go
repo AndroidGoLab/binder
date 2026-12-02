@@ -243,6 +243,9 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -330,6 +333,9 @@ func (p *MediaRouterServiceProxy) UnregisterClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -421,6 +427,9 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -508,6 +517,18 @@ func (p *MediaRouterServiceProxy) GetState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result MediaRouterClientState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -518,6 +539,7 @@ func (p *MediaRouterServiceProxy) GetState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -605,11 +627,24 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -701,6 +736,9 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -796,6 +834,9 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -891,6 +932,9 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -986,6 +1030,9 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1081,6 +1128,9 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1160,6 +1210,18 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []MediaRoute2Info
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1172,17 +1234,20 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 	if _count >= 0 {
 		_result = make([]MediaRoute2Info, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1254,6 +1319,18 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result RoutingSessionInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1264,6 +1341,7 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1355,6 +1433,9 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1442,6 +1523,9 @@ func (p *MediaRouterServiceProxy) UnregisterRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1533,6 +1617,9 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1630,6 +1717,9 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1735,6 +1825,9 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1836,6 +1929,9 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1983,6 +2079,9 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2084,6 +2183,9 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2185,6 +2287,9 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2286,6 +2391,9 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2381,6 +2489,9 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2472,6 +2583,9 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2559,6 +2673,18 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []RoutingSessionInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2571,17 +2697,20 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 	if _count >= 0 {
 		_result = make([]RoutingSessionInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2657,6 +2786,18 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result RoutingSessionInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2667,6 +2808,7 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2758,6 +2900,9 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2863,6 +3008,9 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2950,6 +3098,9 @@ func (p *MediaRouterServiceProxy) UnregisterManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3055,6 +3206,9 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3146,6 +3300,9 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3279,6 +3436,9 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3384,6 +3544,9 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3489,6 +3652,9 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3608,6 +3774,9 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3707,6 +3876,9 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3802,6 +3974,9 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3877,11 +4052,24 @@ func (p *MediaRouterServiceProxy) ShowMediaOutputSwitcher(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3999,13 +4187,15 @@ func (s *MediaRouterServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaRouterServiceRegisterClientAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4023,6 +4213,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterClientAsUser(ctx, _arg_client, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4044,6 +4235,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUnregisterClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4055,6 +4248,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterClient(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4076,6 +4270,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRegisterClientGroupId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4090,6 +4286,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterClientGroupId(ctx, _arg_client, _arg_groupId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4111,6 +4308,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4123,6 +4322,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		var _result MediaRouterClientState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetState(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4148,6 +4348,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceIsPlaybackActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4160,6 +4362,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPlaybackActive(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4182,6 +4385,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetBluetoothA2dpOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4196,6 +4401,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBluetoothA2dpOn(ctx, _arg_client, _arg_on)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4217,6 +4423,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetDiscoveryRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4235,6 +4443,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDiscoveryRequest(ctx, _arg_client, _arg_routeTypes, _arg_activeScan)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4256,6 +4465,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetSelectedRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4274,6 +4485,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSelectedRoute(ctx, _arg_client, _arg_routeId, _arg_explicit)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4295,6 +4507,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRequestSetVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4313,6 +4527,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestSetVolume(ctx, _arg_client, _arg_routeId, _arg_volume)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4334,6 +4549,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRequestUpdateVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IMediaRouterClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4352,6 +4569,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestUpdateVolume(ctx, _arg_client, _arg_routeId, _arg_direction)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4373,8 +4591,11 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemRoutes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []MediaRoute2Info
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemRoutes(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4407,8 +4628,11 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemSessionInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result RoutingSessionInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemSessionInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4422,6 +4646,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMediaRouterServiceRegisterRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4436,6 +4662,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterRouter2(ctx, _arg_router, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4457,6 +4684,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUnregisterRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4468,6 +4697,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterRouter2(ctx, _arg_router)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4489,6 +4719,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUpdateScanningStateWithRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4503,6 +4735,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateScanningStateWithRouter2(ctx, _arg_router, _arg_scanningState)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4524,6 +4757,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetDiscoveryRequestWithRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4547,6 +4782,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetDiscoveryRequestWithRouter2(ctx, _arg_router, _arg_preference)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4568,6 +4804,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetRouteListingPreference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4592,6 +4830,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetRouteListingPreference(ctx, _arg_router, _arg_routeListingPreference)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4613,6 +4852,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetRouteVolumeWithRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4639,6 +4880,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRouteVolumeWithRouter2(ctx, _arg_router, _arg_route, _arg_volume)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4660,6 +4902,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRequestCreateSessionWithRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4731,6 +4975,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCreateSessionWithRouter2(ctx, _arg_router, _arg_requestId, _arg_managerRequestId, _arg_oldSession, _arg_route, _arg_sessionHints, _arg_transferInitiatorUserHandle, _arg_transferInitiatorPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4752,6 +4997,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSelectRouteWithRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4778,6 +5025,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SelectRouteWithRouter2(ctx, _arg_router, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4799,6 +5047,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceDeselectRouteWithRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4825,6 +5075,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeselectRouteWithRouter2(ctx, _arg_router, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4846,6 +5097,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceTransferToRouteWithRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4872,6 +5125,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TransferToRouteWithRouter2(ctx, _arg_router, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4893,6 +5147,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetSessionVolumeWithRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4911,6 +5167,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSessionVolumeWithRouter2(ctx, _arg_router, _arg_sessionId, _arg_volume)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4932,6 +5189,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceReleaseSessionWithRouter2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_router IMediaRouter2
 		{
 			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4946,6 +5205,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSessionWithRouter2(ctx, _arg_router, _arg_sessionId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4967,6 +5227,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetRemoteSessions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4979,6 +5241,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		var _result []RoutingSessionInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemoteSessions(ctx, _arg_manager)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5011,11 +5274,14 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemSessionInfoForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result RoutingSessionInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemSessionInfoForPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5029,6 +5295,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMediaRouterServiceRegisterManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5043,6 +5311,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterManager(ctx, _arg_manager, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5064,6 +5333,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRegisterProxyRouter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5094,6 +5365,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterProxyRouter(ctx, _arg_manager, _arg_callingPackageName, _arg_targetPackageName, _arg_targetUser)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5115,6 +5387,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUnregisterManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5126,6 +5400,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterManager(ctx, _arg_manager)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5147,6 +5422,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetRouteVolumeWithManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5177,6 +5454,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRouteVolumeWithManager(ctx, _arg_manager, _arg_requestId, _arg_route, _arg_volume)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5198,6 +5476,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUpdateScanningState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5212,6 +5492,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateScanningState(ctx, _arg_manager, _arg_scanningState)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5233,6 +5514,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRequestCreateSessionWithManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5288,6 +5571,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCreateSessionWithManager(ctx, _arg_manager, _arg_requestId, _arg_oldSession, _arg_route, _arg_transferInitiatorUserHandle, _arg_transferInitiatorPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5309,6 +5593,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSelectRouteWithManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5339,6 +5625,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SelectRouteWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5360,6 +5647,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceDeselectRouteWithManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5390,6 +5679,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeselectRouteWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5411,6 +5701,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceTransferToRouteWithManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5457,6 +5749,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TransferToRouteWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId, _arg_route, _arg_transferInitiatorUserHandle, _arg_transferInitiatorPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5478,6 +5771,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetSessionVolumeWithManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5500,6 +5795,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSessionVolumeWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId, _arg_volume)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5521,6 +5817,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceReleaseSessionWithManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_manager IMediaRouter2Manager
 		{
 			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5539,6 +5837,7 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSessionWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5560,11 +5859,14 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceShowMediaOutputSwitcher:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ShowMediaOutputSwitcher(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

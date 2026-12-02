@@ -650,20 +650,25 @@ func (s *SatelliteListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISatelliteListenerOnSatelliteProvisionStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provisioned, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSatelliteProvisionStateChanged(ctx, _arg_provisioned)
 		return nil, _err
 	case TransactionISatelliteListenerOnSatelliteDatagramReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_datagram SatelliteDatagram
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -680,13 +685,19 @@ func (s *SatelliteListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSatelliteDatagramReceived(ctx, _arg_datagram, _arg_pendingCount)
 		return nil, _err
 	case TransactionISatelliteListenerOnPendingDatagrams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPendingDatagrams(ctx)
 		return nil, _err
 	case TransactionISatelliteListenerOnSatellitePositionChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pointingInfo PointingInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -700,17 +711,23 @@ func (s *SatelliteListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSatellitePositionChanged(ctx, _arg_pointingInfo)
 		return nil, _err
 	case TransactionISatelliteListenerOnSatelliteModemStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_state := SatelliteModemState(_raw_state)
+		_decodeScope.Commit()
 		_err = s.Impl.OnSatelliteModemStateChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionISatelliteListenerOnNtnSignalStrengthChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ntnSignalStrength NtnSignalStrength
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -724,9 +741,12 @@ func (s *SatelliteListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNtnSignalStrengthChanged(ctx, _arg_ntnSignalStrength)
 		return nil, _err
 	case TransactionISatelliteListenerOnSatelliteCapabilitiesChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_capabilities SatelliteCapabilities
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -740,13 +760,17 @@ func (s *SatelliteListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSatelliteCapabilitiesChanged(ctx, _arg_capabilities)
 		return nil, _err
 	case TransactionISatelliteListenerOnSatelliteSupportedStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_supported, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSatelliteSupportedStateChanged(ctx, _arg_supported)
 		return nil, _err
 	default:

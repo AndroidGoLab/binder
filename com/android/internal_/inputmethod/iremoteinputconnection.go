@@ -3205,13 +3205,15 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRemoteInputConnectionGetTextBeforeCursor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3244,9 +3246,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetTextBeforeCursor(ctx, _arg_header, _arg_length, _arg_flags, _arg_future)
 		return nil, _err
 	case TransactionIRemoteInputConnectionGetTextAfterCursor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3279,9 +3284,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetTextAfterCursor(ctx, _arg_header, _arg_length, _arg_flags, _arg_future)
 		return nil, _err
 	case TransactionIRemoteInputConnectionGetCursorCapsMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3310,9 +3318,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetCursorCapsMode(ctx, _arg_header, _arg_reqModes, _arg_future)
 		return nil, _err
 	case TransactionIRemoteInputConnectionGetExtractedText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3353,9 +3364,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetExtractedText(ctx, _arg_header, _arg_request, _arg_flags, _arg_future)
 		return nil, _err
 	case TransactionIRemoteInputConnectionDeleteSurroundingText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3376,9 +3390,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteSurroundingText(ctx, _arg_header, _arg_beforeLength, _arg_afterLength)
 		return nil, _err
 	case TransactionIRemoteInputConnectionDeleteSurroundingTextInCodePoints:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3399,9 +3416,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteSurroundingTextInCodePoints(ctx, _arg_header, _arg_beforeLength, _arg_afterLength)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSetComposingText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3422,9 +3442,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetComposingText(ctx, _arg_header, _arg_text, _arg_newCursorPosition)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSetComposingTextWithTextAttribute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3457,9 +3480,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetComposingTextWithTextAttribute(ctx, _arg_header, _arg_text, _arg_newCursorPosition, _arg_textAttribute)
 		return nil, _err
 	case TransactionIRemoteInputConnectionFinishComposingText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3473,9 +3499,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FinishComposingText(ctx, _arg_header)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCommitText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3496,9 +3525,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CommitText(ctx, _arg_header, _arg_text, _arg_newCursorPosition)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCommitTextWithTextAttribute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3531,9 +3563,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CommitTextWithTextAttribute(ctx, _arg_header, _arg_text, _arg_newCursorPosition, _arg_textAttribute)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCommitCompletion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3559,9 +3594,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CommitCompletion(ctx, _arg_header, _arg_completion)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCommitCorrection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3587,9 +3625,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CommitCorrection(ctx, _arg_header, _arg_correction)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSetSelection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3610,9 +3651,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSelection(ctx, _arg_header, _arg_start, _arg_end)
 		return nil, _err
 	case TransactionIRemoteInputConnectionPerformEditorAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3629,9 +3673,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformEditorAction(ctx, _arg_header, _arg_actionCode)
 		return nil, _err
 	case TransactionIRemoteInputConnectionPerformContextMenuAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3648,9 +3695,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformContextMenuAction(ctx, _arg_header, _arg_id)
 		return nil, _err
 	case TransactionIRemoteInputConnectionBeginBatchEdit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3664,9 +3714,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.BeginBatchEdit(ctx, _arg_header)
 		return nil, _err
 	case TransactionIRemoteInputConnectionEndBatchEdit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3680,9 +3733,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EndBatchEdit(ctx, _arg_header)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSendKeyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3708,9 +3764,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendKeyEvent(ctx, _arg_header, _arg_event)
 		return nil, _err
 	case TransactionIRemoteInputConnectionClearMetaKeyStates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3727,9 +3786,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearMetaKeyStates(ctx, _arg_header, _arg_states)
 		return nil, _err
 	case TransactionIRemoteInputConnectionPerformSpellCheck:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3743,9 +3805,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PerformSpellCheck(ctx, _arg_header)
 		return nil, _err
 	case TransactionIRemoteInputConnectionPerformPrivateCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3774,9 +3839,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformPrivateCommand(ctx, _arg_header, _arg_action, _arg_data)
 		return nil, _err
 	case TransactionIRemoteInputConnectionPerformHandwritingGesture:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3814,9 +3882,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PerformHandwritingGesture(ctx, _arg_header, _arg_gesture, _arg_resultReceiver)
 		return nil, _err
 	case TransactionIRemoteInputConnectionPreviewHandwritingGesture:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3850,9 +3921,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			_arg_cancellationSignal = _cancellationSignalBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PreviewHandwritingGesture(ctx, _arg_header, _arg_gesture, _arg_cancellationSignal)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSetComposingRegion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3873,9 +3947,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetComposingRegion(ctx, _arg_header, _arg_start, _arg_end)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSetComposingRegionWithTextAttribute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3908,9 +3985,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetComposingRegionWithTextAttribute(ctx, _arg_header, _arg_start, _arg_end, _arg_textAttribute)
 		return nil, _err
 	case TransactionIRemoteInputConnectionGetSelectedText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3939,9 +4019,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetSelectedText(ctx, _arg_header, _arg_flags, _arg_future)
 		return nil, _err
 	case TransactionIRemoteInputConnectionRequestCursorUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3974,9 +4057,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCursorUpdates(ctx, _arg_header, _arg_cursorUpdateMode, _arg_imeDisplayId, _arg_future)
 		return nil, _err
 	case TransactionIRemoteInputConnectionRequestCursorUpdatesWithFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4013,9 +4099,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCursorUpdatesWithFilter(ctx, _arg_header, _arg_cursorUpdateMode, _arg_cursorUpdateFilter, _arg_imeDisplayId, _arg_future)
 		return nil, _err
 	case TransactionIRemoteInputConnectionRequestTextBoundsInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4053,9 +4142,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestTextBoundsInfo(ctx, _arg_header, _arg_bounds, _arg_resultReceiver)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCommitContent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4108,9 +4200,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CommitContent(ctx, _arg_header, _arg_inputContentInfo, _arg_flags, _arg_opts, _arg_future)
 		return nil, _err
 	case TransactionIRemoteInputConnectionGetSurroundingText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4147,9 +4242,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetSurroundingText(ctx, _arg_header, _arg_beforeLength, _arg_afterLength, _arg_flags, _arg_future)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSetImeConsumesInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4166,9 +4264,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetImeConsumesInput(ctx, _arg_header, _arg_imeConsumesInput)
 		return nil, _err
 	case TransactionIRemoteInputConnectionReplaceText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4209,9 +4310,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReplaceText(ctx, _arg_header, _arg_start, _arg_end, _arg_text, _arg_newCursorPosition, _arg_textAttribute)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCancelCancellationSignal:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4221,9 +4325,12 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelCancellationSignal(ctx, _arg_token)
 		return nil, _err
 	case TransactionIRemoteInputConnectionForgetCancellationSignal:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4233,6 +4340,7 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ForgetCancellationSignal(ctx, _arg_token)
 		return nil, _err
 	default:

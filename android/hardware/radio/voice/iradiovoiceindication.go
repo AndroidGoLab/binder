@@ -1212,13 +1212,15 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioVoiceIndicationCallRing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1240,17 +1242,23 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CallRing(ctx, _arg_type_, _arg_isGsm, _arg_record)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationCallStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.CallStateChanged(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationCdmaCallWaiting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1268,9 +1276,12 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CdmaCallWaiting(ctx, _arg_type_, _arg_callWaitingRecord)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationCdmaInfoRec:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1288,21 +1299,26 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 			if _count >= 0 {
 				_arg_records = make([]CdmaInformationRecord, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_records[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_records[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CdmaInfoRec(ctx, _arg_type_, _arg_records)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationCdmaOtaProvisionStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1313,9 +1329,12 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_status := CdmaOtaProvisionStatus(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.CdmaOtaProvisionStatus(ctx, _arg_type_, _arg_status)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationCurrentEmergencyNumberList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1333,37 +1352,48 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 			if _count >= 0 {
 				_arg_emergencyNumberList = make([]EmergencyNumber, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_emergencyNumberList[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_emergencyNumberList[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CurrentEmergencyNumberList(ctx, _arg_type_, _arg_emergencyNumberList)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationEnterEmergencyCallbackMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.EnterEmergencyCallbackMode(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationExitEmergencyCallbackMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.ExitEmergencyCallbackMode(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationIndicateRingbackTone:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1373,9 +1403,12 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.IndicateRingbackTone(ctx, _arg_type_, _arg_start)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationOnSupplementaryServiceIndication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1393,9 +1426,12 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSupplementaryServiceIndication(ctx, _arg_type_, _arg_ss)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationOnUssd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1410,17 +1446,23 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUssd(ctx, _arg_type_, _arg_modeType, _arg_msg)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationResendIncallMute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.ResendIncallMute(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationSrvccStateNotify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1431,9 +1473,12 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_state := SrvccState(_raw_state)
+		_decodeScope.Commit()
 		_err = s.Impl.SrvccStateNotify(ctx, _arg_type_, _arg_state)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationStkCallControlAlphaNotify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1443,9 +1488,12 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StkCallControlAlphaNotify(ctx, _arg_type_, _arg_alpha)
 		return nil, _err
 	case TransactionIRadioVoiceIndicationStkCallSetup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1455,6 +1503,7 @@ func (s *RadioVoiceIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StkCallSetup(ctx, _arg_type_, _arg_timeout)
 		return nil, _err
 	default:

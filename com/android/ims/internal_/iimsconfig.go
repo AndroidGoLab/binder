@@ -136,11 +136,24 @@ func (p *ImsConfigProxy) GetProvisionedValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -216,11 +229,24 @@ func (p *ImsConfigProxy) GetProvisionedStringValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -300,11 +326,24 @@ func (p *ImsConfigProxy) SetProvisionedValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -384,11 +423,24 @@ func (p *ImsConfigProxy) SetProvisionedStringValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -616,11 +668,24 @@ func (p *ImsConfigProxy) GetVolteProvisioned(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -820,18 +885,21 @@ func (s *ImsConfigStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsConfigGetProvisionedValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_item, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProvisionedValue(ctx, _arg_item)
 		_reply := parcel.New()
 		if _err != nil {
@@ -842,11 +910,14 @@ func (s *ImsConfigStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsConfigGetProvisionedStringValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_item, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProvisionedStringValue(ctx, _arg_item)
 		_reply := parcel.New()
 		if _err != nil {
@@ -857,6 +928,8 @@ func (s *ImsConfigStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIImsConfigSetProvisionedValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_item, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -866,6 +939,7 @@ func (s *ImsConfigStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetProvisionedValue(ctx, _arg_item, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -876,6 +950,8 @@ func (s *ImsConfigStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsConfigSetProvisionedStringValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_item, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -885,6 +961,7 @@ func (s *ImsConfigStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetProvisionedStringValue(ctx, _arg_item, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -895,6 +972,8 @@ func (s *ImsConfigStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsConfigGetFeatureValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_feature, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -913,9 +992,12 @@ func (s *ImsConfigStub) OnTransaction(
 				_arg_listener = ims.NewmsConfigListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetFeatureValue(ctx, _arg_feature, _arg_network, _arg_listener)
 		return nil, _err
 	case TransactionIImsConfigSetFeatureValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_feature, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -938,11 +1020,15 @@ func (s *ImsConfigStub) OnTransaction(
 				_arg_listener = ims.NewmsConfigListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFeatureValue(ctx, _arg_feature, _arg_network, _arg_value, _arg_listener)
 		return nil, _err
 	case TransactionIImsConfigGetVolteProvisioned:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVolteProvisioned(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -953,6 +1039,8 @@ func (s *ImsConfigStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsConfigGetVideoQuality:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ims.ImsConfigListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -964,9 +1052,12 @@ func (s *ImsConfigStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetVideoQuality(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIImsConfigSetVideoQuality:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_quality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -981,6 +1072,7 @@ func (s *ImsConfigStub) OnTransaction(
 				_arg_listener = ims.NewmsConfigListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVideoQuality(ctx, _arg_quality, _arg_listener)
 		return nil, _err
 	default:

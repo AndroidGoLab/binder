@@ -314,13 +314,15 @@ func (s *MicrophoneHotwordDetectionVoiceInteractionCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hotwordDetectedResult HotwordDetectedResult
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -345,13 +347,16 @@ func (s *MicrophoneHotwordDetectionVoiceInteractionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_arg_audioStream, _err := _data.ReadParcelFileDescriptor()
+		_arg_audioStream, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDetected(ctx, _arg_hotwordDetectedResult, _arg_audioFormat, _arg_audioStream)
 		return nil, _err
 	case TransactionIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hotwordDetectionServiceFailure HotwordDetectionServiceFailure
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -365,9 +370,12 @@ func (s *MicrophoneHotwordDetectionVoiceInteractionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnHotwordDetectionServiceFailure(ctx, _arg_hotwordDetectionServiceFailure)
 		return nil, _err
 	case TransactionIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hotwordRejectedResult HotwordRejectedResult
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -381,6 +389,7 @@ func (s *MicrophoneHotwordDetectionVoiceInteractionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRejected(ctx, _arg_hotwordRejectedResult)
 		return nil, _err
 	default:

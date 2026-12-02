@@ -158,8 +158,6 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 	completion IWallpaperManagerCallback,
 ) (_result int32, _outExtras os.Bundle, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaper)
 	if _err != nil {
@@ -293,8 +291,22 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outExtras, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+		var _zero_outExtras os.Bundle
+		_outExtras = _zero_outExtras
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _outExtras, _err
 	}
 	if _paramMap == nil {
@@ -327,6 +339,7 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outExtras, nil
 }
@@ -419,6 +432,9 @@ func (p *WallpaperManagerProxy) SetWallpaperComponentChecked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -500,6 +516,9 @@ func (p *WallpaperManagerProxy) SetWallpaperComponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -514,8 +533,6 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 	which int32,
 ) (_result int32, _outOutParams os.Bundle, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaper)
 	if _err != nil {
@@ -603,8 +620,22 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outOutParams, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+		var _zero_outOutParams os.Bundle
+		_outOutParams = _zero_outOutParams
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _outOutParams, _err
 	}
 	if _paramMap == nil {
@@ -637,6 +668,7 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outOutParams, nil
 }
@@ -652,8 +684,6 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 	getCropped bool,
 ) (_result int32, _outOutParams os.Bundle, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperWithFeature)
 	if _err != nil {
@@ -747,8 +777,22 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outOutParams, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+		var _zero_outOutParams os.Bundle
+		_outOutParams = _zero_outOutParams
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _outOutParams, _err
 	}
 	if _paramMap == nil {
@@ -781,6 +825,7 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outOutParams, nil
 }
@@ -888,6 +933,18 @@ func (p *WallpaperManagerProxy) GetBitmapCrops(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []any
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -902,6 +959,7 @@ func (p *WallpaperManagerProxy) GetBitmapCrops(
 		for _i := int32(0); _i < _count; _i++ {
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1049,6 +1107,18 @@ func (p *WallpaperManagerProxy) GetFutureBitmapCrops(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []any
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1063,6 +1133,7 @@ func (p *WallpaperManagerProxy) GetFutureBitmapCrops(
 		for _i := int32(0); _i < _count; _i++ {
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1186,6 +1257,18 @@ func (p *WallpaperManagerProxy) GetBitmapCrop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result graphics.Rect
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1196,6 +1279,7 @@ func (p *WallpaperManagerProxy) GetBitmapCrop(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1275,11 +1359,24 @@ func (p *WallpaperManagerProxy) GetWallpaperIdForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1363,6 +1460,18 @@ func (p *WallpaperManagerProxy) GetWallpaperInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WallpaperInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1373,6 +1482,7 @@ func (p *WallpaperManagerProxy) GetWallpaperInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1460,6 +1570,18 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoWithFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WallpaperInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1470,6 +1592,7 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoWithFlags(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1481,8 +1604,6 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoFile(
 	ctx context.Context,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfoFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaperInfoFile, _err)
@@ -1548,10 +1669,23 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1634,6 +1768,9 @@ func (p *WallpaperManagerProxy) ClearWallpaper(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1709,11 +1846,24 @@ func (p *WallpaperManagerProxy) HasNamedWallpaper(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1801,6 +1951,9 @@ func (p *WallpaperManagerProxy) SetDimensionHints(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1876,11 +2029,24 @@ func (p *WallpaperManagerProxy) GetWidthHint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1956,11 +2122,24 @@ func (p *WallpaperManagerProxy) GetHeightHint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2050,6 +2229,9 @@ func (p *WallpaperManagerProxy) SetDisplayPadding(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2121,11 +2303,24 @@ func (p *WallpaperManagerProxy) GetName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2197,6 +2392,9 @@ func (p *WallpaperManagerProxy) SettingsRestored(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2272,11 +2470,24 @@ func (p *WallpaperManagerProxy) IsWallpaperSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2352,11 +2563,24 @@ func (p *WallpaperManagerProxy) IsSetWallpaperAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2436,11 +2660,24 @@ func (p *WallpaperManagerProxy) IsWallpaperBackupEligible(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2524,6 +2761,18 @@ func (p *WallpaperManagerProxy) GetWallpaperColors(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WallpaperColors
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2534,6 +2783,7 @@ func (p *WallpaperManagerProxy) GetWallpaperColors(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2657,6 +2907,9 @@ func (p *WallpaperManagerProxy) RemoveOnLocalColorsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2780,6 +3033,9 @@ func (p *WallpaperManagerProxy) AddOnLocalColorsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2875,6 +3131,9 @@ func (p *WallpaperManagerProxy) RegisterWallpaperColorsCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2970,6 +3229,9 @@ func (p *WallpaperManagerProxy) UnregisterWallpaperColorsCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3213,6 +3475,9 @@ func (p *WallpaperManagerProxy) NotifyGoingToSleep(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3348,11 +3613,24 @@ func (p *WallpaperManagerProxy) GetWallpaperDimAmount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3424,11 +3702,24 @@ func (p *WallpaperManagerProxy) LockScreenWallpaperExists(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3504,11 +3795,24 @@ func (p *WallpaperManagerProxy) IsStaticWallpaper(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3620,13 +3924,15 @@ func (s *WallpaperManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWallpaperManagerSetWallpaper:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3665,13 +3971,15 @@ func (s *WallpaperManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_crops = make([]graphics.Rect, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_crops[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_crops[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -3700,6 +4008,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _arg_extras os.Bundle
+		_decodeScope.Commit()
 		_result, _arg_extras, _err = s.Impl.SetWallpaper(ctx, _arg_name, _arg_screenOrientations, _arg_crops, _arg_allowBackup, _arg_which, _arg_completion)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3726,6 +4035,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerSetWallpaperComponentChecked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_name content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3748,6 +4059,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperComponentChecked(ctx, _arg_name, _arg_which)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3757,6 +4069,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWallpaperManagerSetWallpaperComponent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_name content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3770,6 +4084,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperComponent(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3779,6 +4094,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWallpaperManagerGetWallpaper:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3802,6 +4119,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _arg_outParams os.Bundle
+		_decodeScope.Commit()
 		_result, _arg_outParams, _err = s.Impl.GetWallpaper(ctx, _arg_callingPkg, _arg_cb, _arg_which)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3828,6 +4146,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerGetWallpaperWithFeature:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3858,6 +4178,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _arg_outParams os.Bundle
+		_decodeScope.Commit()
 		_result, _arg_outParams, _err = s.Impl.GetWallpaperWithFeature(ctx, _arg_callingPkg, _arg_cb, _arg_which, _arg_getCropped)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3884,6 +4205,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerGetBitmapCrops:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displaySizes []graphics.Point
 		{
 			_count, _err := _data.ReadInt32()
@@ -3896,13 +4219,15 @@ func (s *WallpaperManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_displaySizes = make([]graphics.Point, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_displaySizes[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_displaySizes[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -3920,6 +4245,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []any
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBitmapCrops(ctx, _arg_displaySizes, _arg_which, _arg_originalBitmap)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3934,6 +4260,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWallpaperManagerGetFutureBitmapCrops:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bitmapSize graphics.Point
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3958,13 +4286,15 @@ func (s *WallpaperManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_displaySizes = make([]graphics.Point, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_displaySizes[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_displaySizes[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4001,13 +4331,15 @@ func (s *WallpaperManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_crops = make([]graphics.Rect, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_crops[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_crops[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4015,6 +4347,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}
 		var _result []any
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFutureBitmapCrops(ctx, _arg_bitmapSize, _arg_displaySizes, _arg_screenOrientations, _arg_crops)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4029,6 +4362,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWallpaperManagerGetBitmapCrop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bitmapSize graphics.Point
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4072,13 +4407,15 @@ func (s *WallpaperManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_crops = make([]graphics.Rect, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_crops[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_crops[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4086,6 +4423,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}
 		var _result graphics.Rect
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBitmapCrop(ctx, _arg_bitmapSize, _arg_screenOrientations, _arg_crops)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4099,6 +4437,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWallpaperManagerGetWallpaperIdForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_which, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4107,6 +4447,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWallpaperIdForUser(ctx, _arg_which)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4117,11 +4458,14 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerGetWallpaperInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result WallpaperInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWallpaperInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4147,6 +4491,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerGetWallpaperInfoWithFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_which, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4155,6 +4501,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result WallpaperInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWallpaperInfoWithFlags(ctx, _arg_which)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4180,11 +4527,14 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerGetWallpaperInfoFile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWallpaperInfoFile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4195,6 +4545,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerClearWallpaper:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4205,6 +4557,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearWallpaper(ctx, _arg_which)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4214,11 +4567,14 @@ func (s *WallpaperManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWallpaperManagerHasNamedWallpaper:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasNamedWallpaper(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4229,6 +4585,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerSetDimensionHints:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4244,6 +4602,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDimensionHints(ctx, _arg_width, _arg_height, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4253,11 +4612,14 @@ func (s *WallpaperManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWallpaperManagerGetWidthHint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWidthHint(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4268,11 +4630,14 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerGetHeightHint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHeightHint(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4283,6 +4648,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerSetDisplayPadding:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_padding graphics.Rect
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4302,6 +4669,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayPadding(ctx, _arg_padding, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4311,8 +4679,11 @@ func (s *WallpaperManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWallpaperManagerGetName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4323,7 +4694,10 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerSettingsRestored:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SettingsRestored(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4333,11 +4707,14 @@ func (s *WallpaperManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWallpaperManagerIsWallpaperSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsWallpaperSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4348,11 +4725,14 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerIsSetWallpaperAllowed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSetWallpaperAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4363,6 +4743,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerIsWallpaperBackupEligible:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_which, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4371,6 +4753,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsWallpaperBackupEligible(ctx, _arg_which)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4381,6 +4764,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerGetWallpaperColors:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_which, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4393,6 +4778,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result WallpaperColors
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWallpaperColors(ctx, _arg_which, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4406,6 +4792,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWallpaperManagerRemoveOnLocalColorsChangedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ILocalWallpaperColorConsumer
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4428,13 +4816,15 @@ func (s *WallpaperManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_area = make([]graphics.RectF, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_area[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_area[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4451,6 +4841,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveOnLocalColorsChangedListener(ctx, _arg_callback, _arg_area, _arg_which, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4472,6 +4863,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerAddOnLocalColorsChangedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ILocalWallpaperColorConsumer
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4494,13 +4887,15 @@ func (s *WallpaperManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_regions = make([]graphics.RectF, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_regions[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_regions[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4517,6 +4912,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddOnLocalColorsChangedListener(ctx, _arg_callback, _arg_regions, _arg_which, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4538,6 +4934,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerRegisterWallpaperColorsCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb IWallpaperManagerCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4555,6 +4953,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterWallpaperColorsCallback(ctx, _arg_cb, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4576,6 +4975,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerUnregisterWallpaperColorsCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb IWallpaperManagerCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4593,6 +4994,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterWallpaperColorsCallback(ctx, _arg_cb, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4614,6 +5016,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerSetInAmbientMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inAmbientMode, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -4622,9 +5026,12 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInAmbientMode(ctx, _arg_inAmbientMode, _arg_animationDuration)
 		return nil, _err
 	case TransactionIWallpaperManagerNotifyWakingUp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_x, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4645,9 +5052,12 @@ func (s *WallpaperManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyWakingUp(ctx, _arg_x, _arg_y, _arg_extras)
 		return nil, _err
 	case TransactionIWallpaperManagerNotifyGoingToSleep:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_x, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4668,6 +5078,7 @@ func (s *WallpaperManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyGoingToSleep(ctx, _arg_x, _arg_y, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4689,15 +5100,21 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperManagerSetWallpaperDimAmount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dimAmount, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperDimAmount(ctx, _arg_dimAmount)
 		return nil, _err
 	case TransactionIWallpaperManagerGetWallpaperDimAmount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWallpaperDimAmount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4708,8 +5125,11 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerLockScreenWallpaperExists:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.LockScreenWallpaperExists(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4720,11 +5140,14 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerIsStaticWallpaper:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_which, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsStaticWallpaper(ctx, _arg_which)
 		_reply := parcel.New()
 		if _err != nil {

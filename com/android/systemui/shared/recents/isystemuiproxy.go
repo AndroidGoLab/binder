@@ -1552,27 +1552,35 @@ func (s *SystemUiProxyStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISystemUiProxyStartScreenPinning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartScreenPinning(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionISystemUiProxyOnOverviewShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fromHome, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnOverviewShown(ctx, _arg_fromHome)
 		return nil, _err
 	case TransactionISystemUiProxyOnStatusBarTouchEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event view.MotionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1586,23 +1594,32 @@ func (s *SystemUiProxyStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStatusBarTouchEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionISystemUiProxyOnAssistantProgress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_progress, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAssistantProgress(ctx, _arg_progress)
 		return nil, _err
 	case TransactionISystemUiProxyOnAssistantGestureCompletion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_velocity, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAssistantGestureCompletion(ctx, _arg_velocity)
 		return nil, _err
 	case TransactionISystemUiProxyStartAssistant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bundle os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1616,9 +1633,12 @@ func (s *SystemUiProxyStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartAssistant(ctx, _arg_bundle)
 		return nil, _err
 	case TransactionISystemUiProxySetAssistantOverridesRequested:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_invocationTypes []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1639,46 +1659,70 @@ func (s *SystemUiProxyStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAssistantOverridesRequested(ctx, _arg_invocationTypes)
 		return nil, _err
 	case TransactionISystemUiProxyNotifyAccessibilityButtonClicked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAccessibilityButtonClicked(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionISystemUiProxyNotifyAccessibilityButtonLongClicked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAccessibilityButtonLongClicked(ctx)
 		return nil, _err
 	case TransactionISystemUiProxyStopScreenPinning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopScreenPinning(ctx)
 		return nil, _err
 	case TransactionISystemUiProxyNotifyPrioritizedRotation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rotation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyPrioritizedRotation(ctx, _arg_rotation)
 		return nil, _err
 	case TransactionISystemUiProxyExpandNotificationPanel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ExpandNotificationPanel(ctx)
 		return nil, _err
 	case TransactionISystemUiProxyOnBackPressed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBackPressed(ctx)
 		return nil, _err
 	case TransactionISystemUiProxySetHomeRotationEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetHomeRotationEnabled(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionISystemUiProxyNotifyTaskbarStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1687,24 +1731,36 @@ func (s *SystemUiProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyTaskbarStatus(ctx, _arg_visible, _arg_stashed)
 		return nil, _err
 	case TransactionISystemUiProxyNotifyTaskbarAutohideSuspend:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_suspend, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyTaskbarAutohideSuspend(ctx, _arg_suspend)
 		return nil, _err
 	case TransactionISystemUiProxyOnImeSwitcherPressed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnImeSwitcherPressed(ctx)
 		return nil, _err
 	case TransactionISystemUiProxyToggleNotificationPanel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ToggleNotificationPanel(ctx)
 		return nil, _err
 	case TransactionISystemUiProxyTakeScreenshot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request util.ScreenshotRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1718,9 +1774,12 @@ func (s *SystemUiProxyStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TakeScreenshot(ctx, _arg_request)
 		return nil, _err
 	case TransactionISystemUiProxyOnStatusBarTrackpadEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event view.MotionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1734,9 +1793,12 @@ func (s *SystemUiProxyStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStatusBarTrackpadEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionISystemUiProxyAnimateNavBarLongPress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isTouchDown, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1749,6 +1811,7 @@ func (s *SystemUiProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AnimateNavBarLongPress(ctx, _arg_isTouchDown, _arg_shrink, _arg_durationMs)
 		return nil, _err
 	default:

@@ -753,13 +753,15 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICallDiagnosticServiceSetAdapter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_adapter ICallDiagnosticServiceAdapter
 		{
 			_adapterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -771,9 +773,12 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAdapter(ctx, _arg_adapter)
 		return nil, _err
 	case TransactionICallDiagnosticServiceInitializeDiagnosticCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_call androidTelecom.ParcelableCall
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -787,9 +792,12 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InitializeDiagnosticCall(ctx, _arg_call)
 		return nil, _err
 	case TransactionICallDiagnosticServiceUpdateCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_call androidTelecom.ParcelableCall
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -803,9 +811,12 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCall(ctx, _arg_call)
 		return nil, _err
 	case TransactionICallDiagnosticServiceUpdateCallAudioState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callAudioState androidTelecom.CallAudioState
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -819,16 +830,22 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCallAudioState(ctx, _arg_callAudioState)
 		return nil, _err
 	case TransactionICallDiagnosticServiceRemoveDiagnosticCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveDiagnosticCall(ctx, _arg_callId)
 		return nil, _err
 	case TransactionICallDiagnosticServiceReceiveDeviceToDeviceMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -841,9 +858,12 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReceiveDeviceToDeviceMessage(ctx, _arg_callId, _arg_message, _arg_value)
 		return nil, _err
 	case TransactionICallDiagnosticServiceCallQualityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -860,9 +880,12 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CallQualityChanged(ctx, _arg_callId, _arg_callQuality)
 		return nil, _err
 	case TransactionICallDiagnosticServiceReceiveBluetoothCallQualityReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_qualityReport androidTelecom.BluetoothCallQualityReport
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -876,9 +899,12 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReceiveBluetoothCallQualityReport(ctx, _arg_qualityReport)
 		return nil, _err
 	case TransactionICallDiagnosticServiceNotifyCallDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -895,6 +921,7 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyCallDisconnected(ctx, _arg_callId, _arg_disconnectCause)
 		return nil, _err
 	default:

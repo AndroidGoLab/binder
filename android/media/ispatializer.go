@@ -165,6 +165,9 @@ func (p *SpatializerProxy) Release(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -236,6 +239,18 @@ func (p *SpatializerProxy) GetSupportedLevels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.SpatializationLevel
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -255,6 +270,7 @@ func (p *SpatializerProxy) GetSupportedLevels(
 			_result[_i] = common.SpatializationLevel(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -330,6 +346,9 @@ func (p *SpatializerProxy) SetLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -401,12 +420,25 @@ func (p *SpatializerProxy) GetLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.SpatializationLevel
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = common.SpatializationLevel(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -478,11 +510,24 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -554,6 +599,18 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.HeadTrackingMode
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -573,6 +630,7 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 			_result[_i] = common.HeadTrackingMode(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -648,6 +706,9 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -719,12 +780,25 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.HeadTrackingMode
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = common.HeadTrackingMode(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -796,6 +870,9 @@ func (p *SpatializerProxy) RecenterHeadTracker(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -881,6 +958,9 @@ func (p *SpatializerProxy) SetGlobalTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -956,6 +1036,9 @@ func (p *SpatializerProxy) SetHeadSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1031,6 +1114,9 @@ func (p *SpatializerProxy) SetScreenSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1106,6 +1192,9 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1181,6 +1270,9 @@ func (p *SpatializerProxy) SetHingeAngle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1256,6 +1348,9 @@ func (p *SpatializerProxy) SetFoldState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1327,6 +1422,18 @@ func (p *SpatializerProxy) GetSupportedModes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.SpatializationMode
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1346,6 +1453,7 @@ func (p *SpatializerProxy) GetSupportedModes(
 			_result[_i] = common.SpatializationMode(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1433,6 +1541,9 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1520,6 +1631,9 @@ func (p *SpatializerProxy) SetParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1608,7 +1722,19 @@ func (p *SpatializerProxy) GetParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outValue, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_outValue = value
+	}()
 	if _paramMap == nil {
+		_outValue = *new([]byte)
 		_outValue, _err = _reply.ReadByteArray()
 		if _err != nil {
 			return _outValue, _err
@@ -1617,6 +1743,7 @@ func (p *SpatializerProxy) GetParameter(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 1:
+				_outValue = *new([]byte)
 				_outValue, _err = _reply.ReadByteArray()
 				if _err != nil {
 					return _outValue, _err
@@ -1624,6 +1751,7 @@ func (p *SpatializerProxy) GetParameter(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outValue, nil
 }
@@ -1695,11 +1823,24 @@ func (p *SpatializerProxy) GetOutput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1781,14 +1922,17 @@ func (s *SpatializerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISpatializerRelease:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1798,8 +1942,11 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerGetSupportedLevels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.SpatializationLevel
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedLevels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1815,11 +1962,14 @@ func (s *SpatializerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISpatializerSetLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_level, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_level := common.SpatializationLevel(_raw_level)
+		_decodeScope.Commit()
 		_err = s.Impl.SetLevel(ctx, _arg_level)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1829,8 +1979,11 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerGetLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result common.SpatializationLevel
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1841,8 +1994,11 @@ func (s *SpatializerStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionISpatializerIsHeadTrackingSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHeadTrackingSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1853,8 +2009,11 @@ func (s *SpatializerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISpatializerGetSupportedHeadTrackingModes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.HeadTrackingMode
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedHeadTrackingModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1870,11 +2029,14 @@ func (s *SpatializerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISpatializerSetDesiredHeadTrackingMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_mode, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_mode := common.HeadTrackingMode(_raw_mode)
+		_decodeScope.Commit()
 		_err = s.Impl.SetDesiredHeadTrackingMode(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1884,8 +2046,11 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerGetActualHeadTrackingMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result common.HeadTrackingMode
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActualHeadTrackingMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1896,7 +2061,10 @@ func (s *SpatializerStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionISpatializerRecenterHeadTracker:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RecenterHeadTracker(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1906,6 +2074,8 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerSetGlobalTransform:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_screenToStage []float32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1926,6 +2096,7 @@ func (s *SpatializerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetGlobalTransform(ctx, _arg_screenToStage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1935,10 +2106,13 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerSetHeadSensor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetHeadSensor(ctx, _arg_sensorHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1948,10 +2122,13 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerSetScreenSensor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetScreenSensor(ctx, _arg_sensorHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1961,10 +2138,13 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerSetDisplayOrientation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_physicalToLogicalAngle, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayOrientation(ctx, _arg_physicalToLogicalAngle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1974,10 +2154,13 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerSetHingeAngle:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hingeAngle, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetHingeAngle(ctx, _arg_hingeAngle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1987,10 +2170,13 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerSetFoldState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_folded, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFoldState(ctx, _arg_folded)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2000,8 +2186,11 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerGetSupportedModes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.SpatializationMode
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2017,6 +2206,8 @@ func (s *SpatializerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISpatializerRegisterHeadTrackingCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ISpatializerHeadTrackingCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2028,6 +2219,7 @@ func (s *SpatializerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterHeadTrackingCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2049,6 +2241,8 @@ func (s *SpatializerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISpatializerSetParameter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2061,6 +2255,7 @@ func (s *SpatializerStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetParameter(ctx, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2070,6 +2265,8 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerGetParameter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2082,6 +2279,7 @@ func (s *SpatializerStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
+		_decodeScope.Commit()
 		_arg_value, _err = s.Impl.GetParameter(ctx, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2096,8 +2294,11 @@ func (s *SpatializerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISpatializerGetOutput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOutput(ctx)
 		_reply := parcel.New()
 		if _err != nil {

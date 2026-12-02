@@ -137,6 +137,18 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -147,6 +159,7 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -234,6 +247,9 @@ func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -333,6 +349,18 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayAreaAppearedInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -343,6 +371,7 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -432,6 +461,9 @@ func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -481,13 +513,15 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDisplayAreaOrganizerControllerRegisterOrganizer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer IDisplayAreaOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -503,6 +537,7 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterOrganizer(ctx, _arg_organizer, _arg_displayAreaFeature)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -528,6 +563,8 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayAreaOrganizerControllerUnregisterOrganizer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer IDisplayAreaOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -539,6 +576,7 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -560,6 +598,8 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayAreaOrganizerControllerCreateTaskDisplayArea:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer IDisplayAreaOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -583,6 +623,7 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result DisplayAreaAppearedInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateTaskDisplayArea(ctx, _arg_organizer, _arg_displayId, _arg_parentFeatureId, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -608,6 +649,8 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayAreaOrganizerControllerDeleteTaskDisplayArea:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_taskDisplayArea WindowContainerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -621,6 +664,7 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteTaskDisplayArea(ctx, _arg_taskDisplayArea)
 		_reply := parcel.New()
 		_replyOwned := true

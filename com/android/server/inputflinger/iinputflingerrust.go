@@ -123,6 +123,18 @@ func (p *InputFlingerRustProxy) CreateInputFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IInputFilter
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -131,6 +143,7 @@ func (p *InputFlingerRustProxy) CreateInputFilter(
 	if _binder != nil {
 		_result = NewInputFilterProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -174,13 +187,15 @@ func (s *InputFlingerRustStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputFlingerRustCreateInputFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callbacks IInputFilterIInputFilterCallbacks
 		{
 			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -193,6 +208,7 @@ func (s *InputFlingerRustStub) OnTransaction(
 		}
 		var _result IInputFilter
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateInputFilter(ctx, _arg_callbacks)
 		_reply := parcel.New()
 		_replyOwned := true

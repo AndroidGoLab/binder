@@ -528,17 +528,22 @@ func (s *SupplicantStaNetworkCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkEapIdentityRequest(ctx)
 		return nil, _err
 	case TransactionISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params NetworkRequestEapSimGsmAuthParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -552,9 +557,12 @@ func (s *SupplicantStaNetworkCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkEapSimGsmAuthRequest(ctx, _arg_params)
 		return nil, _err
 	case TransactionISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params NetworkRequestEapSimUmtsAuthParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -568,17 +576,23 @@ func (s *SupplicantStaNetworkCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkEapSimUmtsAuthRequest(ctx, _arg_params)
 		return nil, _err
 	case TransactionISupplicantStaNetworkCallbackOnTransitionDisable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_ind, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_ind := TransitionDisableIndication(_raw_ind)
+		_decodeScope.Commit()
 		_err = s.Impl.OnTransitionDisable(ctx, _arg_ind)
 		return nil, _err
 	case TransactionISupplicantStaNetworkCallbackOnServerCertificateAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_depth, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -607,10 +621,14 @@ func (s *SupplicantStaNetworkCallbackStub) OnTransaction(
 			}
 			_arg_certBlob = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnServerCertificateAvailable(ctx, _arg_depth, _arg_subject, _arg_certHash, _arg_certBlob)
 		return nil, _err
 	case TransactionISupplicantStaNetworkCallbackOnPermanentIdReqDenied:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPermanentIdReqDenied(ctx)
 		return nil, _err
 	default:

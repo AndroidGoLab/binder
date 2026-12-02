@@ -148,6 +148,9 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -245,11 +248,24 @@ func (p *RequestProcessorImplProxy) Submit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -361,11 +377,24 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -463,11 +492,24 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -539,6 +581,9 @@ func (p *RequestProcessorImplProxy) AbortCaptures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -610,6 +655,9 @@ func (p *RequestProcessorImplProxy) StopRepeating(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -663,13 +711,15 @@ func (s *RequestProcessorImplStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRequestProcessorImplSetImageProcessor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_outputConfigId OutputConfigId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -693,6 +743,7 @@ func (s *RequestProcessorImplStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetImageProcessor(ctx, _arg_outputConfigId, _arg_imageProcessor)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -714,6 +765,8 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRequestProcessorImplSubmit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request Request
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -738,6 +791,7 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Submit(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -760,6 +814,8 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRequestProcessorImplSubmitBurst:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_requests []Request
 		{
 			_count, _err := _data.ReadInt32()
@@ -772,13 +828,15 @@ func (s *RequestProcessorImplStub) OnTransaction(
 			if _count >= 0 {
 				_arg_requests = make([]Request, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_requests[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_requests[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -796,6 +854,7 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SubmitBurst(ctx, _arg_requests, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -818,6 +877,8 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRequestProcessorImplSetRepeating:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request Request
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -842,6 +903,7 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetRepeating(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -864,7 +926,10 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRequestProcessorImplAbortCaptures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AbortCaptures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -874,7 +939,10 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRequestProcessorImplStopRepeating:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopRepeating(ctx)
 		_reply := parcel.New()
 		if _err != nil {

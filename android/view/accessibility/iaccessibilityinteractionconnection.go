@@ -1170,13 +1170,15 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAccessibilityInteractionConnectionFindAccessibilityNodeInfoByAccessibilityId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityNodeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1262,9 +1264,12 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FindAccessibilityNodeInfoByAccessibilityId(ctx, _arg_accessibilityNodeId, _arg_bounds, _arg_interactionId, _arg_callback, _arg_flags, _arg_interrogatingPid, _arg_interrogatingTid, _arg_spec, _arg_matrixValues, _arg_arguments)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByViewId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityNodeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1342,9 +1347,12 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FindAccessibilityNodeInfosByViewId(ctx, _arg_accessibilityNodeId, _arg_viewId, _arg_bounds, _arg_interactionId, _arg_callback, _arg_flags, _arg_interrogatingPid, _arg_interrogatingTid, _arg_spec, _arg_matrix)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityNodeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1422,9 +1430,12 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FindAccessibilityNodeInfosByText(ctx, _arg_accessibilityNodeId, _arg_text, _arg_bounds, _arg_interactionId, _arg_callback, _arg_flags, _arg_interrogatingPid, _arg_interrogatingTid, _arg_spec, _arg_matrixValues)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionFindFocus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityNodeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1502,9 +1513,12 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FindFocus(ctx, _arg_accessibilityNodeId, _arg_focusType, _arg_bounds, _arg_interactionId, _arg_callback, _arg_flags, _arg_interrogatingPid, _arg_interrogatingTid, _arg_spec, _arg_matrixValues)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionFocusSearch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityNodeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1582,9 +1596,12 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FocusSearch(ctx, _arg_accessibilityNodeId, _arg_direction, _arg_bounds, _arg_interactionId, _arg_callback, _arg_flags, _arg_interrogatingPid, _arg_interrogatingTid, _arg_spec, _arg_matrixValues)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionPerformAccessibilityAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityNodeId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1631,17 +1648,26 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformAccessibilityAction(ctx, _arg_accessibilityNodeId, _arg_action, _arg_arguments, _arg_interactionId, _arg_callback, _arg_flags, _arg_interrogatingPid, _arg_interrogatingTid)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionClearAccessibilityFocus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearAccessibilityFocus(ctx)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionNotifyOutsideTouch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyOutsideTouch(ctx)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionTakeScreenshotOfWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_interactionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1668,9 +1694,12 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TakeScreenshotOfWindow(ctx, _arg_interactionId, _arg_listener, _arg_callback)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionAttachAccessibilityOverlayToWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sc view.SurfaceControl
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1697,6 +1726,7 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AttachAccessibilityOverlayToWindow(ctx, _arg_sc, _arg_interactionId, _arg_callback)
 		return nil, _err
 	default:

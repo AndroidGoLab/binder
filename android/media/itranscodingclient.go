@@ -133,6 +133,20 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outSession, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+		var _zero_outSession TranscodingSessionParcel
+		_outSession = _zero_outSession
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
@@ -168,6 +182,7 @@ func (p *TranscodingClientProxy) SubmitRequest(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outSession, nil
 }
@@ -243,11 +258,24 @@ func (p *TranscodingClientProxy) CancelSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -324,6 +352,20 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outSession, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+		var _zero_outSession TranscodingSessionParcel
+		_outSession = _zero_outSession
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
@@ -359,6 +401,7 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outSession, nil
 }
@@ -438,11 +481,24 @@ func (p *TranscodingClientProxy) AddClientUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -518,6 +574,18 @@ func (p *TranscodingClientProxy) GetClientUids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -536,6 +604,7 @@ func (p *TranscodingClientProxy) GetClientUids(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -607,6 +676,9 @@ func (p *TranscodingClientProxy) Unregister(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -660,13 +732,15 @@ func (s *TranscodingClientStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITranscodingClientSubmitRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request TranscodingRequestParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -682,6 +756,7 @@ func (s *TranscodingClientStub) OnTransaction(
 		var _result bool
 		var _arg_session TranscodingSessionParcel
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_session, _err = s.Impl.SubmitRequest(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
@@ -696,11 +771,14 @@ func (s *TranscodingClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITranscodingClientCancelSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CancelSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -711,12 +789,15 @@ func (s *TranscodingClientStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITranscodingClientGetSessionWithId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _arg_session TranscodingSessionParcel
+		_decodeScope.Commit()
 		_result, _arg_session, _err = s.Impl.GetSessionWithId(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -731,6 +812,8 @@ func (s *TranscodingClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITranscodingClientAddClientUid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -740,6 +823,7 @@ func (s *TranscodingClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddClientUid(ctx, _arg_sessionId, _arg_clientUid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -750,11 +834,14 @@ func (s *TranscodingClientStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITranscodingClientGetClientUids:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetClientUids(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -770,7 +857,10 @@ func (s *TranscodingClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITranscodingClientUnregister:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Unregister(ctx)
 		_reply := parcel.New()
 		if _err != nil {

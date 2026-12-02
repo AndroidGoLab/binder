@@ -171,11 +171,24 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -277,6 +290,9 @@ func (p *AdvancedExtenderImplProxy) Init(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -366,6 +382,18 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LatencyRange
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -376,6 +404,7 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -451,6 +480,18 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SizeList
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -463,17 +504,20 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	if _count >= 0 {
 		_result = make([]SizeList, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -549,6 +593,18 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SizeList
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -561,17 +617,20 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	if _count >= 0 {
 		_result = make([]SizeList, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -653,6 +712,18 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SizeList
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -665,17 +736,20 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	if _count >= 0 {
 		_result = make([]SizeList, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -755,6 +829,18 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ISessionProcessorImpl
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -763,6 +849,7 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	if _binder != nil {
 		_result = NewSessionProcessorImplProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -838,6 +925,18 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result impl.CameraMetadataNative
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -848,6 +947,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -923,6 +1023,18 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result impl.CameraMetadataNative
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -933,6 +1045,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1004,11 +1117,24 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1080,11 +1206,24 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1160,6 +1299,18 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result impl.CameraMetadataNative
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1170,6 +1321,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1235,13 +1387,15 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAdvancedExtenderImplIsExtensionAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1254,23 +1408,44 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_charsMap = make(map[string]impl.CameraMetadataNative, _mapCount)
+				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
+					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
 					}
 					var _mv impl.CameraMetadataNative
-					if _, _err = _data.ReadInt32(); _err != nil {
-						return nil, _err
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
+							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _mv.UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
+						}
 					}
-					if _err = _mv.UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					_entryGroup := _data.GroupFDDecode(_entryMark)
+					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+						if _err := _oldGroup.Discard(); _err != nil {
+							return nil, _err
+						}
+						delete(_mapFDGroups, _mk)
+					}
+					if _entryGroup != nil {
+						if _mapFDGroups == nil {
+							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+						}
+						_mapFDGroups[_mk] = _entryGroup
 					}
 					_arg_charsMap[_mk] = _mv
 				}
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsExtensionAvailable(ctx, _arg_cameraId, _arg_charsMap)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1281,6 +1456,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplInit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1293,22 +1470,43 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_charsMap = make(map[string]impl.CameraMetadataNative, _mapCount)
+				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
+					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
 					}
 					var _mv impl.CameraMetadataNative
-					if _, _err = _data.ReadInt32(); _err != nil {
-						return nil, _err
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
+							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _mv.UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
+						}
 					}
-					if _err = _mv.UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					_entryGroup := _data.GroupFDDecode(_entryMark)
+					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+						if _err := _oldGroup.Discard(); _err != nil {
+							return nil, _err
+						}
+						delete(_mapFDGroups, _mk)
+					}
+					if _entryGroup != nil {
+						if _mapFDGroups == nil {
+							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+						}
+						_mapFDGroups[_mk] = _entryGroup
 					}
 					_arg_charsMap[_mk] = _mv
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Init(ctx, _arg_cameraId, _arg_charsMap)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1318,6 +1516,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetEstimatedCaptureLatencyRange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1339,6 +1539,7 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 			return nil, _err
 		}
 		var _result LatencyRange
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEstimatedCaptureLatencyRange(ctx, _arg_cameraId, _arg_outputSize, _arg_format)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1352,11 +1553,14 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetSupportedPreviewOutputResolutions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []SizeList
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedPreviewOutputResolutions(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1377,11 +1581,14 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetSupportedCaptureOutputResolutions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []SizeList
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedCaptureOutputResolutions(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1402,6 +1609,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetSupportedPostviewResolutions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_captureSize Size
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1416,6 +1625,7 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		var _result []SizeList
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedPostviewResolutions(ctx, _arg_captureSize)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1436,8 +1646,11 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetSessionProcessor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ISessionProcessorImpl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1462,11 +1675,14 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetAvailableCaptureRequestKeys:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result impl.CameraMetadataNative
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableCaptureRequestKeys(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1480,11 +1696,14 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetAvailableCaptureResultKeys:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result impl.CameraMetadataNative
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableCaptureResultKeys(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1498,8 +1717,11 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplIsCaptureProcessProgressAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCaptureProcessProgressAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1510,8 +1732,11 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplIsPostviewAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPostviewAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1522,11 +1747,14 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result impl.CameraMetadataNative
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableCharacteristicsKeyValues(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {

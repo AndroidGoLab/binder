@@ -1379,13 +1379,15 @@ func (s *WindowStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWindowExecuteCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_command, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1394,13 +1396,16 @@ func (s *WindowStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_arg_descriptor, _err := _data.ReadParcelFileDescriptor()
+		_arg_descriptor, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ExecuteCommand(ctx, _arg_command, _arg_parameters, _arg_descriptor)
 		return nil, _err
 	case TransactionIWindowResized:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_frames window.ClientWindowFrames
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1461,9 +1466,12 @@ func (s *WindowStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Resized(ctx, _arg_frames, _arg_reportDraw, _arg_newMergedConfiguration, _arg_insetsState, _arg_forceLayout, _arg_alwaysConsumeSystemBars, _arg_displayId, _arg_syncSeqId, _arg_dragResizing)
 		return nil, _err
 	case TransactionIWindowInsetsControlChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_insetsState InsetsState
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1488,22 +1496,27 @@ func (s *WindowStub) OnTransaction(
 			if _count >= 0 {
 				_arg_activeControls = make([]InsetsSourceControl, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_activeControls[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_activeControls[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InsetsControlChanged(ctx, _arg_insetsState, _arg_activeControls)
 		return nil, _err
 	case TransactionIWindowShowInsets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_types, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1525,9 +1538,12 @@ func (s *WindowStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowInsets(ctx, _arg_types, _arg_fromIme, _arg_statsToken)
 		return nil, _err
 	case TransactionIWindowHideInsets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_types, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1549,9 +1565,12 @@ func (s *WindowStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HideInsets(ctx, _arg_types, _arg_fromIme, _arg_statsToken)
 		return nil, _err
 	case TransactionIWindowMoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newX, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1560,27 +1579,39 @@ func (s *WindowStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Moved(ctx, _arg_newX, _arg_newY)
 		return nil, _err
 	case TransactionIWindowDispatchAppVisibility:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchAppVisibility(ctx, _arg_visible)
 		return nil, _err
 	case TransactionIWindowDispatchGetNewSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchGetNewSurface(ctx)
 		return nil, _err
 	case TransactionIWindowCloseSystemDialogs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CloseSystemDialogs(ctx, _arg_reason)
 		return nil, _err
 	case TransactionIWindowDispatchWallpaperOffsets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_x, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
@@ -1605,9 +1636,12 @@ func (s *WindowStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchWallpaperOffsets(ctx, _arg_x, _arg_y, _arg_xStep, _arg_yStep, _arg_zoom, _arg_sync)
 		return nil, _err
 	case TransactionIWindowDispatchWallpaperCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_action, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1640,9 +1674,12 @@ func (s *WindowStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchWallpaperCommand(ctx, _arg_action, _arg_x, _arg_y, _arg_z, _arg_extras, _arg_sync)
 		return nil, _err
 	case TransactionIWindowDispatchDragEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event DragEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1656,9 +1693,12 @@ func (s *WindowStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchDragEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWindowUpdatePointerIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_x, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
@@ -1667,13 +1707,19 @@ func (s *WindowStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdatePointerIcon(ctx, _arg_x, _arg_y)
 		return nil, _err
 	case TransactionIWindowDispatchWindowShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchWindowShown(ctx)
 		return nil, _err
 	case TransactionIWindowRequestAppKeyboardShortcuts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_receiver os.IResultReceiver
 		{
 			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1688,9 +1734,12 @@ func (s *WindowStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestAppKeyboardShortcuts(ctx, _arg_receiver, _arg_deviceId)
 		return nil, _err
 	case TransactionIWindowRequestScrollCapture:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callbacks IScrollCaptureResponseListener
 		{
 			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1702,6 +1751,7 @@ func (s *WindowStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestScrollCapture(ctx, _arg_callbacks)
 		return nil, _err
 	default:

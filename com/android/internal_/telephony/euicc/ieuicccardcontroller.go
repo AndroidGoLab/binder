@@ -2049,13 +2049,15 @@ func (s *EuiccCardControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEuiccCardControllerGetAllProfiles:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2073,9 +2075,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewGetAllProfilesCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetAllProfiles(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerGetProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2097,9 +2102,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewGetProfileCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetProfile(ctx, _arg_cardId, _arg_iccid, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerGetEnabledProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2121,9 +2129,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewGetProfileCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetEnabledProfile(ctx, _arg_cardId, _arg_portIndex, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerDisableProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2149,9 +2160,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewDisableProfileCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableProfile(ctx, _arg_cardId, _arg_iccid, _arg_refresh, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerSwitchToProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2181,9 +2195,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewSwitchToProfileCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SwitchToProfile(ctx, _arg_cardId, _arg_iccid, _arg_portIndex, _arg_refresh, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerSetNickname:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2209,9 +2226,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewSetNicknameCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNickname(ctx, _arg_cardId, _arg_iccid, _arg_nickname, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerDeleteProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2233,9 +2253,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewDeleteProfileCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteProfile(ctx, _arg_cardId, _arg_iccid, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerResetMemory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2257,9 +2280,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewResetMemoryCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetMemory(ctx, _arg_cardId, _arg_options, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerGetDefaultSmdpAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2277,9 +2303,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewGetDefaultSmdpAddressCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetDefaultSmdpAddress(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerGetSmdsAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2297,9 +2326,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewGetSmdsAddressCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetSmdsAddress(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerSetDefaultSmdpAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2321,9 +2353,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewSetDefaultSmdpAddressCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDefaultSmdpAddress(ctx, _arg_cardId, _arg_address, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerGetRulesAuthTable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2341,9 +2376,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewGetRulesAuthTableCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetRulesAuthTable(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerGetEuiccChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2361,9 +2399,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewGetEuiccChallengeCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetEuiccChallenge(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerGetEuiccInfo1:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2381,9 +2422,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewGetEuiccInfo1CallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetEuiccInfo1(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerGetEuiccInfo2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2401,9 +2445,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewGetEuiccInfo2CallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetEuiccInfo2(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerAuthenticateServer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2457,9 +2504,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewAuthenticateServerCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AuthenticateServer(ctx, _arg_cardId, _arg_matchingId, _arg_serverSigned1, _arg_serverSignature1, _arg_euiccCiPkIdToBeUsed, _arg_serverCertificatein, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerPrepareDownload:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2509,9 +2559,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewPrepareDownloadCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareDownload(ctx, _arg_cardId, _arg_hashCc, _arg_smdpSigned2, _arg_smdpSignature2, _arg_smdpCertificate, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerLoadBoundProfilePackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2537,9 +2590,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewLoadBoundProfilePackageCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.LoadBoundProfilePackage(ctx, _arg_cardId, _arg_boundProfilePackage, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerCancelSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2569,9 +2625,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewCancelSessionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelSession(ctx, _arg_cardId, _arg_transactionId, _arg_reason, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerListNotifications:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2593,9 +2652,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewListNotificationsCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ListNotifications(ctx, _arg_cardId, _arg_events, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerRetrieveNotificationList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2617,9 +2679,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewRetrieveNotificationListCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RetrieveNotificationList(ctx, _arg_cardId, _arg_events, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerRetrieveNotification:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2641,9 +2706,12 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewRetrieveNotificationCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RetrieveNotification(ctx, _arg_cardId, _arg_seqNumber, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccCardControllerRemoveNotificationFromList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2665,6 +2733,7 @@ func (s *EuiccCardControllerStub) OnTransaction(
 				_arg_callback = NewRemoveNotificationFromListCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveNotificationFromList(ctx, _arg_cardId, _arg_seqNumber, _arg_callback)
 		return nil, _err
 	default:

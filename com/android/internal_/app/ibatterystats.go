@@ -411,6 +411,9 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -490,6 +493,9 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -565,6 +571,9 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -640,6 +649,9 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -839,6 +851,9 @@ func (p *BatteryStatsProxy) NoteResetVideo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -974,6 +989,9 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1049,6 +1067,9 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1124,6 +1145,9 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1199,6 +1223,9 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1270,6 +1297,9 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1341,6 +1371,9 @@ func (p *BatteryStatsProxy) NoteResetFlashlight(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1424,6 +1457,9 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1519,6 +1555,18 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []os.BatteryUsageStats
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1531,17 +1579,20 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	if _count >= 0 {
 		_result = make([]os.BatteryUsageStats, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1613,11 +1664,24 @@ func (p *BatteryStatsProxy) IsCharging(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1689,11 +1753,24 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1765,11 +1842,24 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1841,11 +1931,24 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1917,11 +2020,24 @@ func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2005,6 +2121,9 @@ func (p *BatteryStatsProxy) NoteEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2084,6 +2203,9 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2163,6 +2285,9 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2242,6 +2367,9 @@ func (p *BatteryStatsProxy) NoteJobStart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2325,6 +2453,9 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2420,6 +2551,9 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2511,6 +2645,9 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2612,6 +2749,9 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2739,6 +2879,9 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2836,6 +2979,9 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2919,6 +3065,9 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3008,6 +3157,9 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3091,6 +3243,9 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3180,6 +3335,9 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3259,6 +3417,9 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3334,6 +3495,9 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3425,6 +3589,9 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3500,6 +3667,9 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3575,6 +3745,9 @@ func (p *BatteryStatsProxy) NoteScreenState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3650,6 +3823,9 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3729,6 +3905,9 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3808,6 +3987,9 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3883,6 +4065,9 @@ func (p *BatteryStatsProxy) NoteInteractive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3962,6 +4147,9 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4045,6 +4233,9 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4116,6 +4307,9 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4187,6 +4381,9 @@ func (p *BatteryStatsProxy) NotePhoneOff(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4268,6 +4465,9 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4359,6 +4559,9 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4434,6 +4637,9 @@ func (p *BatteryStatsProxy) NotePhoneState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4505,6 +4711,9 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4576,6 +4785,9 @@ func (p *BatteryStatsProxy) NoteWifiOff(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4657,6 +4869,9 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4748,6 +4963,9 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4829,6 +5047,9 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4908,6 +5129,9 @@ func (p *BatteryStatsProxy) NoteWifiState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4987,6 +5211,9 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5062,6 +5289,9 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5137,6 +5367,9 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5212,6 +5445,9 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5287,6 +5523,9 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5362,6 +5601,9 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5437,6 +5679,9 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5512,6 +5757,9 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5593,6 +5841,9 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5674,6 +5925,9 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5755,6 +6009,9 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5836,6 +6093,9 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5921,6 +6181,9 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6002,6 +6265,9 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6085,6 +6351,9 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6178,6 +6447,9 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6249,6 +6521,9 @@ func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6332,6 +6607,9 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6439,6 +6717,9 @@ func (p *BatteryStatsProxy) SetBatteryState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6510,11 +6791,24 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6586,11 +6880,24 @@ func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6676,6 +6983,9 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6761,6 +7071,9 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6832,6 +7145,9 @@ func (p *BatteryStatsProxy) NoteBleScanReset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6917,6 +7233,9 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6988,6 +7307,18 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result connectivity.CellularBatteryStats
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6998,6 +7329,7 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7069,6 +7401,18 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result connectivity.WifiBatteryStats
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7079,6 +7423,7 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7150,6 +7495,18 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result connectivity.GpsBatteryStats
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7160,6 +7517,7 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7231,6 +7589,18 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.WakeLockStats
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7241,6 +7611,7 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7312,6 +7683,18 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.BluetoothBatteryStats
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7322,6 +7705,7 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7397,6 +7781,18 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result osHealth.HealthStatsParceler
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7407,6 +7803,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7496,6 +7893,18 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []osHealth.HealthStatsParceler
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -7508,17 +7917,20 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 	if _count >= 0 {
 		_result = make([]osHealth.HealthStatsParceler, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7804,11 +8216,24 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7888,6 +8313,9 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7967,6 +8395,9 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8042,6 +8473,9 @@ func (p *BatteryStatsProxy) UnplugBattery(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8117,6 +8551,9 @@ func (p *BatteryStatsProxy) ResetBattery(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8188,6 +8625,9 @@ func (p *BatteryStatsProxy) SuspendBatteryInput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8425,13 +8865,15 @@ func (s *BatteryStatsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBatteryStatsNoteStartSensor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8440,6 +8882,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStartSensor(ctx, _arg_uid, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8449,6 +8892,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStopSensor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8457,6 +8902,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStopSensor(ctx, _arg_uid, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8466,10 +8912,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStartVideo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStartVideo(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8479,10 +8928,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStopVideo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStopVideo(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8492,21 +8944,30 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStartAudio:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStartAudio(ctx, _arg_uid)
 		return nil, _err
 	case TransactionIBatteryStatsNoteStopAudio:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStopAudio(ctx, _arg_uid)
 		return nil, _err
 	case TransactionIBatteryStatsNoteResetVideo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteResetVideo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8516,14 +8977,20 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteResetAudio:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteResetAudio(ctx)
 		return nil, _err
 	case TransactionIBatteryStatsNoteFlashlightOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteFlashlightOn(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8533,10 +9000,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteFlashlightOff:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteFlashlightOff(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8546,10 +9016,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStartCamera:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStartCamera(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8559,10 +9032,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStopCamera:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStopCamera(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8572,7 +9048,10 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteResetCamera:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteResetCamera(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8582,7 +9061,10 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteResetFlashlight:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteResetFlashlight(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8592,6 +9074,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWakeupSensorEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_elapsedNanos, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -8604,6 +9088,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWakeupSensorEvent(ctx, _arg_elapsedNanos, _arg_uid, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8613,6 +9098,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsGetBatteryUsageStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_queries []os.BatteryUsageStatsQuery
 		{
 			_count, _err := _data.ReadInt32()
@@ -8625,13 +9112,15 @@ func (s *BatteryStatsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_queries = make([]os.BatteryUsageStatsQuery, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_queries[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_queries[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -8639,6 +9128,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		var _result []os.BatteryUsageStats
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBatteryUsageStats(ctx, _arg_queries)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8659,8 +9149,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsIsCharging:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCharging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8671,8 +9164,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsComputeBatteryTimeRemaining:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ComputeBatteryTimeRemaining(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8683,8 +9179,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsComputeChargeTimeRemaining:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ComputeChargeTimeRemaining(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8695,8 +9194,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsComputeBatteryScreenOffRealtimeMs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ComputeBatteryScreenOffRealtimeMs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8707,8 +9209,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsGetScreenOffDischargeMah:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetScreenOffDischargeMah(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8719,6 +9224,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8731,6 +9238,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteEvent(ctx, _arg_code, _arg_name, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8740,6 +9248,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteSyncStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8748,6 +9258,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteSyncStart(ctx, _arg_name, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8757,6 +9268,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteSyncFinish:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8765,6 +9278,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteSyncFinish(ctx, _arg_name, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8774,6 +9288,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteJobStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8782,6 +9298,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteJobStart(ctx, _arg_name, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8791,6 +9308,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteJobFinish:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8803,6 +9322,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteJobFinish(ctx, _arg_name, _arg_uid, _arg_stopReason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8812,6 +9332,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStartWakelock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8836,6 +9358,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStartWakelock(ctx, _arg_uid, _arg_pid, _arg_name, _arg_historyName, _arg_type_, _arg_unimportantForLogging)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8845,6 +9368,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStopWakelock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8865,6 +9390,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStopWakelock(ctx, _arg_uid, _arg_pid, _arg_name, _arg_historyName, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8874,6 +9400,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStartWakelockFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8906,6 +9434,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStartWakelockFromSource(ctx, _arg_ws, _arg_pid, _arg_name, _arg_historyName, _arg_type_, _arg_unimportantForLogging)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8915,6 +9444,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteChangeWakelockFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8975,6 +9506,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteChangeWakelockFromSource(ctx, _arg_ws, _arg_pid, _arg_name, _arg_histyoryName, _arg_type_, _arg_newWs, _arg_newPid, _arg_newName, _arg_newHistoryName, _arg_newType, _arg_newUnimportantForLogging)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8984,6 +9516,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteStopWakelockFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9012,6 +9546,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteStopWakelockFromSource(ctx, _arg_ws, _arg_pid, _arg_name, _arg_historyName, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9021,6 +9556,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteLongPartialWakelockStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -9033,6 +9570,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteLongPartialWakelockStart(ctx, _arg_name, _arg_historyName, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9042,6 +9580,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteLongPartialWakelockStartFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -9062,6 +9602,7 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteLongPartialWakelockStartFromSource(ctx, _arg_name, _arg_historyName, _arg_workSource)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9071,6 +9612,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteLongPartialWakelockFinish:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -9083,6 +9626,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteLongPartialWakelockFinish(ctx, _arg_name, _arg_historyName, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9092,6 +9636,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteLongPartialWakelockFinishFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -9112,6 +9658,7 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteLongPartialWakelockFinishFromSource(ctx, _arg_name, _arg_historyName, _arg_workSource)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9121,6 +9668,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteVibratorOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9129,6 +9678,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteVibratorOn(ctx, _arg_uid, _arg_durationMillis)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9138,10 +9688,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteVibratorOff:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteVibratorOff(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9151,6 +9704,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteGpsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_oldSource os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9176,6 +9731,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteGpsChanged(ctx, _arg_oldSource, _arg_newSource)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9185,10 +9741,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteGpsSignalQuality:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_signalLevel, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteGpsSignalQuality(ctx, _arg_signalLevel)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9198,10 +9757,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteScreenState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteScreenState(ctx, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9211,10 +9773,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteScreenBrightness:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_brightness, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteScreenBrightness(ctx, _arg_brightness)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9224,6 +9789,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteUserActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9232,6 +9799,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteUserActivity(ctx, _arg_uid, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9241,6 +9809,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWakeUp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -9249,6 +9819,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWakeUp(ctx, _arg_reason, _arg_reasonUid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9258,10 +9829,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteInteractive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_interactive, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteInteractive(ctx, _arg_interactive)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9271,6 +9845,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteConnectivityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9279,6 +9855,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteConnectivityChanged(ctx, _arg_type_, _arg_extra)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9288,6 +9865,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteMobileRadioPowerState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_powerState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9300,6 +9879,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteMobileRadioPowerState(ctx, _arg_powerState, _arg_timestampNs, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9309,7 +9889,10 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNotePhoneOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotePhoneOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9319,7 +9902,10 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNotePhoneOff:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotePhoneOff(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9329,6 +9915,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNotePhoneSignalStrength:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_signalStrength telephony.SignalStrength
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9342,6 +9930,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotePhoneSignalStrength(ctx, _arg_signalStrength)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9351,6 +9940,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNotePhoneDataConnectionState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dataType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9371,6 +9962,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotePhoneDataConnectionState(ctx, _arg_dataType, _arg_hasData, _arg_serviceType, _arg_nrState, _arg_nrFrequency)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9380,10 +9972,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNotePhoneState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotePhoneState(ctx, _arg_phoneState)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9393,7 +9988,10 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9403,7 +10001,10 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiOff:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiOff(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9413,6 +10014,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiRunning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9426,6 +10029,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiRunning(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9435,6 +10039,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiRunningChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_oldWs os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9460,6 +10066,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiRunningChanged(ctx, _arg_oldWs, _arg_newWs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9469,6 +10076,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9482,6 +10091,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiStopped(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9491,6 +10101,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_wifiState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9499,6 +10111,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiState(ctx, _arg_wifiState, _arg_accessPoint)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9508,6 +10121,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiSupplicantStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_supplState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9516,6 +10131,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiSupplicantStateChanged(ctx, _arg_supplState, _arg_failedAuth)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9525,10 +10141,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiRssiChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newRssi, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiRssiChanged(ctx, _arg_newRssi)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9538,10 +10157,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteFullWifiLockAcquired:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteFullWifiLockAcquired(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9551,10 +10173,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteFullWifiLockReleased:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteFullWifiLockReleased(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9564,10 +10189,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiScanStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiScanStarted(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9577,10 +10205,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiScanStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiScanStopped(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9590,10 +10221,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiMulticastEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiMulticastEnabled(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9603,10 +10237,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiMulticastDisabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiMulticastDisabled(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9616,6 +10253,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteFullWifiLockAcquiredFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9629,6 +10268,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteFullWifiLockAcquiredFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9638,6 +10278,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteFullWifiLockReleasedFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9651,6 +10293,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteFullWifiLockReleasedFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9660,6 +10303,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiScanStartedFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9673,6 +10318,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiScanStartedFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9682,6 +10328,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiScanStoppedFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9695,6 +10343,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiScanStoppedFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9704,6 +10353,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiBatchedScanStartedFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9720,6 +10371,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiBatchedScanStartedFromSource(ctx, _arg_ws, _arg_csph)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9729,6 +10381,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiBatchedScanStoppedFromSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9742,6 +10396,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiBatchedScanStoppedFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9751,6 +10406,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiRadioPowerState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_powerState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9763,6 +10420,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiRadioPowerState(ctx, _arg_powerState, _arg_timestampNs, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9772,6 +10430,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteNetworkInterfaceForTransports:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -9795,6 +10455,7 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteNetworkInterfaceForTransports(ctx, _arg_iface, _arg_transportTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9804,7 +10465,10 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteNetworkStatsEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteNetworkStatsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9814,6 +10478,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteDeviceIdleMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9826,6 +10492,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteDeviceIdleMode(ctx, _arg_mode, _arg_activeReason, _arg_activeUid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9835,6 +10502,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsSetBatteryState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9871,6 +10540,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBatteryState(ctx, _arg_status, _arg_health, _arg_plugType, _arg_level, _arg_temp, _arg_volt, _arg_chargeUAh, _arg_chargeFullUAh, _arg_chargeTimeToFullSeconds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9880,8 +10550,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsGetAwakeTimeBattery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAwakeTimeBattery(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9892,8 +10565,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsGetAwakeTimePlugged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAwakeTimePlugged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9904,6 +10580,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteBleScanStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9920,6 +10598,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteBleScanStarted(ctx, _arg_ws, _arg_isUnoptimized)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9929,6 +10608,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteBleScanStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9945,6 +10626,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteBleScanStopped(ctx, _arg_ws, _arg_isUnoptimized)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9954,7 +10636,10 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteBleScanReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteBleScanReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9964,6 +10649,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteBleScanResults:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ws os.WorkSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9980,6 +10667,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteBleScanResults(ctx, _arg_ws, _arg_numNewResults)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9989,8 +10677,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsGetCellularBatteryStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result connectivity.CellularBatteryStats
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCellularBatteryStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10004,8 +10695,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsGetWifiBatteryStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result connectivity.WifiBatteryStats
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWifiBatteryStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10019,8 +10713,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsGetGpsBatteryStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result connectivity.GpsBatteryStats
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGpsBatteryStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10034,8 +10731,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsGetWakeLockStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.WakeLockStats
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWakeLockStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10049,8 +10749,11 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsGetBluetoothBatteryStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.BluetoothBatteryStats
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBluetoothBatteryStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10064,11 +10767,14 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsTakeUidSnapshot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result osHealth.HealthStatsParceler
+		_decodeScope.Commit()
 		_result, _err = s.Impl.TakeUidSnapshot(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10082,6 +10788,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsTakeUidSnapshots:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uid []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -10103,6 +10811,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		var _result []osHealth.HealthStatsParceler
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.TakeUidSnapshots(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10123,6 +10832,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsNoteBluetoothControllerActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info bluetooth.BluetoothActivityEnergyInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10136,9 +10847,12 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteBluetoothControllerActivity(ctx, _arg_info)
 		return nil, _err
 	case TransactionIBatteryStatsNoteModemControllerActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info telephony.ModemActivityInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10152,9 +10866,12 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteModemControllerActivity(ctx, _arg_info)
 		return nil, _err
 	case TransactionIBatteryStatsNoteWifiControllerActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info connectivity.WifiActivityEnergyInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10168,14 +10885,18 @@ func (s *BatteryStatsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NoteWifiControllerActivity(ctx, _arg_info)
 		return nil, _err
 	case TransactionIBatteryStatsSetChargingStateUpdateDelayMillis:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_delay, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetChargingStateUpdateDelayMillis(ctx, _arg_delay)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10186,6 +10907,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsSetChargerAcOnline:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_online, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -10194,6 +10917,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetChargerAcOnline(ctx, _arg_online, _arg_forceUpdate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10203,6 +10927,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsSetBatteryLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_level, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10211,6 +10937,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBatteryLevel(ctx, _arg_level, _arg_forceUpdate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10220,10 +10947,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsUnplugBattery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_forceUpdate, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnplugBattery(ctx, _arg_forceUpdate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10233,10 +10963,13 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsResetBattery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_forceUpdate, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetBattery(ctx, _arg_forceUpdate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10246,7 +10979,10 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsSuspendBatteryInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SuspendBatteryInput(ctx)
 		_reply := parcel.New()
 		if _err != nil {

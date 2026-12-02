@@ -516,13 +516,15 @@ func (s *UidObserverStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIUidObserverOnUidGone:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -531,16 +533,22 @@ func (s *UidObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUidGone(ctx, _arg_uid, _arg_disabled)
 		return nil, _err
 	case TransactionIUidObserverOnUidActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUidActive(ctx, _arg_uid)
 		return nil, _err
 	case TransactionIUidObserverOnUidIdle:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -549,9 +557,12 @@ func (s *UidObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUidIdle(ctx, _arg_uid, _arg_disabled)
 		return nil, _err
 	case TransactionIUidObserverOnUidStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -568,9 +579,12 @@ func (s *UidObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUidStateChanged(ctx, _arg_uid, _arg_procState, _arg_procStateSeq, _arg_capability)
 		return nil, _err
 	case TransactionIUidObserverOnUidProcAdjChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -579,9 +593,12 @@ func (s *UidObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUidProcAdjChanged(ctx, _arg_uid, _arg_adj)
 		return nil, _err
 	case TransactionIUidObserverOnUidCachedChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -590,6 +607,7 @@ func (s *UidObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUidCachedChanged(ctx, _arg_uid, _arg_cached)
 		return nil, _err
 	default:

@@ -120,6 +120,9 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -207,6 +210,9 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -252,13 +258,15 @@ func (s *MeasurementCorrectionsInterfaceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMeasurementCorrectionsInterfaceSetCorrections:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_corrections MeasurementCorrections
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -272,6 +280,7 @@ func (s *MeasurementCorrectionsInterfaceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCorrections(ctx, _arg_corrections)
 		_reply := parcel.New()
 		if _err != nil {
@@ -281,6 +290,8 @@ func (s *MeasurementCorrectionsInterfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMeasurementCorrectionsInterfaceSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IMeasurementCorrectionsCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -292,6 +303,7 @@ func (s *MeasurementCorrectionsInterfaceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

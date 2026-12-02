@@ -389,13 +389,15 @@ func (s *QosCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIQosCallbackOnQosEpsBearerSessionAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_session QosSession
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -421,9 +423,12 @@ func (s *QosCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnQosEpsBearerSessionAvailable(ctx, _arg_session, _arg_attributes)
 		return nil, _err
 	case TransactionIQosCallbackOnNrQosSessionAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_session QosSession
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -449,9 +454,12 @@ func (s *QosCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNrQosSessionAvailable(ctx, _arg_session, _arg_attributes)
 		return nil, _err
 	case TransactionIQosCallbackOnQosSessionLost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_session QosSession
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -465,13 +473,17 @@ func (s *QosCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnQosSessionLost(ctx, _arg_session)
 		return nil, _err
 	case TransactionIQosCallbackOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_type_)
 		return nil, _err
 	default:

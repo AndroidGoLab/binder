@@ -1416,13 +1416,15 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetworkAgentRegistrySendNetworkCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_nc *NetworkCapabilities
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1434,9 +1436,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendNetworkCapabilities(ctx, _arg_nc)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendLinkProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lp *LinkProperties
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1448,9 +1453,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendLinkProperties(ctx, _arg_lp)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendNetworkInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info *NetworkInfo
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1462,9 +1470,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendNetworkInfo(ctx, _arg_info)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendLocalNetworkConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config *LocalNetworkConfig
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1476,9 +1487,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendLocalNetworkConfig(ctx, _arg_config)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendScore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_score NetworkScore
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1492,9 +1506,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendScore(ctx, _arg_score)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendExplicitlySelected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_explicitlySelected, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1503,9 +1520,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendExplicitlySelected(ctx, _arg_explicitlySelected, _arg_acceptPartial)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendSocketKeepaliveEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1514,9 +1534,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendSocketKeepaliveEvent(ctx, _arg_slot, _arg_reason)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendUnderlyingNetworks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_networks []Network
 		{
 			_count, _err := _data.ReadInt32()
@@ -1529,22 +1552,27 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 			if _count >= 0 {
 				_arg_networks = make([]Network, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_networks[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_networks[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendUnderlyingNetworks(ctx, _arg_networks)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendEpsQosSessionAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callbackId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1573,9 +1601,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendEpsQosSessionAvailable(ctx, _arg_callbackId, _arg_session, _arg_attributes)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendNrQosSessionAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callbackId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1604,9 +1635,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendNrQosSessionAvailable(ctx, _arg_callbackId, _arg_session, _arg_attributes)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendQosSessionLost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_qosCallbackId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1623,9 +1657,12 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendQosSessionLost(ctx, _arg_qosCallbackId, _arg_session)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendQosCallbackError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_qosCallbackId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1634,23 +1671,32 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendQosCallbackError(ctx, _arg_qosCallbackId, _arg_exceptionType)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendTeardownDelayMs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_teardownDelayMs, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendTeardownDelayMs(ctx, _arg_teardownDelayMs)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendLingerDuration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_durationMs, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendLingerDuration(ctx, _arg_durationMs)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendAddDscpPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_policy *DscpPolicy
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1662,24 +1708,34 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendAddDscpPolicy(ctx, _arg_policy)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendRemoveDscpPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policyId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendRemoveDscpPolicy(ctx, _arg_policyId)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendRemoveAllDscpPolicies:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendRemoveAllDscpPolicies(ctx)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendUnregisterAfterReplacement:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeoutMillis, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendUnregisterAfterReplacement(ctx, _arg_timeoutMillis)
 		return nil, _err
 	default:

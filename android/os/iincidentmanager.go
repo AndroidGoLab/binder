@@ -566,6 +566,18 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -584,6 +596,7 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -667,6 +680,18 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IncidentManagerIncidentReport
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -677,6 +702,7 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -760,6 +786,9 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -835,6 +864,9 @@ func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -896,13 +928,15 @@ func (s *IncidentManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIIncidentManagerReportIncident:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_args IncidentReportArgs
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -916,9 +950,12 @@ func (s *IncidentManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReportIncident(ctx, _arg_args)
 		return nil, _err
 	case TransactionIIncidentManagerReportIncidentToStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_args IncidentReportArgs
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -941,14 +978,17 @@ func (s *IncidentManagerStub) OnTransaction(
 				_arg_listener = NewIncidentReportStatusListenerProxy(_listenerBinder)
 			}
 		}
-		_arg_stream, _err := _data.ReadFileDescriptor()
+		_arg_stream, _err := _data.ReadTypedFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportIncidentToStream(ctx, _arg_args, _arg_listener, _arg_stream)
 		return nil, _err
 	case TransactionIIncidentManagerReportIncidentToDumpstate:
-		_arg_stream, _err := _data.ReadFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_stream, _err := _data.ReadTypedFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -962,9 +1002,12 @@ func (s *IncidentManagerStub) OnTransaction(
 				_arg_listener = NewIncidentReportStatusListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportIncidentToDumpstate(ctx, _arg_stream, _arg_listener)
 		return nil, _err
 	case TransactionIIncidentManagerRegisterSection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -983,20 +1026,29 @@ func (s *IncidentManagerStub) OnTransaction(
 				_arg_callback = NewIncidentDumpCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterSection(ctx, _arg_id, _arg_name, _arg_callback)
 		return nil, _err
 	case TransactionIIncidentManagerUnregisterSection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterSection(ctx, _arg_id)
 		return nil, _err
 	case TransactionIIncidentManagerSystemRunning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SystemRunning(ctx)
 		return nil, _err
 	case TransactionIIncidentManagerGetIncidentReportList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1006,6 +1058,7 @@ func (s *IncidentManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIncidentReportList(ctx, _arg_pkg, _arg_cls)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1023,6 +1076,8 @@ func (s *IncidentManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIncidentManagerGetIncidentReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1036,6 +1091,7 @@ func (s *IncidentManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IncidentManagerIncidentReport
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIncidentReport(ctx, _arg_pkg, _arg_cls, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1049,6 +1105,8 @@ func (s *IncidentManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIncidentManagerDeleteIncidentReports:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1061,6 +1119,7 @@ func (s *IncidentManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteIncidentReports(ctx, _arg_pkg, _arg_cls, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1070,10 +1129,13 @@ func (s *IncidentManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncidentManagerDeleteAllIncidentReports:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteAllIncidentReports(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {

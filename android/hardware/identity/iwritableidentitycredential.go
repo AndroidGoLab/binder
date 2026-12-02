@@ -152,6 +152,18 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Certificate
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -164,17 +176,20 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 	if _count >= 0 {
 		_result = make([]Certificate, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -264,6 +279,9 @@ func (p *WritableIdentityCredentialProxy) StartPersonalization(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -361,6 +379,18 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SecureAccessControlProfile
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -371,6 +401,7 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -468,6 +499,9 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -551,11 +585,24 @@ func (p *WritableIdentityCredentialProxy) AddEntryValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -635,6 +682,20 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outCredentialData, _outProofOfProvisioningSignature, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outCredentialData []byte
+		_outCredentialData = _zero_outCredentialData
+		var _zero_outProofOfProvisioningSignature []byte
+		_outProofOfProvisioningSignature = _zero_outProofOfProvisioningSignature
+	}()
 	if _paramMap == nil {
 		_outCredentialData, _err = _reply.ReadByteArray()
 		if _err != nil {
@@ -660,6 +721,7 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outCredentialData, _outProofOfProvisioningSignature, nil
 }
@@ -735,6 +797,9 @@ func (p *WritableIdentityCredentialProxy) SetExpectedProofOfProvisioningSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -830,6 +895,9 @@ func (p *WritableIdentityCredentialProxy) SetRemotelyProvisionedAttestationKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -887,13 +955,15 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWritableIdentityCredentialGetAttestationCertificate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attestationApplicationId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -912,6 +982,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		var _result []Certificate
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAttestationCertificate(ctx, _arg_attestationApplicationId, _arg_attestationChallenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -930,6 +1001,8 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialStartPersonalization:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessControlProfileCount, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -953,6 +1026,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartPersonalization(ctx, _arg_accessControlProfileCount, _arg_entryCounts)
 		_reply := parcel.New()
 		if _err != nil {
@@ -962,6 +1036,8 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialAddAccessControlProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -991,6 +1067,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			return nil, _err
 		}
 		var _result SecureAccessControlProfile
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddAccessControlProfile(ctx, _arg_id, _arg_readerCertificate, _arg_userAuthenticationRequired, _arg_timeoutMillis, _arg_secureUserId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1004,6 +1081,8 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialBeginAddEntry:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessControlProfileIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1035,6 +1114,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.BeginAddEntry(ctx, _arg_accessControlProfileIds, _arg_nameSpace, _arg_name, _arg_entrySize)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1044,6 +1124,8 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialAddEntryValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_content []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1054,6 +1136,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddEntryValue(ctx, _arg_content)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1068,6 +1151,8 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialFinishAddingEntries:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_credentialDataLen int
 		{
 			_outLen, _err := _data.ReadInt32()
@@ -1093,6 +1178,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		var _arg_credentialData []byte
 		var _arg_proofOfProvisioningSignature []byte
 		var _err error
+		_decodeScope.Commit()
 		_arg_credentialData, _arg_proofOfProvisioningSignature, _err = s.Impl.FinishAddingEntries(ctx, _arg_credentialDataLen, _arg_proofOfProvisioningSignatureLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1112,10 +1198,13 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialSetExpectedProofOfProvisioningSize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_expectedProofOfProvisioningSize, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetExpectedProofOfProvisioningSize(ctx, _arg_expectedProofOfProvisioningSize)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1125,6 +1214,8 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attestationKeyBlob []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1142,6 +1233,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			_arg_attestationCertificate = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetRemotelyProvisionedAttestationKey(ctx, _arg_attestationKeyBlob, _arg_attestationCertificate)
 		_reply := parcel.New()
 		if _err != nil {

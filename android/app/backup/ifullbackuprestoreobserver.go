@@ -537,44 +537,65 @@ func (s *FullBackupRestoreObserverStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFullBackupRestoreObserverOnStartBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStartBackup(ctx)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnBackupPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBackupPackage(ctx, _arg_name)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnEndBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnEndBackup(ctx)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnStartRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStartRestore(ctx)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnRestorePackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRestorePackage(ctx, _arg_name)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnEndRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnEndRestore(ctx)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnTimeout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTimeout(ctx)
 		return nil, _err
 	default:

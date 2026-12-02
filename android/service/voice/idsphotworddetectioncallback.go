@@ -224,13 +224,15 @@ func (s *DspHotwordDetectionCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDspHotwordDetectionCallbackOnDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hotwordDetectedResult HotwordDetectedResult
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -244,9 +246,12 @@ func (s *DspHotwordDetectionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDetected(ctx, _arg_hotwordDetectedResult)
 		return nil, _err
 	case TransactionIDspHotwordDetectionCallbackOnRejected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result HotwordRejectedResult
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -260,6 +265,7 @@ func (s *DspHotwordDetectionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRejected(ctx, _arg_result)
 		return nil, _err
 	default:

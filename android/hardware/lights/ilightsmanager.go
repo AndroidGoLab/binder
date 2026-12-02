@@ -119,6 +119,18 @@ func (p *LightsManagerProxy) GetLights(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Light
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -131,17 +143,20 @@ func (p *LightsManagerProxy) GetLights(
 	if _count >= 0 {
 		_result = make([]Light, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -217,6 +232,18 @@ func (p *LightsManagerProxy) GetLightState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LightState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -227,6 +254,7 @@ func (p *LightsManagerProxy) GetLightState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -318,6 +346,9 @@ func (p *LightsManagerProxy) OpenSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -405,6 +436,9 @@ func (p *LightsManagerProxy) CloseSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -534,6 +568,9 @@ func (p *LightsManagerProxy) SetLightStates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -585,15 +622,18 @@ func (s *LightsManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILightsManagerGetLights:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Light
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLights(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -614,11 +654,14 @@ func (s *LightsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILightsManagerGetLightState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lightId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result LightState
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLightState(ctx, _arg_lightId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -632,6 +675,8 @@ func (s *LightsManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILightsManagerOpenSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -644,6 +689,7 @@ func (s *LightsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OpenSession(ctx, _arg_sessionToken, _arg_priority)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -665,6 +711,8 @@ func (s *LightsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILightsManagerCloseSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -674,6 +722,7 @@ func (s *LightsManagerStub) OnTransaction(
 			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CloseSession(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -695,6 +744,8 @@ func (s *LightsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILightsManagerSetLightStates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionToken binder.IBinder
 		{
 			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -734,19 +785,22 @@ func (s *LightsManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_states = make([]LightState, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_states[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_states[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetLightStates(ctx, _arg_sessionToken, _arg_lightIds, _arg_states)
 		_reply := parcel.New()
 		_replyOwned := true

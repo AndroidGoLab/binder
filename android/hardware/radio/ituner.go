@@ -165,6 +165,9 @@ func (p *TunerProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -236,11 +239,24 @@ func (p *TunerProxy) IsClosed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -322,6 +338,9 @@ func (p *TunerProxy) SetConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -393,6 +412,18 @@ func (p *TunerProxy) GetConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result RadioManagerBandConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -403,6 +434,7 @@ func (p *TunerProxy) GetConfiguration(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -478,6 +510,9 @@ func (p *TunerProxy) SetMuted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -549,11 +584,24 @@ func (p *TunerProxy) IsMuted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -633,6 +681,9 @@ func (p *TunerProxy) Step(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -712,6 +763,9 @@ func (p *TunerProxy) Seek(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -793,6 +847,9 @@ func (p *TunerProxy) Tune(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -864,6 +921,9 @@ func (p *TunerProxy) Cancel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -935,6 +995,9 @@ func (p *TunerProxy) CancelAnnouncement(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1010,10 +1073,23 @@ func (p *TunerProxy) GetImage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result graphics.Bitmap
+		_result = _zero_result
+	}()
 
 	if _err := fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteResult); _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1085,11 +1161,24 @@ func (p *TunerProxy) StartBackgroundScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1171,6 +1260,9 @@ func (p *TunerProxy) StartProgramListUpdates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1242,6 +1334,9 @@ func (p *TunerProxy) StopProgramListUpdates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1317,11 +1412,24 @@ func (p *TunerProxy) IsConfigFlagSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1397,11 +1505,24 @@ func (p *TunerProxy) IsConfigFlagSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1481,6 +1602,9 @@ func (p *TunerProxy) SetConfigFlag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1572,6 +1696,18 @@ func (p *TunerProxy) SetParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[string]string
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -1580,7 +1716,9 @@ func (p *TunerProxy) SetParameters(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string]string, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
@@ -1589,10 +1727,24 @@ func (p *TunerProxy) SetParameters(
 				if _err != nil {
 					return _result, _err
 				}
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
+				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1682,6 +1834,18 @@ func (p *TunerProxy) GetParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[string]string
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -1690,7 +1854,9 @@ func (p *TunerProxy) GetParameters(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string]string, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
@@ -1699,10 +1865,24 @@ func (p *TunerProxy) GetParameters(
 				if _err != nil {
 					return _result, _err
 				}
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
+				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1784,14 +1964,17 @@ func (s *TunerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITunerClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1801,8 +1984,11 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerIsClosed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1813,6 +1999,8 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerSetConfiguration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config RadioManagerBandConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1826,6 +2014,7 @@ func (s *TunerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetConfiguration(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1835,8 +2024,11 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerGetConfiguration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result RadioManagerBandConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfiguration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1850,10 +2042,13 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerSetMuted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mute, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMuted(ctx, _arg_mute)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1863,8 +2058,11 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerIsMuted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsMuted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1875,6 +2073,8 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerStep:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_directionDown, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1883,6 +2083,7 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Step(ctx, _arg_directionDown, _arg_skipSubChannel)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1892,6 +2093,8 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerSeek:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_directionDown, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1900,6 +2103,7 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Seek(ctx, _arg_directionDown, _arg_skipSubChannel)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1909,6 +2113,8 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerTune:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_selector ProgramSelector
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1922,6 +2128,7 @@ func (s *TunerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Tune(ctx, _arg_selector)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1931,7 +2138,10 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerCancel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Cancel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1941,7 +2151,10 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerCancelAnnouncement:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelAnnouncement(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1951,10 +2164,13 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerGetImage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_, _err = s.Impl.GetImage(ctx, _arg_id)
 		if _err == nil && true {
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
@@ -1968,8 +2184,11 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionITunerStartBackgroundScan:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartBackgroundScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1980,6 +2199,8 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerStartProgramListUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_filter ProgramListFilter
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1993,6 +2214,7 @@ func (s *TunerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartProgramListUpdates(ctx, _arg_filter)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2002,7 +2224,10 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerStopProgramListUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopProgramListUpdates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2012,11 +2237,14 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerIsConfigFlagSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flag, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsConfigFlagSupported(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2027,11 +2255,14 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerIsConfigFlagSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flag, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsConfigFlagSet(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2042,6 +2273,8 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerSetConfigFlag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flag, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2050,6 +2283,7 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetConfigFlag(ctx, _arg_flag, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2059,6 +2293,8 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerSetParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parameters map[string]string
 		{
 			_mapCount, _err := _data.ReadInt32()
@@ -2067,7 +2303,9 @@ func (s *TunerStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_parameters = make(map[string]string, _mapCount)
+				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
+					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
@@ -2076,12 +2314,26 @@ func (s *TunerStub) OnTransaction(
 					if _err != nil {
 						return nil, _err
 					}
+					_entryGroup := _data.GroupFDDecode(_entryMark)
+					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+						if _err := _oldGroup.Discard(); _err != nil {
+							return nil, _err
+						}
+						delete(_mapFDGroups, _mk)
+					}
+					if _entryGroup != nil {
+						if _mapFDGroups == nil {
+							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+						}
+						_mapFDGroups[_mk] = _entryGroup
+					}
 					_arg_parameters[_mk] = _mv
 				}
 			}
 		}
 		var _result map[string]string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetParameters(ctx, _arg_parameters)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2100,6 +2352,8 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerGetParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keys []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -2121,6 +2375,7 @@ func (s *TunerStub) OnTransaction(
 		}
 		var _result map[string]string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetParameters(ctx, _arg_keys)
 		_reply := parcel.New()
 		if _err != nil {

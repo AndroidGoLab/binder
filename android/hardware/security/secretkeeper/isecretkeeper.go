@@ -131,6 +131,18 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result authgraph.IAuthGraphKeyExchange
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -139,6 +151,7 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 	if _binder != nil {
 		_result = authgraph.NewAuthGraphKeyExchangeProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -222,11 +235,24 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -318,6 +344,9 @@ func (p *SecretkeeperProxy) DeleteIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -389,6 +418,9 @@ func (p *SecretkeeperProxy) DeleteAll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -438,15 +470,18 @@ func (s *SecretkeeperStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISecretkeeperGetAuthGraphKe:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result authgraph.IAuthGraphKeyExchange
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAuthGraphKe(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -471,6 +506,8 @@ func (s *SecretkeeperStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISecretkeeperProcessSecretManagementRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -481,6 +518,7 @@ func (s *SecretkeeperStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ProcessSecretManagementRequest(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
@@ -495,6 +533,8 @@ func (s *SecretkeeperStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecretkeeperDeleteIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ids []SecretId
 		{
 			_count, _err := _data.ReadInt32()
@@ -507,19 +547,22 @@ func (s *SecretkeeperStub) OnTransaction(
 			if _count >= 0 {
 				_arg_ids = make([]SecretId, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_ids[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_ids[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteIds(ctx, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -529,7 +572,10 @@ func (s *SecretkeeperStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecretkeeperDeleteAll:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteAll(ctx)
 		_reply := parcel.New()
 		if _err != nil {

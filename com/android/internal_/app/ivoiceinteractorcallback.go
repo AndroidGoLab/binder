@@ -665,13 +665,15 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVoiceInteractorCallbackDeliverConfirmationResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request IVoiceInteractorRequest
 		{
 			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -698,9 +700,12 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeliverConfirmationResult(ctx, _arg_request, _arg_confirmed, _arg_result)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDeliverPickOptionResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request IVoiceInteractorRequest
 		{
 			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -727,13 +732,15 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_selections = make([]types.VoiceInteractorPickOptionRequestOption, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_selections[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_selections[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -751,9 +758,12 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeliverPickOptionResult(ctx, _arg_request, _arg_finished, _arg_selections, _arg_result)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDeliverCompleteVoiceResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request IVoiceInteractorRequest
 		{
 			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -777,9 +787,12 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeliverCompleteVoiceResult(ctx, _arg_request, _arg_result)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDeliverAbortVoiceResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request IVoiceInteractorRequest
 		{
 			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -803,9 +816,12 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeliverAbortVoiceResult(ctx, _arg_request, _arg_result)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDeliverCommandResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request IVoiceInteractorRequest
 		{
 			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -832,9 +848,12 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeliverCommandResult(ctx, _arg_request, _arg_finished, _arg_result)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDeliverCancel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request IVoiceInteractorRequest
 		{
 			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -846,10 +865,14 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeliverCancel(ctx, _arg_request)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDestroy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Destroy(ctx)
 		return nil, _err
 	default:

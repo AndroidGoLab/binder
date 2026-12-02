@@ -152,6 +152,18 @@ func (p *FilterProxy) GetQueueDesc(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outQueue, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outQueue fmq.MQDescriptor
+		_outQueue = _zero_outQueue
+	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
@@ -182,6 +194,7 @@ func (p *FilterProxy) GetQueueDesc(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outQueue, nil
 }
@@ -253,6 +266,9 @@ func (p *FilterProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -334,6 +350,9 @@ func (p *FilterProxy) Configure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -415,6 +434,9 @@ func (p *FilterProxy) ConfigureAvStreamType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -490,6 +512,9 @@ func (p *FilterProxy) ConfigureIpCid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -565,6 +590,9 @@ func (p *FilterProxy) ConfigureMonitorEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -636,6 +664,9 @@ func (p *FilterProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -707,6 +738,9 @@ func (p *FilterProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -778,6 +812,9 @@ func (p *FilterProxy) Flush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -850,6 +887,20 @@ func (p *FilterProxy) GetAvSharedHandle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outAvMemory, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+		var _zero_outAvMemory common.NativeHandle
+		_outAvMemory = _zero_outAvMemory
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
@@ -885,6 +936,7 @@ func (p *FilterProxy) GetAvSharedHandle(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outAvMemory, nil
 }
@@ -956,11 +1008,24 @@ func (p *FilterProxy) GetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1032,11 +1097,24 @@ func (p *FilterProxy) GetId64Bit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1122,6 +1200,9 @@ func (p *FilterProxy) ReleaseAvHandle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1209,6 +1290,9 @@ func (p *FilterProxy) SetDataSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1290,6 +1374,9 @@ func (p *FilterProxy) SetDelayHint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1361,15 +1448,18 @@ func (s *FilterStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFilterGetQueueDesc:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_queue fmq.MQDescriptor
 		var _err error
+		_decodeScope.Commit()
 		_arg_queue, _err = s.Impl.GetQueueDesc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1383,7 +1473,10 @@ func (s *FilterStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFilterClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1393,6 +1486,8 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterConfigure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_settings DemuxFilterSettings
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1406,6 +1501,7 @@ func (s *FilterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Configure(ctx, _arg_settings)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1415,6 +1511,8 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterConfigureAvStreamType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_avStreamType AvStreamType
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1428,6 +1526,7 @@ func (s *FilterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ConfigureAvStreamType(ctx, _arg_avStreamType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1437,10 +1536,13 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterConfigureIpCid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ipCid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ConfigureIpCid(ctx, _arg_ipCid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1450,10 +1552,13 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterConfigureMonitorEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_monitorEventTypes, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ConfigureMonitorEvent(ctx, _arg_monitorEventTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1463,7 +1568,10 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1473,7 +1581,10 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1483,7 +1594,10 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterFlush:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1493,9 +1607,12 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterGetAvSharedHandle:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _arg_avMemory common.NativeHandle
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_avMemory, _err = s.Impl.GetAvSharedHandle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1510,8 +1627,11 @@ func (s *FilterStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFilterGetId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1522,8 +1642,11 @@ func (s *FilterStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIFilterGetId64Bit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetId64Bit(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1534,6 +1657,8 @@ func (s *FilterStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIFilterReleaseAvHandle:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_avMemory common.NativeHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1550,6 +1675,7 @@ func (s *FilterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseAvHandle(ctx, _arg_avMemory, _arg_avDataId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1559,6 +1685,8 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterSetDataSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_filter IFilter
 		{
 			_filterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1570,6 +1698,7 @@ func (s *FilterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetDataSource(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1591,6 +1720,8 @@ func (s *FilterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFilterSetDelayHint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hint FilterDelayHint
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1604,6 +1735,7 @@ func (s *FilterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetDelayHint(ctx, _arg_hint)
 		_reply := parcel.New()
 		if _err != nil {

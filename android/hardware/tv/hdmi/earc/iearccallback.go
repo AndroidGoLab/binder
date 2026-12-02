@@ -228,13 +228,15 @@ func (s *EArcCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEArcCallbackOnStateChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_status, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -244,9 +246,12 @@ func (s *EArcCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStateChange(ctx, _arg_status, _arg_portId)
 		return nil, _err
 	case TransactionIEArcCallbackOnCapabilitiesReported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_rawCapabilities []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -259,6 +264,7 @@ func (s *EArcCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCapabilitiesReported(ctx, _arg_rawCapabilities, _arg_portId)
 		return nil, _err
 	default:

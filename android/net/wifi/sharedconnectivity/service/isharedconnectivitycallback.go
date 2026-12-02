@@ -516,13 +516,15 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISharedConnectivityCallbackOnHotspotNetworksUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_networks []app.HotspotNetwork
 		{
 			_marker, _err := _data.ReadInt32()
@@ -537,9 +539,12 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnHotspotNetworksUpdated(ctx, _arg_networks)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_status *app.HotspotNetworkConnectionStatus
 		{
 			_marker, _err := _data.ReadInt32()
@@ -551,9 +556,12 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnHotspotNetworkConnectionStatusChanged(ctx, _arg_status)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnKnownNetworksUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_networks []app.KnownNetwork
 		{
 			_marker, _err := _data.ReadInt32()
@@ -568,9 +576,12 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnKnownNetworksUpdated(ctx, _arg_networks)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_status *app.KnownNetworkConnectionStatus
 		{
 			_marker, _err := _data.ReadInt32()
@@ -582,9 +593,12 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnKnownNetworkConnectionStatusChanged(ctx, _arg_status)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnSharedConnectivitySettingsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_state *app.SharedConnectivitySettingsState
 		{
 			_marker, _err := _data.ReadInt32()
@@ -596,10 +610,14 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSharedConnectivitySettingsChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnServiceConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnServiceConnected(ctx)
 		return nil, _err
 	default:

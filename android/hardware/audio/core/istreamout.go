@@ -162,6 +162,18 @@ func (p *StreamOutProxy) GetStreamCommon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IStreamCommon
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -170,6 +182,7 @@ func (p *StreamOutProxy) GetStreamCommon(
 	if _binder != nil {
 		_result = NewStreamCommonProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -251,6 +264,9 @@ func (p *StreamOutProxy) UpdateMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -332,6 +348,9 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -403,6 +422,18 @@ func (p *StreamOutProxy) GetHwVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []float32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -421,6 +452,7 @@ func (p *StreamOutProxy) GetHwVolume(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -506,6 +538,9 @@ func (p *StreamOutProxy) SetHwVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -577,11 +612,24 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -657,6 +705,9 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -728,12 +779,25 @@ func (p *StreamOutProxy) GetDualMonoMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result audioCommon.AudioDualMonoMode
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = audioCommon.AudioDualMonoMode(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -809,6 +873,9 @@ func (p *StreamOutProxy) SetDualMonoMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -880,6 +947,18 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []audioCommon.AudioLatencyMode
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -899,6 +978,7 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 			_result[_i] = audioCommon.AudioLatencyMode(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -974,6 +1054,9 @@ func (p *StreamOutProxy) SetLatencyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1045,6 +1128,18 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result audioCommon.AudioPlaybackRate
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1055,6 +1150,7 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1136,6 +1232,9 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1215,6 +1314,9 @@ func (p *StreamOutProxy) SelectPresentation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1284,15 +1386,18 @@ func (s *StreamOutStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIStreamOutGetStreamCommon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IStreamCommon
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStreamCommon(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1317,6 +1422,8 @@ func (s *StreamOutStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStreamOutUpdateMetadata:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sourceMetadata common.SourceMetadata
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1330,6 +1437,7 @@ func (s *StreamOutStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateMetadata(ctx, _arg_sourceMetadata)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1339,6 +1447,8 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutUpdateOffloadMetadata:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_offloadMetadata common.AudioOffloadMetadata
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1352,6 +1462,7 @@ func (s *StreamOutStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateOffloadMetadata(ctx, _arg_offloadMetadata)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1361,8 +1472,11 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetHwVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHwVolume(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1378,6 +1492,8 @@ func (s *StreamOutStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStreamOutSetHwVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_channelVolumes []float32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1398,6 +1514,7 @@ func (s *StreamOutStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetHwVolume(ctx, _arg_channelVolumes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1407,8 +1524,11 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetAudioDescriptionMixLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAudioDescriptionMixLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1419,10 +1539,13 @@ func (s *StreamOutStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIStreamOutSetAudioDescriptionMixLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_leveldB, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAudioDescriptionMixLevel(ctx, _arg_leveldB)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1432,8 +1555,11 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetDualMonoMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result audioCommon.AudioDualMonoMode
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDualMonoMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1444,11 +1570,14 @@ func (s *StreamOutStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIStreamOutSetDualMonoMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_mode := audioCommon.AudioDualMonoMode(_raw_mode)
+		_decodeScope.Commit()
 		_err = s.Impl.SetDualMonoMode(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1458,8 +1587,11 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetRecommendedLatencyModes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []audioCommon.AudioLatencyMode
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecommendedLatencyModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1475,11 +1607,14 @@ func (s *StreamOutStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStreamOutSetLatencyMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_mode, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_mode := audioCommon.AudioLatencyMode(_raw_mode)
+		_decodeScope.Commit()
 		_err = s.Impl.SetLatencyMode(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1489,8 +1624,11 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetPlaybackRateParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result audioCommon.AudioPlaybackRate
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPlaybackRateParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1504,6 +1642,8 @@ func (s *StreamOutStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStreamOutSetPlaybackRateParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_playbackRate audioCommon.AudioPlaybackRate
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1517,6 +1657,7 @@ func (s *StreamOutStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetPlaybackRateParameters(ctx, _arg_playbackRate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1526,6 +1667,8 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutSelectPresentation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presentationId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1534,6 +1677,7 @@ func (s *StreamOutStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SelectPresentation(ctx, _arg_presentationId, _arg_programId)
 		_reply := parcel.New()
 		if _err != nil {

@@ -334,13 +334,15 @@ func (s *InlineSuggestionRenderServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInlineSuggestionRenderServiceRenderSuggestion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IInlineSuggestionUiCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -390,9 +392,12 @@ func (s *InlineSuggestionRenderServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RenderSuggestion(ctx, _arg_callback, _arg_presentation, _arg_width, _arg_height, _arg_hostInputToken, _arg_displayId, _arg_sessionId)
 		return nil, _err
 	case TransactionIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -406,9 +411,12 @@ func (s *InlineSuggestionRenderServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetInlineSuggestionsRendererInfo(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIInlineSuggestionRenderServiceDestroySuggestionViews:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -416,6 +424,7 @@ func (s *InlineSuggestionRenderServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DestroySuggestionViews(ctx, _arg_sessionId)
 		return nil, _err
 	default:

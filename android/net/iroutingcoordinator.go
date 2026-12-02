@@ -136,6 +136,9 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -218,6 +221,9 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -300,6 +306,9 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -379,6 +388,9 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -458,6 +470,9 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -537,6 +552,9 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -616,6 +634,9 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -671,13 +692,15 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRoutingCoordinatorAddRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -692,6 +715,7 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.RouteInfo _arg_route: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddRoute(ctx, _arg_netId, _arg_route)
 		_reply := parcel.New()
 		if _err != nil {
@@ -701,6 +725,8 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRoutingCoordinatorRemoveRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -715,6 +741,7 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.RouteInfo _arg_route: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveRoute(ctx, _arg_netId, _arg_route)
 		_reply := parcel.New()
 		if _err != nil {
@@ -724,6 +751,8 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRoutingCoordinatorUpdateRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -738,6 +767,7 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.RouteInfo _arg_route: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateRoute(ctx, _arg_netId, _arg_route)
 		_reply := parcel.New()
 		if _err != nil {
@@ -747,6 +777,8 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRoutingCoordinatorAddInterfaceToNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -755,6 +787,7 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddInterfaceToNetwork(ctx, _arg_netId, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -764,6 +797,8 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRoutingCoordinatorRemoveInterfaceFromNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -772,6 +807,7 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveInterfaceFromNetwork(ctx, _arg_netId, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -781,6 +817,8 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRoutingCoordinatorAddInterfaceForward:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fromIface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -789,6 +827,7 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddInterfaceForward(ctx, _arg_fromIface, _arg_toIface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -798,6 +837,8 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRoutingCoordinatorRemoveInterfaceForward:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fromIface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -806,6 +847,7 @@ func (s *RoutingCoordinatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveInterfaceForward(ctx, _arg_fromIface, _arg_toIface)
 		_reply := parcel.New()
 		if _err != nil {

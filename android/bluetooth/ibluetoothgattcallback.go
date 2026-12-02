@@ -1512,13 +1512,15 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothGattCallbackOnClientRegistered:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1527,9 +1529,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnClientRegistered(ctx, _arg_status, _arg_clientIf)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnClientConnectionState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1562,9 +1567,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnClientConnectionState(ctx, _arg_status, _arg_clientIf, _arg_connected_sinceAPI36, _arg_connected_untilAPI35, _arg_device, _arg_address)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnPhyUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1593,9 +1601,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPhyUpdate(ctx, _arg_address, _arg_device, _arg_txPhy, _arg_rxPhy, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnPhyRead:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1624,9 +1635,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPhyRead(ctx, _arg_address, _arg_device, _arg_txPhy, _arg_rxPhy, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnSearchComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1655,13 +1669,15 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_services = make([]BluetoothGattService, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_services[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_services[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1671,9 +1687,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSearchComplete(ctx, _arg_address, _arg_device, _arg_services, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnCharacteristicRead:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1706,9 +1725,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCharacteristicRead(ctx, _arg_address, _arg_device, _arg_status, _arg_handle, _arg_value)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnCharacteristicWrite:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1741,9 +1763,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCharacteristicWrite(ctx, _arg_address, _arg_device, _arg_status, _arg_handle, _arg_value)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnExecuteWrite:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1764,9 +1789,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnExecuteWrite(ctx, _arg_address, _arg_device, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnDescriptorRead:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1799,9 +1827,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDescriptorRead(ctx, _arg_address, _arg_device, _arg_status, _arg_handle, _arg_value)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnDescriptorWrite:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1834,9 +1865,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDescriptorWrite(ctx, _arg_address, _arg_device, _arg_status, _arg_handle, _arg_value)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnNotify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1865,9 +1899,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotify(ctx, _arg_address, _arg_device, _arg_handle, _arg_value)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnReadRemoteRssi:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1892,9 +1929,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnReadRemoteRssi(ctx, _arg_address, _arg_device, _arg_rssi, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnConfigureMTU:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1919,9 +1959,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConfigureMTU(ctx, _arg_address, _arg_device, _arg_mtu, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnConnectionUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1954,9 +1997,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectionUpdated(ctx, _arg_address, _arg_device, _arg_interval, _arg_latency, _arg_timeout, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnServiceChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1973,9 +2019,12 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnServiceChanged(ctx, _arg_address, _arg_device)
 		return nil, _err
 	case TransactionIBluetoothGattCallbackOnSubrateChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2012,6 +2061,7 @@ func (s *BluetoothGattCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSubrateChange(ctx, _arg_address, _arg_device, _arg_subrateMode, _arg_status_param3, _arg_contNum, _arg_timeout, _arg_status_untilAPI35)
 		return nil, _err
 	default:

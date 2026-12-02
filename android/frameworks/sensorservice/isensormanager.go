@@ -153,6 +153,18 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDirectReportChannel
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -161,6 +173,7 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 	if _binder != nil {
 		_result = NewDirectReportChannelProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -248,6 +261,18 @@ func (p *SensorManagerProxy) CreateEventQueue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IEventQueue
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -256,6 +281,7 @@ func (p *SensorManagerProxy) CreateEventQueue(
 	if _binder != nil {
 		_result = NewEventQueueProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -343,6 +369,18 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDirectReportChannel
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -351,6 +389,7 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 	if _binder != nil {
 		_result = NewDirectReportChannelProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -426,6 +465,18 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result sensors.SensorInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -436,6 +487,7 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -507,6 +559,18 @@ func (p *SensorManagerProxy) GetSensorList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []sensors.SensorInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -519,17 +583,20 @@ func (p *SensorManagerProxy) GetSensorList(
 	if _count >= 0 {
 		_result = make([]sensors.SensorInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -581,13 +648,15 @@ func (s *SensorManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISensorManagerCreateAshmemDirectChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_mem common.Ashmem
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -605,6 +674,7 @@ func (s *SensorManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IDirectReportChannel
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateAshmemDirectChannel(ctx, _arg_mem, _arg_size)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -629,6 +699,8 @@ func (s *SensorManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISensorManagerCreateEventQueue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IEventQueueCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -641,6 +713,7 @@ func (s *SensorManagerStub) OnTransaction(
 		}
 		var _result IEventQueue
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateEventQueue(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -665,7 +738,9 @@ func (s *SensorManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISensorManagerCreateGrallocDirectChannel:
-		_arg_buffer, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_buffer, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -674,6 +749,7 @@ func (s *SensorManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IDirectReportChannel
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateGrallocDirectChannel(ctx, _arg_buffer, _arg_size)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -698,12 +774,15 @@ func (s *SensorManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISensorManagerGetDefaultSensor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := sensors.SensorType(_raw_type_)
 		var _result sensors.SensorInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultSensor(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -717,8 +796,11 @@ func (s *SensorManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISensorManagerGetSensorList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []sensors.SensorInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorList(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -239,13 +239,15 @@ func (s *SoundDoseIHalSoundDoseCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_currentDbA, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
@@ -262,9 +264,12 @@ func (s *SoundDoseIHalSoundDoseCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnMomentaryExposureWarning(ctx, _arg_currentDbA, _arg_audioDevice)
 		return nil, _err
 	case TransactionISoundDoseIHalSoundDoseCallbackOnNewMelValues:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_melRecord ISoundDoseIHalSoundDoseCallbackMelRecord
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -290,6 +295,7 @@ func (s *SoundDoseIHalSoundDoseCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNewMelValues(ctx, _arg_melRecord, _arg_audioDevice)
 		return nil, _err
 	default:

@@ -135,6 +135,9 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -206,6 +209,18 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WebViewProviderResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -216,6 +231,7 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -291,11 +307,24 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -367,6 +396,18 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []WebViewProviderInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -379,17 +420,20 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	if _count >= 0 {
 		_result = make([]WebViewProviderInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -461,6 +505,18 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []WebViewProviderInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -473,17 +529,20 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	if _count >= 0 {
 		_result = make([]WebViewProviderInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -555,11 +614,24 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -631,6 +703,18 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.PackageInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -641,6 +725,7 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -712,11 +797,24 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -792,6 +890,9 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -863,6 +964,18 @@ func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WebViewProviderInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -873,6 +986,7 @@ func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -934,14 +1048,17 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWebViewUpdateServiceNotifyRelroCreationCompleted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRelroCreationCompleted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -951,8 +1068,11 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceWaitForAndGetProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result WebViewProviderResponse
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.WaitForAndGetProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -966,11 +1086,14 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceChangeProviderAndSetting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newProvider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ChangeProviderAndSetting(ctx, _arg_newProvider)
 		_reply := parcel.New()
 		if _err != nil {
@@ -981,8 +1104,11 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetValidWebViewPackages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []WebViewProviderInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetValidWebViewPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1003,8 +1129,11 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetAllWebViewPackages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []WebViewProviderInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllWebViewPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1025,8 +1154,11 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetCurrentWebViewPackageName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentWebViewPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1037,8 +1169,11 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetCurrentWebViewPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.PackageInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentWebViewPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1052,8 +1187,11 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceIsMultiProcessEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsMultiProcessEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1064,10 +1202,13 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceEnableMultiProcess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableMultiProcess(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1077,8 +1218,11 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetDefaultWebViewPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result WebViewProviderInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultWebViewPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {

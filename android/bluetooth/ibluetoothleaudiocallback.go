@@ -526,13 +526,15 @@ func (s *BluetoothLeAudioCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothLeAudioCallbackOnCodecConfigChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -549,9 +551,12 @@ func (s *BluetoothLeAudioCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCodecConfigChanged(ctx, _arg_groupId, _arg_status)
 		return nil, _err
 	case TransactionIBluetoothLeAudioCallbackOnGroupNodeAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -568,9 +573,12 @@ func (s *BluetoothLeAudioCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupNodeAdded(ctx, _arg_device, _arg_groupId)
 		return nil, _err
 	case TransactionIBluetoothLeAudioCallbackOnGroupNodeRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -587,9 +595,12 @@ func (s *BluetoothLeAudioCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupNodeRemoved(ctx, _arg_device, _arg_groupId)
 		return nil, _err
 	case TransactionIBluetoothLeAudioCallbackOnGroupStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -598,9 +609,12 @@ func (s *BluetoothLeAudioCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupStatusChanged(ctx, _arg_groupId, _arg_groupStatus)
 		return nil, _err
 	case TransactionIBluetoothLeAudioCallbackOnGroupStreamStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -609,13 +623,17 @@ func (s *BluetoothLeAudioCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupStreamStatusChanged(ctx, _arg_groupId, _arg_groupStreamStatus)
 		return nil, _err
 	case TransactionIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBroadcastToUnicastFallbackGroupChanged(ctx, _arg_groupId)
 		return nil, _err
 	default:

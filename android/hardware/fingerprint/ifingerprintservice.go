@@ -262,6 +262,18 @@ func (p *FingerprintServiceProxy) CreateTestSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result biometrics.ITestSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -270,6 +282,7 @@ func (p *FingerprintServiceProxy) CreateTestSession(
 	if _binder != nil {
 		_result = biometrics.NewTestSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -349,11 +362,24 @@ func (p *FingerprintServiceProxy) DumpSensorServiceStateProto(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -429,6 +455,18 @@ func (p *FingerprintServiceProxy) GetSensorPropertiesInternal(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []FingerprintSensorPropertiesInternal
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -441,17 +479,20 @@ func (p *FingerprintServiceProxy) GetSensorPropertiesInternal(
 	if _count >= 0 {
 		_result = make([]FingerprintSensorPropertiesInternal, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -531,6 +572,18 @@ func (p *FingerprintServiceProxy) GetSensorProperties(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result FingerprintSensorPropertiesInternal
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -541,6 +594,7 @@ func (p *FingerprintServiceProxy) GetSensorProperties(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -650,11 +704,24 @@ func (p *FingerprintServiceProxy) Authenticate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -760,11 +827,24 @@ func (p *FingerprintServiceProxy) DetectFingerprint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -890,6 +970,9 @@ func (p *FingerprintServiceProxy) PrepareForAuthentication(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -969,6 +1052,9 @@ func (p *FingerprintServiceProxy) StartPreparedClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1067,6 +1153,9 @@ func (p *FingerprintServiceProxy) CancelAuthentication(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1162,6 +1251,9 @@ func (p *FingerprintServiceProxy) CancelFingerprintDetect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1261,6 +1353,9 @@ func (p *FingerprintServiceProxy) CancelAuthenticationFromService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1381,11 +1476,24 @@ func (p *FingerprintServiceProxy) Enroll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1477,6 +1585,9 @@ func (p *FingerprintServiceProxy) CancelEnrollment(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1583,6 +1694,9 @@ func (p *FingerprintServiceProxy) Remove(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1685,6 +1799,9 @@ func (p *FingerprintServiceProxy) RemoveAll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1768,6 +1885,9 @@ func (p *FingerprintServiceProxy) Rename(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1849,6 +1969,18 @@ func (p *FingerprintServiceProxy) GetEnrolledFingerprints(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Fingerprint
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1861,17 +1993,20 @@ func (p *FingerprintServiceProxy) GetEnrolledFingerprints(
 	if _count >= 0 {
 		_result = make([]Fingerprint, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1950,11 +2085,24 @@ func (p *FingerprintServiceProxy) IsHardwareDetectedDeprecated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2034,11 +2182,24 @@ func (p *FingerprintServiceProxy) IsHardwareDetected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2145,6 +2306,9 @@ func (p *FingerprintServiceProxy) GenerateChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2247,6 +2411,9 @@ func (p *FingerprintServiceProxy) RevokeChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2328,11 +2495,24 @@ func (p *FingerprintServiceProxy) HasEnrolledFingerprintsDeprecated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2415,11 +2595,24 @@ func (p *FingerprintServiceProxy) HasEnrolledFingerprints(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2499,11 +2692,24 @@ func (p *FingerprintServiceProxy) GetLockoutModeForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2599,6 +2805,9 @@ func (p *FingerprintServiceProxy) InvalidateAuthenticatorId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2678,11 +2887,24 @@ func (p *FingerprintServiceProxy) GetAuthenticatorId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2786,6 +3008,9 @@ func (p *FingerprintServiceProxy) ResetLockout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2877,6 +3102,9 @@ func (p *FingerprintServiceProxy) AddLockoutResetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2948,11 +3176,24 @@ func (p *FingerprintServiceProxy) IsClientActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3040,6 +3281,9 @@ func (p *FingerprintServiceProxy) AddClientActiveCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3127,6 +3371,9 @@ func (p *FingerprintServiceProxy) RemoveClientActiveCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3208,6 +3455,9 @@ func (p *FingerprintServiceProxy) RegisterAuthenticatorsLegacy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3303,6 +3553,9 @@ func (p *FingerprintServiceProxy) RegisterAuthenticators(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3390,6 +3643,9 @@ func (p *FingerprintServiceProxy) AddAuthenticatorsRegisteredCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3479,6 +3735,9 @@ func (p *FingerprintServiceProxy) OnPointerDown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3568,6 +3827,9 @@ func (p *FingerprintServiceProxy) OnPointerUp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3651,6 +3913,9 @@ func (p *FingerprintServiceProxy) OnUdfpsUiEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3738,6 +4003,9 @@ func (p *FingerprintServiceProxy) SetUdfpsOverlayController(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3825,6 +4093,9 @@ func (p *FingerprintServiceProxy) SetSidefpsController(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3912,6 +4183,9 @@ func (p *FingerprintServiceProxy) RegisterAuthenticationStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3999,6 +4273,9 @@ func (p *FingerprintServiceProxy) UnregisterAuthenticationStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4086,6 +4363,9 @@ func (p *FingerprintServiceProxy) RegisterBiometricStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4335,13 +4615,15 @@ func (s *FingerprintServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFingerprintServiceCreateTestSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4360,6 +4642,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result biometrics.ITestSession
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateTestSession(ctx, _arg_sensorId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4384,6 +4667,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceDumpSensorServiceStateProto:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4393,6 +4678,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DumpSensorServiceStateProto(ctx, _arg_sensorId, _arg_clearSchedulerBuffer)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4403,11 +4689,14 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIFingerprintServiceGetSensorPropertiesInternal:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result []FingerprintSensorPropertiesInternal
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorPropertiesInternal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4428,6 +4717,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFingerprintServiceGetSensorProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4436,6 +4727,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result FingerprintSensorPropertiesInternal
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorProperties(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4449,6 +4741,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFingerprintServiceAuthenticate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4484,6 +4778,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Authenticate(ctx, _arg_token, _arg_operationId, _arg_receiver, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4506,6 +4801,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceDetectFingerprint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4538,6 +4835,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DetectFingerprint(ctx, _arg_token, _arg_receiver, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4560,6 +4858,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServicePrepareForAuthentication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4610,6 +4910,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareForAuthentication(ctx, _arg_token, _arg_operationId, _arg_sensorReceiver, _arg_options, _arg_requestId, _arg_cookie, _arg_allowBackgroundAuthentication, _arg_isForLegacyFingerprintManager)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4631,6 +4932,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceStartPreparedClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4639,6 +4942,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartPreparedClient(ctx, _arg_sensorId, _arg_cookie)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4648,6 +4952,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFingerprintServiceCancelAuthentication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4666,6 +4972,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelAuthentication(ctx, _arg_token, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4687,6 +4994,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceCancelFingerprintDetect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4702,6 +5011,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelFingerprintDetect(ctx, _arg_token, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4723,6 +5033,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceCancelAuthenticationFromService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4742,6 +5054,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelAuthenticationFromService(ctx, _arg_sensorId, _arg_token, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4763,6 +5076,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceEnroll:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4812,6 +5127,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Enroll(ctx, _arg_token, _arg_hardwareAuthToken, _arg_receiver, _arg_enrollReason, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4834,6 +5150,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceCancelEnrollment:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4846,6 +5164,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelEnrollment(ctx, _arg_token, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4867,6 +5186,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceRemove:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4895,6 +5216,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Remove(ctx, _arg_token, _arg_fingerId, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4916,6 +5238,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceRemoveAll:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4941,6 +5265,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAll(ctx, _arg_token, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4962,6 +5287,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceRename:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fingerId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4973,6 +5300,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Rename(ctx, _arg_fingerId, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4982,6 +5310,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFingerprintServiceGetEnrolledFingerprints:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -4993,6 +5323,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}
 		var _result []Fingerprint
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnrolledFingerprints(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5013,6 +5344,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFingerprintServiceIsHardwareDetectedDeprecated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5021,6 +5354,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHardwareDetectedDeprecated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5031,6 +5365,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFingerprintServiceIsHardwareDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5039,6 +5375,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHardwareDetected(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5049,6 +5386,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFingerprintServiceGenerateChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5077,6 +5416,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GenerateChallenge(ctx, _arg_token, _arg_sensorId, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5098,6 +5438,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceRevokeChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5120,6 +5462,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RevokeChallenge(ctx, _arg_token, _arg_sensorId, _arg_challenge)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5141,6 +5484,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceHasEnrolledFingerprintsDeprecated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5152,6 +5497,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasEnrolledFingerprintsDeprecated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5162,6 +5508,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFingerprintServiceHasEnrolledFingerprints:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5173,6 +5521,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasEnrolledFingerprints(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5183,6 +5532,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFingerprintServiceGetLockoutModeForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5191,6 +5542,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLockoutModeForUser(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5201,6 +5553,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIFingerprintServiceInvalidateAuthenticatorId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5218,6 +5572,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 				_arg_callback = biometrics.NewInvalidationCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InvalidateAuthenticatorId(ctx, _arg_sensorId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5239,6 +5594,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceGetAuthenticatorId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5247,6 +5604,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAuthenticatorId(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5257,6 +5615,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIFingerprintServiceResetLockout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5284,6 +5644,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetLockout(ctx, _arg_token, _arg_sensorId, _arg_hardwareAuthToken, _arg_opPackageNAame)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5305,6 +5666,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceAddLockoutResetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback biometrics.IBiometricServiceLockoutResetCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5319,6 +5682,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddLockoutResetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5340,8 +5704,11 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceIsClientActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsClientActive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5352,6 +5719,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFingerprintServiceAddClientActiveCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IFingerprintClientActiveCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5363,6 +5732,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddClientActiveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5384,6 +5754,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceRemoveClientActiveCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IFingerprintClientActiveCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5395,6 +5767,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveClientActiveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5416,6 +5789,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceRegisterAuthenticatorsLegacy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_fingerprintSensorConfigurations FingerprintSensorConfigurations
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5429,6 +5804,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterAuthenticatorsLegacy(ctx, _arg_fingerprintSensorConfigurations)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5438,6 +5814,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFingerprintServiceRegisterAuthenticators:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hidlSensors []FingerprintSensorPropertiesInternal
 		{
 			_count, _err := _data.ReadInt32()
@@ -5450,19 +5828,22 @@ func (s *FingerprintServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_hidlSensors = make([]FingerprintSensorPropertiesInternal, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_hidlSensors[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_hidlSensors[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterAuthenticators(ctx, _arg_hidlSensors)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5472,6 +5853,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFingerprintServiceAddAuthenticatorsRegisteredCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IFingerprintAuthenticatorsRegisteredCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5483,6 +5866,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddAuthenticatorsRegisteredCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5504,6 +5888,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceOnPointerDown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5524,6 +5910,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPointerDown(ctx, _arg_requestId, _arg_sensorId, _arg_pc)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5533,6 +5920,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFingerprintServiceOnPointerUp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5553,6 +5942,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPointerUp(ctx, _arg_requestId, _arg_sensorId, _arg_pc)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5562,6 +5952,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFingerprintServiceOnUdfpsUiEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_event, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5574,6 +5966,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUdfpsUiEvent(ctx, _arg_event, _arg_requestId, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5583,6 +5976,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFingerprintServiceSetUdfpsOverlayController:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_controller IUdfpsOverlayController
 		{
 			_controllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5594,6 +5989,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetUdfpsOverlayController(ctx, _arg_controller)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5615,6 +6011,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceSetSidefpsController:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_controller ISidefpsController
 		{
 			_controllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5626,6 +6024,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSidefpsController(ctx, _arg_controller)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5647,6 +6046,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceRegisterAuthenticationStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener biometrics.AuthenticationStateListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5658,6 +6059,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterAuthenticationStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5679,6 +6081,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceUnregisterAuthenticationStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener biometrics.AuthenticationStateListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5690,6 +6094,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterAuthenticationStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5711,6 +6116,8 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceRegisterBiometricStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener biometrics.IBiometricStateListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5722,6 +6129,7 @@ func (s *FingerprintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterBiometricStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5743,11 +6151,17 @@ func (s *FingerprintServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFingerprintServiceOnPowerPressed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPowerPressed(ctx)
 		return nil, _err
 	case TransactionIFingerprintServiceScheduleWatchdog:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleWatchdog(ctx)
 		return nil, _err
 	default:

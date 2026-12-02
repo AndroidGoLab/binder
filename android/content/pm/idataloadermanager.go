@@ -147,11 +147,24 @@ func (p *DataLoaderManagerProxy) BindToDataLoader(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -235,6 +248,18 @@ func (p *DataLoaderManagerProxy) GetDataLoader(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDataLoader
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -243,6 +268,7 @@ func (p *DataLoaderManagerProxy) GetDataLoader(
 	if _binder != nil {
 		_result = NewDataLoaderProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -318,6 +344,9 @@ func (p *DataLoaderManagerProxy) UnbindFromDataLoader(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -365,13 +394,15 @@ func (s *DataLoaderManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDataLoaderManagerBindToDataLoader:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -403,6 +434,7 @@ func (s *DataLoaderManagerStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.BindToDataLoader(ctx, _arg_id, _arg_params, _arg_bindDelayMs, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -425,11 +457,14 @@ func (s *DataLoaderManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDataLoaderManagerGetDataLoader:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dataLoaderId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IDataLoader
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDataLoader(ctx, _arg_dataLoaderId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -454,10 +489,13 @@ func (s *DataLoaderManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDataLoaderManagerUnbindFromDataLoader:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dataLoaderId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnbindFromDataLoader(ctx, _arg_dataLoaderId)
 		_reply := parcel.New()
 		if _err != nil {

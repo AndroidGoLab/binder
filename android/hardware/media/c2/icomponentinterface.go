@@ -115,6 +115,18 @@ func (p *ComponentInterfaceProxy) GetConfigurable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IConfigurable
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -123,6 +135,7 @@ func (p *ComponentInterfaceProxy) GetConfigurable(
 	if _binder != nil {
 		_result = NewConfigurableProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -166,15 +179,18 @@ func (s *ComponentInterfaceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIComponentInterfaceGetConfigurable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IConfigurable
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigurable(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

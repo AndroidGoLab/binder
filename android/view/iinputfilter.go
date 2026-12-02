@@ -291,13 +291,15 @@ func (s *InputFilterStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputFilterInstall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_host IInputFilterHost
 		{
 			_hostBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -309,13 +311,19 @@ func (s *InputFilterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Install(ctx, _arg_host)
 		return nil, _err
 	case TransactionIInputFilterUninstall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Uninstall(ctx)
 		return nil, _err
 	case TransactionIInputFilterFilterInputEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event InputEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -332,6 +340,7 @@ func (s *InputFilterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FilterInputEvent(ctx, _arg_event, _arg_policyFlags)
 		return nil, _err
 	default:

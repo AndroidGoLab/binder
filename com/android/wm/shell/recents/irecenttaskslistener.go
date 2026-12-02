@@ -290,17 +290,22 @@ func (s *RecentTasksListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRecentTasksListenerOnRecentTasksChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecentTasksChanged(ctx)
 		return nil, _err
 	case TransactionIRecentTasksListenerOnRunningTaskAppeared:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_taskInfo app.ActivityManagerRunningTaskInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -314,9 +319,12 @@ func (s *RecentTasksListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRunningTaskAppeared(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionIRecentTasksListenerOnRunningTaskVanished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_taskInfo app.ActivityManagerRunningTaskInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -330,6 +338,7 @@ func (s *RecentTasksListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRunningTaskVanished(ctx, _arg_taskInfo)
 		return nil, _err
 	default:

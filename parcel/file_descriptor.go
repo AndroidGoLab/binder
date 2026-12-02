@@ -14,63 +14,6 @@ const (
 	AbsentFileDescriptor int32 = -1
 )
 
-// ReplyFileDescriptor holds a scalar FD provisionally during typed reply decoding.
-// The zero value has not read a descriptor, and each slot reads at most once.
-//
-// Example: defer Finalize before decoding a descriptor followed by an out Bundle.
-type ReplyFileDescriptor struct {
-	fd   int32
-	read bool
-}
-
-// ReadRaw acquires a received raw descriptor without duplicating a borrowed number.
-//
-// Example: stage a generated FileDescriptor return until later fields decode.
-func (s *ReplyFileDescriptor) ReadRaw(p *Parcel) error {
-	fd, err := p.readFileDescriptor(fdReadStrict)
-	if err != nil {
-		return err
-	}
-	s.fd, s.read = fd, true
-	return nil
-}
-
-// ReadParcelable acquires a received ParcelFileDescriptor or stages its null value.
-//
-// Example: a null PFD succeeds without acquiring a descriptor.
-func (s *ReplyFileDescriptor) ReadParcelable(p *Parcel) error {
-	fd, err := p.readParcelFileDescriptor(fdReadStrict)
-	if err != nil {
-		return err
-	}
-	s.fd, s.read = fd, true
-	return nil
-}
-
-// Finalize commits a decoded field on success or closes its acquisition on failure.
-// An omitted field leaves the output unchanged, including caller-owned inout input.
-//
-// Example: defer Finalize with the generated method's named output and error.
-func (s *ReplyFileDescriptor) Finalize(
-	output *int32,
-	replyErr *error,
-) {
-	if !s.read {
-		return
-	}
-	s.read = false
-	if *replyErr == nil {
-		*output = s.fd
-		return
-	}
-	if s.fd == AbsentFileDescriptor {
-		return
-	}
-	if err := closeFileDescriptor(s.fd); err != nil {
-		*replyErr = errors.Join(*replyErr, fmt.Errorf("parcel: closing uncommitted reply descriptor: %w", err))
-	}
-}
-
 // FromReceivedBytes takes ownership of flat file descriptors identified by objects
 // and descriptors at the supplied absolute data offsets.
 // Successful descriptor reads or takes transfer ownership to the caller; Close

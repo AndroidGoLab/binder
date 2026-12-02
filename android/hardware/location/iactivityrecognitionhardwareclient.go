@@ -151,13 +151,15 @@ func (s *ActivityRecognitionHardwareClientStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIActivityRecognitionHardwareClientOnAvailabilityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isSupported, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -172,6 +174,7 @@ func (s *ActivityRecognitionHardwareClientStub) OnTransaction(
 				_arg_instance = NewActivityRecognitionHardwareProxy(_instanceBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAvailabilityChanged(ctx, _arg_isSupported, _arg_instance)
 		return nil, _err
 	default:

@@ -166,6 +166,18 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []BluetoothDevice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -178,17 +190,20 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	if _count >= 0 {
 		_result = make([]BluetoothDevice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -296,6 +311,18 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []BluetoothDevice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -308,17 +335,20 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	if _count >= 0 {
 		_result = make([]BluetoothDevice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -418,11 +448,24 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -526,11 +569,24 @@ func (p *BluetoothCsipSetCoordinatorProxy) SetConnectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -630,11 +686,24 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -734,6 +803,18 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []any
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -748,6 +829,7 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 		for _i := int32(0); _i < _count; _i++ {
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -847,6 +929,18 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[any]any
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -855,7 +949,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
@@ -864,10 +960,24 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 				if _err != nil {
 					return _result, _err
 				}
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
+				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -961,11 +1071,24 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDesiredGroupSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1067,6 +1190,18 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.ParcelUuid
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1077,6 +1212,7 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1176,6 +1312,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) UnlockGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1237,13 +1376,15 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothCsipSetCoordinatorGetConnectedDevices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attributionSource content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1258,6 +1399,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		}
 		var _result []BluetoothDevice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1290,6 +1432,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_states []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1323,6 +1467,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		}
 		var _result []BluetoothDevice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1355,6 +1500,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothCsipSetCoordinatorGetConnectionState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1381,6 +1528,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1403,6 +1551,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothCsipSetCoordinatorSetConnectionPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1432,6 +1582,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1454,6 +1605,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothCsipSetCoordinatorGetConnectionPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1480,6 +1633,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1502,6 +1656,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothCsipSetCoordinatorGetAllGroupIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1528,6 +1684,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		}
 		var _result []any
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllGroupIds(ctx, _arg_uuid, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1554,6 +1711,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1580,6 +1739,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		}
 		var _result map[any]any
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGroupUuidMapByDevice(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1610,6 +1770,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothCsipSetCoordinatorGetDesiredGroupSize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_group_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1627,6 +1789,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDesiredGroupSize(ctx, _arg_group_id, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1649,6 +1812,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothCsipSetCoordinatorLockGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1676,6 +1841,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 			}
 		}
 		var _result os.ParcelUuid
+		_decodeScope.Commit()
 		_result, _err = s.Impl.LockGroup(ctx, _arg_groupId, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1701,6 +1867,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothCsipSetCoordinatorUnlockGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lockUuid os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1726,6 +1894,7 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnlockGroup(ctx, _arg_lockUuid, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true

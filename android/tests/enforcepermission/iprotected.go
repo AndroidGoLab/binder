@@ -146,6 +146,9 @@ func (p *ProtectedProxy) ProtectedByInternet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -217,6 +220,9 @@ func (p *ProtectedProxy) ProtectedByVibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -288,6 +294,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -359,6 +368,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -430,6 +442,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -501,6 +516,9 @@ func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -572,6 +590,9 @@ func (p *ProtectedProxy) ProtectedByReadContacts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -643,6 +664,9 @@ func (p *ProtectedProxy) ProtectedByReadCalendar(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -714,6 +738,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -785,6 +812,9 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -856,6 +886,9 @@ func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -927,6 +960,9 @@ func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -998,6 +1034,9 @@ func (p *ProtectedProxy) NotProtected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1069,6 +1108,9 @@ func (p *ProtectedProxy) ManuallyProtected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1138,14 +1180,17 @@ func (s *ProtectedStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIProtectedProtectedByInternet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByInternet(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1155,7 +1200,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByVibrate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByVibrate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1165,7 +1213,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndVibrateImplicitly:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByInternetAndVibrateImplicitly(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1175,7 +1226,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndAccessNetworkStateImplicitly:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByInternetAndAccessNetworkStateImplicitly(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1185,7 +1239,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndReadSyncSettingsImplicitly:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByInternetAndReadSyncSettingsImplicitly(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1195,7 +1252,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByTurnScreenOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByTurnScreenOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1205,7 +1265,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByReadContacts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByReadContacts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1215,7 +1278,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByReadCalendar:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByReadCalendar(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1225,7 +1291,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndVibrate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByInternetAndVibrate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1235,7 +1304,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndReadSyncSettings:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByInternetAndReadSyncSettings(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1245,7 +1317,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByAccessWifiStateOrVibrate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByAccessWifiStateOrVibrate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1255,7 +1330,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetOrVibrate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProtectedByInternetOrVibrate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1265,7 +1343,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedNotProtected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotProtected(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1275,7 +1356,10 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedManuallyProtected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ManuallyProtected(ctx)
 		_reply := parcel.New()
 		if _err != nil {

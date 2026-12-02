@@ -589,13 +589,15 @@ func (s *SearchUiServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISearchUiServiceOnCreateSearchSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_context_ appSearch.SearchContext
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -621,9 +623,12 @@ func (s *SearchUiServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCreateSearchSession(ctx, _arg_context_, _arg_sessionId)
 		return nil, _err
 	case TransactionISearchUiServiceOnQuery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId appSearch.SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -659,9 +664,12 @@ func (s *SearchUiServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnQuery(ctx, _arg_sessionId, _arg_input, _arg_callback)
 		return nil, _err
 	case TransactionISearchUiServiceOnNotifyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId appSearch.SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -699,9 +707,12 @@ func (s *SearchUiServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotifyEvent(ctx, _arg_sessionId, _arg_input, _arg_event)
 		return nil, _err
 	case TransactionISearchUiServiceOnRegisterEmptyQueryResultUpdateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId appSearch.SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -725,9 +736,12 @@ func (s *SearchUiServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRegisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionISearchUiServiceOnUnregisterEmptyQueryResultUpdateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId appSearch.SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -751,9 +765,12 @@ func (s *SearchUiServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnUnregisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionISearchUiServiceOnDestroy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId appSearch.SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -767,6 +784,7 @@ func (s *SearchUiServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDestroy(ctx, _arg_sessionId)
 		return nil, _err
 	default:

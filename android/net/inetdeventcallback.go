@@ -434,13 +434,15 @@ func (s *NetdEventCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetdEventCallbackOnDnsEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -488,9 +490,12 @@ func (s *NetdEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDnsEvent(ctx, _arg_netId, _arg_eventType, _arg_returnCode, _arg_hostname, _arg_ipAddresses, _arg_ipAddressesCount, _arg_timestamp, _arg_uid)
 		return nil, _err
 	case TransactionINetdEventCallbackOnNat64PrefixEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -507,9 +512,12 @@ func (s *NetdEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNat64PrefixEvent(ctx, _arg_netId, _arg_added, _arg_prefixString, _arg_prefixLength)
 		return nil, _err
 	case TransactionINetdEventCallbackOnPrivateDnsValidationEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -526,9 +534,12 @@ func (s *NetdEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPrivateDnsValidationEvent(ctx, _arg_netId, _arg_ipAddress, _arg_hostname, _arg_validated)
 		return nil, _err
 	case TransactionINetdEventCallbackOnConnectEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ipAddr, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -545,6 +556,7 @@ func (s *NetdEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectEvent(ctx, _arg_ipAddr, _arg_port, _arg_timestamp, _arg_uid)
 		return nil, _err
 	default:

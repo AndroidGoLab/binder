@@ -698,13 +698,15 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIContentCaptureServiceOnConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback binder.IBinder
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -721,13 +723,19 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx, _arg_callback, _arg_verbose, _arg_debug)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnSessionStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_context_ viewContentcapture.ContentCaptureContext
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -762,16 +770,22 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionStarted(ctx, _arg_context_, _arg_sessionId, _arg_uid, _arg_clientReceiver, _arg_initialState)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnSessionFinished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionFinished(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnActivitySnapshot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -788,9 +802,12 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnActivitySnapshot(ctx, _arg_sessionId, _arg_snapshotData)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnDataRemovalRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request viewContentcapture.DataRemovalRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -804,9 +821,12 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDataRemovalRequest(ctx, _arg_request)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnDataShared:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request viewContentcapture.DataShareRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -830,9 +850,12 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDataShared(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnActivityEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event ActivityEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -846,6 +869,7 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnActivityEvent(ctx, _arg_event)
 		return nil, _err
 	default:

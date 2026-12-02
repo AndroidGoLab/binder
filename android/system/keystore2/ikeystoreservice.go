@@ -144,6 +144,18 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IKeystoreSecurityLevel
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -152,6 +164,7 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 	if _binder != nil {
 		_result = NewKeystoreSecurityLevelProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -241,6 +254,18 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeyEntryResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -251,6 +276,7 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -340,6 +366,9 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -419,6 +448,18 @@ func (p *KeystoreServiceProxy) ListEntries(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []KeyDescriptor
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -431,17 +472,20 @@ func (p *KeystoreServiceProxy) ListEntries(
 	if _count >= 0 {
 		_result = make([]KeyDescriptor, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -523,6 +567,9 @@ func (p *KeystoreServiceProxy) DeleteKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -612,6 +659,18 @@ func (p *KeystoreServiceProxy) Grant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeyDescriptor
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -622,6 +681,7 @@ func (p *KeystoreServiceProxy) Grant(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -707,6 +767,9 @@ func (p *KeystoreServiceProxy) Ungrant(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -786,11 +849,24 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -874,6 +950,18 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []KeyDescriptor
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -886,17 +974,20 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 	if _count >= 0 {
 		_result = make([]KeyDescriptor, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -956,19 +1047,22 @@ func (s *KeystoreServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIKeystoreServiceGetSecurityLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_securityLevel, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_securityLevel := keymint.SecurityLevel(_raw_securityLevel)
 		var _result IKeystoreSecurityLevel
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSecurityLevel(ctx, _arg_securityLevel)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -993,6 +1087,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIKeystoreServiceGetKeyEntry:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_key KeyDescriptor
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1007,6 +1103,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 		}
 		var _result KeyEntryResponse
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyEntry(ctx, _arg_key)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1032,6 +1129,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIKeystoreServiceUpdateSubcomponent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_key KeyDescriptor
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1061,6 +1160,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			_arg_certificateChain = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateSubcomponent(ctx, _arg_key, _arg_publicCert, _arg_certificateChain)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1070,6 +1170,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeystoreServiceListEntries:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_domain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1080,6 +1182,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []KeyDescriptor
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListEntries(ctx, _arg_domain, _arg_nspace)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1098,6 +1201,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeystoreServiceDeleteKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_key KeyDescriptor
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1111,6 +1216,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteKey(ctx, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1120,6 +1226,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeystoreServiceGrant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_key KeyDescriptor
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1141,6 +1249,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result KeyDescriptor
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Grant(ctx, _arg_key, _arg_granteeUid, _arg_accessVector)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1154,6 +1263,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeystoreServiceUngrant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_key KeyDescriptor
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1170,6 +1281,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Ungrant(ctx, _arg_key, _arg_granteeUid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1179,6 +1291,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeystoreServiceGetNumberOfEntries:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_domain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1189,6 +1303,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNumberOfEntries(ctx, _arg_domain, _arg_nspace)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1199,6 +1314,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIKeystoreServiceListEntriesBatched:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_domain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1213,6 +1330,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []KeyDescriptor
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListEntriesBatched(ctx, _arg_domain, _arg_nspace, _arg_startingPastAlias)
 		_reply := parcel.New()
 		if _err != nil {

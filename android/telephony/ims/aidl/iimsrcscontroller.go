@@ -197,6 +197,9 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -288,6 +291,9 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -379,6 +385,9 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -470,6 +479,9 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -561,6 +573,9 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -652,6 +667,9 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -735,11 +753,24 @@ func (p *ImsRcsControllerProxy) IsCapable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -823,11 +854,24 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -950,6 +994,9 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1058,6 +1105,9 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1133,11 +1183,24 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1220,11 +1283,24 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1304,6 +1380,9 @@ func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1395,6 +1474,9 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1486,6 +1568,9 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1561,11 +1646,24 @@ func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1679,6 +1777,9 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1774,6 +1875,9 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1873,6 +1977,9 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1964,6 +2071,9 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2055,6 +2165,9 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2146,6 +2259,9 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2233,6 +2349,9 @@ func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2320,13 +2439,15 @@ func (s *ImsRcsControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsRcsControllerRegisterImsRegistrationCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2341,6 +2462,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterImsRegistrationCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2362,6 +2484,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterImsRegistrationCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2376,6 +2500,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterImsRegistrationCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2397,6 +2522,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerGetImsRcsRegistrationState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2411,6 +2538,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_consumer = types.NewIntegerConsumerProxy(_consumerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetImsRcsRegistrationState(ctx, _arg_subId, _arg_consumer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2432,6 +2560,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerGetImsRcsRegistrationTransportType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2446,6 +2576,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_consumer = types.NewIntegerConsumerProxy(_consumerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetImsRcsRegistrationTransportType(ctx, _arg_subId, _arg_consumer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2467,6 +2598,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerRegisterRcsAvailabilityCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2481,6 +2614,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterRcsAvailabilityCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2502,6 +2636,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterRcsAvailabilityCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2516,6 +2652,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterRcsAvailabilityCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2537,6 +2674,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerIsCapable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2550,6 +2689,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCapable(ctx, _arg_subId, _arg_capability, _arg_radioTech)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2560,6 +2700,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsRcsControllerIsAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2573,6 +2715,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAvailable(ctx, _arg_subId, _arg_capability, _arg_radioTech)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2583,6 +2726,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsRcsControllerRequestCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2605,13 +2750,15 @@ func (s *ImsRcsControllerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_contactNumbers = make([]netTypes.Uri, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_contactNumbers[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_contactNumbers[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2627,6 +2774,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_c = NewRcsUceControllerCallbackProxy(_cBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCapabilities(ctx, _arg_subId, _arg_contactNumbers, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2648,6 +2796,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerRequestAvailability:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2680,6 +2830,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_c = NewRcsUceControllerCallbackProxy(_cBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestAvailability(ctx, _arg_subId, _arg_contactNumber, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2701,11 +2852,14 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerGetUcePublishState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUcePublishState(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2716,6 +2870,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsRcsControllerIsUceSettingEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2727,6 +2883,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUceSettingEnabled(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2737,6 +2894,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsRcsControllerSetUceSettingEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2745,6 +2904,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUceSettingEnabled(ctx, _arg_subId, _arg_isEnabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2754,6 +2914,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsRcsControllerRegisterUcePublishStateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2768,6 +2930,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_c = NewRcsUcePublishStateCallbackProxy(_cBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterUcePublishStateCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2789,6 +2952,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterUcePublishStateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2803,6 +2968,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_c = NewRcsUcePublishStateCallbackProxy(_cBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterUcePublishStateCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2824,11 +2990,14 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerIsSipDelegateSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSipDelegateSupported(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2839,6 +3008,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsRcsControllerCreateSipDelegate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2879,6 +3050,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_delegateMessage = NewSipDelegateMessageCallbackProxy(_delegateMessageBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateSipDelegate(ctx, _arg_subId, _arg_request, _arg_packageName, _arg_delegateState, _arg_delegateMessage)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2900,6 +3072,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerDestroySipDelegate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2918,6 +3092,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DestroySipDelegate(ctx, _arg_subId, _arg_connection, _arg_reason)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2939,6 +3114,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerTriggerNetworkRegistration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2961,6 +3138,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerNetworkRegistration(ctx, _arg_subId, _arg_connection, _arg_sipCode, _arg_sipReason)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2982,6 +3160,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerRegisterSipDialogStateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2996,6 +3176,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_cb = types.NewSipDialogStateCallbackProxy(_cbBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterSipDialogStateCallback(ctx, _arg_subId, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3017,6 +3198,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterSipDialogStateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3031,6 +3214,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_cb = types.NewSipDialogStateCallbackProxy(_cbBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterSipDialogStateCallback(ctx, _arg_subId, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3052,6 +3236,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerRegisterRcsFeatureCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3066,6 +3252,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_callback = internal.NewImsServiceFeatureCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterRcsFeatureCallback(ctx, _arg_slotId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3087,6 +3274,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterImsFeatureCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback internal.IImsServiceFeatureCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3098,6 +3287,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterImsFeatureCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

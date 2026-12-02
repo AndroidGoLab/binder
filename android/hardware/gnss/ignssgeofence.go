@@ -135,6 +135,9 @@ func (p *GnssGeofenceProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -238,6 +241,9 @@ func (p *GnssGeofenceProxy) AddGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -313,6 +319,9 @@ func (p *GnssGeofenceProxy) PauseGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -392,6 +401,9 @@ func (p *GnssGeofenceProxy) ResumeGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -467,6 +479,9 @@ func (p *GnssGeofenceProxy) RemoveGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -518,13 +533,15 @@ func (s *GnssGeofenceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGnssGeofenceSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IGnssGeofenceCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -536,6 +553,7 @@ func (s *GnssGeofenceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -557,6 +575,8 @@ func (s *GnssGeofenceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGeofenceAddGeofence:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -589,6 +609,7 @@ func (s *GnssGeofenceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddGeofence(ctx, _arg_geofenceId, _arg_latitudeDegrees, _arg_longitudeDegrees, _arg_radiusMeters, _arg_lastTransition, _arg_monitorTransitions, _arg_notificationResponsivenessMs, _arg_unknownTimerMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -598,10 +619,13 @@ func (s *GnssGeofenceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGeofencePauseGeofence:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PauseGeofence(ctx, _arg_geofenceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -611,6 +635,8 @@ func (s *GnssGeofenceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGeofenceResumeGeofence:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -619,6 +645,7 @@ func (s *GnssGeofenceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResumeGeofence(ctx, _arg_geofenceId, _arg_monitorTransitions)
 		_reply := parcel.New()
 		if _err != nil {
@@ -628,10 +655,13 @@ func (s *GnssGeofenceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGeofenceRemoveGeofence:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_geofenceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveGeofence(ctx, _arg_geofenceId)
 		_reply := parcel.New()
 		if _err != nil {

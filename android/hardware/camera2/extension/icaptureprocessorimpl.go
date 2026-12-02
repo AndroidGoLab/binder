@@ -134,6 +134,9 @@ func (p *CaptureProcessorImplProxy) OnOutputSurface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -215,6 +218,9 @@ func (p *CaptureProcessorImplProxy) OnPostviewOutputSurface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -306,6 +312,9 @@ func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -381,6 +390,9 @@ func (p *CaptureProcessorImplProxy) OnImageFormatUpdate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -496,6 +508,9 @@ func (p *CaptureProcessorImplProxy) Process(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -547,13 +562,15 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICaptureProcessorImplOnOutputSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_surface view.Surface
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -570,6 +587,7 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnOutputSurface(ctx, _arg_surface, _arg_imageFormat)
 		_reply := parcel.New()
 		if _err != nil {
@@ -579,6 +597,8 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICaptureProcessorImplOnPostviewOutputSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_surface view.Surface
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -592,6 +612,7 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPostviewOutputSurface(ctx, _arg_surface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -601,6 +622,8 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICaptureProcessorImplOnResolutionUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_size Size
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -626,6 +649,7 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnResolutionUpdate(ctx, _arg_size, _arg_postviewSize)
 		_reply := parcel.New()
 		if _err != nil {
@@ -635,10 +659,13 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICaptureProcessorImplOnImageFormatUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imageFormat, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnImageFormatUpdate(ctx, _arg_imageFormat)
 		_reply := parcel.New()
 		if _err != nil {
@@ -648,6 +675,8 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICaptureProcessorImplProcess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_capturelist []CaptureBundle
 		{
 			_count, _err := _data.ReadInt32()
@@ -660,13 +689,15 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 			if _count >= 0 {
 				_arg_capturelist = make([]CaptureBundle, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_capturelist[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_capturelist[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -686,6 +717,7 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Process(ctx, _arg_capturelist, _arg_resultCallback, _arg_isPostviewRequested)
 		_reply := parcel.New()
 		_replyOwned := true

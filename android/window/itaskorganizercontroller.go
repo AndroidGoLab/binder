@@ -152,6 +152,18 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -162,6 +174,7 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -249,6 +262,9 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -348,6 +364,9 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -437,11 +456,24 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -549,6 +581,18 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []appTypes.ActivityManagerRunningTaskInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -561,17 +605,20 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	if _count >= 0 {
 		_result = make([]appTypes.ActivityManagerRunningTaskInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -665,6 +712,18 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []appTypes.ActivityManagerRunningTaskInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -677,17 +736,20 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	if _count >= 0 {
 		_result = make([]appTypes.ActivityManagerRunningTaskInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -771,6 +833,18 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WindowContainerToken
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -781,6 +855,7 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -874,6 +949,9 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -963,6 +1041,9 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1056,6 +1137,9 @@ func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1117,13 +1201,15 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITaskOrganizerControllerRegisterTaskOrganizer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer ITaskOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1136,6 +1222,7 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		}
 		var _result types.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterTaskOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1161,6 +1248,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerUnregisterTaskOrganizer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer ITaskOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1172,6 +1261,7 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterTaskOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1193,6 +1283,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerCreateRootTask:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1213,6 +1305,7 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateRootTask(ctx, _arg_displayId, _arg_windowingMode, _arg_launchCookie, _arg_removeWithTaskOrganizer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1234,6 +1327,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerDeleteRootTask:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_task WindowContainerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1248,6 +1343,7 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteRootTask(ctx, _arg_task)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1270,6 +1366,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerGetChildTasks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parent WindowContainerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1303,6 +1401,7 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		}
 		var _result []appTypes.ActivityManagerRunningTaskInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetChildTasks(ctx, _arg_parent, _arg_activityTypes)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1335,6 +1434,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerGetRootTasks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1359,6 +1460,7 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 			}
 		}
 		var _result []appTypes.ActivityManagerRunningTaskInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRootTasks(ctx, _arg_displayId, _arg_activityTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1379,11 +1481,14 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITaskOrganizerControllerGetImeTarget:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result WindowContainerToken
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImeTarget(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1409,6 +1514,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_task WindowContainerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1425,6 +1532,7 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInterceptBackPressedOnTaskRoot(ctx, _arg_task, _arg_interceptBackPressed)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1446,6 +1554,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_task WindowContainerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1459,6 +1569,7 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RestartTaskTopActivityProcessIfVisible(ctx, _arg_task)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1480,6 +1591,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskOrganizerControllerUpdateCameraCompatControlState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_task WindowContainerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1496,6 +1609,7 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCameraCompatControlState(ctx, _arg_task, _arg_state)
 		_reply := parcel.New()
 		_replyOwned := true

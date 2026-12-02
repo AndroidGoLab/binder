@@ -318,13 +318,15 @@ func (s *MediaProjectionWatcherCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaProjectionWatcherCallbackOnStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info MediaProjectionInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -338,9 +340,12 @@ func (s *MediaProjectionWatcherCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStart(ctx, _arg_info)
 		return nil, _err
 	case TransactionIMediaProjectionWatcherCallbackOnStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info MediaProjectionInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -354,9 +359,12 @@ func (s *MediaProjectionWatcherCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStop(ctx, _arg_info)
 		return nil, _err
 	case TransactionIMediaProjectionWatcherCallbackOnRecordingSessionSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info MediaProjectionInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -383,6 +391,7 @@ func (s *MediaProjectionWatcherCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecordingSessionSet(ctx, _arg_info, _arg_session)
 		return nil, _err
 	default:

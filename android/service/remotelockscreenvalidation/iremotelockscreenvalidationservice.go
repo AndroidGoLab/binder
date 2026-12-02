@@ -127,6 +127,9 @@ func (p *RemoteLockscreenValidationServiceProxy) ValidateLockscreenGuess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -170,13 +173,15 @@ func (s *RemoteLockscreenValidationServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRemoteLockscreenValidationServiceValidateLockscreenGuess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_guess []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -196,6 +201,7 @@ func (s *RemoteLockscreenValidationServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ValidateLockscreenGuess(ctx, _arg_guess, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

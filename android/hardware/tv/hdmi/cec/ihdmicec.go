@@ -144,12 +144,25 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Result
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = Result(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -221,6 +234,9 @@ func (p *HdmiCecProxy) ClearLogicalAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -300,6 +316,9 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -371,11 +390,24 @@ func (p *HdmiCecProxy) GetCecVersion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -447,11 +479,24 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -523,11 +568,24 @@ func (p *HdmiCecProxy) GetVendorId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -609,12 +667,25 @@ func (p *HdmiCecProxy) SendMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SendMessageResult
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = SendMessageResult(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -702,6 +773,9 @@ func (p *HdmiCecProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -777,6 +851,9 @@ func (p *HdmiCecProxy) SetLanguage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -852,6 +929,9 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -927,6 +1007,9 @@ func (p *HdmiCecProxy) EnableCec(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1002,6 +1085,9 @@ func (p *HdmiCecProxy) EnableSystemCecControl(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1067,19 +1153,22 @@ func (s *HdmiCecStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIHdmiCecAddLogicalAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_addr, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_addr := CecLogicalAddress(_raw_addr)
 		var _result Result
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddLogicalAddress(ctx, _arg_addr)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1090,7 +1179,10 @@ func (s *HdmiCecStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIHdmiCecClearLogicalAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearLogicalAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1100,6 +1192,8 @@ func (s *HdmiCecStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiCecEnableAudioReturnChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1108,6 +1202,7 @@ func (s *HdmiCecStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableAudioReturnChannel(ctx, _arg_portId, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1117,8 +1212,11 @@ func (s *HdmiCecStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiCecGetCecVersion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCecVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1129,8 +1227,11 @@ func (s *HdmiCecStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHdmiCecGetPhysicalAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhysicalAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1141,8 +1242,11 @@ func (s *HdmiCecStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHdmiCecGetVendorId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVendorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1153,6 +1257,8 @@ func (s *HdmiCecStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHdmiCecSendMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_message CecMessage
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1167,6 +1273,7 @@ func (s *HdmiCecStub) OnTransaction(
 		}
 		var _result SendMessageResult
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendMessage(ctx, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1177,6 +1284,8 @@ func (s *HdmiCecStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIHdmiCecSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IHdmiCecCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1188,6 +1297,7 @@ func (s *HdmiCecStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1209,10 +1319,13 @@ func (s *HdmiCecStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiCecSetLanguage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_language, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLanguage(ctx, _arg_language)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1222,10 +1335,13 @@ func (s *HdmiCecStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiCecEnableWakeupByOtp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableWakeupByOtp(ctx, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1235,10 +1351,13 @@ func (s *HdmiCecStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiCecEnableCec:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableCec(ctx, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1248,10 +1367,13 @@ func (s *HdmiCecStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiCecEnableSystemCecControl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableSystemCecControl(ctx, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {

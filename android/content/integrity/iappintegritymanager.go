@@ -153,6 +153,9 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -224,11 +227,24 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -300,11 +316,24 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -376,6 +405,18 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -386,6 +427,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -457,6 +499,18 @@ func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -475,6 +529,7 @@ func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -526,13 +581,15 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAppIntegrityManagerUpdateRuleSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_version, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -561,6 +618,7 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateRuleSet(ctx, _arg_version, _arg_rules, _arg_statusReceiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -582,8 +640,11 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppIntegrityManagerGetCurrentRuleSetVersion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentRuleSetVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -594,8 +655,11 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIAppIntegrityManagerGetCurrentRuleSetProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentRuleSetProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -606,8 +670,11 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIAppIntegrityManagerGetCurrentRules:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentRules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -621,8 +688,11 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppIntegrityManagerGetWhitelistedRuleProviders:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWhitelistedRuleProviders(ctx)
 		_reply := parcel.New()
 		if _err != nil {

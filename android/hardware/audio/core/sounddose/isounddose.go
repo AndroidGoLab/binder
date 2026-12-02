@@ -122,6 +122,9 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -193,11 +196,24 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -285,6 +301,9 @@ func (p *SoundDoseProxy) RegisterSoundDoseCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -332,17 +351,20 @@ func (s *SoundDoseStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISoundDoseSetOutputRs2UpperBound:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rs2ValueDbA, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetOutputRs2UpperBound(ctx, _arg_rs2ValueDbA)
 		_reply := parcel.New()
 		if _err != nil {
@@ -352,8 +374,11 @@ func (s *SoundDoseStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundDoseGetOutputRs2UpperBound:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOutputRs2UpperBound(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -364,6 +389,8 @@ func (s *SoundDoseStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionISoundDoseRegisterSoundDoseCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ISoundDoseIHalSoundDoseCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -375,6 +402,7 @@ func (s *SoundDoseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterSoundDoseCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

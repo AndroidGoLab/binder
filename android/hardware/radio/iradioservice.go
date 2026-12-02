@@ -113,6 +113,18 @@ func (p *RadioServiceProxy) ListModules(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []RadioManagerModuleProperties
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -125,17 +137,20 @@ func (p *RadioServiceProxy) ListModules(
 	if _count >= 0 {
 		_result = make([]RadioManagerModuleProperties, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -241,6 +256,18 @@ func (p *RadioServiceProxy) OpenTuner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ITuner
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -249,6 +276,7 @@ func (p *RadioServiceProxy) OpenTuner(
 	if _binder != nil {
 		_result = NewTunerProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -354,6 +382,18 @@ func (p *RadioServiceProxy) AddAnnouncementListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ICloseHandle
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -362,6 +402,7 @@ func (p *RadioServiceProxy) AddAnnouncementListener(
 	if _binder != nil {
 		_result = NewCloseHandleProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -409,15 +450,18 @@ func (s *RadioServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioServiceListModules:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []RadioManagerModuleProperties
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListModules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -438,6 +482,8 @@ func (s *RadioServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRadioServiceOpenTuner:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_moduleId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -469,6 +515,7 @@ func (s *RadioServiceStub) OnTransaction(
 			}
 		}
 		var _result ITuner
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenTuner(ctx, _arg_moduleId, _arg_bandConfig, _arg_withAudio, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -493,6 +540,8 @@ func (s *RadioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRadioServiceAddAnnouncementListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_enabledTypes []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -524,6 +573,7 @@ func (s *RadioServiceStub) OnTransaction(
 		}
 		var _result ICloseHandle
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddAnnouncementListener(ctx, _arg_enabledTypes, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true

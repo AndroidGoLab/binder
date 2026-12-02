@@ -2016,13 +2016,15 @@ func (s *AutoFillManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAutoFillManagerAddClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IAutoFillManagerClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2059,9 +2061,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddClient(ctx, _arg_client, _arg_componentName, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerRemoveClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IAutoFillManagerClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2076,9 +2081,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveClient(ctx, _arg_client)
 		return nil, _err
 	case TransactionIAutoFillManagerStartSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityToken binder.IBinder
 		{
 			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2168,9 +2176,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartSession(ctx, _arg_activityToken, _arg_appCallback, _arg_autoFillId, _arg_bounds, _arg_value, _arg_hasCallback, _arg_flags, _arg_componentName, _arg_compatMode, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetFillEventHistory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2182,9 +2193,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetFillEventHistory(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerRestoreSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2215,9 +2229,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RestoreSession(ctx, _arg_sessionId, _arg_activityToken, _arg_appCallback, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerUpdateSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2269,9 +2286,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateSession(ctx, _arg_sessionId, _arg_id, _arg_bounds, _arg_value, _arg_action, _arg_flags)
 		return nil, _err
 	case TransactionIAutoFillManagerSetAutofillFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2288,13 +2308,15 @@ func (s *AutoFillManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_ids = make([]AutofillId, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_ids[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_ids[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2303,9 +2325,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAutofillFailure(ctx, _arg_sessionId, _arg_ids)
 		return nil, _err
 	case TransactionIAutoFillManagerFinishSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2317,9 +2342,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishSession(ctx, _arg_sessionId, _arg_commitReason)
 		return nil, _err
 	case TransactionIAutoFillManagerCancelSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2327,9 +2355,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelSession(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIAutoFillManagerSetAuthenticationResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data androidOs.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2353,9 +2384,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAuthenticationResult(ctx, _arg_data, _arg_sessionId, _arg_authenticationId)
 		return nil, _err
 	case TransactionIAutoFillManagerSetHasCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2367,16 +2401,22 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetHasCallback(ctx, _arg_sessionId, _arg_hasIt)
 		return nil, _err
 	case TransactionIAutoFillManagerDisableOwnedAutofillServices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DisableOwnedAutofillServices(ctx)
 		return nil, _err
 	case TransactionIAutoFillManagerIsServiceSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2391,9 +2431,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.IsServiceSupported(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerIsServiceEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -2411,9 +2454,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.IsServiceEnabled(ctx, _arg_packageName, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerOnPendingSaveUi:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_operation, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2426,9 +2472,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPendingSaveUi(ctx, _arg_operation, _arg_token)
 		return nil, _err
 	case TransactionIAutoFillManagerGetUserData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2440,9 +2489,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetUserData(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetUserDataId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2454,9 +2506,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetUserDataId(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerSetUserData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_userData serviceAutofill.UserData
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2470,9 +2525,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetUserData(ctx, _arg_userData)
 		return nil, _err
 	case TransactionIAutoFillManagerIsFieldClassificationEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2484,9 +2542,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.IsFieldClassificationEnabled(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetAutofillServiceComponentName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2498,9 +2559,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetAutofillServiceComponentName(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetAvailableFieldClassificationAlgorithms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2512,9 +2576,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetAvailableFieldClassificationAlgorithms(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetDefaultFieldClassificationAlgorithm:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2526,9 +2593,12 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetDefaultFieldClassificationAlgorithm(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerSetAugmentedAutofillWhitelist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packages []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -2560,13 +2630,15 @@ func (s *AutoFillManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_activities = make([]content.ComponentName, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_activities[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_activities[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2583,6 +2655,7 @@ func (s *AutoFillManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAugmentedAutofillWhitelist(ctx, _arg_packages, _arg_activities, _arg_result)
 		return nil, _err
 	default:

@@ -120,11 +120,24 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -196,6 +209,9 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -271,6 +287,18 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []IBinaryTransparencyServiceApexInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -283,17 +311,20 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	if _count >= 0 {
 		_result = make([]IBinaryTransparencyServiceApexInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -383,6 +414,18 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []IBinaryTransparencyServiceAppInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -395,17 +438,20 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	if _count >= 0 {
 		_result = make([]IBinaryTransparencyServiceAppInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -495,6 +541,18 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []IBinaryTransparencyServiceAppInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -507,17 +565,20 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	if _count >= 0 {
 		_result = make([]IBinaryTransparencyServiceAppInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -569,15 +630,18 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBinaryTransparencyServiceGetSignedImageInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSignedImageInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -588,7 +652,10 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBinaryTransparencyServiceRecordMeasurementsForAllPackages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RecordMeasurementsForAllPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -598,11 +665,14 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBinaryTransparencyServiceCollectAllApexInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_includeTestOnly, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []IBinaryTransparencyServiceApexInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CollectAllApexInfo(ctx, _arg_includeTestOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -623,6 +693,8 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packagesToSkip types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -637,6 +709,7 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		}
 		var _result []IBinaryTransparencyServiceAppInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CollectAllUpdatedPreloadInfo(ctx, _arg_packagesToSkip)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -669,6 +742,8 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packagesToSkip types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -683,6 +758,7 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		}
 		var _result []IBinaryTransparencyServiceAppInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CollectAllSilentInstalledMbaInfo(ctx, _arg_packagesToSkip)
 		_reply := parcel.New()
 		_replyOwned := true

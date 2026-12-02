@@ -170,6 +170,18 @@ func (p *WificondProxy) CreateApInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IApInterface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -178,6 +190,7 @@ func (p *WificondProxy) CreateApInterface(
 	if _binder != nil {
 		_result = NewApInterfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -261,6 +274,18 @@ func (p *WificondProxy) CreateClientInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IClientInterface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -269,6 +294,7 @@ func (p *WificondProxy) CreateClientInterface(
 	if _binder != nil {
 		_result = NewClientInterfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -344,11 +370,24 @@ func (p *WificondProxy) TearDownApInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -424,11 +463,24 @@ func (p *WificondProxy) TearDownClientInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -500,6 +552,9 @@ func (p *WificondProxy) TearDownInterfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -579,6 +634,18 @@ func (p *WificondProxy) GetClientInterfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []binder.IBinder
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -598,6 +665,7 @@ func (p *WificondProxy) GetClientInterfaces(
 			_result[_i] = _binder
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -677,6 +745,18 @@ func (p *WificondProxy) GetApInterfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []binder.IBinder
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -696,6 +776,7 @@ func (p *WificondProxy) GetApInterfaces(
 			_result[_i] = _binder
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -767,6 +848,18 @@ func (p *WificondProxy) GetAvailable2gChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -785,6 +878,7 @@ func (p *WificondProxy) GetAvailable2gChannels(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -856,6 +950,18 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -874,6 +980,7 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -945,6 +1052,18 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -963,6 +1082,7 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1034,6 +1154,18 @@ func (p *WificondProxy) GetAvailable6gChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1052,6 +1184,7 @@ func (p *WificondProxy) GetAvailable6gChannels(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1123,6 +1256,18 @@ func (p *WificondProxy) GetAvailable60gChannels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1141,6 +1286,7 @@ func (p *WificondProxy) GetAvailable60gChannels(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1488,6 +1634,18 @@ func (p *WificondProxy) GetDeviceWiphyCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DeviceWiphyCapabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1498,6 +1656,7 @@ func (p *WificondProxy) GetDeviceWiphyCapabilities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1635,18 +1794,21 @@ func (s *WificondStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWificondCreateApInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IApInterface
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateApInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1671,11 +1833,14 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondCreateClientInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IClientInterface
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateClientInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1700,11 +1865,14 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondTearDownApInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.TearDownApInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1715,11 +1883,14 @@ func (s *WificondStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWificondTearDownClientInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.TearDownClientInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1730,7 +1901,10 @@ func (s *WificondStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWificondTearDownInterfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TearDownInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1740,8 +1914,11 @@ func (s *WificondStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWificondGetClientInterfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []binder.IBinder
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetClientInterfaces(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1771,8 +1948,11 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondGetApInterfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []binder.IBinder
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApInterfaces(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1802,8 +1982,11 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondGetAvailable2gChannels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailable2gChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1819,8 +2002,11 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailable5gNonDFSChannels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailable5gNonDFSChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1836,8 +2022,11 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailableDFSChannels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableDFSChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1853,8 +2042,11 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailable6gChannels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailable6gChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1870,8 +2062,11 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailable60gChannels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailable60gChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1887,6 +2082,8 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IInterfaceEventCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1898,9 +2095,12 @@ func (s *WificondStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondUnregisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IInterfaceEventCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1912,9 +2112,12 @@ func (s *WificondStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondRegisterWificondEventCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IWificondEventCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1926,9 +2129,12 @@ func (s *WificondStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterWificondEventCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondUnregisterWificondEventCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IWificondEventCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1940,14 +2146,18 @@ func (s *WificondStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterWificondEventCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondGetDeviceWiphyCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DeviceWiphyCapabilities
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceWiphyCapabilities(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1961,7 +2171,10 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondNotifyCountryCodeChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyCountryCodeChanged(ctx)
 		return nil, _err
 	default:

@@ -2900,13 +2900,15 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISupplicantStaIfaceCallbackOnAnqpQueryDone:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2940,9 +2942,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAnqpQueryDone(ctx, _arg_bssid, _arg_data, _arg_hs20Data)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnAssociationRejected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_assocRejectData AssociationRejectionData
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2956,9 +2961,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAssociationRejected(ctx, _arg_assocRejectData)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnAuthenticationTimeout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2968,9 +2976,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			_arg_bssid = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationTimeout(ctx, _arg_bssid)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_eventCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2988,9 +2999,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuxiliarySupplicantEvent(ctx, _arg_eventCode, _arg_bssid, _arg_reasonString)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnBssTmHandlingDone:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tmData BssTmData
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3004,9 +3018,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBssTmHandlingDone(ctx, _arg_tmData)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnBssidChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_reason, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -3020,9 +3037,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 			_arg_bssid = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBssidChanged(ctx, _arg_reason, _arg_bssid)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3040,9 +3060,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_reasonCode := StaIfaceReasonCode(_raw_reasonCode)
+		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx, _arg_bssid, _arg_locallyGenerated, _arg_reasonCode)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDppFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3076,25 +3099,34 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDppFailure(ctx, _arg_code, _arg_ssid, _arg_channelList, _arg_bandList)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDppProgress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_code := DppProgressCode(_raw_code)
+		_decodeScope.Commit()
 		_err = s.Impl.OnDppProgress(ctx, _arg_code)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDppSuccess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_event, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_event := DppEventType(_raw_event)
+		_decodeScope.Commit()
 		_err = s.Impl.OnDppSuccess(ctx, _arg_event)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDppSuccessConfigReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3132,13 +3164,19 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDppSuccessConfigReceived(ctx, _arg_ssid, _arg_password, _arg_psk, _arg_securityAkm, _arg_dppConnectionKeys)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDppSuccessConfigSent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDppSuccessConfigSent(ctx)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnEapFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3151,23 +3189,32 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnEapFailure(ctx, _arg_bssid, _arg_errorCode)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnExtRadioWorkStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnExtRadioWorkStart(ctx, _arg_id)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnExtRadioWorkTimeout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnExtRadioWorkTimeout(ctx, _arg_id)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3188,9 +3235,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnHs20DeauthImminentNotice(ctx, _arg_bssid, _arg_reasonCode, _arg_reAuthDelayInSec, _arg_url)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnHs20IconQueryDone:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3211,9 +3261,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnHs20IconQueryDone(ctx, _arg_bssid, _arg_fileName, _arg_data)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3231,9 +3284,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnHs20SubscriptionRemediation(ctx, _arg_bssid, _arg_osuMethod, _arg_url)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3246,16 +3302,22 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnHs20TermsAndConditionsAcceptanceRequestedNotification(ctx, _arg_bssid, _arg_url)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnNetworkAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkAdded(ctx, _arg_id)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnNetworkNotFound:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3265,16 +3327,22 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			_arg_ssid = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkNotFound(ctx, _arg_ssid)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnNetworkRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkRemoved(ctx, _arg_id)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnPmkCacheAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_expirationTimeInSec, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -3287,9 +3355,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 			_arg_serializedEntry = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPmkCacheAdded(ctx, _arg_expirationTimeInSec, _arg_serializedEntry)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_newState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3319,9 +3390,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStateChanged(ctx, _arg_newState, _arg_bssid, _arg_id, _arg_ssid, _arg_filsHlpSent)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnWpsEventFail:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3340,21 +3414,33 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_errorInd := WpsErrorIndication(_raw_errorInd)
+		_decodeScope.Commit()
 		_err = s.Impl.OnWpsEventFail(ctx, _arg_bssid, _arg_configError, _arg_errorInd)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnWpsEventPbcOverlap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnWpsEventPbcOverlap(ctx)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnWpsEventSuccess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnWpsEventSuccess(ctx)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnQosPolicyReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnQosPolicyReset(ctx)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnQosPolicyRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_qosPolicyRequestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3371,29 +3457,37 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_qosPolicyData = make([]QosPolicyData, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_qosPolicyData[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_qosPolicyData[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnQosPolicyRequest(ctx, _arg_qosPolicyRequestId, _arg_qosPolicyData)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnMloLinksInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_reason := ISupplicantStaIfaceCallbackMloLinkInfoChangeReason(_raw_reason)
+		_decodeScope.Commit()
 		_err = s.Impl.OnMloLinksInfoChanged(ctx, _arg_reason)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDppConfigReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_configData DppConfigurationData
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3407,24 +3501,33 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDppConfigReceived(ctx, _arg_configData)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_code := DppStatusErrorCode(_raw_code)
+		_decodeScope.Commit()
 		_err = s.Impl.OnDppConnectionStatusResultSent(ctx, _arg_code)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnBssFrequencyChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frequencyMhz, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBssFrequencyChanged(ctx, _arg_frequencyMhz)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnSupplicantStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_stateChangeData SupplicantStateChangeData
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3438,9 +3541,12 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSupplicantStateChanged(ctx, _arg_stateChangeData)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnQosPolicyResponseForScs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_qosPolicyScsResponseStatus []QosPolicyScsResponseStatus
 		{
 			_count, _err := _data.ReadInt32()
@@ -3453,22 +3559,27 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_qosPolicyScsResponseStatus = make([]QosPolicyScsResponseStatus, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_qosPolicyScsResponseStatus[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_qosPolicyScsResponseStatus[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnQosPolicyResponseForScs(ctx, _arg_qosPolicyScsResponseStatus)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnPmkSaCacheAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pmkSaData PmkSaCacheData
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3482,6 +3593,7 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPmkSaCacheAdded(ctx, _arg_pmkSaData)
 		return nil, _err
 	default:

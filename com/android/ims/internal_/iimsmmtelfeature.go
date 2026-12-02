@@ -184,11 +184,24 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -264,6 +277,9 @@ func (p *ImsMMTelFeatureProxy) EndSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -343,11 +359,24 @@ func (p *ImsMMTelFeatureProxy) IsConnected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -419,11 +448,24 @@ func (p *ImsMMTelFeatureProxy) IsOpened(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -495,11 +537,24 @@ func (p *ImsMMTelFeatureProxy) GetFeatureStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -587,6 +642,9 @@ func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -674,6 +732,9 @@ func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -757,6 +818,18 @@ func (p *ImsMMTelFeatureProxy) CreateCallProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ims.ImsCallProfile
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -767,6 +840,7 @@ func (p *ImsMMTelFeatureProxy) CreateCallProfile(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -860,6 +934,18 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IImsCallSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -868,6 +954,7 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 	if _binder != nil {
 		_result = NewImsCallSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -955,6 +1042,18 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IImsCallSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -963,6 +1062,7 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 	if _binder != nil {
 		_result = NewImsCallSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1042,6 +1142,18 @@ func (p *ImsMMTelFeatureProxy) GetUtInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IImsUt
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1050,6 +1162,7 @@ func (p *ImsMMTelFeatureProxy) GetUtInterface(
 	if _binder != nil {
 		_result = NewImsUtProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1129,6 +1242,18 @@ func (p *ImsMMTelFeatureProxy) GetConfigInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IImsConfig
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1137,6 +1262,7 @@ func (p *ImsMMTelFeatureProxy) GetConfigInterface(
 	if _binder != nil {
 		_result = NewImsConfigProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1208,6 +1334,9 @@ func (p *ImsMMTelFeatureProxy) TurnOnIms(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1279,6 +1408,9 @@ func (p *ImsMMTelFeatureProxy) TurnOffIms(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1358,6 +1490,18 @@ func (p *ImsMMTelFeatureProxy) GetEcbmInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IImsEcbm
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1366,6 +1510,7 @@ func (p *ImsMMTelFeatureProxy) GetEcbmInterface(
 	if _binder != nil {
 		_result = NewImsEcbmProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1451,6 +1596,9 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1530,6 +1678,18 @@ func (p *ImsMMTelFeatureProxy) GetMultiEndpointInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IImsMultiEndpoint
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1538,6 +1698,7 @@ func (p *ImsMMTelFeatureProxy) GetMultiEndpointInterface(
 	if _binder != nil {
 		_result = NewImsMultiEndpointProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1613,13 +1774,15 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsMMTelFeatureStartSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_incomingCallIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1644,6 +1807,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartSession(ctx, _arg_incomingCallIntent, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1666,10 +1830,13 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureEndSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EndSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1679,6 +1846,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureIsConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callSessionType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1688,6 +1857,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsConnected(ctx, _arg_callSessionType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1698,8 +1868,11 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureIsOpened:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsOpened(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1710,8 +1883,11 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetFeatureStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFeatureStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1722,6 +1898,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureAddRegistrationListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IImsRegistrationListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1733,6 +1911,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddRegistrationListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1754,6 +1933,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureRemoveRegistrationListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IImsRegistrationListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1765,6 +1946,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveRegistrationListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1786,6 +1968,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureCreateCallProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1799,6 +1983,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ims.ImsCallProfile
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateCallProfile(ctx, _arg_sessionId, _arg_callSessionType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1812,6 +1997,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImsMMTelFeatureCreateCallSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1829,6 +2016,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 			}
 		}
 		var _result IImsCallSession
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateCallSession(ctx, _arg_sessionId, _arg_profile)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1853,6 +2041,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetPendingCallSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1862,6 +2052,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IImsCallSession
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPendingCallSession(ctx, _arg_sessionId, _arg_callId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1886,8 +2077,11 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetUtInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IImsUt
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUtInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1912,8 +2106,11 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetConfigInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IImsConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1938,7 +2135,10 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureTurnOnIms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TurnOnIms(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1948,7 +2148,10 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureTurnOffIms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TurnOffIms(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1958,8 +2161,11 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetEcbmInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IImsEcbm
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEcbmInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1984,6 +2190,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureSetUiTTYMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uiTtyMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2000,6 +2208,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUiTTYMode(ctx, _arg_uiTtyMode, _arg_onComplete)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2009,8 +2218,11 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetMultiEndpointInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IImsMultiEndpoint
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMultiEndpointInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -168,6 +168,9 @@ func (p *ResourceManagerServiceProxy) Config(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -285,6 +288,9 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -386,6 +392,9 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -467,6 +476,9 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -568,11 +580,24 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -652,6 +677,9 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -751,6 +779,9 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -832,6 +863,9 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -907,6 +941,9 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -988,6 +1025,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1069,6 +1109,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1150,6 +1193,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1231,6 +1277,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1298,13 +1347,15 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIResourceManagerServiceConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_policies []MediaResourcePolicyParcel
 		{
 			_count, _err := _data.ReadInt32()
@@ -1317,19 +1368,22 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_policies = make([]MediaResourcePolicyParcel, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_policies[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_policies[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Config(ctx, _arg_policies)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1339,6 +1393,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIResourceManagerServiceAddResource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientInfo ClientInfoParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1373,19 +1429,22 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_resources = make([]MediaResourceParcel, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_resources[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_resources[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddResource(ctx, _arg_clientInfo, _arg_client, _arg_resources)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1407,6 +1466,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIResourceManagerServiceRemoveResource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientInfo ClientInfoParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1431,19 +1492,22 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_resources = make([]MediaResourceParcel, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_resources[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_resources[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveResource(ctx, _arg_clientInfo, _arg_resources)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1453,6 +1517,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIResourceManagerServiceRemoveClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientInfo ClientInfoParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1466,6 +1532,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveClient(ctx, _arg_clientInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1475,6 +1542,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIResourceManagerServiceReclaimResource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientInfo ClientInfoParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1499,13 +1568,15 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_resources = make([]MediaResourceParcel, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_resources[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_resources[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1513,6 +1584,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ReclaimResource(ctx, _arg_clientInfo, _arg_resources)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1523,6 +1595,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIResourceManagerServiceOverridePid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_originalPid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1531,6 +1605,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OverridePid(ctx, _arg_originalPid, _arg_newPid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1540,6 +1615,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIResourceManagerServiceOverrideProcessInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IResourceManagerClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1562,6 +1639,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OverrideProcessInfo(ctx, _arg_client, _arg_pid, _arg_procState, _arg_oomScore)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1583,6 +1661,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIResourceManagerServiceMarkClientForPendingRemoval:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientInfo ClientInfoParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1596,6 +1676,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.MarkClientForPendingRemoval(ctx, _arg_clientInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1605,10 +1686,13 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReclaimResourcesFromClientsPendingRemoval(ctx, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1618,6 +1702,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIResourceManagerServiceNotifyClientCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientInfo ClientInfoParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1631,6 +1717,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyClientCreated(ctx, _arg_clientInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1640,6 +1727,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIResourceManagerServiceNotifyClientStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientConfig ClientConfigParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1653,6 +1742,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyClientStarted(ctx, _arg_clientConfig)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1662,6 +1752,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIResourceManagerServiceNotifyClientStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientConfig ClientConfigParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1675,6 +1767,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyClientStopped(ctx, _arg_clientConfig)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1684,6 +1777,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIResourceManagerServiceNotifyClientConfigChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientConfig ClientConfigParcel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1697,6 +1792,7 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyClientConfigChanged(ctx, _arg_clientConfig)
 		_reply := parcel.New()
 		if _err != nil {

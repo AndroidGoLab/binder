@@ -220,13 +220,15 @@ func (s *StrongAuthTrackerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIStrongAuthTrackerOnStrongAuthRequiredChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strongAuthRequired, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -234,9 +236,12 @@ func (s *StrongAuthTrackerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStrongAuthRequiredChanged(ctx, _arg_strongAuthRequired)
 		return nil, _err
 	case TransactionIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_allowed, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -244,6 +249,7 @@ func (s *StrongAuthTrackerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnIsNonStrongBiometricAllowedChanged(ctx, _arg_allowed)
 		return nil, _err
 	default:

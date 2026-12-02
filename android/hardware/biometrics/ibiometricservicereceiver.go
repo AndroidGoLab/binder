@@ -496,24 +496,32 @@ func (s *BiometricServiceReceiverStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBiometricServiceReceiverOnAuthenticationSucceeded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_authenticationType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationSucceeded(ctx, _arg_authenticationType)
 		return nil, _err
 	case TransactionIBiometricServiceReceiverOnAuthenticationFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationFailed(ctx)
 		return nil, _err
 	case TransactionIBiometricServiceReceiverOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -526,9 +534,12 @@ func (s *BiometricServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_modality, _arg_error_, _arg_vendorCode)
 		return nil, _err
 	case TransactionIBiometricServiceReceiverOnAcquired:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_acquiredInfo, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -537,20 +548,27 @@ func (s *BiometricServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAcquired(ctx, _arg_acquiredInfo, _arg_message)
 		return nil, _err
 	case TransactionIBiometricServiceReceiverOnDialogDismissed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDialogDismissed(ctx, _arg_reason)
 		return nil, _err
 	case TransactionIBiometricServiceReceiverOnSystemEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_event, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSystemEvent(ctx, _arg_event)
 		return nil, _err
 	default:

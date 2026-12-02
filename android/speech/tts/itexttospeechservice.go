@@ -189,11 +189,24 @@ func (p *TextToSpeechServiceProxy) Speak(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -303,11 +316,24 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -423,11 +449,24 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -527,11 +566,24 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -603,11 +655,24 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -695,11 +760,24 @@ func (p *TextToSpeechServiceProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -771,6 +849,18 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -789,6 +879,7 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -860,6 +951,18 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -878,6 +981,7 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -961,11 +1065,24 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1049,6 +1166,18 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1067,6 +1196,7 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1166,11 +1296,24 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1266,6 +1409,9 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1337,6 +1483,18 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Voice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1349,17 +1507,20 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 	if _count >= 0 {
 		_result = make([]Voice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1451,11 +1612,24 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1539,11 +1713,24 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1615,13 +1802,15 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITextToSpeechServiceSpeak:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callingInstance binder.IBinder
 		{
 			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1655,6 +1844,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Speak(ctx, _arg_callingInstance, _arg_text, _arg_queueMode, _arg_params, _arg_utteranceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1677,6 +1867,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceSynthesizeToFileDescriptor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callingInstance binder.IBinder
 		{
 			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1689,7 +1881,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_arg_fileDescriptor, _err := _data.ReadParcelFileDescriptor()
+		_arg_fileDescriptor, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -1710,6 +1902,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SynthesizeToFileDescriptor(ctx, _arg_callingInstance, _arg_text, _arg_fileDescriptor, _arg_params, _arg_utteranceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1732,6 +1925,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServicePlayAudio:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callingInstance binder.IBinder
 		{
 			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1773,6 +1968,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PlayAudio(ctx, _arg_callingInstance, _arg_audioUri, _arg_queueMode, _arg_params, _arg_utteranceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1795,6 +1991,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServicePlaySilence:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callingInstance binder.IBinder
 		{
 			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1816,6 +2014,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PlaySilence(ctx, _arg_callingInstance, _arg_duration, _arg_queueMode, _arg_utteranceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1838,8 +2037,11 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceIsSpeaking:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSpeaking(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1850,6 +2052,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITextToSpeechServiceStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callingInstance binder.IBinder
 		{
 			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1860,6 +2064,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Stop(ctx, _arg_callingInstance)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1882,8 +2087,11 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetLanguage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLanguage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1901,8 +2109,11 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetClientDefaultLanguage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetClientDefaultLanguage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1920,6 +2131,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextToSpeechServiceIsLanguageAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lang, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1933,6 +2146,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLanguageAvailable(ctx, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1943,6 +2157,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetFeaturesForLanguage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lang, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1956,6 +2172,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFeaturesForLanguage(ctx, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1973,6 +2190,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextToSpeechServiceLoadLanguage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller binder.IBinder
 		{
 			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1994,6 +2213,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.LoadLanguage(ctx, _arg_caller, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2016,6 +2236,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller binder.IBinder
 		{
 			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2035,6 +2257,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_caller, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2056,8 +2279,11 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetVoices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Voice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVoices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2078,6 +2304,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextToSpeechServiceLoadVoice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller binder.IBinder
 		{
 			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2091,6 +2319,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.LoadVoice(ctx, _arg_caller, _arg_voiceName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2113,6 +2342,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetDefaultVoiceNameFor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lang, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2126,6 +2357,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultVoiceNameFor(ctx, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		if _err != nil {

@@ -568,13 +568,15 @@ func (s *SmartspaceManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISmartspaceManagerCreateSmartspaceSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config SmartspaceConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -608,9 +610,12 @@ func (s *SmartspaceManagerStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateSmartspaceSession(ctx, _arg_config, _arg_sessionId, _arg_token)
 		return nil, _err
 	case TransactionISmartspaceManagerNotifySmartspaceEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SmartspaceSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -636,9 +641,12 @@ func (s *SmartspaceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySmartspaceEvent(ctx, _arg_sessionId, _arg_event)
 		return nil, _err
 	case TransactionISmartspaceManagerRequestSmartspaceUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SmartspaceSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -652,9 +660,12 @@ func (s *SmartspaceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestSmartspaceUpdate(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionISmartspaceManagerRegisterSmartspaceUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SmartspaceSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -678,9 +689,12 @@ func (s *SmartspaceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterSmartspaceUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionISmartspaceManagerUnregisterSmartspaceUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SmartspaceSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -704,9 +718,12 @@ func (s *SmartspaceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterSmartspaceUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionISmartspaceManagerDestroySmartspaceSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SmartspaceSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -720,6 +737,7 @@ func (s *SmartspaceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DestroySmartspaceSession(ctx, _arg_sessionId)
 		return nil, _err
 	default:

@@ -134,6 +134,18 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.PersistableBundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -144,6 +156,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -226,6 +239,18 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.PersistableBundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -236,6 +261,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -325,6 +351,9 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -400,6 +429,9 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -479,6 +511,9 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -550,11 +585,24 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -655,6 +703,18 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.PersistableBundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -665,6 +725,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -720,13 +781,15 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICarrierConfigLoaderGetConfigForSubId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -735,6 +798,7 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.PersistableBundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigForSubId(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -748,6 +812,8 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICarrierConfigLoaderGetConfigForSubIdWithFeature:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -759,6 +825,7 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.PersistableBundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigForSubIdWithFeature(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -772,6 +839,8 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICarrierConfigLoaderOverrideConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -792,6 +861,7 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OverrideConfig(ctx, _arg_subId, _arg_overrides, _arg_persistent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -801,10 +871,13 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarrierConfigLoaderNotifyConfigChangedForSubId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyConfigChangedForSubId(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -814,6 +887,8 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarrierConfigLoaderUpdateConfigForPhoneId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_phoneId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -822,6 +897,7 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateConfigForPhoneId(ctx, _arg_phoneId, _arg_simState)
 		_reply := parcel.New()
 		if _err != nil {
@@ -831,8 +907,11 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarrierConfigLoaderGetDefaultCarrierServicePackageName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultCarrierServicePackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -843,6 +922,8 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -873,6 +954,7 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 			}
 		}
 		var _result types.PersistableBundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigSubsetForSubIdWithFeature(ctx, _arg_subId, _arg_carrierConfigs)
 		_reply := parcel.New()
 		if _err != nil {

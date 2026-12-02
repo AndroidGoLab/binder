@@ -143,6 +143,18 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []le.DistanceMeasurementMethod
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -155,17 +167,20 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	if _count >= 0 {
 		_result = make([]le.DistanceMeasurementMethod, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -283,6 +298,9 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -396,11 +414,24 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -500,11 +531,24 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -594,11 +638,24 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -688,6 +745,18 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -706,6 +775,7 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -759,13 +829,15 @@ func (s *DistanceMeasurementStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDistanceMeasurementGetSupportedDistanceMeasurementMethods:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attributionSource content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -780,6 +852,7 @@ func (s *DistanceMeasurementStub) OnTransaction(
 		}
 		var _result []le.DistanceMeasurementMethod
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedDistanceMeasurementMethods(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -810,6 +883,8 @@ func (s *DistanceMeasurementStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDistanceMeasurementStartDistanceMeasurement:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -857,6 +932,7 @@ func (s *DistanceMeasurementStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartDistanceMeasurement(ctx, _arg_uuid, _arg_params, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -878,6 +954,8 @@ func (s *DistanceMeasurementStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDistanceMeasurementStopDistanceMeasurement:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -919,6 +997,7 @@ func (s *DistanceMeasurementStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StopDistanceMeasurement(ctx, _arg_uuid, _arg_device, _arg_method, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -941,6 +1020,8 @@ func (s *DistanceMeasurementStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_remoteDevice BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -967,6 +1048,7 @@ func (s *DistanceMeasurementStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetChannelSoundingMaxSupportedSecurityLevel(ctx, _arg_remoteDevice, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -989,6 +1071,8 @@ func (s *DistanceMeasurementStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attributionSource content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1003,6 +1087,7 @@ func (s *DistanceMeasurementStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLocalChannelSoundingMaxSupportedSecurityLevel(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1025,6 +1110,8 @@ func (s *DistanceMeasurementStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attributionSource content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1039,6 +1126,7 @@ func (s *DistanceMeasurementStub) OnTransaction(
 		}
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetChannelSoundingSupportedSecurityLevels(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true

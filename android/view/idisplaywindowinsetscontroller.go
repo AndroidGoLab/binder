@@ -511,13 +511,15 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDisplayWindowInsetsControllerTopFocusedWindowChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_component contentTypes.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -534,9 +536,12 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TopFocusedWindowChanged(ctx, _arg_component, _arg_requestedVisibleTypes)
 		return nil, _err
 	case TransactionIDisplayWindowInsetsControllerInsetsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_insetsState InsetsState
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -550,9 +555,12 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InsetsChanged(ctx, _arg_insetsState)
 		return nil, _err
 	case TransactionIDisplayWindowInsetsControllerInsetsControlChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_insetsState InsetsState
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -577,22 +585,27 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_activeControls = make([]InsetsSourceControl, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_activeControls[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_activeControls[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InsetsControlChanged(ctx, _arg_insetsState, _arg_activeControls)
 		return nil, _err
 	case TransactionIDisplayWindowInsetsControllerShowInsets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_types, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -614,9 +627,12 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowInsets(ctx, _arg_types, _arg_fromIme, _arg_statsToken)
 		return nil, _err
 	case TransactionIDisplayWindowInsetsControllerHideInsets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_types, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -638,6 +654,7 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HideInsets(ctx, _arg_types, _arg_fromIme, _arg_statsToken)
 		return nil, _err
 	default:

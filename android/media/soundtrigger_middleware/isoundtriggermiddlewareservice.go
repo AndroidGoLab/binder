@@ -130,6 +130,18 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SoundTriggerModuleDescriptor
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -142,17 +154,20 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	if _count >= 0 {
 		_result = make([]SoundTriggerModuleDescriptor, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -244,6 +259,18 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SoundTriggerModuleDescriptor
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -256,17 +283,20 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	if _count >= 0 {
 		_result = make([]SoundTriggerModuleDescriptor, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -368,6 +398,18 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ISoundTriggerModule
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -376,6 +418,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	if _binder != nil {
 		_result = NewSoundTriggerModuleProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -491,6 +534,18 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ISoundTriggerModule
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -499,6 +554,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	if _binder != nil {
 		_result = NewSoundTriggerModuleProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -586,6 +642,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -637,13 +696,15 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISoundTriggerMiddlewareServiceListModulesAsOriginator:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identity permission.Identity
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -658,6 +719,7 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 		}
 		var _result []SoundTriggerModuleDescriptor
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListModulesAsOriginator(ctx, _arg_identity)
 		_reply := parcel.New()
 		if _err != nil {
@@ -678,6 +740,8 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISoundTriggerMiddlewareServiceListModulesAsMiddleman:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_middlemanIdentity permission.Identity
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -704,6 +768,7 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 		}
 		var _result []SoundTriggerModuleDescriptor
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListModulesAsMiddleman(ctx, _arg_middlemanIdentity, _arg_originatorIdentity)
 		_reply := parcel.New()
 		if _err != nil {
@@ -724,6 +789,8 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISoundTriggerMiddlewareServiceAttachAsOriginator:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -751,6 +818,7 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 			}
 		}
 		var _result ISoundTriggerModule
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AttachAsOriginator(ctx, _arg_handle, _arg_identity, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -775,6 +843,8 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerMiddlewareServiceAttachAsMiddleman:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -818,6 +888,7 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ISoundTriggerModule
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AttachAsMiddleman(ctx, _arg_handle, _arg_middlemanIdentity, _arg_originatorIdentity, _arg_callback, _arg_isTrusted)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -842,6 +913,8 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerMiddlewareServiceAttachFakeHalInjection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_injection ISoundTriggerInjection
 		{
 			_injectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -853,6 +926,7 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AttachFakeHalInjection(ctx, _arg_injection)
 		_reply := parcel.New()
 		_replyOwned := true

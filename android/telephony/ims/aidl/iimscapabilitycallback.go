@@ -297,13 +297,15 @@ func (s *ImsCapabilityCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsCapabilityCallbackOnQueryCapabilityConfiguration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_capability, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -316,9 +318,12 @@ func (s *ImsCapabilityCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnQueryCapabilityConfiguration(ctx, _arg_capability, _arg_radioTech, _arg_enabled)
 		return nil, _err
 	case TransactionIImsCapabilityCallbackOnChangeCapabilityConfigurationError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_capability, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -331,13 +336,17 @@ func (s *ImsCapabilityCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnChangeCapabilityConfigurationError(ctx, _arg_capability, _arg_radioTech, _arg_reason)
 		return nil, _err
 	case TransactionIImsCapabilityCallbackOnCapabilitiesStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_config, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCapabilitiesStatusChanged(ctx, _arg_config)
 		return nil, _err
 	default:

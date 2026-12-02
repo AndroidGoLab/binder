@@ -558,13 +558,15 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info AccessibilityNodeInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -581,9 +583,12 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFindAccessibilityNodeInfoResult(ctx, _arg_info, _arg_interactionId)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_infos []AccessibilityNodeInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -596,13 +601,15 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_infos = make([]AccessibilityNodeInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -612,9 +619,12 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFindAccessibilityNodeInfosResult(ctx, _arg_infos, _arg_interactionId)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_infos []AccessibilityNodeInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -627,13 +637,15 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_infos = make([]AccessibilityNodeInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -643,9 +655,12 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPrefetchAccessibilityNodeInfoResult(ctx, _arg_infos, _arg_interactionId)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_succeeded, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -654,9 +669,12 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPerformAccessibilityActionResult(ctx, _arg_succeeded, _arg_interactionId)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -665,9 +683,12 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendTakeScreenshotOfWindowError(ctx, _arg_errorCode, _arg_interactionId)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -676,6 +697,7 @@ func (s *AccessibilityInteractionConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendAttachOverlayResult(ctx, _arg_result, _arg_interactionId)
 		return nil, _err
 	default:

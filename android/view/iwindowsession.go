@@ -284,6 +284,28 @@ func (p *WindowSessionProxy) AddToDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outOutInputChannel InputChannel
+		_outOutInputChannel = _zero_outOutInputChannel
+		var _zero_outInsetsState InsetsState
+		_outInsetsState = _zero_outInsetsState
+		var _zero_outActiveControls InsetsSourceControlArray
+		_outActiveControls = _zero_outActiveControls
+		var _zero_outAttachedFrame graphics.Rect
+		_outAttachedFrame = _zero_outAttachedFrame
+		var _zero_outSizeCompatScale []float32
+		_outSizeCompatScale = _zero_outSizeCompatScale
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -425,6 +447,7 @@ func (p *WindowSessionProxy) AddToDisplay(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, nil
 }
@@ -546,6 +569,28 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outOutInputChannel InputChannel
+		_outOutInputChannel = _zero_outOutInputChannel
+		var _zero_outInsetsState InsetsState
+		_outInsetsState = _zero_outInsetsState
+		var _zero_outActiveControls InsetsSourceControlArray
+		_outActiveControls = _zero_outActiveControls
+		var _zero_outAttachedFrame graphics.Rect
+		_outAttachedFrame = _zero_outAttachedFrame
+		var _zero_outSizeCompatScale []float32
+		_outSizeCompatScale = _zero_outSizeCompatScale
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -687,6 +732,7 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, nil
 }
@@ -798,6 +844,24 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outInsetsState InsetsState
+		_outInsetsState = _zero_outInsetsState
+		var _zero_outAttachedFrame graphics.Rect
+		_outAttachedFrame = _zero_outAttachedFrame
+		var _zero_outSizeCompatScale []float32
+		_outSizeCompatScale = _zero_outSizeCompatScale
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -893,6 +957,7 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, nil
 }
@@ -980,6 +1045,9 @@ func (p *WindowSessionProxy) Remove(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1107,6 +1175,30 @@ func (p *WindowSessionProxy) Relayout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outOutFrames androidWindow.ClientWindowFrames
+		_outOutFrames = _zero_outOutFrames
+		var _zero_outOutMergedConfiguration util.MergedConfiguration
+		_outOutMergedConfiguration = _zero_outOutMergedConfiguration
+		var _zero_outOutSurfaceControl SurfaceControl
+		_outOutSurfaceControl = _zero_outOutSurfaceControl
+		var _zero_outInsetsState InsetsState
+		_outInsetsState = _zero_outInsetsState
+		var _zero_outActiveControls InsetsSourceControlArray
+		_outActiveControls = _zero_outActiveControls
+		var _zero_outBundle types.Bundle
+		_outBundle = _zero_outBundle
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -1257,6 +1349,7 @@ func (p *WindowSessionProxy) Relayout(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, nil
 }
@@ -1446,11 +1539,24 @@ func (p *WindowSessionProxy) OutOfMemory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1718,11 +1824,24 @@ func (p *WindowSessionProxy) PerformHapticFeedback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1934,12 +2053,25 @@ func (p *WindowSessionProxy) PerformDrag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2035,11 +2167,24 @@ func (p *WindowSessionProxy) DropForAccessibility(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3033,6 +3178,18 @@ func (p *WindowSessionProxy) GetWindowId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IWindowId
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -3041,6 +3198,7 @@ func (p *WindowSessionProxy) GetWindowId(
 	if _binder != nil {
 		_result = NewWindowIdProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3128,6 +3286,9 @@ func (p *WindowSessionProxy) PokeDrawLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3223,11 +3384,24 @@ func (p *WindowSessionProxy) StartMovingTask(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3952,6 +4126,18 @@ func (p *WindowSessionProxy) GrantInputChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outOutInputChannel, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outOutInputChannel InputChannel
+		_outOutInputChannel = _zero_outOutInputChannel
+	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
@@ -3982,6 +4168,7 @@ func (p *WindowSessionProxy) GrantInputChannel(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outOutInputChannel, nil
 }
@@ -4187,6 +4374,9 @@ func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4444,6 +4634,9 @@ func (p *WindowSessionProxy) ClearTouchableRegion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4531,11 +4724,24 @@ func (p *WindowSessionProxy) CancelDraw(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4627,11 +4833,24 @@ func (p *WindowSessionProxy) MoveFocusToAdjacentWindow(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4759,13 +4978,15 @@ func (s *WindowSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWindowSessionAddToDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4817,6 +5038,7 @@ func (s *WindowSessionStub) OnTransaction(
 		var _arg_activeControls InsetsSourceControlArray
 		var _arg_attachedFrame graphics.Rect
 		var _arg_sizeCompatScale []float32
+		_decodeScope.Commit()
 		_result, _arg_outInputChannel, _arg_insetsState, _arg_activeControls, _arg_attachedFrame, _arg_sizeCompatScale, _err = s.Impl.AddToDisplay(ctx, _arg_window, _arg_attrs, _arg_viewVisibility, _arg_layerStackId, _arg_requestedVisibleTypes, _arg_sizeCompatScaleLen)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4863,6 +5085,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionAddToDisplayAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4917,6 +5141,7 @@ func (s *WindowSessionStub) OnTransaction(
 		var _arg_activeControls InsetsSourceControlArray
 		var _arg_attachedFrame graphics.Rect
 		var _arg_sizeCompatScale []float32
+		_decodeScope.Commit()
 		_result, _arg_outInputChannel, _arg_insetsState, _arg_activeControls, _arg_attachedFrame, _arg_sizeCompatScale, _err = s.Impl.AddToDisplayAsUser(ctx, _arg_window, _arg_attrs, _arg_viewVisibility, _arg_layerStackId, _arg_requestedVisibleTypes, _arg_sizeCompatScaleLen)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4963,6 +5188,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionAddToDisplayWithoutInputChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5008,6 +5235,7 @@ func (s *WindowSessionStub) OnTransaction(
 		var _arg_insetsState InsetsState
 		var _arg_attachedFrame graphics.Rect
 		var _arg_sizeCompatScale []float32
+		_decodeScope.Commit()
 		_result, _arg_insetsState, _arg_attachedFrame, _arg_sizeCompatScale, _err = s.Impl.AddToDisplayWithoutInputChannel(ctx, _arg_window, _arg_attrs, _arg_viewVisibility, _arg_layerStackId, _arg_sizeCompatScaleLen)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5046,6 +5274,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionRemove:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientToken binder.IBinder
 		{
 			_clientTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5055,6 +5285,7 @@ func (s *WindowSessionStub) OnTransaction(
 			_arg_clientToken = _clientTokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Remove(ctx, _arg_clientToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5076,6 +5307,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionRelayout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5129,6 +5362,7 @@ func (s *WindowSessionStub) OnTransaction(
 		var _arg_insetsState InsetsState
 		var _arg_activeControls InsetsSourceControlArray
 		var _arg_bundle types.Bundle
+		_decodeScope.Commit()
 		_result, _arg_outFrames, _arg_outMergedConfiguration, _arg_outSurfaceControl, _arg_insetsState, _arg_activeControls, _arg_bundle, _err = s.Impl.Relayout(ctx, _arg_window, _arg_attrs, _arg_requestedWidth, _arg_requestedHeight, _arg_viewVisibility, _arg_flags, _arg_seq, _arg_lastSyncSeqId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5175,6 +5409,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionRelayoutAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5221,9 +5457,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RelayoutAsync(ctx, _arg_window, _arg_attrs, _arg_requestedWidth, _arg_requestedHeight, _arg_viewVisibility, _arg_flags, _arg_seq, _arg_lastSyncSeqId)
 		return nil, _err
 	case TransactionIWindowSessionOutOfMemory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5236,6 +5475,7 @@ func (s *WindowSessionStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OutOfMemory(ctx, _arg_window)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5258,6 +5498,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionSetInsets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5308,9 +5550,12 @@ func (s *WindowSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInsets(ctx, _arg_window, _arg_touchableInsets, _arg_contentInsets, _arg_visibleInsets, _arg_touchableRegion)
 		return nil, _err
 	case TransactionIWindowSessionFinishDrawing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5337,9 +5582,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishDrawing(ctx, _arg_window, _arg_postDrawTransaction, _arg_seqId)
 		return nil, _err
 	case TransactionIWindowSessionPerformHapticFeedback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_effectId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5353,6 +5601,7 @@ func (s *WindowSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PerformHapticFeedback(ctx, _arg_effectId, _arg_always, _arg_fromIme)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5363,6 +5612,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWindowSessionPerformHapticFeedbackAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_effectId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5375,9 +5626,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformHapticFeedbackAsync(ctx, _arg_effectId, _arg_always, _arg_fromIme)
 		return nil, _err
 	case TransactionIWindowSessionPerformDrag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5445,6 +5699,7 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _result binder.IBinder
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PerformDrag(ctx, _arg_window, _arg_flags, _arg_surface, _arg_touchSource, _arg_touchDeviceId, _arg_touchPointerId, _arg_touchX, _arg_touchY, _arg_thumbCenterX, _arg_thumbCenterY, _arg_data)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5469,6 +5724,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionDropForAccessibility:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5488,6 +5745,7 @@ func (s *WindowSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DropForAccessibility(ctx, _arg_window, _arg_x, _arg_y)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5510,6 +5768,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionReportDropResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5524,9 +5784,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportDropResult(ctx, _arg_window, _arg_consumed)
 		return nil, _err
 	case TransactionIWindowSessionCancelDragAndDrop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_dragToken binder.IBinder
 		{
 			_dragTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5539,9 +5802,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelDragAndDrop(ctx, _arg_dragToken, _arg_skipAnimation)
 		return nil, _err
 	case TransactionIWindowSessionDragRecipientEntered:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5553,9 +5819,12 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DragRecipientEntered(ctx, _arg_window)
 		return nil, _err
 	case TransactionIWindowSessionDragRecipientExited:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5567,9 +5836,12 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DragRecipientExited(ctx, _arg_window)
 		return nil, _err
 	case TransactionIWindowSessionSetWallpaperPosition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5594,9 +5866,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperPosition(ctx, _arg_windowToken, _arg_x, _arg_y, _arg_xstep, _arg_ystep)
 		return nil, _err
 	case TransactionIWindowSessionSetWallpaperZoomOut:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5609,9 +5884,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperZoomOut(ctx, _arg_windowToken, _arg_scale)
 		return nil, _err
 	case TransactionIWindowSessionSetShouldZoomOutWallpaper:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5624,9 +5902,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetShouldZoomOutWallpaper(ctx, _arg_windowToken, _arg_shouldZoom)
 		return nil, _err
 	case TransactionIWindowSessionWallpaperOffsetsComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window binder.IBinder
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5636,9 +5917,12 @@ func (s *WindowSessionStub) OnTransaction(
 			_arg_window = _windowBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.WallpaperOffsetsComplete(ctx, _arg_window)
 		return nil, _err
 	case TransactionIWindowSessionSetWallpaperDisplayOffset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5655,9 +5939,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperDisplayOffset(ctx, _arg_windowToken, _arg_x, _arg_y)
 		return nil, _err
 	case TransactionIWindowSessionSendWallpaperCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window binder.IBinder
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5698,9 +5985,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendWallpaperCommand(ctx, _arg_window, _arg_action, _arg_x, _arg_y, _arg_z, _arg_extras, _arg_sync)
 		return nil, _err
 	case TransactionIWindowSessionWallpaperCommandComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window binder.IBinder
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5722,9 +6012,12 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.WallpaperCommandComplete(ctx, _arg_window, _arg_result)
 		return nil, _err
 	case TransactionIWindowSessionOnRectangleOnScreenRequested:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5746,9 +6039,12 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRectangleOnScreenRequested(ctx, _arg_token, _arg_rectangle)
 		return nil, _err
 	case TransactionIWindowSessionGetWindowId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window binder.IBinder
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5759,6 +6055,7 @@ func (s *WindowSessionStub) OnTransaction(
 		}
 		var _result IWindowId
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWindowId(ctx, _arg_window)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5783,6 +6080,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionPokeDrawLock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window binder.IBinder
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5792,6 +6091,7 @@ func (s *WindowSessionStub) OnTransaction(
 			_arg_window = _windowBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PokeDrawLock(ctx, _arg_window)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5813,6 +6113,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionStartMovingTask:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5832,6 +6134,7 @@ func (s *WindowSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartMovingTask(ctx, _arg_window, _arg_startX, _arg_startY)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5854,6 +6157,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionFinishMovingTask:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5865,9 +6170,12 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FinishMovingTask(ctx, _arg_window)
 		return nil, _err
 	case TransactionIWindowSessionUpdatePointerIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5879,9 +6187,12 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdatePointerIcon(ctx, _arg_window)
 		return nil, _err
 	case TransactionIWindowSessionUpdateTapExcludeRegion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5905,9 +6216,12 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateTapExcludeRegion(ctx, _arg_window, _arg_region)
 		return nil, _err
 	case TransactionIWindowSessionUpdateRequestedVisibleTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5922,9 +6236,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateRequestedVisibleTypes(ctx, _arg_window, _arg_requestedVisibleTypes)
 		return nil, _err
 	case TransactionIWindowSessionReportSystemGestureExclusionChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5947,22 +6264,27 @@ func (s *WindowSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_exclusionRects = make([]graphics.Rect, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_exclusionRects[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_exclusionRects[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReportSystemGestureExclusionChanged(ctx, _arg_window, _arg_exclusionRects)
 		return nil, _err
 	case TransactionIWindowSessionReportDecorViewGestureInterceptionChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5977,9 +6299,12 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportDecorViewGestureInterceptionChanged(ctx, _arg_window, _arg_intercepted)
 		return nil, _err
 	case TransactionIWindowSessionReportKeepClearAreasChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6002,13 +6327,15 @@ func (s *WindowSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_restricted = make([]graphics.Rect, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_restricted[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_restricted[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -6026,22 +6353,27 @@ func (s *WindowSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_unrestricted = make([]graphics.Rect, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_unrestricted[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_unrestricted[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReportKeepClearAreasChanged(ctx, _arg_window, _arg_restricted, _arg_unrestricted)
 		return nil, _err
 	case TransactionIWindowSessionGrantInputChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6120,6 +6452,7 @@ func (s *WindowSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_outInputChannel InputChannel
+		_decodeScope.Commit()
 		_arg_outInputChannel, _err = s.Impl.GrantInputChannel(ctx, _arg_displayId, _arg_surface, _arg_clientToken, _arg_hostInputTransferToken, _arg_flags, _arg_privateFlags, _arg_inputFeatures, _arg_type_, _arg_windowToken, _arg_embeddedInputTransferToken, _arg_inputHandleName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6145,6 +6478,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionUpdateInputChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_channelToken binder.IBinder
 		{
 			_channelTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6193,9 +6528,12 @@ func (s *WindowSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateInputChannel(ctx, _arg_channelToken, _arg_displayId, _arg_surface, _arg_flags, _arg_privateFlags, _arg_inputFeatures, _arg_region)
 		return nil, _err
 	case TransactionIWindowSessionGrantEmbeddedWindowFocus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6222,6 +6560,7 @@ func (s *WindowSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GrantEmbeddedWindowFocus(ctx, _arg_window, _arg_inputToken, _arg_grantFocus)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6243,6 +6582,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionGenerateDisplayHash:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6281,9 +6622,12 @@ func (s *WindowSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GenerateDisplayHash(ctx, _arg_window, _arg_boundsInWindow, _arg_hashAlgorithm, _arg_callback)
 		return nil, _err
 	case TransactionIWindowSessionSetOnBackInvokedCallbackInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6307,9 +6651,12 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetOnBackInvokedCallbackInfo(ctx, _arg_window, _arg_callbackInfo)
 		return nil, _err
 	case TransactionIWindowSessionClearTouchableRegion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6321,6 +6668,7 @@ func (s *WindowSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearTouchableRegion(ctx, _arg_window)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6342,6 +6690,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionCancelDraw:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_window IWindow
 		{
 			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6354,6 +6704,7 @@ func (s *WindowSessionStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CancelDraw(ctx, _arg_window)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6376,6 +6727,8 @@ func (s *WindowSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowSessionMoveFocusToAdjacentWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_fromWindow IWindow
 		{
 			_fromWindowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6391,6 +6744,7 @@ func (s *WindowSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MoveFocusToAdjacentWindow(ctx, _arg_fromWindow, _arg_direction)
 		_reply := parcel.New()
 		_replyOwned := true

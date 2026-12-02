@@ -135,6 +135,18 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SearchableInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -145,6 +157,7 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -216,6 +229,18 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SearchableInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -228,17 +253,20 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	if _count >= 0 {
 		_result = make([]SearchableInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -318,6 +346,18 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []types.ResolveInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -330,17 +370,20 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	if _count >= 0 {
 		_result = make([]types.ResolveInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -412,6 +455,18 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.ComponentName
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -422,6 +477,7 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -493,6 +549,18 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.ComponentName
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -503,6 +571,7 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -596,6 +665,9 @@ func (p *SearchManagerProxy) LaunchAssist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -649,13 +721,15 @@ func (s *SearchManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISearchManagerGetSearchableInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_launchActivity content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -670,6 +744,7 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		var _result SearchableInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSearchableInfo(ctx, _arg_launchActivity)
 		_reply := parcel.New()
 		if _err != nil {
@@ -683,8 +758,11 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerGetSearchablesInGlobalSearch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SearchableInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSearchablesInGlobalSearch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -705,8 +783,11 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerGetGlobalSearchActivities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []types.ResolveInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGlobalSearchActivities(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -739,8 +820,11 @@ func (s *SearchManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISearchManagerGetGlobalSearchActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGlobalSearchActivity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -754,8 +838,11 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerGetWebSearchActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWebSearchActivity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -769,6 +856,8 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerLaunchAssist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -785,6 +874,7 @@ func (s *SearchManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.LaunchAssist(ctx, _arg_args)
 		_reply := parcel.New()
 		_replyOwned := true

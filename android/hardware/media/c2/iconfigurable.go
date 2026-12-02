@@ -136,6 +136,18 @@ func (p *ConfigurableProxy) Config(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IConfigurableConfigResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -146,6 +158,7 @@ func (p *ConfigurableProxy) Config(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -217,11 +230,24 @@ func (p *ConfigurableProxy) GetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -293,11 +319,24 @@ func (p *ConfigurableProxy) GetName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -387,6 +426,18 @@ func (p *ConfigurableProxy) Query(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IConfigurableQueryResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -397,6 +448,7 @@ func (p *ConfigurableProxy) Query(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -476,6 +528,18 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []ParamDescriptor
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -488,17 +552,20 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 	if _count >= 0 {
 		_result = make([]ParamDescriptor, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -594,6 +661,18 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IConfigurableQuerySupportedValuesResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -604,6 +683,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -657,13 +737,15 @@ func (s *ConfigurableStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIConfigurableConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inParams Params
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -681,6 +763,7 @@ func (s *ConfigurableStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IConfigurableConfigResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Config(ctx, _arg_inParams, _arg_mayBlock)
 		_reply := parcel.New()
 		if _err != nil {
@@ -694,8 +777,11 @@ func (s *ConfigurableStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConfigurableGetId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -706,8 +792,11 @@ func (s *ConfigurableStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConfigurableGetName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -718,6 +807,8 @@ func (s *ConfigurableStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIConfigurableQuery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_indices []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -742,6 +833,7 @@ func (s *ConfigurableStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IConfigurableQueryResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Query(ctx, _arg_indices, _arg_mayBlock)
 		_reply := parcel.New()
 		if _err != nil {
@@ -755,6 +847,8 @@ func (s *ConfigurableStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConfigurableQuerySupportedParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_start, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -764,6 +858,7 @@ func (s *ConfigurableStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []ParamDescriptor
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QuerySupportedParams(ctx, _arg_start, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -782,6 +877,8 @@ func (s *ConfigurableStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConfigurableQuerySupportedValues:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inFields []FieldSupportedValuesQuery
 		{
 			_count, _err := _data.ReadInt32()
@@ -794,13 +891,15 @@ func (s *ConfigurableStub) OnTransaction(
 			if _count >= 0 {
 				_arg_inFields = make([]FieldSupportedValuesQuery, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_inFields[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_inFields[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -811,6 +910,7 @@ func (s *ConfigurableStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IConfigurableQuerySupportedValuesResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QuerySupportedValues(ctx, _arg_inFields, _arg_mayBlock)
 		_reply := parcel.New()
 		if _err != nil {

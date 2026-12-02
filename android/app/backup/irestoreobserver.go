@@ -374,13 +374,15 @@ func (s *RestoreObserverStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRestoreObserverRestoreSetsAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result []RestoreSet
 		{
 			_count, _err := _data.ReadInt32()
@@ -393,29 +395,37 @@ func (s *RestoreObserverStub) OnTransaction(
 			if _count >= 0 {
 				_arg_result = make([]RestoreSet, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_result[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_result[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RestoreSetsAvailable(ctx, _arg_result)
 		return nil, _err
 	case TransactionIRestoreObserverRestoreStarting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_numPackages, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RestoreStarting(ctx, _arg_numPackages)
 		return nil, _err
 	case TransactionIRestoreObserverOnUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nowBeingRestored, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -424,13 +434,17 @@ func (s *RestoreObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUpdate(ctx, _arg_nowBeingRestored, _arg_curentPackage)
 		return nil, _err
 	case TransactionIRestoreObserverRestoreFinished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RestoreFinished(ctx, _arg_error_)
 		return nil, _err
 	default:

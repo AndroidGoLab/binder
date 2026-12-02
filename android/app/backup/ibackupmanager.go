@@ -300,6 +300,9 @@ func (p *BackupManagerProxy) DataChangedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -375,6 +378,9 @@ func (p *BackupManagerProxy) DataChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -458,6 +464,9 @@ func (p *BackupManagerProxy) ClearBackupDataForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -537,6 +546,9 @@ func (p *BackupManagerProxy) ClearBackupData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -646,6 +658,9 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -741,6 +756,9 @@ func (p *BackupManagerProxy) AgentConnectedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -832,6 +850,9 @@ func (p *BackupManagerProxy) AgentConnected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -911,6 +932,9 @@ func (p *BackupManagerProxy) AgentDisconnectedForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -986,6 +1010,9 @@ func (p *BackupManagerProxy) AgentDisconnected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1069,6 +1096,9 @@ func (p *BackupManagerProxy) RestoreAtInstallForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1148,6 +1178,9 @@ func (p *BackupManagerProxy) RestoreAtInstall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1227,6 +1260,9 @@ func (p *BackupManagerProxy) SetBackupEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1306,6 +1342,9 @@ func (p *BackupManagerProxy) SetFrameworkSchedulingEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1381,6 +1420,9 @@ func (p *BackupManagerProxy) SetBackupEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1460,6 +1502,9 @@ func (p *BackupManagerProxy) SetAutoRestoreForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1535,6 +1580,9 @@ func (p *BackupManagerProxy) SetAutoRestore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1610,11 +1658,24 @@ func (p *BackupManagerProxy) IsBackupEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1686,11 +1747,24 @@ func (p *BackupManagerProxy) IsBackupEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1770,11 +1844,24 @@ func (p *BackupManagerProxy) SetBackupPassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1846,11 +1933,24 @@ func (p *BackupManagerProxy) HasBackupPassword(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1926,6 +2026,9 @@ func (p *BackupManagerProxy) BackupNowForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1997,6 +2100,9 @@ func (p *BackupManagerProxy) BackupNow(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2126,6 +2232,9 @@ func (p *BackupManagerProxy) AdbBackup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2219,6 +2328,9 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2298,6 +2410,9 @@ func (p *BackupManagerProxy) AdbRestore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2405,6 +2520,9 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestoreForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2508,6 +2626,9 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2633,6 +2754,9 @@ func (p *BackupManagerProxy) UpdateTransportAttributesForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2708,11 +2832,24 @@ func (p *BackupManagerProxy) GetCurrentTransportForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2784,11 +2921,24 @@ func (p *BackupManagerProxy) GetCurrentTransport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2864,6 +3014,18 @@ func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.ComponentName
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2874,6 +3036,7 @@ func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2949,6 +3112,18 @@ func (p *BackupManagerProxy) ListAllTransportsForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2967,6 +3142,7 @@ func (p *BackupManagerProxy) ListAllTransportsForUser(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3038,6 +3214,18 @@ func (p *BackupManagerProxy) ListAllTransports(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3056,6 +3244,7 @@ func (p *BackupManagerProxy) ListAllTransports(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3131,6 +3320,18 @@ func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []content.ComponentName
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3143,17 +3344,20 @@ func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 	if _count >= 0 {
 		_result = make([]content.ComponentName, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3225,6 +3429,18 @@ func (p *BackupManagerProxy) GetTransportWhitelist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3243,6 +3459,7 @@ func (p *BackupManagerProxy) GetTransportWhitelist(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3322,11 +3539,24 @@ func (p *BackupManagerProxy) SelectBackupTransportForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3402,11 +3632,24 @@ func (p *BackupManagerProxy) SelectBackupTransport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3508,6 +3751,9 @@ func (p *BackupManagerProxy) SelectBackupTransportAsyncForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3595,6 +3841,18 @@ func (p *BackupManagerProxy) GetConfigurationIntentForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.Intent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3605,6 +3863,7 @@ func (p *BackupManagerProxy) GetConfigurationIntentForUser(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3688,6 +3947,18 @@ func (p *BackupManagerProxy) GetConfigurationIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.Intent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3698,6 +3969,7 @@ func (p *BackupManagerProxy) GetConfigurationIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3777,11 +4049,24 @@ func (p *BackupManagerProxy) GetDestinationStringForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3857,11 +4142,24 @@ func (p *BackupManagerProxy) GetDestinationString(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3949,6 +4247,18 @@ func (p *BackupManagerProxy) GetDataManagementIntentForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.Intent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3959,6 +4269,7 @@ func (p *BackupManagerProxy) GetDataManagementIntentForUser(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4042,6 +4353,18 @@ func (p *BackupManagerProxy) GetDataManagementIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.Intent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4052,6 +4375,7 @@ func (p *BackupManagerProxy) GetDataManagementIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4139,11 +4463,24 @@ func (p *BackupManagerProxy) GetDataManagementLabelForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4235,6 +4572,18 @@ func (p *BackupManagerProxy) BeginRestoreSessionForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IRestoreSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -4243,6 +4592,7 @@ func (p *BackupManagerProxy) BeginRestoreSessionForUser(
 	if _binder != nil {
 		_result = NewRestoreSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4326,6 +4676,9 @@ func (p *BackupManagerProxy) OpCompleteForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4405,6 +4758,9 @@ func (p *BackupManagerProxy) OpComplete(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4484,6 +4840,9 @@ func (p *BackupManagerProxy) SetBackupServiceActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4559,11 +4918,24 @@ func (p *BackupManagerProxy) IsBackupServiceActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4639,11 +5011,24 @@ func (p *BackupManagerProxy) IsUserReadyForBackup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4723,11 +5108,24 @@ func (p *BackupManagerProxy) GetAvailableRestoreTokenForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4807,11 +5205,24 @@ func (p *BackupManagerProxy) IsAppEligibleForBackupForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4905,6 +5316,18 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4923,6 +5346,7 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5044,11 +5468,24 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5166,11 +5603,24 @@ func (p *BackupManagerProxy) RequestBackup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5246,6 +5696,9 @@ func (p *BackupManagerProxy) CancelBackupsForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5317,6 +5770,9 @@ func (p *BackupManagerProxy) CancelBackups(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5392,6 +5848,18 @@ func (p *BackupManagerProxy) GetUserForAncestralSerialNumber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.UserHandle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5402,6 +5870,7 @@ func (p *BackupManagerProxy) GetUserForAncestralSerialNumber(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5477,6 +5946,9 @@ func (p *BackupManagerProxy) SetAncestralSerialNumber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5570,6 +6042,9 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5669,6 +6144,9 @@ func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5834,13 +6312,15 @@ func (s *BackupManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBackupManagerDataChangedForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5848,6 +6328,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DataChangedForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5857,10 +6338,13 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerDataChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DataChanged(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5870,6 +6354,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerClearBackupDataForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5881,6 +6367,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearBackupDataForUser(ctx, _arg_transportName, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5890,6 +6377,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerClearBackupData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transportName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5898,6 +6387,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearBackupData(ctx, _arg_transportName, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5907,6 +6397,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerInitializeTransportsForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5940,6 +6432,7 @@ func (s *BackupManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InitializeTransportsForUser(ctx, _arg_transportNames, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5961,6 +6454,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerAgentConnectedForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5976,6 +6471,7 @@ func (s *BackupManagerStub) OnTransaction(
 			}
 			_arg_agent = _agentBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AgentConnectedForUser(ctx, _arg_packageName, _arg_agent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5997,6 +6493,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerAgentConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6009,6 +6507,7 @@ func (s *BackupManagerStub) OnTransaction(
 			}
 			_arg_agent = _agentBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AgentConnected(ctx, _arg_packageName, _arg_agent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6030,6 +6529,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerAgentDisconnectedForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6037,6 +6538,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AgentDisconnectedForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6046,10 +6548,13 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerAgentDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AgentDisconnected(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6059,6 +6564,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerRestoreAtInstallForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6070,6 +6577,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RestoreAtInstallForUser(ctx, _arg_packageName, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6079,6 +6587,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerRestoreAtInstall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6087,6 +6597,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RestoreAtInstall(ctx, _arg_packageName, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6096,6 +6607,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerSetBackupEnabledForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6103,6 +6616,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBackupEnabledForUser(ctx, _arg_isEnabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6112,6 +6626,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerSetFrameworkSchedulingEnabledForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6119,6 +6635,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFrameworkSchedulingEnabledForUser(ctx, _arg_isEnabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6128,10 +6645,13 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerSetBackupEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isEnabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBackupEnabled(ctx, _arg_isEnabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6141,6 +6661,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerSetAutoRestoreForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6148,6 +6670,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAutoRestoreForUser(ctx, _arg_doAutoRestore)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6157,10 +6680,13 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerSetAutoRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_doAutoRestore, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAutoRestore(ctx, _arg_doAutoRestore)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6170,11 +6696,14 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerIsBackupEnabledForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsBackupEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6185,8 +6714,11 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBackupManagerIsBackupEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsBackupEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6197,6 +6729,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBackupManagerSetBackupPassword:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_currentPw, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6206,6 +6740,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetBackupPassword(ctx, _arg_currentPw, _arg_newPw)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6216,8 +6751,11 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBackupManagerHasBackupPassword:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasBackupPassword(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6228,10 +6766,13 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBackupManagerBackupNowForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.BackupNowForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6241,7 +6782,10 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerBackupNow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.BackupNow(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6251,10 +6795,12 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerAdbBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6309,6 +6855,7 @@ func (s *BackupManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AdbBackup(ctx, _arg_fd, _arg_includeApks, _arg_includeObbs, _arg_includeShared, _arg_doWidgets, _arg_allApps, _arg_allIncludesSystem, _arg_doCompress, _arg_doKeyValue, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6318,6 +6865,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerFullTransportBackupForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6341,6 +6890,7 @@ func (s *BackupManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FullTransportBackupForUser(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6350,13 +6900,16 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerAdbRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AdbRestore(ctx, _arg_fd)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6366,6 +6919,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerAcknowledgeFullBackupOrRestoreForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6395,6 +6950,7 @@ func (s *BackupManagerStub) OnTransaction(
 				_arg_observer = NewFullBackupRestoreObserverProxy(_observerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeFullBackupOrRestoreForUser(ctx, _arg_token, _arg_allow, _arg_curPassword, _arg_encryptionPassword, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6416,6 +6972,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerAcknowledgeFullBackupOrRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6442,6 +7000,7 @@ func (s *BackupManagerStub) OnTransaction(
 				_arg_observer = NewFullBackupRestoreObserverProxy(_observerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeFullBackupOrRestore(ctx, _arg_token, _arg_allow, _arg_curPassword, _arg_encryptionPassword, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6463,6 +7022,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerUpdateTransportAttributesForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6514,6 +7075,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateTransportAttributesForUser(ctx, _arg_transportComponent, _arg_name, _arg_configurationIntent, _arg_currentDestinationString, _arg_dataManagementIntent, _arg_dataManagementLabel)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6535,11 +7097,14 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerGetCurrentTransportForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentTransportForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6550,8 +7115,11 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBackupManagerGetCurrentTransport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentTransport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6562,11 +7130,14 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBackupManagerGetCurrentTransportComponentForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentTransportComponentForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6580,11 +7151,14 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBackupManagerListAllTransportsForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListAllTransportsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6602,8 +7176,11 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBackupManagerListAllTransports:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListAllTransports(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6621,11 +7198,14 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBackupManagerListAllTransportComponentsForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListAllTransportComponentsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6646,8 +7226,11 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBackupManagerGetTransportWhitelist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTransportWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6665,6 +7248,8 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBackupManagerSelectBackupTransportForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6673,6 +7258,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SelectBackupTransportForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6683,11 +7269,14 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBackupManagerSelectBackupTransport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transport, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SelectBackupTransport(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6698,6 +7287,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBackupManagerSelectBackupTransportAsyncForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6724,6 +7315,7 @@ func (s *BackupManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SelectBackupTransportAsyncForUser(ctx, _arg_transport, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6745,6 +7337,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerGetConfigurationIntentForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6753,6 +7347,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result content.Intent
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigurationIntentForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6778,11 +7373,14 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerGetConfigurationIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transport, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result content.Intent
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigurationIntent(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6808,6 +7406,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerGetDestinationStringForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6816,6 +7416,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDestinationStringForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6826,11 +7427,14 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBackupManagerGetDestinationString:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transport, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDestinationString(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6841,6 +7445,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBackupManagerGetDataManagementIntentForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6849,6 +7455,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result content.Intent
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDataManagementIntentForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6874,11 +7481,14 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerGetDataManagementIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transport, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result content.Intent
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDataManagementIntent(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6904,6 +7514,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerGetDataManagementLabelForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6912,6 +7524,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDataManagementLabelForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6934,6 +7547,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerBeginRestoreSessionForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6946,6 +7561,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IRestoreSession
+		_decodeScope.Commit()
 		_result, _err = s.Impl.BeginRestoreSessionForUser(ctx, _arg_packageName, _arg_transportID)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6970,6 +7586,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerOpCompleteForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6981,6 +7599,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OpCompleteForUser(ctx, _arg_token, _arg_result)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6990,6 +7609,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerOpComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6998,6 +7619,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OpComplete(ctx, _arg_token, _arg_result)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7007,6 +7629,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerSetBackupServiceActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_whichUser, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7015,6 +7639,7 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBackupServiceActive(ctx, _arg_whichUser, _arg_makeActive)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7024,11 +7649,14 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerIsBackupServiceActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_whichUser, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsBackupServiceActive(ctx, _arg_whichUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7039,11 +7667,14 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBackupManagerIsUserReadyForBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsUserReadyForBackup(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7054,6 +7685,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBackupManagerGetAvailableRestoreTokenForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -7062,6 +7695,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableRestoreTokenForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7072,6 +7706,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBackupManagerIsAppEligibleForBackupForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -7080,6 +7716,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAppEligibleForBackupForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7090,6 +7727,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBackupManagerFilterAppsEligibleForBackupForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -7114,6 +7753,7 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.FilterAppsEligibleForBackupForUser(ctx, _arg_packages)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7131,6 +7771,8 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBackupManagerRequestBackupForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -7178,6 +7820,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestBackupForUser(ctx, _arg_packages, _arg_observer, _arg_monitor, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7200,6 +7843,8 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerRequestBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packages []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -7244,6 +7889,7 @@ func (s *BackupManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestBackup(ctx, _arg_packages, _arg_observer, _arg_monitor, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7266,10 +7912,13 @@ func (s *BackupManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackupManagerCancelBackupsForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelBackupsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7279,7 +7928,10 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerCancelBackups:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelBackups(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7289,11 +7941,14 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerGetUserForAncestralSerialNumber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ancestralSerialNumber, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result os.UserHandle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserForAncestralSerialNumber(ctx, _arg_ancestralSerialNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7307,10 +7962,13 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBackupManagerSetAncestralSerialNumber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ancestralSerialNumber, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAncestralSerialNumber(ctx, _arg_ancestralSerialNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7320,6 +7978,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerExcludeKeysFromRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7343,6 +8003,7 @@ func (s *BackupManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ExcludeKeysFromRestore(ctx, _arg_packageName, _arg_keys)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7352,6 +8013,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerReportDelayedRestoreResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7368,18 +8031,21 @@ func (s *BackupManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_results = make([]BackupRestoreEventLoggerDataTypeResult, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_results[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_results[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportDelayedRestoreResult(ctx, _arg_packageName, _arg_results)
 		_reply := parcel.New()
 		if _err != nil {

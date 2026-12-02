@@ -224,13 +224,15 @@ func (s *CameraServiceListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICameraServiceListenerOnPhysicalCameraStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -244,9 +246,12 @@ func (s *CameraServiceListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPhysicalCameraStatusChanged(ctx, _arg_status, _arg_cameraId, _arg_physicalCameraId)
 		return nil, _err
 	case TransactionICameraServiceListenerOnStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -256,6 +261,7 @@ func (s *CameraServiceListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStatusChanged(ctx, _arg_status, _arg_cameraId)
 		return nil, _err
 	default:

@@ -151,13 +151,15 @@ func (s *ServiceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIServiceCallbackOnRegistration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -170,6 +172,7 @@ func (s *ServiceCallbackStub) OnTransaction(
 			}
 			_arg_binder_ = _binderBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRegistration(ctx, _arg_name, _arg_binder_)
 		return nil, _err
 	default:

@@ -638,13 +638,15 @@ func (s *NetworkPolicyListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetworkPolicyListenerOnUidRulesChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -653,9 +655,12 @@ func (s *NetworkPolicyListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUidRulesChanged(ctx, _arg_uid, _arg_uidRules)
 		return nil, _err
 	case TransactionINetworkPolicyListenerOnMeteredIfacesChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_meteredIfaces []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -676,16 +681,22 @@ func (s *NetworkPolicyListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnMeteredIfacesChanged(ctx, _arg_meteredIfaces)
 		return nil, _err
 	case TransactionINetworkPolicyListenerOnRestrictBackgroundChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_restrictBackground, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRestrictBackgroundChanged(ctx, _arg_restrictBackground)
 		return nil, _err
 	case TransactionINetworkPolicyListenerOnUidPoliciesChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -694,9 +705,12 @@ func (s *NetworkPolicyListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUidPoliciesChanged(ctx, _arg_uid, _arg_uidPolicies)
 		return nil, _err
 	case TransactionINetworkPolicyListenerOnSubscriptionOverride:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -728,9 +742,12 @@ func (s *NetworkPolicyListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSubscriptionOverride(ctx, _arg_subId, _arg_overrideMask, _arg_overrideValue, _arg_networkTypes)
 		return nil, _err
 	case TransactionINetworkPolicyListenerOnSubscriptionPlansChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -747,21 +764,26 @@ func (s *NetworkPolicyListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_plans = make([]telephony.SubscriptionPlan, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_plans[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_plans[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSubscriptionPlansChanged(ctx, _arg_subId, _arg_plans)
 		return nil, _err
 	case TransactionINetworkPolicyListenerOnBlockedReasonChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -774,6 +796,7 @@ func (s *NetworkPolicyListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBlockedReasonChanged(ctx, _arg_uid, _arg_oldBlockedReason, _arg_newBlockedReason)
 		return nil, _err
 	default:

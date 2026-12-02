@@ -169,6 +169,9 @@ func (p *PredictionManagerProxy) CreatePredictionSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -260,6 +263,9 @@ func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -355,6 +361,9 @@ func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -462,6 +471,9 @@ func (p *PredictionManagerProxy) SortAppTargets(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -559,6 +571,9 @@ func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -656,6 +671,9 @@ func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -737,6 +755,9 @@ func (p *PredictionManagerProxy) RequestPredictionUpdate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -818,6 +839,9 @@ func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -915,6 +939,9 @@ func (p *PredictionManagerProxy) RequestServiceFeatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -974,13 +1001,15 @@ func (s *PredictionManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPredictionManagerCreatePredictionSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_context_ AppPredictionContext
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1014,6 +1043,7 @@ func (s *PredictionManagerStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreatePredictionSession(ctx, _arg_context_, _arg_sessionId, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1035,6 +1065,8 @@ func (s *PredictionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPredictionManagerNotifyAppTargetEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1060,6 +1092,7 @@ func (s *PredictionManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAppTargetEvent(ctx, _arg_sessionId, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1069,6 +1102,8 @@ func (s *PredictionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPredictionManagerNotifyLaunchLocationShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1097,6 +1132,7 @@ func (s *PredictionManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyLaunchLocationShown(ctx, _arg_sessionId, _arg_launchLocation, _arg_targetIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1106,6 +1142,8 @@ func (s *PredictionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPredictionManagerSortAppTargets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1141,6 +1179,7 @@ func (s *PredictionManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SortAppTargets(ctx, _arg_sessionId, _arg_targets, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1162,6 +1201,8 @@ func (s *PredictionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPredictionManagerRegisterPredictionUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1185,6 +1226,7 @@ func (s *PredictionManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1206,6 +1248,8 @@ func (s *PredictionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPredictionManagerUnregisterPredictionUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1229,6 +1273,7 @@ func (s *PredictionManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1250,6 +1295,8 @@ func (s *PredictionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPredictionManagerRequestPredictionUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1263,6 +1310,7 @@ func (s *PredictionManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestPredictionUpdate(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1272,6 +1320,8 @@ func (s *PredictionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPredictionManagerOnDestroyPredictionSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1285,6 +1335,7 @@ func (s *PredictionManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDestroyPredictionSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1294,6 +1345,8 @@ func (s *PredictionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPredictionManagerRequestServiceFeatures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1317,6 +1370,7 @@ func (s *PredictionManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestServiceFeatures(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

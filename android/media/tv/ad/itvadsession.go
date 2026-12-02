@@ -1332,29 +1332,43 @@ func (s *TvAdSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITvAdSessionRelease:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Release(ctx)
 		return nil, _err
 	case TransactionITvAdSessionStartAdService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartAdService(ctx)
 		return nil, _err
 	case TransactionITvAdSessionStopAdService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopAdService(ctx)
 		return nil, _err
 	case TransactionITvAdSessionResetAdService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResetAdService(ctx)
 		return nil, _err
 	case TransactionITvAdSessionSetSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_surface view.Surface
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1368,9 +1382,12 @@ func (s *TvAdSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionITvAdSessionDispatchSurfaceChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_format, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1383,9 +1400,12 @@ func (s *TvAdSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchSurfaceChanged(ctx, _arg_format, _arg_width, _arg_height)
 		return nil, _err
 	case TransactionITvAdSessionSendCurrentVideoBounds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bounds graphics.Rect
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1399,9 +1419,12 @@ func (s *TvAdSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendCurrentVideoBounds(ctx, _arg_bounds)
 		return nil, _err
 	case TransactionITvAdSessionSendCurrentChannelUri:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_channelUri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1415,9 +1438,12 @@ func (s *TvAdSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendCurrentChannelUri(ctx, _arg_channelUri)
 		return nil, _err
 	case TransactionITvAdSessionSendTrackInfoList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tracks []tv.TvTrackInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -1430,29 +1456,37 @@ func (s *TvAdSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_tracks = make([]tv.TvTrackInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_tracks[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_tracks[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendTrackInfoList(ctx, _arg_tracks)
 		return nil, _err
 	case TransactionITvAdSessionSendCurrentTvInputId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendCurrentTvInputId(ctx, _arg_inputId)
 		return nil, _err
 	case TransactionITvAdSessionSendSigningResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_signingId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1465,9 +1499,12 @@ func (s *TvAdSessionStub) OnTransaction(
 			}
 			_arg_result = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendSigningResult(ctx, _arg_signingId, _arg_result)
 		return nil, _err
 	case TransactionITvAdSessionNotifyError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errMsg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1484,9 +1521,12 @@ func (s *TvAdSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyError(ctx, _arg_errMsg, _arg_params)
 		return nil, _err
 	case TransactionITvAdSessionNotifyTvMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1503,9 +1543,12 @@ func (s *TvAdSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyTvMessage(ctx, _arg_type_, _arg_data)
 		return nil, _err
 	case TransactionITvAdSessionCreateMediaView:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowToken binder.IBinder
 		{
 			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1527,9 +1570,12 @@ func (s *TvAdSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateMediaView(ctx, _arg_windowToken, _arg_frame)
 		return nil, _err
 	case TransactionITvAdSessionRelayoutMediaView:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_frame graphics.Rect
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1543,13 +1589,19 @@ func (s *TvAdSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RelayoutMediaView(ctx, _arg_frame)
 		return nil, _err
 	case TransactionITvAdSessionRemoveMediaView:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveMediaView(ctx)
 		return nil, _err
 	case TransactionITvAdSessionNotifyTvInputSessionData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1566,6 +1618,7 @@ func (s *TvAdSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyTvInputSessionData(ctx, _arg_type_, _arg_data)
 		return nil, _err
 	default:

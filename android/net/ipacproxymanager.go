@@ -129,6 +129,9 @@ func (p *PacProxyManagerProxy) AddListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -216,6 +219,9 @@ func (p *PacProxyManagerProxy) RemoveListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -302,6 +308,9 @@ func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -349,13 +358,15 @@ func (s *PacProxyManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPacProxyManagerAddListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IPacProxyInstalledListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -367,6 +378,7 @@ func (s *PacProxyManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -388,6 +400,8 @@ func (s *PacProxyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPacProxyManagerRemoveListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IPacProxyInstalledListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -399,6 +413,7 @@ func (s *PacProxyManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -420,6 +435,8 @@ func (s *PacProxyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPacProxyManagerSetCurrentProxyScriptUrl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_proxyInfo *ProxyInfo
 		{
 			_marker, _err := _data.ReadInt32()
@@ -431,6 +448,7 @@ func (s *PacProxyManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCurrentProxyScriptUrl(ctx, _arg_proxyInfo)
 		_reply := parcel.New()
 		_replyOwned := true

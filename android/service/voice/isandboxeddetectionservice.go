@@ -884,13 +884,15 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISandboxedDetectionServiceDetectFromDspSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event soundtrigger.SoundTriggerKeyphraseRecognitionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -929,10 +931,13 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 				_arg_callback = NewDspHotwordDetectionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DetectFromDspSource(ctx, _arg_event, _arg_audioFormat, _arg_timeoutMillis, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceDetectFromMicrophoneSource:
-		_arg_audioStream, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_audioStream, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -974,9 +979,12 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 				_arg_callback = NewDspHotwordDetectionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DetectFromMicrophoneSource(ctx, _arg_audioStream, _arg_audioSource, _arg_audioFormat, _arg_options, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceDetectWithVisualSignals:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IDetectorSessionVisualQueryDetectionCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -988,9 +996,12 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DetectWithVisualSignals(ctx, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_options os.PersistableBundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1026,9 +1037,12 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateState(ctx, _arg_options, _arg_sharedMemory, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateAudioFlinger:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_audioFlinger binder.IBinder
 		{
 			_audioFlingerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1038,9 +1052,12 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 			_arg_audioFlinger = _audioFlingerBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateAudioFlinger(ctx, _arg_audioFlinger)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateContentCaptureManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_contentCaptureManager contentcapture.IContentCaptureManager
 		{
 			_contentCaptureManagerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1064,9 +1081,12 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateContentCaptureManager(ctx, _arg_contentCaptureManager, _arg_options)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateRecognitionServiceManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognitionServiceManager speech.IRecognitionServiceManager
 		{
 			_recognitionServiceManagerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1078,9 +1098,12 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateRecognitionServiceManager(ctx, _arg_recognitionServiceManager)
 		return nil, _err
 	case TransactionISandboxedDetectionServicePing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.IRemoteCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1092,13 +1115,19 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Ping(ctx, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceStopDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopDetection(ctx)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceRegisterRemoteStorageService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_detectorSessionStorageService IDetectorSessionStorageService
 		{
 			_detectorSessionStorageServiceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1110,6 +1139,7 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterRemoteStorageService(ctx, _arg_detectorSessionStorageService)
 		return nil, _err
 	default:

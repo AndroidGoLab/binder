@@ -67,14 +67,41 @@ func (s *VendorAtom) MarshalParcel(
 
 func (s *VendorAtom) UnmarshalParcel(
 	p *parcel.Parcel,
-) error {
+) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := s
+	_staged := *s
+	s = &_staged
+	defer
+	// Settle the provisional descriptor reads before publishing the decoded fields.
+	//
+	// Example: leave the old value intact if a later field rejects the body.
+	func() {
+		_fdScope.Finish(&_err)
+		if _err == nil {
+			*_original = _staged
+		}
+	}()
 	_endPos, _err := parcel.ReadParcelableHeader(p)
 	if _err != nil {
 		return _err
 	}
+	_previousLimit := p.ReadLimit()
+	p.SetReadLimit(_endPos)
+	defer
+	// Restore the enclosing extent and settle the sized body.
+	//
+	// Example: leave a failed read at its current position for the caller.
+	func() {
+		p.SetReadLimit(_previousLimit)
+		if _err != nil {
+			parcel.SkipToParcelableEnd(p, p.Position())
+			return
+		}
+		parcel.SkipToParcelableEnd(p, _endPos)
+	}()
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -84,7 +111,6 @@ func (s *VendorAtom) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -94,7 +120,6 @@ func (s *VendorAtom) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -106,17 +131,21 @@ func (s *VendorAtom) UnmarshalParcel(
 	if _count0 >= 0 {
 		s.Values = make([]VendorAtomValue, _count0)
 		for _i := int32(0); _i < _count0; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.Values[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.Values[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -128,17 +157,21 @@ func (s *VendorAtom) UnmarshalParcel(
 	if _count1 >= 0 {
 		s.ValuesAnnotations = make([]AnnotationSet, _count1)
 		for _i := int32(0); _i < _count1; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.ValuesAnnotations[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.ValuesAnnotations[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -150,15 +183,19 @@ func (s *VendorAtom) UnmarshalParcel(
 	if _count2 >= 0 {
 		s.AtomAnnotations = make([]Annotation, _count2)
 		for _i := int32(0); _i < _count2; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.AtomAnnotations[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.AtomAnnotations[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
-	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil
 }

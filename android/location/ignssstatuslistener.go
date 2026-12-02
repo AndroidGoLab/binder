@@ -348,28 +348,39 @@ func (s *GnssStatusListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGnssStatusListenerOnGnssStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGnssStarted(ctx)
 		return nil, _err
 	case TransactionIGnssStatusListenerOnGnssStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGnssStopped(ctx)
 		return nil, _err
 	case TransactionIGnssStatusListenerOnFirstFix:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ttff, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFirstFix(ctx, _arg_ttff)
 		return nil, _err
 	case TransactionIGnssStatusListenerOnSvStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_gnssStatus GnssStatus
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -383,6 +394,7 @@ func (s *GnssStatusListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSvStatusChanged(ctx, _arg_gnssStatus)
 		return nil, _err
 	default:

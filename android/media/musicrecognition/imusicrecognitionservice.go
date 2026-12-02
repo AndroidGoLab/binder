@@ -235,14 +235,16 @@ func (s *MusicRecognitionServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMusicRecognitionServiceOnAudioStreamStarted:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -268,9 +270,12 @@ func (s *MusicRecognitionServiceStub) OnTransaction(
 				_arg_callback = NewMusicRecognitionServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAudioStreamStarted(ctx, _arg_fd, _arg_audioFormat, _arg_callback)
 		return nil, _err
 	case TransactionIMusicRecognitionServiceGetAttributionTag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IMusicRecognitionAttributionTagCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -282,6 +287,7 @@ func (s *MusicRecognitionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetAttributionTag(ctx, _arg_callback)
 		return nil, _err
 	default:

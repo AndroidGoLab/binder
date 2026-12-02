@@ -111,6 +111,9 @@ func (p *GnssPsdsCallbackProxy) DownloadRequestCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -154,18 +157,21 @@ func (s *GnssPsdsCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGnssPsdsCallbackDownloadRequestCb:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_psdsType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_psdsType := PsdsType(_raw_psdsType)
+		_decodeScope.Commit()
 		_err = s.Impl.DownloadRequestCb(ctx, _arg_psdsType)
 		_reply := parcel.New()
 		if _err != nil {

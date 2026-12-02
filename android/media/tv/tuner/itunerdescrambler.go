@@ -136,6 +136,9 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -219,6 +222,9 @@ func (p *TunerDescramblerProxy) SetKeyToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -316,6 +322,9 @@ func (p *TunerDescramblerProxy) AddPid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -413,6 +422,9 @@ func (p *TunerDescramblerProxy) RemovePid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -484,6 +496,9 @@ func (p *TunerDescramblerProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -535,13 +550,15 @@ func (s *TunerDescramblerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITunerDescramblerSetDemuxSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tunerDemux ITunerDemux
 		{
 			_tunerDemuxBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -553,6 +570,7 @@ func (s *TunerDescramblerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetDemuxSource(ctx, _arg_tunerDemux)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -574,6 +592,8 @@ func (s *TunerDescramblerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDescramblerSetKeyToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyToken []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -583,6 +603,7 @@ func (s *TunerDescramblerStub) OnTransaction(
 			_arg_keyToken = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetKeyToken(ctx, _arg_keyToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -592,6 +613,8 @@ func (s *TunerDescramblerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDescramblerAddPid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pid tvTuner.DemuxPid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -615,6 +638,7 @@ func (s *TunerDescramblerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddPid(ctx, _arg_pid, _arg_optionalSourceFilter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -636,6 +660,8 @@ func (s *TunerDescramblerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDescramblerRemovePid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pid tvTuner.DemuxPid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -659,6 +685,7 @@ func (s *TunerDescramblerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemovePid(ctx, _arg_pid, _arg_optionalSourceFilter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -680,7 +707,10 @@ func (s *TunerDescramblerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDescramblerClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -220,13 +220,15 @@ func (s *AudioFocusDispatcherStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAudioFocusDispatcherDispatchAudioFocusChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_focusChange, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -235,9 +237,12 @@ func (s *AudioFocusDispatcherStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchAudioFocusChange(ctx, _arg_focusChange, _arg_clientId)
 		return nil, _err
 	case TransactionIAudioFocusDispatcherDispatchFocusResultFromExtPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestResult, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -246,6 +251,7 @@ func (s *AudioFocusDispatcherStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchFocusResultFromExtPolicy(ctx, _arg_requestResult, _arg_clientId)
 		return nil, _err
 	default:

@@ -133,6 +133,18 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IMediaExtractor
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -141,6 +153,7 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	if _binder != nil {
 		_result = NewMediaExtractorProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -232,6 +245,18 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDataSource
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -240,6 +265,7 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	if _binder != nil {
 		_result = NewDataSourceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -311,6 +337,18 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -329,6 +367,7 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -376,13 +415,15 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaExtractorServiceMakeExtractor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_source IDataSource
 		{
 			_sourceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -398,6 +439,7 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IMediaExtractor
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MakeExtractor(ctx, _arg_source, _arg_mime)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -422,7 +464,9 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaExtractorServiceMakeIDataSource:
-		_arg_fd, _err := _data.ReadFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -435,6 +479,7 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IDataSource
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MakeIDataSource(ctx, _arg_fd, _arg_offset, _arg_length)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -459,8 +504,11 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaExtractorServiceGetSupportedTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -188,13 +188,15 @@ func (s *IntentSenderStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIIntentSenderSend:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -249,6 +251,7 @@ func (s *IntentSenderStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Send(ctx, _arg_code, _arg_intent, _arg_resolvedType, _arg_whitelistToken, _arg_finishedReceiver, _arg_requiredPermission, _arg_options)
 		return nil, _err
 	default:

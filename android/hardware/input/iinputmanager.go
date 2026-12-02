@@ -324,11 +324,24 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -412,6 +425,18 @@ func (p *InputManagerProxy) GetInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result view.InputDevice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -422,6 +447,7 @@ func (p *InputManagerProxy) GetInputDevice(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -493,6 +519,18 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -511,6 +549,7 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -586,11 +625,24 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -666,6 +718,9 @@ func (p *InputManagerProxy) EnableInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -741,6 +796,9 @@ func (p *InputManagerProxy) DisableInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -842,6 +900,20 @@ func (p *InputManagerProxy) HasKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outKeyExists, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+		var _zero_outKeyExists []bool
+		_outKeyExists = _zero_outKeyExists
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
@@ -891,6 +963,7 @@ func (p *InputManagerProxy) HasKeys(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outKeyExists, nil
 }
@@ -970,11 +1043,24 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1058,6 +1144,18 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result view.KeyCharacterMap
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1068,6 +1166,7 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1139,11 +1238,24 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1219,6 +1331,9 @@ func (p *InputManagerProxy) TryPointerSpeed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1304,11 +1419,24 @@ func (p *InputManagerProxy) InjectInputEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1398,11 +1526,24 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1484,6 +1625,18 @@ func (p *InputManagerProxy) VerifyInputEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result view.VerifiedInputEvent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1494,6 +1647,7 @@ func (p *InputManagerProxy) VerifyInputEvent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1573,6 +1727,18 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result TouchCalibration
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1583,6 +1749,7 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1672,6 +1839,9 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1743,6 +1913,18 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []KeyboardLayout
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1755,17 +1937,20 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 	if _count >= 0 {
 		_result = make([]KeyboardLayout, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1847,6 +2032,18 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []KeyboardLayout
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1859,17 +2056,20 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	if _count >= 0 {
 		_result = make([]KeyboardLayout, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1945,6 +2145,18 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeyboardLayout
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1955,6 +2167,7 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2036,11 +2249,24 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2126,6 +2352,9 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2207,6 +2436,18 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2225,6 +2466,7 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2310,6 +2552,9 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2395,6 +2640,9 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2508,6 +2756,18 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeyboardLayoutSelectionResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2518,6 +2778,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2635,6 +2896,9 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2748,6 +3012,18 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []KeyboardLayout
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2760,17 +3036,20 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	if _count >= 0 {
 		_result = make([]KeyboardLayout, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2850,6 +3129,9 @@ func (p *InputManagerProxy) RemapModifierKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2921,6 +3203,9 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2992,6 +3277,18 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[any]any
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -3000,7 +3297,9 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
@@ -3009,10 +3308,24 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 				if _err != nil {
 					return _result, _err
 				}
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
+				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3100,6 +3413,9 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3171,11 +3487,24 @@ func (p *InputManagerProxy) IsInTabletMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3263,6 +3592,9 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3334,11 +3666,24 @@ func (p *InputManagerProxy) IsMicMuted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3440,6 +3785,9 @@ func (p *InputManagerProxy) Vibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3541,6 +3889,9 @@ func (p *InputManagerProxy) VibrateCombined(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3632,6 +3983,9 @@ func (p *InputManagerProxy) CancelVibrate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3707,6 +4061,18 @@ func (p *InputManagerProxy) GetVibratorIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3725,6 +4091,7 @@ func (p *InputManagerProxy) GetVibratorIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3800,11 +4167,24 @@ func (p *InputManagerProxy) IsVibrating(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3896,11 +4276,24 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3992,11 +4385,24 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4072,6 +4478,18 @@ func (p *InputManagerProxy) GetBatteryState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IInputDeviceBatteryState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4082,6 +4500,7 @@ func (p *InputManagerProxy) GetBatteryState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4157,6 +4576,9 @@ func (p *InputManagerProxy) SetPointerIconType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4238,6 +4660,9 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4347,11 +4772,24 @@ func (p *InputManagerProxy) SetPointerIcon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4519,6 +4957,18 @@ func (p *InputManagerProxy) MonitorGestureInput(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result view.InputMonitor
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4529,6 +4979,7 @@ func (p *InputManagerProxy) MonitorGestureInput(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4608,6 +5059,9 @@ func (p *InputManagerProxy) AddPortAssociation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4683,6 +5137,9 @@ func (p *InputManagerProxy) RemovePortAssociation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4762,6 +5219,9 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4837,6 +5297,9 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4912,6 +5375,18 @@ func (p *InputManagerProxy) GetSensorList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []InputSensorInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4924,17 +5399,20 @@ func (p *InputManagerProxy) GetSensorList(
 	if _count >= 0 {
 		_result = make([]InputSensorInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5022,11 +5500,24 @@ func (p *InputManagerProxy) RegisterSensorListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5114,6 +5605,9 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5201,11 +5695,24 @@ func (p *InputManagerProxy) EnableSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5285,6 +5792,9 @@ func (p *InputManagerProxy) DisableSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5364,11 +5874,24 @@ func (p *InputManagerProxy) FlushSensor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5444,6 +5967,18 @@ func (p *InputManagerProxy) GetLights(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []lights.Light
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5456,17 +5991,20 @@ func (p *InputManagerProxy) GetLights(
 	if _count >= 0 {
 		_result = make([]lights.Light, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5546,6 +6084,18 @@ func (p *InputManagerProxy) GetLightState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result lights.LightState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5556,6 +6106,7 @@ func (p *InputManagerProxy) GetLightState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5689,6 +6240,9 @@ func (p *InputManagerProxy) SetLightStates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5784,6 +6338,9 @@ func (p *InputManagerProxy) OpenLightSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5875,6 +6432,9 @@ func (p *InputManagerProxy) CloseLightSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5946,6 +6506,9 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6037,6 +6600,9 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6128,6 +6694,9 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6203,11 +6772,24 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6295,6 +6877,9 @@ func (p *InputManagerProxy) PilferPointers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6382,6 +6967,9 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6469,6 +7057,9 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6544,6 +7135,18 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result HostUsiVersion
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6554,6 +7157,7 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6641,6 +7245,9 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6728,6 +7335,9 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6913,15 +7523,18 @@ func (s *InputManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputManagerGetVelocityTrackerStrategy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVelocityTrackerStrategy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6932,11 +7545,14 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIInputManagerGetInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result view.InputDevice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6962,8 +7578,11 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetInputDeviceIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputDeviceIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6981,11 +7600,14 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerIsInputDeviceEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInputDeviceEnabled(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6996,10 +7618,13 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputManagerEnableInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableInputDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7009,10 +7634,13 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerDisableInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableInputDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7022,6 +7650,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerHasKeys:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7062,6 +7692,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _arg_keyExists []bool
+		_decodeScope.Commit()
 		_result, _arg_keyExists, _err = s.Impl.HasKeys(ctx, _arg_deviceId, _arg_sourceMask, _arg_keyCodes, _arg_keyExistsLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7080,6 +7711,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetKeyCodeForKeyLocation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7089,6 +7722,7 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyCodeForKeyLocation(ctx, _arg_deviceId, _arg_locationKeyCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7099,11 +7733,14 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIInputManagerGetKeyCharacterMap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_layoutDescriptor, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result view.KeyCharacterMap
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyCharacterMap(ctx, _arg_layoutDescriptor)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7129,8 +7766,11 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetMousePointerSpeed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMousePointerSpeed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7141,10 +7781,13 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIInputManagerTryPointerSpeed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_speed, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TryPointerSpeed(ctx, _arg_speed)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7154,6 +7797,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerInjectInputEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ev view.InputEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7171,6 +7816,7 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.InjectInputEvent(ctx, _arg_ev, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7181,6 +7827,8 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputManagerInjectInputEventToTarget:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ev view.InputEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7202,6 +7850,7 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.InjectInputEventToTarget(ctx, _arg_ev, _arg_mode, _arg_targetUid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7212,6 +7861,8 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputManagerVerifyInputEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ev view.InputEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7226,6 +7877,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _result view.VerifiedInputEvent
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.VerifyInputEvent(ctx, _arg_ev)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7239,6 +7891,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetTouchCalibrationForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputDeviceDescriptor, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7248,6 +7902,7 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result TouchCalibration
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTouchCalibrationForInputDevice(ctx, _arg_inputDeviceDescriptor, _arg_rotation)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7261,6 +7916,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerSetTouchCalibrationForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputDeviceDescriptor, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7281,6 +7938,7 @@ func (s *InputManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTouchCalibrationForInputDevice(ctx, _arg_inputDeviceDescriptor, _arg_rotation, _arg_calibration)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7290,8 +7948,11 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetKeyboardLayouts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []KeyboardLayout
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyboardLayouts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7312,6 +7973,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetKeyboardLayoutsForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identifier InputDeviceIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7326,6 +7989,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _result []KeyboardLayout
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyboardLayoutsForInputDevice(ctx, _arg_identifier)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7346,11 +8010,14 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetKeyboardLayout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyboardLayoutDescriptor, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result KeyboardLayout
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyboardLayout(ctx, _arg_keyboardLayoutDescriptor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7364,6 +8031,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetCurrentKeyboardLayoutForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identifier InputDeviceIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7378,6 +8047,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentKeyboardLayoutForInputDevice(ctx, _arg_identifier)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7388,6 +8058,8 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIInputManagerSetCurrentKeyboardLayoutForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identifier InputDeviceIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7404,6 +8076,7 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCurrentKeyboardLayoutForInputDevice(ctx, _arg_identifier, _arg_keyboardLayoutDescriptor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7413,6 +8086,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetEnabledKeyboardLayoutsForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identifier InputDeviceIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7427,6 +8102,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledKeyboardLayoutsForInputDevice(ctx, _arg_identifier)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7444,6 +8120,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerAddKeyboardLayoutForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identifier InputDeviceIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7460,6 +8138,7 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddKeyboardLayoutForInputDevice(ctx, _arg_identifier, _arg_keyboardLayoutDescriptor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7469,6 +8148,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerRemoveKeyboardLayoutForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identifier InputDeviceIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7485,6 +8166,7 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveKeyboardLayoutForInputDevice(ctx, _arg_identifier, _arg_keyboardLayoutDescriptor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7494,6 +8176,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetKeyboardLayoutForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identifier InputDeviceIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7535,6 +8219,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _result KeyboardLayoutSelectionResult
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyboardLayoutForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7560,6 +8245,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerSetKeyboardLayoutForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identifier InputDeviceIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7603,6 +8290,7 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetKeyboardLayoutForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype, _arg_keyboardLayoutDescriptor)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7624,6 +8312,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetKeyboardLayoutListForInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_identifier InputDeviceIdentifier
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7665,6 +8355,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _result []KeyboardLayout
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyboardLayoutListForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7697,6 +8388,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerRemapModifierKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fromKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7705,6 +8398,7 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemapModifierKey(ctx, _arg_fromKey, _arg_toKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7714,7 +8408,10 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerClearAllModifierKeyRemappings:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearAllModifierKeyRemappings(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7724,8 +8421,11 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetModifierKeyRemapping:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result map[any]any
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetModifierKeyRemapping(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7744,6 +8444,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerRegisterInputDevicesChangedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IInputDevicesChangedListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7755,6 +8457,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterInputDevicesChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7776,8 +8479,11 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerIsInTabletMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInTabletMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7788,6 +8494,8 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIInputManagerRegisterTabletModeChangedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ITabletModeChangedListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7799,6 +8507,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterTabletModeChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7820,8 +8529,11 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerIsMicMuted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsMicMuted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7832,6 +8544,8 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIInputManagerVibrate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7856,6 +8570,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Vibrate(ctx, _arg_deviceId, _arg_effect, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7877,6 +8592,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerVibrateCombined:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7901,6 +8618,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.VibrateCombined(ctx, _arg_deviceId, _arg_vibration, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7922,6 +8640,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCancelVibrate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7934,6 +8654,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelVibrate(ctx, _arg_deviceId, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7955,11 +8676,14 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetVibratorIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVibratorIds(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7977,11 +8701,14 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerIsVibrating:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsVibrating(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7992,6 +8719,8 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputManagerRegisterVibratorStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8007,6 +8736,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterVibratorStateListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8029,6 +8759,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterVibratorStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8044,6 +8776,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UnregisterVibratorStateListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8066,11 +8799,14 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetBatteryState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IInputDeviceBatteryState
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBatteryState(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8084,10 +8820,13 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerSetPointerIconType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_typeId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPointerIconType(ctx, _arg_typeId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8097,6 +8836,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerSetCustomPointerIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_icon view.PointerIcon
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8110,6 +8851,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCustomPointerIcon(ctx, _arg_icon)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8119,6 +8861,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerSetPointerIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_icon view.PointerIcon
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8152,6 +8896,7 @@ func (s *InputManagerStub) OnTransaction(
 			_arg_inputToken = _inputTokenBinder
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetPointerIcon(ctx, _arg_icon, _arg_displayId, _arg_deviceId, _arg_pointerId, _arg_inputToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8174,6 +8919,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerRequestPointerCapture:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inputChannelToken binder.IBinder
 		{
 			_inputChannelTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8186,9 +8933,12 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestPointerCapture(ctx, _arg_inputChannelToken, _arg_enabled)
 		return nil, _err
 	case TransactionIInputManagerMonitorGestureInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8206,6 +8956,7 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result view.InputMonitor
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MonitorGestureInput(ctx, _arg_token, _arg_name, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8231,6 +8982,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerAddPortAssociation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputPort, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8239,6 +8992,7 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddPortAssociation(ctx, _arg_inputPort, _arg_displayPort)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8248,10 +9002,13 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerRemovePortAssociation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputPort, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemovePortAssociation(ctx, _arg_inputPort)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8261,6 +9018,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerAddUniqueIdAssociation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputPort, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8269,6 +9028,7 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddUniqueIdAssociation(ctx, _arg_inputPort, _arg_displayUniqueId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8278,10 +9038,13 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerRemoveUniqueIdAssociation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputPort, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveUniqueIdAssociation(ctx, _arg_inputPort)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8291,11 +9054,14 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetSensorList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []InputSensorInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSensorList(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8316,6 +9082,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerRegisterSensorListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IInputSensorEventListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8328,6 +9096,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterSensorListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8350,6 +9119,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterSensorListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IInputSensorEventListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8361,6 +9132,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterSensorListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8382,6 +9154,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerEnableSensor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8399,6 +9173,7 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableSensor(ctx, _arg_deviceId, _arg_sensorType, _arg_samplingPeriodUs, _arg_maxBatchReportLatencyUs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8409,6 +9184,8 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputManagerDisableSensor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8417,6 +9194,7 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableSensor(ctx, _arg_deviceId, _arg_sensorType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8426,6 +9204,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerFlushSensor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8435,6 +9215,7 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.FlushSensor(ctx, _arg_deviceId, _arg_sensorType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8445,11 +9226,14 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputManagerGetLights:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []lights.Light
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLights(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8470,6 +9254,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerGetLightState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8479,6 +9265,7 @@ func (s *InputManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result lights.LightState
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLightState(ctx, _arg_deviceId, _arg_lightId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8492,6 +9279,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerSetLightStates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8527,13 +9316,15 @@ func (s *InputManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_states = make([]lights.LightState, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_states[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_states[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -8547,6 +9338,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLightStates(ctx, _arg_deviceId, _arg_lightIds, _arg_states, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8568,6 +9360,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerOpenLightSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8584,6 +9378,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OpenLightSession(ctx, _arg_deviceId, _arg_opPkg, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8605,6 +9400,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCloseLightSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8617,6 +9414,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CloseLightSession(ctx, _arg_deviceId, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8638,7 +9436,10 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCancelCurrentTouch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelCurrentTouch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8648,6 +9449,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerRegisterBatteryListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8662,6 +9465,7 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewInputDeviceBatteryListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterBatteryListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8683,6 +9487,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterBatteryListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8697,6 +9503,7 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewInputDeviceBatteryListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterBatteryListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8718,11 +9525,14 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetInputDeviceBluetoothAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputDeviceBluetoothAddress(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8733,6 +9543,8 @@ func (s *InputManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIInputManagerPilferPointers:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inputChannelToken binder.IBinder
 		{
 			_inputChannelTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8742,6 +9554,7 @@ func (s *InputManagerStub) OnTransaction(
 			_arg_inputChannelToken = _inputChannelTokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PilferPointers(ctx, _arg_inputChannelToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8763,6 +9576,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerRegisterKeyboardBacklightListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IKeyboardBacklightListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8774,6 +9589,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterKeyboardBacklightListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8795,6 +9611,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterKeyboardBacklightListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IKeyboardBacklightListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8806,6 +9624,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterKeyboardBacklightListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8827,11 +9646,14 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetHostUsiVersionFromDisplayConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result HostUsiVersion
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHostUsiVersionFromDisplayConfig(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8845,6 +9667,8 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputManagerRegisterStickyModifierStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IStickyModifierStateListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8856,6 +9680,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterStickyModifierStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8877,6 +9702,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterStickyModifierStateListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IStickyModifierStateListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8888,6 +9715,7 @@ func (s *InputManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterStickyModifierStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true

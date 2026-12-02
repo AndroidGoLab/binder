@@ -385,6 +385,18 @@ func (p *ConnectivityManagerProxy) GetActiveNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Network
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -395,6 +407,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetwork(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -474,6 +487,18 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkForUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Network
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -484,6 +509,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkForUid(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -555,6 +581,18 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkInfo
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -565,6 +603,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfo(
 			return _result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -644,6 +683,18 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfoForUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkInfo
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -654,6 +705,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfoForUid(
 			return _result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -729,6 +781,18 @@ func (p *ConnectivityManagerProxy) GetNetworkInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkInfo
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -739,6 +803,7 @@ func (p *ConnectivityManagerProxy) GetNetworkInfo(
 			return _result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -828,6 +893,18 @@ func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkInfo
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -838,6 +915,7 @@ func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 			return _result, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -909,6 +987,18 @@ func (p *ConnectivityManagerProxy) GetAllNetworkInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []NetworkInfo
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -922,6 +1012,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworkInfo(
 			_result = []NetworkInfo{}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -997,6 +1088,18 @@ func (p *ConnectivityManagerProxy) GetNetworkForType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Network
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1007,6 +1110,7 @@ func (p *ConnectivityManagerProxy) GetNetworkForType(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1078,6 +1182,18 @@ func (p *ConnectivityManagerProxy) GetAllNetworks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Network
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1090,17 +1206,20 @@ func (p *ConnectivityManagerProxy) GetAllNetworks(
 	if _count >= 0 {
 		_result = make([]Network, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1184,6 +1303,18 @@ func (p *ConnectivityManagerProxy) GetDefaultNetworkCapabilitiesForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []NetworkCapabilities
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -1197,6 +1328,7 @@ func (p *ConnectivityManagerProxy) GetDefaultNetworkCapabilitiesForUser(
 			_result = []NetworkCapabilities{}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1272,11 +1404,24 @@ func (p *ConnectivityManagerProxy) IsNetworkSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1348,6 +1493,18 @@ func (p *ConnectivityManagerProxy) GetActiveLinkProperties(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *LinkProperties
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -1358,6 +1515,7 @@ func (p *ConnectivityManagerProxy) GetActiveLinkProperties(
 			return _result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1433,6 +1591,18 @@ func (p *ConnectivityManagerProxy) GetLinkPropertiesForType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *LinkProperties
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -1443,6 +1613,7 @@ func (p *ConnectivityManagerProxy) GetLinkPropertiesForType(
 			return _result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1524,6 +1695,18 @@ func (p *ConnectivityManagerProxy) GetLinkProperties(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *LinkProperties
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -1534,6 +1717,7 @@ func (p *ConnectivityManagerProxy) GetLinkProperties(
 			return _result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1624,6 +1808,18 @@ func (p *ConnectivityManagerProxy) GetRedactedLinkPropertiesForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *LinkProperties
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -1634,6 +1830,7 @@ func (p *ConnectivityManagerProxy) GetRedactedLinkPropertiesForPackage(
 			return _result, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1723,6 +1920,18 @@ func (p *ConnectivityManagerProxy) GetNetworkCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkCapabilities
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -1733,6 +1942,7 @@ func (p *ConnectivityManagerProxy) GetNetworkCapabilities(
 			return _result, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1823,6 +2033,18 @@ func (p *ConnectivityManagerProxy) GetRedactedNetworkCapabilitiesForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkCapabilities
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -1833,6 +2055,7 @@ func (p *ConnectivityManagerProxy) GetRedactedNetworkCapabilitiesForPackage(
 			return _result, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1904,6 +2127,18 @@ func (p *ConnectivityManagerProxy) GetAllNetworkState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []NetworkState
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -1917,6 +2152,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworkState(
 			_result = []NetworkState{}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1988,6 +2224,18 @@ func (p *ConnectivityManagerProxy) GetAllNetworkStateSnapshots(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []NetworkStateSnapshot
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -2001,6 +2249,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworkStateSnapshots(
 			_result = []NetworkStateSnapshot{}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2072,11 +2321,24 @@ func (p *ConnectivityManagerProxy) IsActiveNetworkMetered(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2164,11 +2426,24 @@ func (p *ConnectivityManagerProxy) RequestRouteToHostAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2244,11 +2519,24 @@ func (p *ConnectivityManagerProxy) GetLastTetherError(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2320,6 +2608,18 @@ func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2338,6 +2638,7 @@ func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2409,6 +2710,18 @@ func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2427,6 +2740,7 @@ func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2498,6 +2812,18 @@ func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2516,6 +2842,7 @@ func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2587,6 +2914,18 @@ func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2605,6 +2944,7 @@ func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2676,6 +3016,18 @@ func (p *ConnectivityManagerProxy) GetTetherableWifiRegexs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2694,6 +3046,7 @@ func (p *ConnectivityManagerProxy) GetTetherableWifiRegexs(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2773,6 +3126,9 @@ func (p *ConnectivityManagerProxy) ReportInetCondition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2858,6 +3214,9 @@ func (p *ConnectivityManagerProxy) ReportNetworkConnectivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2937,6 +3296,18 @@ func (p *ConnectivityManagerProxy) GetGlobalProxy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *ProxyInfo
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -2947,6 +3318,7 @@ func (p *ConnectivityManagerProxy) GetGlobalProxy(
 			return _result, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3033,6 +3405,9 @@ func (p *ConnectivityManagerProxy) SetGlobalProxy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3122,6 +3497,18 @@ func (p *ConnectivityManagerProxy) GetProxyForNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *ProxyInfo
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -3132,6 +3519,7 @@ func (p *ConnectivityManagerProxy) GetProxyForNetwork(
 			return _result, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3231,6 +3619,9 @@ func (p *ConnectivityManagerProxy) SetRequireVpnForUids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3306,6 +3697,9 @@ func (p *ConnectivityManagerProxy) SetLegacyLockdownVpnEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3389,6 +3783,9 @@ func (p *ConnectivityManagerProxy) SetProvisioningNotificationVisible(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3464,6 +3861,9 @@ func (p *ConnectivityManagerProxy) SetAirplaneMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3545,11 +3945,24 @@ func (p *ConnectivityManagerProxy) RequestBandwidthUpdate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3643,11 +4056,24 @@ func (p *ConnectivityManagerProxy) RegisterNetworkProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3737,6 +4163,9 @@ func (p *ConnectivityManagerProxy) UnregisterNetworkProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3815,6 +4244,9 @@ func (p *ConnectivityManagerProxy) DeclareNetworkRequestUnfulfillable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3951,6 +4383,18 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Network
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3961,6 +4405,7 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4093,6 +4538,18 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkRequest
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -4103,6 +4560,7 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 			return _result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4207,6 +4665,18 @@ func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkRequest
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -4217,6 +4687,7 @@ func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 			return _result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4306,6 +4777,9 @@ func (p *ConnectivityManagerProxy) ReleasePendingNetworkRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4422,6 +4896,18 @@ func (p *ConnectivityManagerProxy) ListenForNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkRequest
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -4432,6 +4918,7 @@ func (p *ConnectivityManagerProxy) ListenForNetwork(
 			return _result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4536,6 +5023,9 @@ func (p *ConnectivityManagerProxy) PendingListenForNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4614,6 +5104,9 @@ func (p *ConnectivityManagerProxy) ReleaseNetworkRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4703,6 +5196,9 @@ func (p *ConnectivityManagerProxy) SetAcceptUnvalidated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4792,6 +5288,9 @@ func (p *ConnectivityManagerProxy) SetAcceptPartialConnectivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4873,6 +5372,9 @@ func (p *ConnectivityManagerProxy) SetAvoidUnvalidated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4954,6 +5456,9 @@ func (p *ConnectivityManagerProxy) StartCaptivePortalApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5053,6 +5558,9 @@ func (p *ConnectivityManagerProxy) StartCaptivePortalAppInternal(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5124,11 +5632,24 @@ func (p *ConnectivityManagerProxy) ShouldAvoidBadWifi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5210,11 +5731,24 @@ func (p *ConnectivityManagerProxy) GetMultipathPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5286,6 +5820,18 @@ func (p *ConnectivityManagerProxy) GetDefaultRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkRequest
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -5296,6 +5842,7 @@ func (p *ConnectivityManagerProxy) GetDefaultRequest(
 			return _result, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5371,11 +5918,24 @@ func (p *ConnectivityManagerProxy) GetRestoreDefaultNetworkDelay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5447,6 +6007,9 @@ func (p *ConnectivityManagerProxy) FactoryReset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5560,6 +6123,9 @@ func (p *ConnectivityManagerProxy) StartNattKeepalive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5691,6 +6257,9 @@ func (p *ConnectivityManagerProxy) StartNattKeepaliveWithFd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5796,6 +6365,9 @@ func (p *ConnectivityManagerProxy) StartTcpKeepalive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5883,6 +6455,9 @@ func (p *ConnectivityManagerProxy) StopKeepalive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5954,6 +6529,18 @@ func (p *ConnectivityManagerProxy) GetSupportedKeepalives(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5972,6 +6559,7 @@ func (p *ConnectivityManagerProxy) GetSupportedKeepalives(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6043,11 +6631,24 @@ func (p *ConnectivityManagerProxy) GetCaptivePortalServerUrl(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6119,11 +6720,24 @@ func (p *ConnectivityManagerProxy) GetNetworkWatchlistConfigHash(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6202,11 +6816,24 @@ func (p *ConnectivityManagerProxy) GetConnectionOwnerUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6305,6 +6932,9 @@ func (p *ConnectivityManagerProxy) RegisterConnectivityDiagnosticsCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6392,6 +7022,9 @@ func (p *ConnectivityManagerProxy) UnregisterConnectivityDiagnosticsCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6471,12 +7104,25 @@ func (p *ConnectivityManagerProxy) StartOrGetTestNetworkService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6576,6 +7222,9 @@ func (p *ConnectivityManagerProxy) SimulateDataStall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6647,6 +7296,9 @@ func (p *ConnectivityManagerProxy) SystemReady(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6734,6 +7386,9 @@ func (p *ConnectivityManagerProxy) RegisterNetworkActivityListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6821,6 +7476,9 @@ func (p *ConnectivityManagerProxy) UnregisterNetworkActivityListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6892,11 +7550,24 @@ func (p *ConnectivityManagerProxy) IsDefaultNetworkActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6994,6 +7665,9 @@ func (p *ConnectivityManagerProxy) RegisterQosSocketCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7081,6 +7755,9 @@ func (p *ConnectivityManagerProxy) UnregisterQosCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7175,6 +7852,9 @@ func (p *ConnectivityManagerProxy) SetOemNetworkPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7287,6 +7967,9 @@ func (p *ConnectivityManagerProxy) SetProfileNetworkPreferences(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7358,11 +8041,24 @@ func (p *ConnectivityManagerProxy) GetRestrictBackgroundStatusByCaller(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -7471,6 +8167,9 @@ func (p *ConnectivityManagerProxy) OfferNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7558,6 +8257,9 @@ func (p *ConnectivityManagerProxy) UnofferNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7633,6 +8335,9 @@ func (p *ConnectivityManagerProxy) SetTestAllowBadWifiUntil(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7708,6 +8413,9 @@ func (p *ConnectivityManagerProxy) SetDataSaverEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7787,6 +8495,9 @@ func (p *ConnectivityManagerProxy) UpdateMeteredNetworkAllowList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7866,6 +8577,9 @@ func (p *ConnectivityManagerProxy) UpdateMeteredNetworkDenyList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -7949,6 +8663,9 @@ func (p *ConnectivityManagerProxy) SetUidFirewallRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8028,11 +8745,24 @@ func (p *ConnectivityManagerProxy) GetUidFirewallRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8112,6 +8842,9 @@ func (p *ConnectivityManagerProxy) SetFirewallChainEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8187,11 +8920,24 @@ func (p *ConnectivityManagerProxy) GetFirewallChainEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8285,6 +9031,9 @@ func (p *ConnectivityManagerProxy) ReplaceFirewallChain(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8364,12 +9113,25 @@ func (p *ConnectivityManagerProxy) GetCompanionDeviceManagerProxyService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8469,6 +9231,9 @@ func (p *ConnectivityManagerProxy) SetVpnNetworkPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8544,6 +9309,9 @@ func (p *ConnectivityManagerProxy) SetTestLowTcpPollingTimerForKeepalive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -8623,12 +9391,25 @@ func (p *ConnectivityManagerProxy) GetRoutingCoordinatorService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -8856,15 +9637,18 @@ func (s *ConnectivityManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIConnectivityManagerGetActiveNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result Network
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNetwork(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8878,6 +9662,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveNetworkForUid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8887,6 +9673,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result Network
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNetworkForUid(ctx, _arg_uid, _arg_ignoreBlocked)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8900,8 +9687,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveNetworkInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result *NetworkInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNetworkInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8915,6 +9705,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveNetworkInfoForUid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8924,6 +9716,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *NetworkInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveNetworkInfoForUid(ctx, _arg_uid, _arg_ignoreBlocked)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8937,11 +9730,14 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *NetworkInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkInfo(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8955,6 +9751,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkInfoForUid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8976,6 +9774,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *NetworkInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkInfoForUid(ctx, _arg_network, _arg_uid, _arg_ignoreBlocked)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8989,8 +9788,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []NetworkInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllNetworkInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9008,11 +9810,14 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkForType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result Network
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkForType(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9026,8 +9831,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Network
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9048,6 +9856,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetDefaultNetworkCapabilitiesForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -9060,6 +9870,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []NetworkCapabilities
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultNetworkCapabilitiesForUser(ctx, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9077,11 +9888,14 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerIsNetworkSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNetworkSupported(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9092,8 +9906,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveLinkProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result *LinkProperties
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveLinkProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9107,11 +9924,14 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetLinkPropertiesForType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *LinkProperties
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLinkPropertiesForType(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9125,6 +9945,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetLinkProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9139,6 +9961,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		var _result *LinkProperties
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLinkProperties(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9152,6 +9975,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRedactedLinkPropertiesForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lp *LinkProperties
 		{
 			_marker, _err := _data.ReadInt32()
@@ -9175,6 +10000,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *LinkProperties
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRedactedLinkPropertiesForPackage(ctx, _arg_lp, _arg_uid, _arg_packageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9188,6 +10014,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9209,6 +10037,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *NetworkCapabilities
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkCapabilities(ctx, _arg_network, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9222,6 +10051,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_nc *NetworkCapabilities
 		{
 			_marker, _err := _data.ReadInt32()
@@ -9245,6 +10076,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *NetworkCapabilities
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRedactedNetworkCapabilitiesForPackage(ctx, _arg_nc, _arg_uid, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9258,8 +10090,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []NetworkState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllNetworkState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9277,8 +10112,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkStateSnapshots:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []NetworkStateSnapshot
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllNetworkStateSnapshots(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9296,8 +10134,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerIsActiveNetworkMetered:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsActiveNetworkMetered(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9308,6 +10149,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerRequestRouteToHostAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9329,6 +10172,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestRouteToHostAddress(ctx, _arg_networkType, _arg_hostAddress, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9339,11 +10183,14 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetLastTetherError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastTetherError(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9354,8 +10201,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetherableIfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetherableIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9373,8 +10223,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetheredIfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetheredIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9392,8 +10245,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetheringErroredIfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetheringErroredIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9411,8 +10267,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetherableUsbRegexs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetherableUsbRegexs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9430,8 +10289,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetherableWifiRegexs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTetherableWifiRegexs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9449,6 +10311,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerReportInetCondition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9457,6 +10321,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportInetCondition(ctx, _arg_networkType, _arg_percentage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9466,6 +10331,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerReportNetworkConnectivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9482,6 +10349,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportNetworkConnectivity(ctx, _arg_network, _arg_hasConnectivity)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9491,8 +10359,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetGlobalProxy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result *ProxyInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGlobalProxy(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9518,6 +10389,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerSetGlobalProxy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_p_ *ProxyInfo
 		{
 			_marker, _err := _data.ReadInt32()
@@ -9529,6 +10402,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetGlobalProxy(ctx, _arg_p_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9550,6 +10424,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerGetProxyForNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_nework Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9564,6 +10440,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		var _result *ProxyInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProxyForNetwork(ctx, _arg_nework)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9589,6 +10466,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerSetRequireVpnForUids:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requireVpn, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -9605,18 +10484,21 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_ranges = make([]UidRange, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_ranges[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_ranges[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRequireVpnForUids(ctx, _arg_requireVpn, _arg_ranges)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9626,10 +10508,13 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetLegacyLockdownVpnEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLegacyLockdownVpnEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9639,6 +10524,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetProvisioningNotificationVisible:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -9651,6 +10538,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetProvisioningNotificationVisible(ctx, _arg_visible, _arg_networkType, _arg_action)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9660,10 +10548,13 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetAirplaneMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAirplaneMode(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9673,6 +10564,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerRequestBandwidthUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9687,6 +10580,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestBandwidthUpdate(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9697,6 +10591,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerRegisterNetworkProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_messenger types.Messenger
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9714,6 +10610,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterNetworkProvider(ctx, _arg_messenger, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9736,6 +10633,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerUnregisterNetworkProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_messenger types.Messenger
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -9749,6 +10648,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterNetworkProvider(ctx, _arg_messenger)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9770,6 +10670,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerDeclareNetworkRequestUnfulfillable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request *NetworkRequest
 		{
 			_marker, _err := _data.ReadInt32()
@@ -9781,6 +10683,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeclareNetworkRequestUnfulfillable(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
@@ -9790,6 +10693,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerRegisterNetworkAgent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_na INetworkAgent
 		{
 			_naBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -9867,6 +10772,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result Network
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterNetworkAgent(ctx, _arg_na, _arg_ni, _arg_lp, _arg_nc, _arg_score, _arg_localNetworkConfig, _arg_config, _arg_factorySerialNumber)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9892,6 +10798,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerRequestNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -9951,6 +10859,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *NetworkRequest
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestNetwork(ctx, _arg_uid, _arg_networkCapabilities, _arg_reqType, _arg_messenger, _arg_timeoutSec, _arg_binder_, _arg_legacy, _arg_callbackFlags, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -9976,6 +10885,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerPendingRequestForNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_networkCapabilities *NetworkCapabilities
 		{
 			_marker, _err := _data.ReadInt32()
@@ -10007,6 +10918,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *NetworkRequest
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PendingRequestForNetwork(ctx, _arg_networkCapabilities, _arg_operation, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10032,6 +10944,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerReleasePendingNetworkRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_operation appTypes.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10045,6 +10959,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReleasePendingNetworkRequest(ctx, _arg_operation)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10066,6 +10981,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerListenForNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_networkCapabilities *NetworkCapabilities
 		{
 			_marker, _err := _data.ReadInt32()
@@ -10109,6 +11026,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *NetworkRequest
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListenForNetwork(ctx, _arg_networkCapabilities, _arg_messenger, _arg_binder_, _arg_callbackFlags, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10134,6 +11052,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerPendingListenForNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_networkCapabilities *NetworkCapabilities
 		{
 			_marker, _err := _data.ReadInt32()
@@ -10164,6 +11084,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PendingListenForNetwork(ctx, _arg_networkCapabilities, _arg_operation, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10185,6 +11106,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerReleaseNetworkRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_networkRequest *NetworkRequest
 		{
 			_marker, _err := _data.ReadInt32()
@@ -10196,6 +11119,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseNetworkRequest(ctx, _arg_networkRequest)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10205,6 +11129,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetAcceptUnvalidated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10225,6 +11151,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAcceptUnvalidated(ctx, _arg_network, _arg_accept, _arg_always)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10234,6 +11161,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetAcceptPartialConnectivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10254,6 +11183,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAcceptPartialConnectivity(ctx, _arg_network, _arg_accept, _arg_always)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10263,6 +11193,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetAvoidUnvalidated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10276,6 +11208,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAvoidUnvalidated(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10285,6 +11218,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerStartCaptivePortalApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10298,6 +11233,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartCaptivePortalApp(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10307,6 +11243,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerStartCaptivePortalAppInternal:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10332,6 +11270,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartCaptivePortalAppInternal(ctx, _arg_network, _arg_appExtras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10353,8 +11292,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerShouldAvoidBadWifi:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldAvoidBadWifi(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10365,6 +11307,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetMultipathPreference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_Network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10379,6 +11323,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMultipathPreference(ctx, _arg_Network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10389,8 +11334,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetDefaultRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result *NetworkRequest
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultRequest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10404,11 +11352,14 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRestoreDefaultNetworkDelay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRestoreDefaultNetworkDelay(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10419,7 +11370,10 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerFactoryReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FactoryReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10429,6 +11383,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerStartNattKeepalive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10467,6 +11423,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartNattKeepalive(ctx, _arg_network, _arg_intervalSeconds, _arg_cb, _arg_srcAddr, _arg_srcPort, _arg_dstAddr)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10488,6 +11445,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerStartNattKeepaliveWithFd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10500,7 +11459,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_arg_pfd, _err := _data.ReadParcelFileDescriptor()
+		_arg_pfd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -10546,6 +11505,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartNattKeepaliveWithFd(ctx, _arg_network, _arg_pfd, _arg_resourceId, _arg_intervalSeconds, _arg_cb, _arg_srcAddr, _arg_dstAddr, _arg_automaticOnOffKeepalives, _arg_underpinnedNetwork)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10567,6 +11527,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerStartTcpKeepalive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10579,7 +11541,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_arg_pfd, _err := _data.ReadParcelFileDescriptor()
+		_arg_pfd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -10597,6 +11559,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_cb = NewSocketKeepaliveCallbackProxy(_cbBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartTcpKeepalive(ctx, _arg_network, _arg_pfd, _arg_intervalSeconds, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10618,6 +11581,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerStopKeepalive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb ISocketKeepaliveCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -10629,6 +11594,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopKeepalive(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10650,8 +11616,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerGetSupportedKeepalives:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedKeepalives(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10669,8 +11638,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetCaptivePortalServerUrl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCaptivePortalServerUrl(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10681,8 +11653,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkWatchlistConfigHash:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkWatchlistConfigHash(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10693,6 +11668,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetConnectionOwnerUid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_connectionInfo *ConnectionInfo
 		{
 			_marker, _err := _data.ReadInt32()
@@ -10705,6 +11682,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConnectionOwnerUid(ctx, _arg_connectionInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10715,6 +11693,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerRegisterConnectivityDiagnosticsCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IConnectivityDiagnosticsCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -10739,6 +11719,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterConnectivityDiagnosticsCallback(ctx, _arg_callback, _arg_request, _arg_callingPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10760,6 +11741,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerUnregisterConnectivityDiagnosticsCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IConnectivityDiagnosticsCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -10771,6 +11754,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterConnectivityDiagnosticsCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10792,8 +11776,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerStartOrGetTestNetworkService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result binder.IBinder
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartOrGetTestNetworkService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10818,6 +11805,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerSimulateDataStall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_detectionMethod, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -10850,6 +11839,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SimulateDataStall(ctx, _arg_detectionMethod, _arg_timestampMillis, _arg_network, _arg_extras)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10859,7 +11849,10 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSystemReady:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SystemReady(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10869,6 +11862,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerRegisterNetworkActivityListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_l INetworkActivityListener
 		{
 			_lBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -10880,6 +11875,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterNetworkActivityListener(ctx, _arg_l)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10901,6 +11897,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerUnregisterNetworkActivityListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_l INetworkActivityListener
 		{
 			_lBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -10912,6 +11910,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterNetworkActivityListener(ctx, _arg_l)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10933,8 +11932,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerIsDefaultNetworkActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDefaultNetworkActive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -10945,6 +11947,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerRegisterQosSocketCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_socketInfo QosSocketInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -10968,6 +11972,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterQosSocketCallback(ctx, _arg_socketInfo, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -10989,6 +11994,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerUnregisterQosCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IQosCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -11000,6 +12007,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterQosCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11021,6 +12029,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerSetOemNetworkPreference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_preference *OemNetworkPreferences
 		{
 			_marker, _err := _data.ReadInt32()
@@ -11042,6 +12052,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetOemNetworkPreference(ctx, _arg_preference, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11063,6 +12074,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerSetProfileNetworkPreferences:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_profile types.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -11099,6 +12112,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetProfileNetworkPreferences(ctx, _arg_profile, _arg_preferences, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11120,8 +12134,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRestrictBackgroundStatusByCaller:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRestrictBackgroundStatusByCaller(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11132,6 +12149,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerOfferNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_providerId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11168,6 +12187,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_callback = NewNetworkOfferCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OfferNetwork(ctx, _arg_providerId, _arg_score, _arg_caps, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11189,6 +12209,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerUnofferNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback INetworkOfferCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -11200,6 +12222,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnofferNetwork(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11221,10 +12244,13 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerSetTestAllowBadWifiUntil:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestAllowBadWifiUntil(ctx, _arg_timeMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11234,10 +12260,13 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetDataSaverEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDataSaverEnabled(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11247,6 +12276,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerUpdateMeteredNetworkAllowList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11255,6 +12286,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateMeteredNetworkAllowList(ctx, _arg_uid, _arg_add)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11264,6 +12296,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerUpdateMeteredNetworkDenyList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11272,6 +12306,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateMeteredNetworkDenyList(ctx, _arg_uid, _arg_add)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11281,6 +12316,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetUidFirewallRule:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11293,6 +12330,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUidFirewallRule(ctx, _arg_chain, _arg_uid, _arg_rule)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11302,6 +12340,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetUidFirewallRule:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11311,6 +12351,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUidFirewallRule(ctx, _arg_chain, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11321,6 +12362,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetFirewallChainEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11329,6 +12372,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFirewallChainEnabled(ctx, _arg_chain, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11338,11 +12382,14 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetFirewallChainEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFirewallChainEnabled(ctx, _arg_chain)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11353,6 +12400,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerReplaceFirewallChain:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -11376,6 +12425,7 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReplaceFirewallChain(ctx, _arg_chain, _arg_uids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11385,8 +12435,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetCompanionDeviceManagerProxyService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result binder.IBinder
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCompanionDeviceManagerProxyService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -11411,6 +12464,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerSetVpnNetworkPreference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_session, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -11427,18 +12482,21 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_ranges = make([]UidRange, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_ranges[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_ranges[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVpnNetworkPreference(ctx, _arg_session, _arg_ranges)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11448,10 +12506,13 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSetTestLowTcpPollingTimerForKeepalive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestLowTcpPollingTimerForKeepalive(ctx, _arg_timeMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -11461,8 +12522,11 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRoutingCoordinatorService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result binder.IBinder
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRoutingCoordinatorService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

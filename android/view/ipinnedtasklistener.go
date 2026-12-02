@@ -292,20 +292,25 @@ func (s *PinnedTaskListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPinnedTaskListenerOnMovementBoundsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fromImeAdjustment, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnMovementBoundsChanged(ctx, _arg_fromImeAdjustment)
 		return nil, _err
 	case TransactionIPinnedTaskListenerOnImeVisibilityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imeVisible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -314,9 +319,12 @@ func (s *PinnedTaskListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnImeVisibilityChanged(ctx, _arg_imeVisible, _arg_imeHeight)
 		return nil, _err
 	case TransactionIPinnedTaskListenerOnActivityHidden:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_componentName types.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -330,6 +338,7 @@ func (s *PinnedTaskListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnActivityHidden(ctx, _arg_componentName)
 		return nil, _err
 	default:

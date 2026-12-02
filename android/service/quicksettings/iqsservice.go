@@ -155,6 +155,18 @@ func (p *QSServiceProxy) GetTile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Tile
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -165,6 +177,7 @@ func (p *QSServiceProxy) GetTile(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -262,6 +275,9 @@ func (p *QSServiceProxy) UpdateQsTile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -363,6 +379,9 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -450,6 +469,9 @@ func (p *QSServiceProxy) OnShowDialog(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -537,6 +559,9 @@ func (p *QSServiceProxy) OnStartActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -634,6 +659,9 @@ func (p *QSServiceProxy) StartActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -705,11 +733,24 @@ func (p *QSServiceProxy) IsLocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -781,11 +822,24 @@ func (p *QSServiceProxy) IsSecure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -873,6 +927,9 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -960,6 +1017,9 @@ func (p *QSServiceProxy) OnDialogHidden(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1047,6 +1107,9 @@ func (p *QSServiceProxy) OnStartSuccessful(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1110,13 +1173,15 @@ func (s *QSServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIQSServiceGetTile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile binder.IBinder
 		{
 			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1127,6 +1192,7 @@ func (s *QSServiceStub) OnTransaction(
 		}
 		var _result Tile
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTile(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1152,6 +1218,8 @@ func (s *QSServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceUpdateQsTile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile Tile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1173,6 +1241,7 @@ func (s *QSServiceStub) OnTransaction(
 			_arg_service = _serviceBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateQsTile(ctx, _arg_tile, _arg_service)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1194,6 +1263,8 @@ func (s *QSServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceUpdateStatusIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile binder.IBinder
 		{
 			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1218,6 +1289,7 @@ func (s *QSServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateStatusIcon(ctx, _arg_tile, _arg_icon, _arg_contentDescription)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1239,6 +1311,8 @@ func (s *QSServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceOnShowDialog:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile binder.IBinder
 		{
 			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1248,6 +1322,7 @@ func (s *QSServiceStub) OnTransaction(
 			_arg_tile = _tileBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnShowDialog(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1269,6 +1344,8 @@ func (s *QSServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceOnStartActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile binder.IBinder
 		{
 			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1278,6 +1355,7 @@ func (s *QSServiceStub) OnTransaction(
 			_arg_tile = _tileBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStartActivity(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1299,6 +1377,8 @@ func (s *QSServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceStartActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile binder.IBinder
 		{
 			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1320,6 +1400,7 @@ func (s *QSServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartActivity(ctx, _arg_tile, _arg_pendingIntent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1341,8 +1422,11 @@ func (s *QSServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceIsLocked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1353,8 +1437,11 @@ func (s *QSServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIQSServiceIsSecure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSecure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1365,6 +1452,8 @@ func (s *QSServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIQSServiceStartUnlockAndRun:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile binder.IBinder
 		{
 			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1374,6 +1463,7 @@ func (s *QSServiceStub) OnTransaction(
 			_arg_tile = _tileBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartUnlockAndRun(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1395,6 +1485,8 @@ func (s *QSServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceOnDialogHidden:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile binder.IBinder
 		{
 			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1404,6 +1496,7 @@ func (s *QSServiceStub) OnTransaction(
 			_arg_tile = _tileBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDialogHidden(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1425,6 +1518,8 @@ func (s *QSServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceOnStartSuccessful:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile binder.IBinder
 		{
 			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1434,6 +1529,7 @@ func (s *QSServiceStub) OnTransaction(
 			_arg_tile = _tileBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStartSuccessful(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -446,13 +446,15 @@ func (s *ExplicitHealthCheckServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIExplicitHealthCheckServiceSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback *os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -467,23 +469,32 @@ func (s *ExplicitHealthCheckServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIExplicitHealthCheckServiceRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Request(ctx, _arg_packageName)
 		return nil, _err
 	case TransactionIExplicitHealthCheckServiceCancel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Cancel(ctx, _arg_packageName)
 		return nil, _err
 	case TransactionIExplicitHealthCheckServiceGetSupportedPackages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -497,9 +508,12 @@ func (s *ExplicitHealthCheckServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetSupportedPackages(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIExplicitHealthCheckServiceGetRequestedPackages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -513,6 +527,7 @@ func (s *ExplicitHealthCheckServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetRequestedPackages(ctx, _arg_callback)
 		return nil, _err
 	default:

@@ -289,27 +289,35 @@ func (s *NetworkStatsProviderStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetworkStatsProviderOnRequestStatsUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestStatsUpdate(ctx, _arg_token)
 		return nil, _err
 	case TransactionINetworkStatsProviderOnSetAlert:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_quotaBytes, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetAlert(ctx, _arg_quotaBytes)
 		return nil, _err
 	case TransactionINetworkStatsProviderOnSetWarningAndLimit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -322,6 +330,7 @@ func (s *NetworkStatsProviderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetWarningAndLimit(ctx, _arg_iface, _arg_warningBytes, _arg_limitBytes)
 		return nil, _err
 	default:

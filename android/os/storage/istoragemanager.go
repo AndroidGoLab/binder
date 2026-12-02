@@ -308,6 +308,9 @@ func (p *StorageManagerProxy) RegisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -395,6 +398,9 @@ func (p *StorageManagerProxy) UnregisterListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -482,6 +488,9 @@ func (p *StorageManagerProxy) Shutdown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -591,6 +600,9 @@ func (p *StorageManagerProxy) MountObb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -690,6 +702,9 @@ func (p *StorageManagerProxy) UnmountObb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -765,11 +780,24 @@ func (p *StorageManagerProxy) IsObbMounted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -845,11 +873,24 @@ func (p *StorageManagerProxy) GetMountedObbPath(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -932,6 +973,18 @@ func (p *StorageManagerProxy) GetVolumeList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []StorageVolume
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -944,17 +997,20 @@ func (p *StorageManagerProxy) GetVolumeList(
 	if _count >= 0 {
 		_result = make([]StorageVolume, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1034,6 +1090,9 @@ func (p *StorageManagerProxy) Mkdirs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1105,11 +1164,24 @@ func (p *StorageManagerProxy) LastMaintenance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1181,6 +1253,9 @@ func (p *StorageManagerProxy) RunMaintenance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1252,6 +1327,18 @@ func (p *StorageManagerProxy) GetDisks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []DiskInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1264,17 +1351,20 @@ func (p *StorageManagerProxy) GetDisks(
 	if _count >= 0 {
 		_result = make([]DiskInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1350,6 +1440,18 @@ func (p *StorageManagerProxy) GetVolumes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []VolumeInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1362,17 +1464,20 @@ func (p *StorageManagerProxy) GetVolumes(
 	if _count >= 0 {
 		_result = make([]VolumeInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1448,6 +1553,18 @@ func (p *StorageManagerProxy) GetVolumeRecords(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []VolumeRecord
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1460,17 +1577,20 @@ func (p *StorageManagerProxy) GetVolumeRecords(
 	if _count >= 0 {
 		_result = make([]VolumeRecord, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1546,6 +1666,9 @@ func (p *StorageManagerProxy) Mount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1621,6 +1744,9 @@ func (p *StorageManagerProxy) Unmount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1696,6 +1822,9 @@ func (p *StorageManagerProxy) Format(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1771,6 +1900,9 @@ func (p *StorageManagerProxy) PartitionPublic(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1846,6 +1978,9 @@ func (p *StorageManagerProxy) PartitionPrivate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1925,6 +2060,9 @@ func (p *StorageManagerProxy) PartitionMixed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2004,6 +2142,9 @@ func (p *StorageManagerProxy) SetVolumeNickname(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2087,6 +2228,9 @@ func (p *StorageManagerProxy) SetVolumeUserFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2162,6 +2306,9 @@ func (p *StorageManagerProxy) ForgetVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2233,6 +2380,9 @@ func (p *StorageManagerProxy) ForgetAllVolumes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2304,11 +2454,24 @@ func (p *StorageManagerProxy) GetPrimaryStorageUuid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2400,6 +2563,9 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2491,6 +2657,9 @@ func (p *StorageManagerProxy) Benchmark(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2570,6 +2739,9 @@ func (p *StorageManagerProxy) SetDebugFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2649,6 +2821,9 @@ func (p *StorageManagerProxy) CreateUserStorageKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2724,6 +2899,9 @@ func (p *StorageManagerProxy) DestroyUserStorageKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2803,6 +2981,9 @@ func (p *StorageManagerProxy) UnlockCeStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2878,6 +3059,9 @@ func (p *StorageManagerProxy) LockCeStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2953,11 +3137,24 @@ func (p *StorageManagerProxy) IsCeStorageUnlocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3041,6 +3238,9 @@ func (p *StorageManagerProxy) PrepareUserStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3124,6 +3324,9 @@ func (p *StorageManagerProxy) DestroyUserStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3203,6 +3406,9 @@ func (p *StorageManagerProxy) SetCeStorageProtection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3294,6 +3500,9 @@ func (p *StorageManagerProxy) Fstrim(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3365,6 +3574,18 @@ func (p *StorageManagerProxy) MountProxyFileDescriptorBridge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.AppFuseMount
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3375,6 +3596,7 @@ func (p *StorageManagerProxy) MountProxyFileDescriptorBridge(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3389,8 +3611,6 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 	mode int32,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageManager, MethodIStorageManagerOpenProxyFileDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageManager+"."+MethodIStorageManagerOpenProxyFileDescriptor, _err)
@@ -3461,10 +3681,23 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3544,11 +3777,24 @@ func (p *StorageManagerProxy) GetCacheQuotaBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3628,11 +3874,24 @@ func (p *StorageManagerProxy) GetCacheSizeBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3716,11 +3975,24 @@ func (p *StorageManagerProxy) GetAllocatableBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3808,6 +4080,9 @@ func (p *StorageManagerProxy) AllocateBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3879,6 +4154,9 @@ func (p *StorageManagerProxy) RunIdleMaintenance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3950,6 +4228,9 @@ func (p *StorageManagerProxy) AbortIdleMaintenance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4021,6 +4302,9 @@ func (p *StorageManagerProxy) CommitChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4092,11 +4376,24 @@ func (p *StorageManagerProxy) SupportsCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4172,6 +4469,9 @@ func (p *StorageManagerProxy) StartCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4243,11 +4543,24 @@ func (p *StorageManagerProxy) NeedsCheckpoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4327,6 +4640,9 @@ func (p *StorageManagerProxy) AbortChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4402,6 +4718,9 @@ func (p *StorageManagerProxy) FixupAppDir(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4485,6 +4804,9 @@ func (p *StorageManagerProxy) DisableAppDataIsolation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4572,6 +4894,18 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result appTypes.PendingIntent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4582,6 +4916,7 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4669,6 +5004,9 @@ func (p *StorageManagerProxy) NotifyAppIoBlocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4756,6 +5094,9 @@ func (p *StorageManagerProxy) NotifyAppIoResumed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4835,11 +5176,24 @@ func (p *StorageManagerProxy) GetExternalStorageMountMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4927,11 +5281,24 @@ func (p *StorageManagerProxy) IsAppIoBlocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5007,6 +5374,9 @@ func (p *StorageManagerProxy) SetCloudMediaProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5078,11 +5448,24 @@ func (p *StorageManagerProxy) GetCloudMediaProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5154,11 +5537,24 @@ func (p *StorageManagerProxy) GetInternalStorageBlockDeviceSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5230,11 +5626,24 @@ func (p *StorageManagerProxy) GetInternalStorageRemainingLifetime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5396,13 +5805,15 @@ func (s *StorageManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIStorageManagerRegisterListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IStorageEventListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5414,6 +5825,7 @@ func (s *StorageManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5435,6 +5847,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerShutdown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_observer IStorageShutdownObserver
 		{
 			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5446,6 +5860,7 @@ func (s *StorageManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Shutdown(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5467,6 +5882,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerMountObb:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rawPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5501,6 +5918,7 @@ func (s *StorageManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.MountObb(ctx, _arg_rawPath, _arg_canonicalPath, _arg_token, _arg_nonce, _arg_obbInfo)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5522,6 +5940,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerUnmountObb:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rawPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5544,6 +5964,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnmountObb(ctx, _arg_rawPath, _arg_force, _arg_token, _arg_nonce)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5565,11 +5986,14 @@ func (s *StorageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerIsObbMounted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rawPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsObbMounted(ctx, _arg_rawPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5580,11 +6004,14 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIStorageManagerGetMountedObbPath:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rawPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMountedObbPath(ctx, _arg_rawPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5595,6 +6022,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIStorageManagerGetVolumeList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5606,6 +6035,7 @@ func (s *StorageManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []StorageVolume
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVolumeList(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5626,6 +6056,8 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageManagerMkdirs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5634,6 +6066,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Mkdirs(ctx, _arg_callingPkg, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5643,8 +6076,11 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerLastMaintenance:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.LastMaintenance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5655,7 +6091,10 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageManagerRunMaintenance:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RunMaintenance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5665,8 +6104,11 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerGetDisks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []DiskInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5687,11 +6129,14 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageManagerGetVolumes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []VolumeInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVolumes(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5712,11 +6157,14 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageManagerGetVolumeRecords:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []VolumeRecord
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVolumeRecords(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5737,10 +6185,13 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageManagerMount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Mount(ctx, _arg_volId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5750,10 +6201,13 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerUnmount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Unmount(ctx, _arg_volId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5763,10 +6217,13 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerFormat:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Format(ctx, _arg_volId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5776,10 +6233,13 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerPartitionPublic:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_diskId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PartitionPublic(ctx, _arg_diskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5789,10 +6249,13 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerPartitionPrivate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_diskId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PartitionPrivate(ctx, _arg_diskId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5802,6 +6265,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerPartitionMixed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_diskId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5810,6 +6275,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PartitionMixed(ctx, _arg_diskId, _arg_ratio)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5819,6 +6285,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerSetVolumeNickname:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fsUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5827,6 +6295,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVolumeNickname(ctx, _arg_fsUuid, _arg_nickname)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5836,6 +6305,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerSetVolumeUserFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fsUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5848,6 +6319,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVolumeUserFlags(ctx, _arg_fsUuid, _arg_flags, _arg_mask)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5857,10 +6329,13 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerForgetVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fsUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ForgetVolume(ctx, _arg_fsUuid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5870,7 +6345,10 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerForgetAllVolumes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ForgetAllVolumes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5880,8 +6358,11 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerGetPrimaryStorageUuid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrimaryStorageUuid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5892,6 +6373,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIStorageManagerSetPrimaryStorageUuid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5906,6 +6389,7 @@ func (s *StorageManagerStub) OnTransaction(
 				_arg_callback = types.NewPackageMoveObserverProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPrimaryStorageUuid(ctx, _arg_volumeUuid, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5927,6 +6411,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerBenchmark:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5941,6 +6427,7 @@ func (s *StorageManagerStub) OnTransaction(
 				_arg_listener = osTypes.NewVoldTaskListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Benchmark(ctx, _arg_volId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5962,6 +6449,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerSetDebugFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5970,6 +6459,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDebugFlags(ctx, _arg_flags, _arg_mask)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5979,6 +6469,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerCreateUserStorageKeys:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5986,6 +6478,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateUserStorageKeys(ctx, _arg_ephemeral)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5995,10 +6488,13 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerDestroyUserStorageKeys:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyUserStorageKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6008,6 +6504,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerUnlockCeStorage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6020,6 +6518,7 @@ func (s *StorageManagerStub) OnTransaction(
 			_arg_secret = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnlockCeStorage(ctx, _arg_secret)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6029,10 +6528,13 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerLockCeStorage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.LockCeStorage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6042,11 +6544,14 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerIsCeStorageUnlocked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCeStorageUnlocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6057,6 +6562,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIStorageManagerPrepareUserStorage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6068,6 +6575,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareUserStorage(ctx, _arg_volumeUuid, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6077,6 +6585,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerDestroyUserStorage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6088,6 +6598,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyUserStorage(ctx, _arg_volumeUuid, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6097,6 +6608,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerSetCeStorageProtection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -6109,6 +6622,7 @@ func (s *StorageManagerStub) OnTransaction(
 			_arg_secret = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCeStorageProtection(ctx, _arg_secret)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6118,6 +6632,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerFstrim:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6132,6 +6648,7 @@ func (s *StorageManagerStub) OnTransaction(
 				_arg_listener = osTypes.NewVoldTaskListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Fstrim(ctx, _arg_flags, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6153,8 +6670,11 @@ func (s *StorageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerMountProxyFileDescriptorBridge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.AppFuseMount
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MountProxyFileDescriptorBridge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6168,6 +6688,8 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStorageManagerOpenProxyFileDescriptor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mountPointId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6181,6 +6703,7 @@ func (s *StorageManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenProxyFileDescriptor(ctx, _arg_mountPointId, _arg_fileId, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6191,6 +6714,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIStorageManagerGetCacheQuotaBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6200,6 +6725,7 @@ func (s *StorageManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCacheQuotaBytes(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6210,6 +6736,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageManagerGetCacheSizeBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6219,6 +6747,7 @@ func (s *StorageManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCacheSizeBytes(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6229,6 +6758,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageManagerGetAllocatableBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6241,6 +6772,7 @@ func (s *StorageManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllocatableBytes(ctx, _arg_volumeUuid, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6251,6 +6783,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageManagerAllocateBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6266,6 +6800,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AllocateBytes(ctx, _arg_volumeUuid, _arg_bytes, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6275,7 +6810,10 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerRunIdleMaintenance:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RunIdleMaintenance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6285,7 +6823,10 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerAbortIdleMaintenance:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AbortIdleMaintenance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6295,7 +6836,10 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerCommitChanges:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CommitChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6305,8 +6849,11 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerSupportsCheckpoint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6317,10 +6864,13 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIStorageManagerStartCheckpoint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_numTries, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartCheckpoint(ctx, _arg_numTries)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6330,8 +6880,11 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerNeedsCheckpoint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.NeedsCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6342,6 +6895,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIStorageManagerAbortChanges:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6350,6 +6905,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AbortChanges(ctx, _arg_message, _arg_retry)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6359,10 +6915,13 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerFixupAppDir:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FixupAppDir(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6372,6 +6931,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerDisableAppDataIsolation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkgName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6383,6 +6944,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableAppDataIsolation(ctx, _arg_pkgName, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6392,6 +6954,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerGetManageSpaceActivityIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6401,6 +6965,7 @@ func (s *StorageManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result appTypes.PendingIntent
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetManageSpaceActivityIntent(ctx, _arg_packageName, _arg_requestCode)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6426,6 +6991,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerNotifyAppIoBlocked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6442,6 +7009,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAppIoBlocked(ctx, _arg_volumeUuid, _arg_uid, _arg_tid, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6451,6 +7019,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerNotifyAppIoResumed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6467,6 +7037,7 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAppIoResumed(ctx, _arg_volumeUuid, _arg_uid, _arg_tid, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6476,6 +7047,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerGetExternalStorageMountMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6485,6 +7058,7 @@ func (s *StorageManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExternalStorageMountMode(ctx, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6495,6 +7069,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIStorageManagerIsAppIoBlocked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volumeUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6512,6 +7088,7 @@ func (s *StorageManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAppIoBlocked(ctx, _arg_volumeUuid, _arg_uid, _arg_tid, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6522,10 +7099,13 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIStorageManagerSetCloudMediaProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_authority, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCloudMediaProvider(ctx, _arg_authority)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6535,8 +7115,11 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerGetCloudMediaProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCloudMediaProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6547,8 +7130,11 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIStorageManagerGetInternalStorageBlockDeviceSize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInternalStorageBlockDeviceSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6559,8 +7145,11 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageManagerGetInternalStorageRemainingLifetime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInternalStorageRemainingLifetime(ctx)
 		_reply := parcel.New()
 		if _err != nil {

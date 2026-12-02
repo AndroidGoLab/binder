@@ -1560,13 +1560,15 @@ func (s *PermissionControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPermissionControllerRevokeRuntimePermissions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1603,9 +1605,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RevokeRuntimePermissions(ctx, _arg_request, _arg_doDryRun, _arg_reason, _arg_callerPackageName, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGetRuntimePermissionBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1618,13 +1623,16 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
-		_arg_pipe, _err := _data.ReadParcelFileDescriptor()
+		_arg_pipe, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetRuntimePermissionBackup(ctx, _arg_user, _arg_pipe)
 		return nil, _err
 	case TransactionIPermissionControllerStageAndApplyRuntimePermissionsBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1637,13 +1645,16 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
-		_arg_pipe, _err := _data.ReadParcelFileDescriptor()
+		_arg_pipe, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StageAndApplyRuntimePermissionsBackup(ctx, _arg_user, _arg_pipe)
 		return nil, _err
 	case TransactionIPermissionControllerApplyStagedRuntimePermissionBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1672,9 +1683,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyStagedRuntimePermissionBackup(ctx, _arg_packageName, _arg_user, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGetAppPermissions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1691,9 +1705,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetAppPermissions(ctx, _arg_packageName, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerRevokeRuntimePermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1702,9 +1719,12 @@ func (s *PermissionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RevokeRuntimePermission(ctx, _arg_packageName, _arg_permissionName)
 		return nil, _err
 	case TransactionIPermissionControllerCountPermissionApps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_permissionNames []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -1740,9 +1760,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CountPermissionApps(ctx, _arg_permissionNames, _arg_flags, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGetPermissionUsages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_countSystem, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1763,9 +1786,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetPermissionUsages(ctx, _arg_countSystem, _arg_numMillis, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callerPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1794,9 +1820,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRuntimePermissionGrantStateByDeviceAdminFromParams(ctx, _arg_callerPackageName, _arg_params, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1810,9 +1839,12 @@ func (s *PermissionControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GrantOrUpgradeDefaultRuntimePermissions(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerNotifyOneTimePermissionSessionTimeout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1821,9 +1853,12 @@ func (s *PermissionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyOneTimePermissionSessionTimeout(ctx, _arg_packageName, _arg_deviceId)
 		return nil, _err
 	case TransactionIPermissionControllerUpdateUserSensitiveForApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1840,9 +1875,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateUserSensitiveForApp(ctx, _arg_uid, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGetPrivilegesDescriptionStringForProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceProfileName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1859,9 +1897,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetPrivilegesDescriptionStringForProfile(ctx, _arg_deviceProfileName, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGetPlatformPermissionsForGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_permissionGroupName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1878,9 +1919,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetPlatformPermissionsForGroup(ctx, _arg_permissionGroupName, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGetGroupOfPlatformPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_permissionName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1897,9 +1941,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetGroupOfPlatformPermission(ctx, _arg_permissionName, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGetUnusedAppCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1913,9 +1960,12 @@ func (s *PermissionControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetUnusedAppCount(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGetHibernationEligibility:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1932,9 +1982,12 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetHibernationEligibility(ctx, _arg_packageName, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerRevokeSelfPermissionsOnKill:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1974,6 +2027,7 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RevokeSelfPermissionsOnKill(ctx, _arg_packageName, _arg_permissions, _arg_deviceId, _arg_callback)
 		return nil, _err
 	default:

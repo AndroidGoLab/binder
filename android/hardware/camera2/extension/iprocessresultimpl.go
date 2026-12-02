@@ -125,6 +125,9 @@ func (p *ProcessResultImplProxy) OnCaptureCompleted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -200,6 +203,9 @@ func (p *ProcessResultImplProxy) OnCaptureProcessProgressed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -245,13 +251,15 @@ func (s *ProcessResultImplStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIProcessResultImplOnCaptureCompleted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_shutterTimestamp, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -268,6 +276,7 @@ func (s *ProcessResultImplStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureCompleted(ctx, _arg_shutterTimestamp, _arg_results)
 		_reply := parcel.New()
 		if _err != nil {
@@ -277,10 +286,13 @@ func (s *ProcessResultImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProcessResultImplOnCaptureProcessProgressed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_progress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureProcessProgressed(ctx, _arg_progress)
 		_reply := parcel.New()
 		if _err != nil {

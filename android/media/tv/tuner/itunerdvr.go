@@ -133,6 +133,18 @@ func (p *TunerDvrProxy) GetQueueDesc(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result fmq.MQDescriptor
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -143,6 +155,7 @@ func (p *TunerDvrProxy) GetQueueDesc(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -224,6 +237,9 @@ func (p *TunerDvrProxy) Configure(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -311,6 +327,9 @@ func (p *TunerDvrProxy) AttachFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -398,6 +417,9 @@ func (p *TunerDvrProxy) DetachFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -469,6 +491,9 @@ func (p *TunerDvrProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -540,6 +565,9 @@ func (p *TunerDvrProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -611,6 +639,9 @@ func (p *TunerDvrProxy) Flush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -682,6 +713,9 @@ func (p *TunerDvrProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -757,6 +791,9 @@ func (p *TunerDvrProxy) SetStatusCheckIntervalHint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -816,15 +853,18 @@ func (s *TunerDvrStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITunerDvrGetQueueDesc:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result fmq.MQDescriptor
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetQueueDesc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -838,6 +878,8 @@ func (s *TunerDvrStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerDvrConfigure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_settings tvTuner.DvrSettings
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -851,6 +893,7 @@ func (s *TunerDvrStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Configure(ctx, _arg_settings)
 		_reply := parcel.New()
 		if _err != nil {
@@ -860,6 +903,8 @@ func (s *TunerDvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDvrAttachFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_filter ITunerFilter
 		{
 			_filterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -871,6 +916,7 @@ func (s *TunerDvrStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AttachFilter(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -892,6 +938,8 @@ func (s *TunerDvrStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDvrDetachFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_filter ITunerFilter
 		{
 			_filterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -903,6 +951,7 @@ func (s *TunerDvrStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DetachFilter(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -924,7 +973,10 @@ func (s *TunerDvrStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDvrStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -934,7 +986,10 @@ func (s *TunerDvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDvrStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -944,7 +999,10 @@ func (s *TunerDvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDvrFlush:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -954,7 +1012,10 @@ func (s *TunerDvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDvrClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -964,10 +1025,13 @@ func (s *TunerDvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDvrSetStatusCheckIntervalHint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_milliseconds, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStatusCheckIntervalHint(ctx, _arg_milliseconds)
 		_reply := parcel.New()
 		if _err != nil {

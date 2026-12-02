@@ -305,13 +305,15 @@ func (s *RegistrationStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRegistrationGetKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -326,9 +328,12 @@ func (s *RegistrationStub) OnTransaction(
 				_arg_callback = NewGetKeyCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetKey(ctx, _arg_keyId, _arg_callback)
 		return nil, _err
 	case TransactionIRegistrationCancelGetKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IGetKeyCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -340,9 +345,12 @@ func (s *RegistrationStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelGetKey(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIRegistrationStoreUpgradedKeyAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_oldKeyBlob []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -370,6 +378,7 @@ func (s *RegistrationStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StoreUpgradedKeyAsync(ctx, _arg_oldKeyBlob, _arg_newKeyBlob, _arg_callback)
 		return nil, _err
 	default:

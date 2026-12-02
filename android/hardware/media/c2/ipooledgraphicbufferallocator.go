@@ -120,6 +120,18 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IPooledGraphicBufferAllocatorAllocation
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -130,6 +142,7 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -205,11 +218,24 @@ func (p *PooledGraphicBufferAllocatorProxy) Deallocate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -255,13 +281,15 @@ func (s *PooledGraphicBufferAllocatorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPooledGraphicBufferAllocatorAllocate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_desc IPooledGraphicBufferAllocatorDescription
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -276,6 +304,7 @@ func (s *PooledGraphicBufferAllocatorStub) OnTransaction(
 		}
 		var _result IPooledGraphicBufferAllocatorAllocation
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Allocate(ctx, _arg_desc)
 		_reply := parcel.New()
 		if _err != nil {
@@ -289,11 +318,14 @@ func (s *PooledGraphicBufferAllocatorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPooledGraphicBufferAllocatorDeallocate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Deallocate(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {

@@ -1920,13 +1920,15 @@ func (s *SatelliteStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISatelliteSetSatelliteListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ISatelliteListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1938,9 +1940,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSatelliteListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISatelliteRequestSatelliteListeningEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1959,9 +1964,12 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestSatelliteListeningEnabled(ctx, _arg_enable, _arg_timeout, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteEnableCellularModemWhileSatelliteModeIsOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1976,9 +1984,12 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_errorCallback = telephony.NewIntegerConsumerProxy(_errorCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableCellularModemWhileSatelliteModeIsOn(ctx, _arg_enabled, _arg_errorCallback)
 		return nil, _err
 	case TransactionISatelliteRequestSatelliteEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enableSatellite, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -2001,9 +2012,12 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestSatelliteEnabled(ctx, _arg_enableSatellite, _arg_enableDemoMode, _arg_isEmergency, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteRequestIsSatelliteEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2025,9 +2039,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestIsSatelliteEnabled(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestIsSatelliteSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2049,9 +2066,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestIsSatelliteSupported(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestSatelliteCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2073,9 +2093,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestSatelliteCapabilities(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteStartSendingSatellitePointingInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2087,9 +2110,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartSendingSatellitePointingInfo(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteStopSendingSatellitePointingInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2101,9 +2127,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopSendingSatellitePointingInfo(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteProvisionSatelliteService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2126,9 +2155,12 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProvisionSatelliteService(ctx, _arg_token, _arg_provisionData, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteDeprovisionSatelliteService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2143,9 +2175,12 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeprovisionSatelliteService(ctx, _arg_token, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteRequestIsSatelliteProvisioned:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2167,9 +2202,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestIsSatelliteProvisioned(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatellitePollPendingSatelliteDatagrams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2181,9 +2219,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PollPendingSatelliteDatagrams(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteSendSatelliteDatagram:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_datagram SatelliteDatagram
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2210,9 +2251,12 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendSatelliteDatagram(ctx, _arg_datagram, _arg_isEmergency, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteRequestSatelliteModemState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2234,9 +2278,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestSatelliteModemState(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestTimeForNextSatelliteVisibility:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2258,9 +2305,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestTimeForNextSatelliteVisibility(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteSetSatellitePlmn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_simSlot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2313,9 +2363,12 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSatellitePlmn(ctx, _arg_simSlot, _arg_carrierPlmnList, _arg_allSatellitePlmnList, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteSetSatelliteEnabledForCarrier:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_simSlot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2334,9 +2387,12 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_callback = telephony.NewIntegerConsumerProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSatelliteEnabledForCarrier(ctx, _arg_simSlot, _arg_satelliteEnabled, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestIsSatelliteEnabledForCarrier:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_simSlot, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2361,9 +2417,12 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_callback = telephony.NewBooleanConsumerProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestIsSatelliteEnabledForCarrier(ctx, _arg_simSlot, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestSignalStrength:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2385,9 +2444,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestSignalStrength(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteStartSendingNtnSignalStrength:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2399,9 +2461,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartSendingNtnSignalStrength(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteStopSendingNtnSignalStrength:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2413,9 +2478,12 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopSendingNtnSignalStrength(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteAbortSendingSatelliteDatagrams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
 			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2427,6 +2495,7 @@ func (s *SatelliteStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AbortSendingSatelliteDatagrams(ctx, _arg_resultCallback)
 		return nil, _err
 	default:

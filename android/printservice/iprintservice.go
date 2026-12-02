@@ -896,13 +896,15 @@ func (s *PrintServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPrintServiceSetClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IPrintServiceClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -914,9 +916,12 @@ func (s *PrintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetClient(ctx, _arg_client)
 		return nil, _err
 	case TransactionIPrintServiceRequestCancelPrintJob:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobInfo types.PrintJobInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -930,9 +935,12 @@ func (s *PrintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCancelPrintJob(ctx, _arg_printJobInfo)
 		return nil, _err
 	case TransactionIPrintServiceOnPrintJobQueued:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobInfo types.PrintJobInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -946,13 +954,19 @@ func (s *PrintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPrintJobQueued(ctx, _arg_printJobInfo)
 		return nil, _err
 	case TransactionIPrintServiceCreatePrinterDiscoverySession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreatePrinterDiscoverySession(ctx)
 		return nil, _err
 	case TransactionIPrintServiceStartPrinterDiscovery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_priorityList []types.PrinterId
 		{
 			_count, _err := _data.ReadInt32()
@@ -965,26 +979,34 @@ func (s *PrintServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_priorityList = make([]types.PrinterId, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_priorityList[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_priorityList[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartPrinterDiscovery(ctx, _arg_priorityList)
 		return nil, _err
 	case TransactionIPrintServiceStopPrinterDiscovery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopPrinterDiscovery(ctx)
 		return nil, _err
 	case TransactionIPrintServiceValidatePrinters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printerIds []types.PrinterId
 		{
 			_count, _err := _data.ReadInt32()
@@ -997,22 +1019,27 @@ func (s *PrintServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_printerIds = make([]types.PrinterId, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_printerIds[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_printerIds[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ValidatePrinters(ctx, _arg_printerIds)
 		return nil, _err
 	case TransactionIPrintServiceStartPrinterStateTracking:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printerId types.PrinterId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1026,9 +1053,12 @@ func (s *PrintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartPrinterStateTracking(ctx, _arg_printerId)
 		return nil, _err
 	case TransactionIPrintServiceRequestCustomPrinterIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printerId types.PrinterId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1042,9 +1072,12 @@ func (s *PrintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCustomPrinterIcon(ctx, _arg_printerId)
 		return nil, _err
 	case TransactionIPrintServiceStopPrinterStateTracking:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printerId types.PrinterId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1058,10 +1091,14 @@ func (s *PrintServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopPrinterStateTracking(ctx, _arg_printerId)
 		return nil, _err
 	case TransactionIPrintServiceDestroyPrinterDiscoverySession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyPrinterDiscoverySession(ctx)
 		return nil, _err
 	default:

@@ -445,20 +445,25 @@ func (s *CarrierMessagingCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICarrierMessagingCallbackOnFilterComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFilterComplete(ctx, _arg_result)
 		return nil, _err
 	case TransactionICarrierMessagingCallbackOnSendSmsComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -467,9 +472,12 @@ func (s *CarrierMessagingCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSendSmsComplete(ctx, _arg_result, _arg_messageRef)
 		return nil, _err
 	case TransactionICarrierMessagingCallbackOnSendMultipartSmsComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -493,9 +501,12 @@ func (s *CarrierMessagingCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSendMultipartSmsComplete(ctx, _arg_result, _arg_messageRefs)
 		return nil, _err
 	case TransactionICarrierMessagingCallbackOnSendMmsComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -508,13 +519,17 @@ func (s *CarrierMessagingCallbackStub) OnTransaction(
 			}
 			_arg_sendConfPdu = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSendMmsComplete(ctx, _arg_result, _arg_sendConfPdu)
 		return nil, _err
 	case TransactionICarrierMessagingCallbackOnDownloadMmsComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDownloadMmsComplete(ctx, _arg_result)
 		return nil, _err
 	default:

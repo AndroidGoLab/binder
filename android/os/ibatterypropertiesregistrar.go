@@ -123,6 +123,20 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outProp, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outProp BatteryProperty
+		_outProp = _zero_outProp
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -158,6 +172,7 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outProp, nil
 }
@@ -263,19 +278,22 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBatteryPropertiesRegistrarGetProperty:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _arg_prop BatteryProperty
+		_decodeScope.Commit()
 		_result, _arg_prop, _err = s.Impl.GetProperty(ctx, _arg_id)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -302,7 +320,10 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBatteryPropertiesRegistrarScheduleUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleUpdate(ctx)
 		return nil, _err
 	default:

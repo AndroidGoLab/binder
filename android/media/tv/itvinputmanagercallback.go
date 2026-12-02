@@ -518,34 +518,45 @@ func (s *TvInputManagerCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITvInputManagerCallbackOnInputAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInputAdded(ctx, _arg_inputId)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnInputRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInputRemoved(ctx, _arg_inputId)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnInputUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInputUpdated(ctx, _arg_inputId)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnInputStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -554,9 +565,12 @@ func (s *TvInputManagerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInputStateChanged(ctx, _arg_inputId, _arg_state)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnTvInputInfoUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_TvInputInfo TvInputInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -570,9 +584,12 @@ func (s *TvInputManagerCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTvInputInfoUpdated(ctx, _arg_TvInputInfo)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnCurrentTunedInfosUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_currentTunedInfos []TunedInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -585,19 +602,22 @@ func (s *TvInputManagerCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_currentTunedInfos = make([]TunedInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_currentTunedInfos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_currentTunedInfos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCurrentTunedInfosUpdated(ctx, _arg_currentTunedInfos)
 		return nil, _err
 	default:

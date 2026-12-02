@@ -447,27 +447,35 @@ func (s *NetworkServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetworkServiceCreateNetworkServiceProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateNetworkServiceProvider(ctx, _arg_slotId)
 		return nil, _err
 	case TransactionINetworkServiceRemoveNetworkServiceProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveNetworkServiceProvider(ctx, _arg_slotId)
 		return nil, _err
 	case TransactionINetworkServiceRequestNetworkRegistrationInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -486,9 +494,12 @@ func (s *NetworkServiceStub) OnTransaction(
 				_arg_callback = NewNetworkServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestNetworkRegistrationInfo(ctx, _arg_slotId, _arg_domain, _arg_callback)
 		return nil, _err
 	case TransactionINetworkServiceRegisterForNetworkRegistrationInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -503,9 +514,12 @@ func (s *NetworkServiceStub) OnTransaction(
 				_arg_callback = NewNetworkServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterForNetworkRegistrationInfoChanged(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionINetworkServiceUnregisterForNetworkRegistrationInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -520,6 +534,7 @@ func (s *NetworkServiceStub) OnTransaction(
 				_arg_callback = NewNetworkServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterForNetworkRegistrationInfoChanged(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	default:

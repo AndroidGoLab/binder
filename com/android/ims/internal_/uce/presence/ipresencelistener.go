@@ -136,6 +136,9 @@ func (p *PresenceListenerProxy) GetVersionCb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -217,6 +220,9 @@ func (p *PresenceListenerProxy) ServiceAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -298,6 +304,9 @@ func (p *PresenceListenerProxy) ServiceUnAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -379,6 +388,9 @@ func (p *PresenceListenerProxy) PublishTriggering(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -460,6 +472,9 @@ func (p *PresenceListenerProxy) CmdStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -541,6 +556,9 @@ func (p *PresenceListenerProxy) SipResponseReceived(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -640,6 +658,9 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -745,6 +766,9 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -816,6 +840,9 @@ func (p *PresenceListenerProxy) UnpublishMessageSent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -875,17 +902,20 @@ func (s *PresenceListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPresenceListenerGetVersionCb:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_version, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetVersionCb(ctx, _arg_version)
 		_reply := parcel.New()
 		if _err != nil {
@@ -895,6 +925,8 @@ func (s *PresenceListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresenceListenerServiceAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statusCode common.StatusCode
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -908,6 +940,7 @@ func (s *PresenceListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ServiceAvailable(ctx, _arg_statusCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -917,6 +950,8 @@ func (s *PresenceListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresenceListenerServiceUnAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statusCode common.StatusCode
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -930,6 +965,7 @@ func (s *PresenceListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ServiceUnAvailable(ctx, _arg_statusCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -939,6 +975,8 @@ func (s *PresenceListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresenceListenerPublishTriggering:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_publishTrigger PresPublishTriggerType
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -952,6 +990,7 @@ func (s *PresenceListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PublishTriggering(ctx, _arg_publishTrigger)
 		_reply := parcel.New()
 		if _err != nil {
@@ -961,6 +1000,8 @@ func (s *PresenceListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresenceListenerCmdStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cmdStatus PresCmdStatus
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -974,6 +1015,7 @@ func (s *PresenceListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CmdStatus(ctx, _arg_cmdStatus)
 		_reply := parcel.New()
 		if _err != nil {
@@ -983,6 +1025,8 @@ func (s *PresenceListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresenceListenerSipResponseReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sipResponse PresSipResponse
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -996,6 +1040,7 @@ func (s *PresenceListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SipResponseReceived(ctx, _arg_sipResponse)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1005,6 +1050,8 @@ func (s *PresenceListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresenceListenerCapInfoReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presentityURI, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1021,18 +1068,21 @@ func (s *PresenceListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_tupleInfo = make([]PresTupleInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_tupleInfo[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_tupleInfo[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CapInfoReceived(ctx, _arg_presentityURI, _arg_tupleInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1042,6 +1092,8 @@ func (s *PresenceListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresenceListenerListCapInfoReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_rlmiInfo PresRlmiInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1066,19 +1118,22 @@ func (s *PresenceListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_resInfo = make([]PresResInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_resInfo[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_resInfo[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ListCapInfoReceived(ctx, _arg_rlmiInfo, _arg_resInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1088,7 +1143,10 @@ func (s *PresenceListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresenceListenerUnpublishMessageSent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnpublishMessageSent(ctx)
 		_reply := parcel.New()
 		if _err != nil {

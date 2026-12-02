@@ -135,6 +135,18 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDrmPlugin
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -143,6 +155,7 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 	if _binder != nil {
 		_result = NewDrmPluginProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -244,6 +257,18 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ICryptoPlugin
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -252,6 +277,7 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	if _binder != nil {
 		_result = NewCryptoPluginProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -323,6 +349,18 @@ func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CryptoSchemes
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -333,6 +371,7 @@ func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -380,13 +419,15 @@ func (s *DrmFactoryStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDrmFactoryCreateDrmPlugin:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid Uuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -404,6 +445,7 @@ func (s *DrmFactoryStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IDrmPlugin
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateDrmPlugin(ctx, _arg_uuid, _arg_appPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -428,6 +470,8 @@ func (s *DrmFactoryStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDrmFactoryCreateCryptoPlugin:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid Uuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -450,6 +494,7 @@ func (s *DrmFactoryStub) OnTransaction(
 		}
 		var _result ICryptoPlugin
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateCryptoPlugin(ctx, _arg_uuid, _arg_initData)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -474,8 +519,11 @@ func (s *DrmFactoryStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDrmFactoryGetSupportedCryptoSchemes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CryptoSchemes
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedCryptoSchemes(ctx)
 		_reply := parcel.New()
 		if _err != nil {

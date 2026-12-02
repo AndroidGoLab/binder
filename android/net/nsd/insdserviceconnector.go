@@ -148,6 +148,9 @@ func (p *NsdServiceConnectorProxy) RegisterService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -223,6 +226,9 @@ func (p *NsdServiceConnectorProxy) UnregisterService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -305,6 +311,9 @@ func (p *NsdServiceConnectorProxy) DiscoverServices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -380,6 +389,9 @@ func (p *NsdServiceConnectorProxy) StopDiscovery(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -462,6 +474,9 @@ func (p *NsdServiceConnectorProxy) ResolveService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -533,6 +548,9 @@ func (p *NsdServiceConnectorProxy) StartDaemon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -608,6 +626,9 @@ func (p *NsdServiceConnectorProxy) StopResolution(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -690,6 +711,9 @@ func (p *NsdServiceConnectorProxy) RegisterServiceInfoCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -765,6 +789,9 @@ func (p *NsdServiceConnectorProxy) UnregisterServiceInfoCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -864,6 +891,9 @@ func (p *NsdServiceConnectorProxy) RegisterOffloadEngine(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -951,6 +981,9 @@ func (p *NsdServiceConnectorProxy) UnregisterOffloadEngine(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1014,13 +1047,15 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINsdServiceConnectorRegisterService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1035,6 +1070,7 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.nsd.AdvertisingRequest _arg_advertisingRequest: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterService(ctx, _arg_listenerKey, _arg_advertisingRequest)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1044,10 +1080,13 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorUnregisterService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterService(ctx, _arg_listenerKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1057,6 +1096,8 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorDiscoverServices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1071,6 +1112,7 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.nsd.DiscoveryRequest _arg_discoveryRequest: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DiscoverServices(ctx, _arg_listenerKey, _arg_discoveryRequest)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1080,10 +1122,13 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorStopDiscovery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopDiscovery(ctx, _arg_listenerKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1093,6 +1138,8 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorResolveService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1107,6 +1154,7 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.nsd.NsdServiceInfo _arg_serviceInfo: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResolveService(ctx, _arg_listenerKey, _arg_serviceInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1116,7 +1164,10 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorStartDaemon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartDaemon(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1126,10 +1177,13 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorStopResolution:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopResolution(ctx, _arg_listenerKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1139,6 +1193,8 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorRegisterServiceInfoCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1153,6 +1209,7 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.nsd.NsdServiceInfo _arg_serviceInfo: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterServiceInfoCallback(ctx, _arg_listenerKey, _arg_serviceInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1162,10 +1219,13 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorUnregisterServiceInfoCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_listenerKey, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterServiceInfoCallback(ctx, _arg_listenerKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1175,6 +1235,8 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorRegisterOffloadEngine:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifaceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1197,6 +1259,7 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterOffloadEngine(ctx, _arg_ifaceName, _arg_cb, _arg_offloadCapabilities, _arg_offloadType)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1218,6 +1281,8 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINsdServiceConnectorUnregisterOffloadEngine:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb IOffloadEngine
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1229,6 +1294,7 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterOffloadEngine(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -233,6 +233,9 @@ func (p *DrmPluginProxy) CloseSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -352,11 +355,24 @@ func (p *DrmPluginProxy) Decrypt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -476,11 +492,24 @@ func (p *DrmPluginProxy) Encrypt(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -552,6 +581,18 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result HdcpLevels
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -562,6 +603,7 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -685,6 +727,18 @@ func (p *DrmPluginProxy) GetKeyRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeyRequest
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -695,6 +749,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -766,6 +821,18 @@ func (p *DrmPluginProxy) GetLogMessages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []LogMessage
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -778,17 +845,20 @@ func (p *DrmPluginProxy) GetLogMessages(
 	if _count >= 0 {
 		_result = make([]LogMessage, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -860,6 +930,18 @@ func (p *DrmPluginProxy) GetMetrics(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []DrmMetricGroup
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -872,17 +954,20 @@ func (p *DrmPluginProxy) GetMetrics(
 	if _count >= 0 {
 		_result = make([]DrmMetricGroup, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -954,6 +1039,18 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NumberOfSessions
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -964,6 +1061,7 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1035,6 +1133,18 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []KeySetId
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1047,17 +1157,20 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	if _count >= 0 {
 		_result = make([]KeySetId, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1139,12 +1252,25 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result OfflineLicenseState
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = OfflineLicenseState(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1220,11 +1346,24 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1300,11 +1439,24 @@ func (p *DrmPluginProxy) GetPropertyString(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1384,6 +1536,18 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ProvisionRequest
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1394,6 +1558,7 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1475,6 +1640,18 @@ func (p *DrmPluginProxy) GetSecureStop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SecureStop
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1485,6 +1662,7 @@ func (p *DrmPluginProxy) GetSecureStop(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1556,6 +1734,18 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SecureStopId
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1568,17 +1758,20 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 	if _count >= 0 {
 		_result = make([]SecureStopId, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1650,6 +1843,18 @@ func (p *DrmPluginProxy) GetSecureStops(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SecureStop
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1662,17 +1867,20 @@ func (p *DrmPluginProxy) GetSecureStops(
 	if _count >= 0 {
 		_result = make([]SecureStop, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1756,12 +1964,25 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SecurityLevel
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = SecurityLevel(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1837,11 +2058,24 @@ func (p *DrmPluginProxy) OpenSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1937,6 +2171,18 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeySetId
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1947,6 +2193,7 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2030,6 +2277,18 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ProvideProvisionResponseResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2040,6 +2299,7 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2123,6 +2383,18 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []KeyValue
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2135,17 +2407,20 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 	if _count >= 0 {
 		_result = make([]KeyValue, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2217,6 +2492,9 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2298,6 +2576,9 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2379,6 +2660,9 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2450,6 +2734,9 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2533,6 +2820,9 @@ func (p *DrmPluginProxy) RemoveKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2614,6 +2904,9 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2695,6 +2988,9 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2774,11 +3070,24 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2872,6 +3181,9 @@ func (p *DrmPluginProxy) RestoreKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2959,6 +3271,9 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3046,6 +3361,9 @@ func (p *DrmPluginProxy) SetListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3133,6 +3451,9 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3220,6 +3541,9 @@ func (p *DrmPluginProxy) SetPlaybackId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3307,6 +3631,9 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3386,6 +3713,9 @@ func (p *DrmPluginProxy) SetPropertyString(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3493,11 +3823,24 @@ func (p *DrmPluginProxy) Sign(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3609,11 +3952,24 @@ func (p *DrmPluginProxy) SignRSA(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3733,11 +4089,24 @@ func (p *DrmPluginProxy) Verify(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3857,13 +4226,15 @@ func (s *DrmPluginStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDrmPluginCloseSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3873,6 +4244,7 @@ func (s *DrmPluginStub) OnTransaction(
 			_arg_sessionId = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CloseSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3882,6 +4254,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginDecrypt:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3916,6 +4290,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Decrypt(ctx, _arg_sessionId, _arg_keyId, _arg_input, _arg_iv)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3930,6 +4305,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginEncrypt:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3964,6 +4341,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Encrypt(ctx, _arg_sessionId, _arg_keyId, _arg_input, _arg_iv)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3978,8 +4356,11 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetHdcpLevels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result HdcpLevels
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdcpLevels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3993,6 +4374,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetKeyRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_scope []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4030,19 +4413,22 @@ func (s *DrmPluginStub) OnTransaction(
 			if _count >= 0 {
 				_arg_optionalParameters = make([]KeyValue, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_optionalParameters[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_optionalParameters[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _result KeyRequest
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyRequest(ctx, _arg_scope, _arg_initData, _arg_mimeType, _arg_keyType, _arg_optionalParameters)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4056,8 +4442,11 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetLogMessages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []LogMessage
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLogMessages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4076,8 +4465,11 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetMetrics:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []DrmMetricGroup
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMetrics(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4096,8 +4488,11 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetNumberOfSessions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result NumberOfSessions
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNumberOfSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4111,8 +4506,11 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetOfflineLicenseKeySetIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []KeySetId
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOfflineLicenseKeySetIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4131,6 +4529,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetOfflineLicenseState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keySetId KeySetId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4145,6 +4545,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result OfflineLicenseState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOfflineLicenseState(ctx, _arg_keySetId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4155,11 +4556,14 @@ func (s *DrmPluginStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIDrmPluginGetPropertyByteArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_propertyName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPropertyByteArray(ctx, _arg_propertyName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4174,11 +4578,14 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetPropertyString:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_propertyName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPropertyString(ctx, _arg_propertyName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4189,6 +4596,8 @@ func (s *DrmPluginStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDrmPluginGetProvisionRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_certificateType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4198,6 +4607,7 @@ func (s *DrmPluginStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ProvisionRequest
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProvisionRequest(ctx, _arg_certificateType, _arg_certificateAuthority)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4211,6 +4621,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetSecureStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_secureStopId SecureStopId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4225,6 +4637,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result SecureStop
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSecureStop(ctx, _arg_secureStopId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4238,8 +4651,11 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetSecureStopIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SecureStopId
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSecureStopIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4258,8 +4674,11 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetSecureStops:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SecureStop
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSecureStops(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4278,6 +4697,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetSecurityLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4288,6 +4709,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result SecurityLevel
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSecurityLevel(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4298,12 +4720,15 @@ func (s *DrmPluginStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIDrmPluginOpenSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_securityLevel, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_securityLevel := SecurityLevel(_raw_securityLevel)
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenSession(ctx, _arg_securityLevel)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4318,6 +4743,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginProvideKeyResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_scope []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4336,6 +4763,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result KeySetId
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ProvideKeyResponse(ctx, _arg_scope, _arg_response)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4349,6 +4777,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginProvideProvisionResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4359,6 +4789,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result ProvideProvisionResponseResult
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ProvideProvisionResponse(ctx, _arg_response)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4372,6 +4803,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginQueryKeyStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4382,6 +4815,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result []KeyValue
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryKeyStatus(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4400,7 +4834,10 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginReleaseAllSecureStops:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseAllSecureStops(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4410,6 +4847,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginReleaseSecureStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_secureStopId SecureStopId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4423,6 +4862,7 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSecureStop(ctx, _arg_secureStopId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4432,6 +4872,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginReleaseSecureStops:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ssRelease OpaqueData
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4445,6 +4887,7 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSecureStops(ctx, _arg_ssRelease)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4454,7 +4897,10 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginRemoveAllSecureStops:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAllSecureStops(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4464,6 +4910,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginRemoveKeys:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4473,6 +4921,7 @@ func (s *DrmPluginStub) OnTransaction(
 			_arg_sessionId = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveKeys(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4482,6 +4931,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginRemoveOfflineLicense:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keySetId KeySetId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4495,6 +4946,7 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveOfflineLicense(ctx, _arg_keySetId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4504,6 +4956,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginRemoveSecureStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_secureStopId SecureStopId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4517,6 +4971,7 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveSecureStop(ctx, _arg_secureStopId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4526,6 +4981,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginRequiresSecureDecoder:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mime, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4536,6 +4993,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		_arg_level := SecurityLevel(_raw_level)
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RequiresSecureDecoder(ctx, _arg_mime, _arg_level)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4546,6 +5004,8 @@ func (s *DrmPluginStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDrmPluginRestoreKeys:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4567,6 +5027,7 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RestoreKeys(ctx, _arg_sessionId, _arg_keySetId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4576,6 +5037,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSetCipherAlgorithm:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4588,6 +5051,7 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCipherAlgorithm(ctx, _arg_sessionId, _arg_algorithm)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4597,6 +5061,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSetListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IDrmPluginListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4608,6 +5074,7 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4629,6 +5096,8 @@ func (s *DrmPluginStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDrmPluginSetMacAlgorithm:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4641,6 +5110,7 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMacAlgorithm(ctx, _arg_sessionId, _arg_algorithm)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4650,6 +5120,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSetPlaybackId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4662,6 +5134,7 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPlaybackId(ctx, _arg_sessionId, _arg_playbackId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4671,6 +5144,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSetPropertyByteArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_propertyName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4683,6 +5158,7 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPropertyByteArray(ctx, _arg_propertyName, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4692,6 +5168,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSetPropertyString:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_propertyName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4700,6 +5178,7 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPropertyString(ctx, _arg_propertyName, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4709,6 +5188,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginSign:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4735,6 +5216,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Sign(ctx, _arg_sessionId, _arg_keyId, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4749,6 +5231,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginSignRSA:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4778,6 +5262,7 @@ func (s *DrmPluginStub) OnTransaction(
 			_arg_wrappedkey = _bytes
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SignRSA(ctx, _arg_sessionId, _arg_algorithm, _arg_message, _arg_wrappedkey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4792,6 +5277,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginVerify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -4826,6 +5313,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Verify(ctx, _arg_sessionId, _arg_keyId, _arg_message, _arg_signature)
 		_reply := parcel.New()
 		if _err != nil {

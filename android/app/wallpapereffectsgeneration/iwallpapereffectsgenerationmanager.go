@@ -232,13 +232,15 @@ func (s *WallpaperEffectsGenerationManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWallpaperEffectsGenerationManagerGenerateCinematicEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request CinematicEffectRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -262,9 +264,12 @@ func (s *WallpaperEffectsGenerationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GenerateCinematicEffect(ctx, _arg_request, _arg_listener)
 		return nil, _err
 	case TransactionIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response CinematicEffectResponse
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -278,6 +283,7 @@ func (s *WallpaperEffectsGenerationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReturnCinematicEffectResponse(ctx, _arg_response)
 		return nil, _err
 	default:

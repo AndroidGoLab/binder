@@ -126,6 +126,9 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -205,6 +208,9 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -298,11 +304,24 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -350,13 +369,15 @@ func (s *GrammaticalInflectionManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_appPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -368,6 +389,7 @@ func (s *GrammaticalInflectionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRequestedApplicationGrammaticalGender(ctx, _arg_appPackageName, _arg_gender)
 		_reply := parcel.New()
 		if _err != nil {
@@ -377,6 +399,8 @@ func (s *GrammaticalInflectionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGrammaticalInflectionManagerSetSystemWideGrammaticalGender:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_gender, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -384,6 +408,7 @@ func (s *GrammaticalInflectionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSystemWideGrammaticalGender(ctx, _arg_gender)
 		_reply := parcel.New()
 		if _err != nil {
@@ -393,6 +418,8 @@ func (s *GrammaticalInflectionManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGrammaticalInflectionManagerGetSystemGrammaticalGender:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attributionSource content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -410,6 +437,7 @@ func (s *GrammaticalInflectionManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemGrammaticalGender(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true

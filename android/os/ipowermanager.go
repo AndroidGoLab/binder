@@ -382,6 +382,9 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -497,6 +500,9 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -588,6 +594,9 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -693,6 +702,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -908,11 +920,24 @@ func (p *PowerManagerProxy) SetPowerModeChecked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1014,6 +1039,9 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1109,6 +1137,9 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1184,11 +1215,24 @@ func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1276,6 +1320,9 @@ func (p *PowerManagerProxy) UserActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1363,6 +1410,9 @@ func (p *PowerManagerProxy) WakeUp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1446,6 +1496,9 @@ func (p *PowerManagerProxy) GoToSleep(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1533,6 +1586,9 @@ func (p *PowerManagerProxy) GoToSleepWithDisplayId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1608,6 +1664,9 @@ func (p *PowerManagerProxy) Nap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1683,11 +1742,24 @@ func (p *PowerManagerProxy) GetBrightnessConstraint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1759,11 +1831,24 @@ func (p *PowerManagerProxy) IsInteractive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1839,11 +1924,24 @@ func (p *PowerManagerProxy) IsDisplayInteractive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1915,11 +2013,24 @@ func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1991,11 +2102,24 @@ func (p *PowerManagerProxy) IsPowerSaveMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2071,6 +2195,18 @@ func (p *PowerManagerProxy) GetPowerSaveState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result PowerSaveState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2081,6 +2217,7 @@ func (p *PowerManagerProxy) GetPowerSaveState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2156,11 +2293,24 @@ func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2232,11 +2382,24 @@ func (p *PowerManagerProxy) IsBatterySaverSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2308,6 +2471,18 @@ func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result BatterySaverPolicyConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2318,6 +2493,7 @@ func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2399,11 +2575,24 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2483,11 +2672,24 @@ func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2569,11 +2771,24 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2649,11 +2864,24 @@ func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2725,11 +2953,24 @@ func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2815,6 +3056,9 @@ func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2886,6 +3130,18 @@ func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ParcelDuration
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2896,6 +3152,7 @@ func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2967,11 +3224,24 @@ func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3043,11 +3313,24 @@ func (p *PowerManagerProxy) IsDeviceIdleMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3119,11 +3402,24 @@ func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3195,11 +3491,24 @@ func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3271,11 +3580,24 @@ func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3351,6 +3673,9 @@ func (p *PowerManagerProxy) SetLowPowerStandbyEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3426,6 +3751,9 @@ func (p *PowerManagerProxy) SetLowPowerStandbyActiveDuringMaintenance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3501,6 +3829,9 @@ func (p *PowerManagerProxy) ForceLowPowerStandbyActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3590,6 +3921,9 @@ func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3661,6 +3995,18 @@ func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IPowerManagerLowPowerStandbyPolicy
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3671,6 +4017,7 @@ func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3742,11 +4089,24 @@ func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3822,11 +4182,24 @@ func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3902,11 +4275,24 @@ func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4018,6 +4404,9 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4105,6 +4494,9 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4176,6 +4568,18 @@ func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []IPowerManagerLowPowerStandbyPortDescription
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4188,17 +4592,20 @@ func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 	if _count >= 0 {
 		_result = make([]IPowerManagerLowPowerStandbyPortDescription, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4282,6 +4689,9 @@ func (p *PowerManagerProxy) Reboot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4361,6 +4771,9 @@ func (p *PowerManagerProxy) RebootSafeMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4444,6 +4857,9 @@ func (p *PowerManagerProxy) Shutdown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4519,6 +4935,9 @@ func (p *PowerManagerProxy) Crash(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4590,11 +5009,24 @@ func (p *PowerManagerProxy) GetLastShutdownReason(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4666,11 +5098,24 @@ func (p *PowerManagerProxy) GetLastSleepReason(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4746,6 +5191,9 @@ func (p *PowerManagerProxy) SetStayOnSetting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4821,6 +5269,9 @@ func (p *PowerManagerProxy) BoostScreenBrightness(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5144,11 +5595,24 @@ func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5228,6 +5692,9 @@ func (p *PowerManagerProxy) SetAttentionLight(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5303,6 +5770,9 @@ func (p *PowerManagerProxy) SetDozeAfterScreenOff(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5374,11 +5844,24 @@ func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5458,6 +5941,9 @@ func (p *PowerManagerProxy) SuppressAmbientDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5533,11 +6019,24 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5609,11 +6108,24 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5693,11 +6205,24 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5769,11 +6294,24 @@ func (p *PowerManagerProxy) ForceSuspend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5949,13 +6487,15 @@ func (s *PowerManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPowerManagerAcquireWakeLock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lock binder.IBinder
 		{
 			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6006,6 +6546,7 @@ func (s *PowerManagerStub) OnTransaction(
 				_arg_callback = NewWakeLockCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcquireWakeLock(ctx, _arg_lock, _arg_flags, _arg_tag, _arg_packageName, _arg_ws, _arg_historyTag, _arg_displayId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6027,6 +6568,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerAcquireWakeLockWithUid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lock binder.IBinder
 		{
 			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6065,6 +6608,7 @@ func (s *PowerManagerStub) OnTransaction(
 				_arg_callback = NewWakeLockCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcquireWakeLockWithUid(ctx, _arg_lock, _arg_flags, _arg_tag, _arg_packageName, _arg_uidtoblame, _arg_displayId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6086,6 +6630,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerReleaseWakeLock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lock binder.IBinder
 		{
 			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6098,6 +6644,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseWakeLock(ctx, _arg_lock, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6119,6 +6666,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerUpdateWakeLockUids:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lock binder.IBinder
 		{
 			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6147,6 +6696,7 @@ func (s *PowerManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateWakeLockUids(ctx, _arg_lock, _arg_uids)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6168,6 +6718,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerSetPowerBoost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_boost, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6176,9 +6728,12 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPowerBoost(ctx, _arg_boost, _arg_durationMs)
 		return nil, _err
 	case TransactionIPowerManagerSetPowerMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6187,9 +6742,12 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPowerMode(ctx, _arg_mode, _arg_enabled)
 		return nil, _err
 	case TransactionIPowerManagerSetPowerModeChecked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6199,6 +6757,7 @@ func (s *PowerManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetPowerModeChecked(ctx, _arg_mode, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6209,6 +6768,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerUpdateWakeLockWorkSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lock binder.IBinder
 		{
 			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6233,6 +6794,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateWakeLockWorkSource(ctx, _arg_lock, _arg_ws, _arg_historyTag)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6254,6 +6816,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerUpdateWakeLockCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lock binder.IBinder
 		{
 			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6273,6 +6837,7 @@ func (s *PowerManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateWakeLockCallback(ctx, _arg_lock, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6294,11 +6859,14 @@ func (s *PowerManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerIsWakeLockLevelSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_level, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsWakeLockLevelSupported(ctx, _arg_level)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6309,6 +6877,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerUserActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6325,6 +6895,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UserActivity(ctx, _arg_displayId, _arg_time, _arg_event, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6334,6 +6905,8 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerWakeUp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_time, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -6349,6 +6922,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.WakeUp(ctx, _arg_time, _arg_reason, _arg_details)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6358,6 +6932,8 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerGoToSleep:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_time, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -6370,6 +6946,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GoToSleep(ctx, _arg_time, _arg_reason, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6379,6 +6956,8 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerGoToSleepWithDisplayId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6395,6 +6974,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GoToSleepWithDisplayId(ctx, _arg_displayId, _arg_time, _arg_reason, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6404,10 +6984,13 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerNap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_time, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Nap(ctx, _arg_time)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6417,11 +7000,14 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerGetBrightnessConstraint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_constraint, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result float32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBrightnessConstraint(ctx, _arg_constraint)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6432,8 +7018,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsInteractive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInteractive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6444,11 +7033,14 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsDisplayInteractive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDisplayInteractive(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6459,8 +7051,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerAreAutoPowerSaveModesEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AreAutoPowerSaveModesEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6471,8 +7066,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsPowerSaveMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPowerSaveMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6483,11 +7081,14 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerGetPowerSaveState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result PowerSaveState
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPowerSaveState(ctx, _arg_serviceType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6501,11 +7102,14 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerManagerSetPowerSaveModeEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetPowerSaveModeEnabled(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6516,8 +7120,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsBatterySaverSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsBatterySaverSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6528,8 +7135,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerGetFullPowerSavePolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result BatterySaverPolicyConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFullPowerSavePolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6543,6 +7153,8 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerManagerSetFullPowerSavePolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config BatterySaverPolicyConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6557,6 +7169,7 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetFullPowerSavePolicy(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6567,6 +7180,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerSetDynamicPowerSaveHint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_powerSaveHint, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6576,6 +7191,7 @@ func (s *PowerManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetDynamicPowerSaveHint(ctx, _arg_powerSaveHint, _arg_disableThreshold)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6586,6 +7202,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerSetAdaptivePowerSavePolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config BatterySaverPolicyConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6600,6 +7218,7 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetAdaptivePowerSavePolicy(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6610,11 +7229,14 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerSetAdaptivePowerSaveEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetAdaptivePowerSaveEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6625,8 +7247,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerGetPowerSaveModeTrigger:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPowerSaveModeTrigger(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6637,6 +7262,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPowerManagerSetBatteryDischargePrediction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_timeRemaining ParcelDuration
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6653,6 +7280,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBatteryDischargePrediction(ctx, _arg_timeRemaining, _arg_isCustomized)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6662,8 +7290,11 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerGetBatteryDischargePrediction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ParcelDuration
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBatteryDischargePrediction(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6677,8 +7308,11 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerManagerIsBatteryDischargePredictionPersonalized:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsBatteryDischargePredictionPersonalized(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6689,8 +7323,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsDeviceIdleMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDeviceIdleMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6701,8 +7338,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsLightDeviceIdleMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLightDeviceIdleMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6713,8 +7353,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsLowPowerStandbySupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLowPowerStandbySupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6725,8 +7368,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsLowPowerStandbyEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLowPowerStandbyEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6737,10 +7383,13 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerSetLowPowerStandbyEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLowPowerStandbyEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6750,10 +7399,13 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerSetLowPowerStandbyActiveDuringMaintenance:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activeDuringMaintenance, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLowPowerStandbyActiveDuringMaintenance(ctx, _arg_activeDuringMaintenance)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6763,10 +7415,13 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerForceLowPowerStandbyActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ForceLowPowerStandbyActive(ctx, _arg_active)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6776,6 +7431,8 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerSetLowPowerStandbyPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_policy *IPowerManagerLowPowerStandbyPolicy
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6790,6 +7447,7 @@ func (s *PowerManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetLowPowerStandbyPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6799,8 +7457,11 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerGetLowPowerStandbyPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IPowerManagerLowPowerStandbyPolicy
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLowPowerStandbyPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6814,8 +7475,11 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerManagerIsExemptFromLowPowerStandby:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsExemptFromLowPowerStandby(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6826,11 +7490,14 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsReasonAllowedInLowPowerStandby:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsReasonAllowedInLowPowerStandby(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6841,11 +7508,14 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsFeatureAllowedInLowPowerStandby:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_feature, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsFeatureAllowedInLowPowerStandby(ctx, _arg_feature)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6856,6 +7526,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerAcquireLowPowerStandbyPorts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6876,19 +7548,22 @@ func (s *PowerManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_ports = make([]IPowerManagerLowPowerStandbyPortDescription, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_ports[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_ports[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AcquireLowPowerStandbyPorts(ctx, _arg_token, _arg_ports)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6910,6 +7585,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerReleaseLowPowerStandbyPorts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6919,6 +7596,7 @@ func (s *PowerManagerStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseLowPowerStandbyPorts(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6940,8 +7618,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerGetActiveLowPowerStandbyPorts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []IPowerManagerLowPowerStandbyPortDescription
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveLowPowerStandbyPorts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6962,6 +7643,8 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerManagerReboot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_confirm, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6974,6 +7657,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Reboot(ctx, _arg_confirm, _arg_reason, _arg_wait)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6983,6 +7667,8 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerRebootSafeMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_confirm, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6991,6 +7677,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RebootSafeMode(ctx, _arg_confirm, _arg_wait)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7000,6 +7687,8 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerShutdown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_confirm, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -7012,6 +7701,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Shutdown(ctx, _arg_confirm, _arg_reason, _arg_wait)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7021,10 +7711,13 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerCrash:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Crash(ctx, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7034,8 +7727,11 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerGetLastShutdownReason:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastShutdownReason(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7046,8 +7742,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPowerManagerGetLastSleepReason:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastSleepReason(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7058,10 +7757,13 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPowerManagerSetStayOnSetting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_val, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStayOnSetting(ctx, _arg_val)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7071,10 +7773,13 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerBoostScreenBrightness:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_time, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.BoostScreenBrightness(ctx, _arg_time)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7084,6 +7789,8 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerAcquireWakeLockAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lock binder.IBinder
 		{
 			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7120,9 +7827,12 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcquireWakeLockAsync(ctx, _arg_lock, _arg_flags, _arg_tag, _arg_packageName, _arg_ws, _arg_historyTag)
 		return nil, _err
 	case TransactionIPowerManagerReleaseWakeLockAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lock binder.IBinder
 		{
 			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7135,9 +7845,12 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseWakeLockAsync(ctx, _arg_lock, _arg_flags)
 		return nil, _err
 	case TransactionIPowerManagerUpdateWakeLockUidsAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lock binder.IBinder
 		{
 			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7166,11 +7879,15 @@ func (s *PowerManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateWakeLockUidsAsync(ctx, _arg_lock, _arg_uids)
 		return nil, _err
 	case TransactionIPowerManagerIsScreenBrightnessBoosted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsScreenBrightnessBoosted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7181,6 +7898,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerSetAttentionLight:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_on, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -7189,6 +7908,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAttentionLight(ctx, _arg_on, _arg_color)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7198,10 +7918,13 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerSetDozeAfterScreenOff:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_on, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDozeAfterScreenOff(ctx, _arg_on)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7211,8 +7934,11 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerIsAmbientDisplayAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAmbientDisplayAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7223,6 +7949,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerSuppressAmbientDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7231,6 +7959,7 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SuppressAmbientDisplay(ctx, _arg_token, _arg_suppress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7240,11 +7969,14 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerIsAmbientDisplaySuppressedForToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAmbientDisplaySuppressedForToken(ctx, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7255,8 +7987,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsAmbientDisplaySuppressed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAmbientDisplaySuppressed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7267,6 +8002,8 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsAmbientDisplaySuppressedForTokenByApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7275,6 +8012,7 @@ func (s *PowerManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAmbientDisplaySuppressedForTokenByApp(ctx, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7285,8 +8023,11 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerForceSuspend:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ForceSuspend(ctx)
 		_reply := parcel.New()
 		if _err != nil {

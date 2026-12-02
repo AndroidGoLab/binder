@@ -165,13 +165,15 @@ func (s *AttestationVerificationServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAttestationVerificationServiceOnVerifyAttestation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_requirements os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -205,6 +207,7 @@ func (s *AttestationVerificationServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnVerifyAttestation(ctx, _arg_requirements, _arg_attestation, _arg_callback)
 		return nil, _err
 	default:

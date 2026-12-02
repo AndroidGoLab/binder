@@ -387,13 +387,15 @@ func (s *FocusListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFocusListenerAbandonAudioFocus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_usage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -402,9 +404,12 @@ func (s *FocusListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AbandonAudioFocus(ctx, _arg_usage, _arg_zoneId)
 		return nil, _err
 	case TransactionIFocusListenerRequestAudioFocus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_usage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -418,9 +423,12 @@ func (s *FocusListenerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_focusGain := AudioFocusChange(_raw_focusGain)
+		_decodeScope.Commit()
 		_err = s.Impl.RequestAudioFocus(ctx, _arg_usage, _arg_zoneId, _arg_focusGain)
 		return nil, _err
 	case TransactionIFocusListenerAbandonAudioFocusWithMetaData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_playbackMetaData common.PlaybackTrackMetadata
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -437,9 +445,12 @@ func (s *FocusListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AbandonAudioFocusWithMetaData(ctx, _arg_playbackMetaData, _arg_zoneId)
 		return nil, _err
 	case TransactionIFocusListenerRequestAudioFocusWithMetaData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_playbackMetaData common.PlaybackTrackMetadata
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -461,6 +472,7 @@ func (s *FocusListenerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_focusGain := AudioFocusChange(_raw_focusGain)
+		_decodeScope.Commit()
 		_err = s.Impl.RequestAudioFocusWithMetaData(ctx, _arg_playbackMetaData, _arg_zoneId, _arg_focusGain)
 		return nil, _err
 	default:

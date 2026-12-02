@@ -227,20 +227,25 @@ func (s *EthernetServiceListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEthernetServiceListenerOnEthernetStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnEthernetStateChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionIEthernetServiceListenerOnInterfaceStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -263,6 +268,7 @@ func (s *EthernetServiceListenerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.IpConfiguration _arg_configuration: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInterfaceStateChanged(ctx, _arg_iface, _arg_state, _arg_role, _arg_configuration)
 		return nil, _err
 	default:

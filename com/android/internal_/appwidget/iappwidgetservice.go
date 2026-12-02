@@ -248,6 +248,18 @@ func (p *AppWidgetServiceProxy) StartListening(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -258,6 +270,7 @@ func (p *AppWidgetServiceProxy) StartListening(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -337,6 +350,9 @@ func (p *AppWidgetServiceProxy) StopListening(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -416,11 +432,24 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -500,6 +529,9 @@ func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -579,6 +611,9 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -650,6 +685,9 @@ func (p *AppWidgetServiceProxy) DeleteAllHosts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -729,6 +767,18 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result widget.RemoteViews
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -739,6 +789,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -818,6 +869,18 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -836,6 +899,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -915,6 +979,9 @@ func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1006,6 +1073,18 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.IntentSender
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1016,6 +1095,7 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1119,6 +1199,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1216,6 +1299,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1303,6 +1389,18 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.Bundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1313,6 +1411,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1416,6 +1515,9 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1507,6 +1609,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1592,6 +1697,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1689,6 +1797,9 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1772,6 +1883,18 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1782,6 +1905,7 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1861,6 +1985,18 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result androidAppwidget.AppWidgetProviderInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1871,6 +2007,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1950,11 +2087,24 @@ func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2038,6 +2188,9 @@ func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2149,11 +2302,24 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2279,11 +2445,24 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2379,6 +2558,9 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2460,6 +2642,18 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2478,6 +2672,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2557,11 +2752,24 @@ func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2675,11 +2883,24 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2751,11 +2972,24 @@ func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2919,6 +3153,9 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3012,6 +3249,18 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result widget.RemoteViews
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3022,6 +3271,7 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3107,6 +3357,9 @@ func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3212,13 +3465,15 @@ func (s *AppWidgetServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAppWidgetServiceStartListening:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_host IAppWidgetHost
 		{
 			_hostBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3256,6 +3511,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			}
 		}
 		var _result pm.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartListening(ctx, _arg_host, _arg_hostId, _arg_appWidgetIds)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3281,6 +3537,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceStopListening:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3288,6 +3546,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopListening(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3297,6 +3556,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceAllocateAppWidgetId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3305,6 +3566,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AllocateAppWidgetId(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3315,6 +3577,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppWidgetServiceDeleteAppWidgetId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3322,6 +3586,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteAppWidgetId(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3331,6 +3596,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceDeleteHost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3339,6 +3606,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteHost(ctx, _arg_packageName, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3348,7 +3616,10 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceDeleteAllHosts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteAllHosts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3358,6 +3629,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetViews:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3366,6 +3639,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result widget.RemoteViews
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetViews(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3379,6 +3653,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetIdsForHost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3387,6 +3663,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetIdsForHost(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3404,6 +3681,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceSetAppWidgetHidden:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3411,6 +3690,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAppWidgetHidden(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3420,6 +3700,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceCreateAppWidgetConfigIntentSender:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3432,6 +3714,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result content.IntentSender
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateAppWidgetConfigIntentSender(ctx, _arg_appWidgetId, _arg_intentFlags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3457,6 +3740,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceUpdateAppWidgetIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3492,6 +3777,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateAppWidgetIds(ctx, _arg_appWidgetIds, _arg_views)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3501,6 +3787,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceUpdateAppWidgetOptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3520,6 +3808,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateAppWidgetOptions(ctx, _arg_appWidgetId, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3541,6 +3830,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetOptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3549,6 +3840,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result os.Bundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetOptions(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3574,6 +3866,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServicePartiallyUpdateAppWidgetIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3609,6 +3903,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PartiallyUpdateAppWidgetIds(ctx, _arg_appWidgetIds, _arg_views)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3618,6 +3913,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceUpdateAppWidgetProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_provider content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3643,6 +3940,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateAppWidgetProvider(ctx, _arg_provider, _arg_views)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3652,6 +3950,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceUpdateAppWidgetProviderInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_provider content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3668,6 +3968,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateAppWidgetProviderInfo(ctx, _arg_provider, _arg_metadataKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3677,6 +3978,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceNotifyAppWidgetViewDataChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3704,6 +4007,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAppWidgetViewDataChanged(ctx, _arg_packageName, _arg_appWidgetIds, _arg_viewId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3713,6 +4017,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetInstalledProvidersForProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_categoryFilter, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3726,6 +4032,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInstalledProvidersForProfile(ctx, _arg_categoryFilter, _arg_profileId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3739,6 +4046,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3747,6 +4056,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result androidAppwidget.AppWidgetProviderInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetInfo(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3760,6 +4070,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceHasBindAppWidgetPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3768,6 +4080,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasBindAppWidgetPermission(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3778,6 +4091,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppWidgetServiceSetBindAppWidgetPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3789,6 +4104,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBindAppWidgetPermission(ctx, _arg_packageName, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3798,6 +4114,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceBindAppWidgetId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3834,6 +4152,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.BindAppWidgetId(ctx, _arg_appWidgetId, _arg_providerProfileId, _arg_providerComponent, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3856,6 +4175,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceBindRemoteViewsService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -3908,6 +4229,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.BindRemoteViewsService(ctx, _arg_appWidgetId, _arg_intent, _arg_caller, _arg_token, _arg_connection, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3930,6 +4252,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceNotifyProviderInheritance:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_componentNames []content.ComponentName
 		{
 			_count, _err := _data.ReadInt32()
@@ -3942,19 +4266,22 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_componentNames = make([]content.ComponentName, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_componentNames[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_componentNames[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyProviderInheritance(ctx, _arg_componentNames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3964,6 +4291,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetAppWidgetIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_providerComponent content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3978,6 +4307,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppWidgetIds(ctx, _arg_providerComponent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3995,6 +4325,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceIsBoundWidgetPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4003,6 +4335,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsBoundWidgetPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4013,6 +4346,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppWidgetServiceRequestPinAppWidget:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4054,6 +4389,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestPinAppWidget(ctx, _arg_packageName, _arg_providerComponent, _arg_extras, _arg_resultIntent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4076,8 +4412,11 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceIsRequestPinAppWidgetSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsRequestPinAppWidgetSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4088,6 +4427,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppWidgetServiceNoteAppWidgetTapped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4095,9 +4436,12 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteAppWidgetTapped(ctx, _arg_appWidgetId)
 		return nil, _err
 	case TransactionIAppWidgetServiceSetWidgetPreview:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_providerComponent content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4126,6 +4470,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetWidgetPreview(ctx, _arg_providerComponent, _arg_widgetCategories, _arg_preview)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4135,6 +4480,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceGetWidgetPreview:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4159,6 +4506,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result widget.RemoteViews
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWidgetPreview(ctx, _arg_providerComponent, _arg_profileId, _arg_widgetCategory)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4172,6 +4520,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppWidgetServiceRemoveWidgetPreview:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_providerComponent content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4188,6 +4538,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveWidgetPreview(ctx, _arg_providerComponent, _arg_widgetCategories)
 		_reply := parcel.New()
 		if _err != nil {

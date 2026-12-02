@@ -1078,13 +1078,15 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIContentCaptureManagerStartSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityToken binder.IBinder
 		{
 			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1131,16 +1133,22 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartSession(ctx, _arg_activityToken, _arg_shareableActivityToken, _arg_componentName, _arg_sessionId, _arg_flags, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerFinishSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishSession(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIContentCaptureManagerGetServiceComponentName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1152,9 +1160,12 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetServiceComponentName(ctx, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerRemoveData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request DataRemovalRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1168,9 +1179,12 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveData(ctx, _arg_request)
 		return nil, _err
 	case TransactionIContentCaptureManagerShareData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request DataShareRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1194,9 +1208,12 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ShareData(ctx, _arg_request, _arg_adapter)
 		return nil, _err
 	case TransactionIContentCaptureManagerIsContentCaptureFeatureEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1208,9 +1225,12 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.IsContentCaptureFeatureEnabled(ctx, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerGetServiceSettingsActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result os.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1222,9 +1242,12 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetServiceSettingsActivity(ctx, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerGetContentCaptureConditions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1239,16 +1262,22 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetContentCaptureConditions(ctx, _arg_packageName, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerResetTemporaryService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResetTemporaryService(ctx)
 		return nil, _err
 	case TransactionIContentCaptureManagerSetTemporaryService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1260,9 +1289,12 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTemporaryService(ctx, _arg_serviceName, _arg_duration)
 		return nil, _err
 	case TransactionIContentCaptureManagerSetDefaultServiceEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1270,9 +1302,12 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDefaultServiceEnabled(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionIContentCaptureManagerRegisterContentCaptureOptionsCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1287,9 +1322,12 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 				_arg_callback = NewContentCaptureOptionsCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterContentCaptureOptionsCallback(ctx, _arg_packageName, _arg_callback)
 		return nil, _err
 	case TransactionIContentCaptureManagerOnLoginDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_events types.ParceledListSlice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1303,6 +1341,7 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnLoginDetected(ctx, _arg_events)
 		return nil, _err
 	default:

@@ -540,20 +540,25 @@ func (s *HintSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIHintSessionUpdateTargetWorkDuration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_targetDurationNanos, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateTargetWorkDuration(ctx, _arg_targetDurationNanos)
 		return nil, _err
 	case TransactionIHintSessionReportActualWorkDuration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_actualDurationNanos []int64
 		{
 			_count, _err := _data.ReadInt32()
@@ -593,20 +598,29 @@ func (s *HintSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReportActualWorkDuration(ctx, _arg_actualDurationNanos, _arg_timeStampNanos)
 		return nil, _err
 	case TransactionIHintSessionClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		return nil, _err
 	case TransactionIHintSessionSendHint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hint, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendHint(ctx, _arg_hint)
 		return nil, _err
 	case TransactionIHintSessionSetMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -615,9 +629,12 @@ func (s *HintSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMode(ctx, _arg_mode, _arg_enabled)
 		return nil, _err
 	case TransactionIHintSessionReportActualWorkDuration2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_workDurations []WorkDuration
 		{
 			_count, _err := _data.ReadInt32()
@@ -630,19 +647,22 @@ func (s *HintSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_workDurations = make([]WorkDuration, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_workDurations[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_workDurations[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReportActualWorkDuration2(ctx, _arg_workDurations)
 		return nil, _err
 	default:

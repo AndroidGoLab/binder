@@ -115,6 +115,18 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SharedSecretParameters
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -125,6 +137,7 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -216,11 +229,24 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -266,15 +292,18 @@ func (s *SharedSecretStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISharedSecretGetSharedSecretParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result SharedSecretParameters
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSharedSecretParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -288,6 +317,8 @@ func (s *SharedSecretStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISharedSecretComputeSharedSecret:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params []SharedSecretParameters
 		{
 			_count, _err := _data.ReadInt32()
@@ -300,13 +331,15 @@ func (s *SharedSecretStub) OnTransaction(
 			if _count >= 0 {
 				_arg_params = make([]SharedSecretParameters, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_params[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_params[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -314,6 +347,7 @@ func (s *SharedSecretStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ComputeSharedSecret(ctx, _arg_params)
 		_reply := parcel.New()
 		if _err != nil {

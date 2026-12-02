@@ -397,13 +397,15 @@ func (s *VirtualSensorCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVirtualSensorCallbackOnConfigurationChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sensor VirtualSensor
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -428,9 +430,12 @@ func (s *VirtualSensorCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConfigurationChanged(ctx, _arg_sensor, _arg_enabled, _arg_samplingPeriodMicros, _arg_batchReportLatencyMicros)
 		return nil, _err
 	case TransactionIVirtualSensorCallbackOnDirectChannelCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_channelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -447,16 +452,22 @@ func (s *VirtualSensorCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDirectChannelCreated(ctx, _arg_channelHandle, _arg_sharedMemory)
 		return nil, _err
 	case TransactionIVirtualSensorCallbackOnDirectChannelDestroyed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_channelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDirectChannelDestroyed(ctx, _arg_channelHandle)
 		return nil, _err
 	case TransactionIVirtualSensorCallbackOnDirectChannelConfigured:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_channelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -481,6 +492,7 @@ func (s *VirtualSensorCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDirectChannelConfigured(ctx, _arg_channelHandle, _arg_sensor, _arg_rateLevel, _arg_reportToken)
 		return nil, _err
 	default:

@@ -287,13 +287,15 @@ func (s *GameServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGameServiceConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_gameServiceController IGameServiceController
 		{
 			_gameServiceControllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -305,13 +307,19 @@ func (s *GameServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Connected(ctx, _arg_gameServiceController)
 		return nil, _err
 	case TransactionIGameServiceDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Disconnected(ctx)
 		return nil, _err
 	case TransactionIGameServiceGameStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_gameStartedEvent GameStartedEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -325,6 +333,7 @@ func (s *GameServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GameStarted(ctx, _arg_gameStartedEvent)
 		return nil, _err
 	default:

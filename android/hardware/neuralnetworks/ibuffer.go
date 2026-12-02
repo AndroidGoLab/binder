@@ -134,6 +134,9 @@ func (p *BufferProxy) CopyFrom(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -215,6 +218,9 @@ func (p *BufferProxy) CopyTo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -260,13 +266,15 @@ func (s *BufferStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBufferCopyFrom:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_src Memory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -299,6 +307,7 @@ func (s *BufferStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CopyFrom(ctx, _arg_src, _arg_dimensions)
 		_reply := parcel.New()
 		if _err != nil {
@@ -308,6 +317,8 @@ func (s *BufferStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBufferCopyTo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_dst Memory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -321,6 +332,7 @@ func (s *BufferStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CopyTo(ctx, _arg_dst)
 		_reply := parcel.New()
 		if _err != nil {

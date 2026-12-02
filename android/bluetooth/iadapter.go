@@ -618,13 +618,15 @@ func (s *AdapterStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAdapterOffToBleOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_quietMode, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -633,21 +635,33 @@ func (s *AdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OffToBleOn(ctx, _arg_quietMode, _arg_hciInstanceName)
 		return nil, _err
 	case TransactionIAdapterOnToBleOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnToBleOn(ctx)
 		return nil, _err
 	case TransactionIAdapterBleOnToOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.BleOnToOn(ctx)
 		return nil, _err
 	case TransactionIAdapterBleOnToOff:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.BleOnToOff(ctx)
 		return nil, _err
 	case TransactionIAdapterRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IBluetoothCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -659,9 +673,12 @@ func (s *AdapterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAdapterUnregisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IBluetoothCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -673,14 +690,21 @@ func (s *AdapterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAdapterUnregAllGattClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregAllGattClient(ctx)
 		return nil, _err
 	case TransactionIAdapterKillBluetoothProcess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.KillBluetoothProcess(ctx)
 		return nil, _err
 	default:

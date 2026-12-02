@@ -298,6 +298,9 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -401,11 +404,24 @@ func (p *VoiceInteractionManagerServiceProxy) DeliverNewSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -511,11 +527,24 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionFromSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -603,11 +632,24 @@ func (p *VoiceInteractionManagerServiceProxy) HideSessionFromSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -713,11 +755,24 @@ func (p *VoiceInteractionManagerServiceProxy) StartVoiceActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -833,11 +888,24 @@ func (p *VoiceInteractionManagerServiceProxy) StartAssistantActivity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -929,6 +997,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetKeepAwake(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1016,6 +1087,9 @@ func (p *VoiceInteractionManagerServiceProxy) CloseSystemDialogs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1103,6 +1177,9 @@ func (p *VoiceInteractionManagerServiceProxy) Finish(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1178,6 +1255,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabledShowContext(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1249,11 +1329,24 @@ func (p *VoiceInteractionManagerServiceProxy) GetDisabledShowContext(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1325,11 +1418,24 @@ func (p *VoiceInteractionManagerServiceProxy) GetUserDisabledShowContext(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1409,6 +1515,18 @@ func (p *VoiceInteractionManagerServiceProxy) GetKeyphraseSoundModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result soundtrigger.SoundTriggerKeyphraseSoundModel
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1419,6 +1537,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetKeyphraseSoundModel(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1500,11 +1619,24 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateKeyphraseSoundModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1584,11 +1716,24 @@ func (p *VoiceInteractionManagerServiceProxy) DeleteKeyphraseSoundModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1680,6 +1825,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetModelDatabaseForTestEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1759,11 +1907,24 @@ func (p *VoiceInteractionManagerServiceProxy) IsEnrolledForKeyphrase(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1843,6 +2004,18 @@ func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result soundtrigger.KeyphraseMetadata
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1853,6 +2026,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1924,6 +2098,18 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceComponentName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.ComponentName
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1934,6 +2120,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceComponentName(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2047,11 +2234,24 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2123,6 +2323,9 @@ func (p *VoiceInteractionManagerServiceProxy) HideCurrentSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2194,6 +2397,9 @@ func (p *VoiceInteractionManagerServiceProxy) LaunchVoiceAssistFromKeyguard(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2265,11 +2471,24 @@ func (p *VoiceInteractionManagerServiceProxy) IsSessionRunning(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2341,11 +2560,24 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsAssist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2417,11 +2649,24 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsLaunchFromKey
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2493,6 +2738,9 @@ func (p *VoiceInteractionManagerServiceProxy) OnLockscreenShown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2580,6 +2828,9 @@ func (p *VoiceInteractionManagerServiceProxy) RegisterVoiceInteractionSessionLis
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2685,6 +2936,9 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceSupportedActions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2774,6 +3028,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetUiHints(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2893,6 +3150,9 @@ func (p *VoiceInteractionManagerServiceProxy) RequestDirectActions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3026,6 +3286,9 @@ func (p *VoiceInteractionManagerServiceProxy) PerformDirectAction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3101,6 +3364,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3208,6 +3474,18 @@ func (p *VoiceInteractionManagerServiceProxy) CreateSoundTriggerSessionAsOrigina
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IVoiceInteractionSoundTriggerSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -3216,6 +3494,7 @@ func (p *VoiceInteractionManagerServiceProxy) CreateSoundTriggerSessionAsOrigina
 	if _binder != nil {
 		_result = NewVoiceInteractionSoundTriggerSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3297,6 +3576,18 @@ func (p *VoiceInteractionManagerServiceProxy) ListModuleProperties(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []soundtrigger.SoundTriggerModuleProperties
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3309,17 +3600,20 @@ func (p *VoiceInteractionManagerServiceProxy) ListModuleProperties(
 	if _count >= 0 {
 		_result = make([]soundtrigger.SoundTriggerModuleProperties, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3427,6 +3721,9 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3556,6 +3853,9 @@ func (p *VoiceInteractionManagerServiceProxy) InitAndVerifyDetector(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3643,6 +3943,9 @@ func (p *VoiceInteractionManagerServiceProxy) DestroyDetector(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3714,6 +4017,9 @@ func (p *VoiceInteractionManagerServiceProxy) ShutdownHotwordDetectionService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3801,6 +4107,9 @@ func (p *VoiceInteractionManagerServiceProxy) SubscribeVisualQueryRecognitionSta
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3888,6 +4197,9 @@ func (p *VoiceInteractionManagerServiceProxy) EnableVisualQueryDetection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3959,6 +4271,9 @@ func (p *VoiceInteractionManagerServiceProxy) DisableVisualQueryDetection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4046,6 +4361,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartPerceiving(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4117,6 +4435,9 @@ func (p *VoiceInteractionManagerServiceProxy) StopPerceiving(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4214,6 +4535,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromMic(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4285,6 +4609,9 @@ func (p *VoiceInteractionManagerServiceProxy) StopListeningFromMic(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4404,6 +4731,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromExternalSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4501,6 +4831,9 @@ func (p *VoiceInteractionManagerServiceProxy) TriggerHardwareRecognitionEventFor
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4588,6 +4921,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningVisibleActivityChang
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4675,6 +5011,9 @@ func (p *VoiceInteractionManagerServiceProxy) StopListeningVisibleActivityChange
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4766,6 +5105,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetSessionWindowVisible(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4909,11 +5251,24 @@ func (p *VoiceInteractionManagerServiceProxy) GetAccessibilityDetectionEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5199,13 +5554,15 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVoiceInteractionManagerServiceShowSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionArgs os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5225,6 +5582,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowSession(ctx, _arg_sessionArgs, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5246,6 +5604,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceDeliverNewSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5276,6 +5636,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DeliverNewSession(ctx, _arg_token, _arg_session, _arg_interactor)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5298,6 +5659,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceShowSessionFromSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5326,6 +5689,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ShowSessionFromSession(ctx, _arg_token, _arg_sessionArgs, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5348,6 +5712,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceHideSessionFromSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5358,6 +5724,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HideSessionFromSession(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5380,6 +5747,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStartVoiceActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5408,6 +5777,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartVoiceActivity(ctx, _arg_token, _arg_intent, _arg_resolvedType)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5430,6 +5800,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStartAssistantActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5470,6 +5842,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartAssistantActivity(ctx, _arg_token, _arg_intent, _arg_resolvedType, _arg_bundle)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5492,6 +5865,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceSetKeepAwake:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5504,6 +5879,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetKeepAwake(ctx, _arg_token, _arg_keepAwake)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5525,6 +5901,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceCloseSystemDialogs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5534,6 +5912,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CloseSystemDialogs(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5555,6 +5934,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceFinish:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5564,6 +5945,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Finish(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5585,10 +5967,13 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceSetDisabledShowContext:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisabledShowContext(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5598,8 +5983,11 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceGetDisabledShowContext:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisabledShowContext(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5610,8 +5998,11 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceGetUserDisabledShowContext:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserDisabledShowContext(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5622,6 +6013,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceGetKeyphraseSoundModel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyphraseId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5631,6 +6024,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result soundtrigger.SoundTriggerKeyphraseSoundModel
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyphraseSoundModel(ctx, _arg_keyphraseId, _arg_bcp47Locale)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5644,6 +6038,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_model soundtrigger.SoundTriggerKeyphraseSoundModel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5658,6 +6054,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdateKeyphraseSoundModel(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5668,6 +6065,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyphraseId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5677,6 +6076,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteKeyphraseSoundModel(ctx, _arg_keyphraseId, _arg_bcp47Locale)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5687,6 +6087,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -5699,6 +6101,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetModelDatabaseForTestEnabled(ctx, _arg_enabled, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5720,6 +6123,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceIsEnrolledForKeyphrase:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyphraseId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5729,6 +6134,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsEnrolledForKeyphrase(ctx, _arg_keyphraseId, _arg_bcp47Locale)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5739,6 +6145,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyphrase, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5748,6 +6156,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result soundtrigger.KeyphraseMetadata
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnrolledKeyphraseMetadata(ctx, _arg_keyphrase, _arg_bcp47Locale)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5761,8 +6170,11 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceGetActiveServiceComponentName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveServiceComponentName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5776,6 +6188,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceShowSessionForActiveService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_args os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5814,6 +6228,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			_arg_activityToken = _activityTokenBinder
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ShowSessionForActiveService(ctx, _arg_args, _arg_sourceFlags, _arg_showCallback, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5836,7 +6251,10 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceHideCurrentSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.HideCurrentSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5846,7 +6264,10 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.LaunchVoiceAssistFromKeyguard(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5856,8 +6277,11 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceIsSessionRunning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSessionRunning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5868,8 +6292,11 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceActiveServiceSupportsAssist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ActiveServiceSupportsAssist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5880,8 +6307,11 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ActiveServiceSupportsLaunchFromKeyguard(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5892,7 +6322,10 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceOnLockscreenShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnLockscreenShown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5902,6 +6335,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IVoiceInteractionSessionListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5913,6 +6348,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterVoiceInteractionSessionListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5934,6 +6370,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceGetActiveServiceSupportedActions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_voiceActions []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -5964,6 +6402,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetActiveServiceSupportedActions(ctx, _arg_voiceActions, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5985,6 +6424,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceSetUiHints:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hints os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5998,6 +6439,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetUiHints(ctx, _arg_hints)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6019,6 +6461,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceRequestDirectActions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6063,6 +6507,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestDirectActions(ctx, _arg_token, _arg_taskId, _arg_assistToken, _arg_cancellationCallback, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6084,6 +6529,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServicePerformDirectAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6144,6 +6591,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformDirectAction(ctx, _arg_token, _arg_actionId, _arg_arguments, _arg_taskId, _arg_assistToken, _arg_cancellationCallback, _arg_resultCallback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6165,10 +6613,13 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceSetDisabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_disabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisabled(ctx, _arg_disabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6178,6 +6629,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_originatorIdentity permission.Identity
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6212,6 +6665,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		var _result IVoiceInteractionSoundTriggerSession
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateSoundTriggerSessionAsOriginator(ctx, _arg_originatorIdentity, _arg_client, _arg_moduleProperties)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6236,6 +6690,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceListModuleProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_originatorIdentity permission.Identity
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6250,6 +6706,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		var _result []soundtrigger.SoundTriggerModuleProperties
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListModuleProperties(ctx, _arg_originatorIdentity)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6270,6 +6727,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceUpdateState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_options os.PersistableBundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6303,6 +6762,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateState(ctx, _arg_options, _arg_sharedMemory, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6324,6 +6784,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceInitAndVerifyDetector:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_originatorIdentity permission.Identity
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6382,6 +6844,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InitAndVerifyDetector(ctx, _arg_originatorIdentity, _arg_options, _arg_sharedMemory, _arg_token, _arg_callback, _arg_detectorType)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6403,6 +6866,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceDestroyDetector:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6412,6 +6877,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyDetector(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6433,7 +6899,10 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceShutdownHotwordDetectionService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ShutdownHotwordDetectionService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6443,6 +6912,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IVisualQueryRecognitionStatusListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6454,6 +6925,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SubscribeVisualQueryRecognitionStatus(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6475,6 +6947,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceEnableVisualQueryDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_Listener IVisualQueryDetectionAttentionListener
 		{
 			_ListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6486,6 +6960,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EnableVisualQueryDetection(ctx, _arg_Listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6507,7 +6982,10 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceDisableVisualQueryDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DisableVisualQueryDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6517,6 +6995,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStartPerceiving:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback types.IVisualQueryDetectionVoiceInteractionCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6528,6 +7008,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartPerceiving(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6549,7 +7030,10 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStopPerceiving:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopPerceiving(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6559,6 +7043,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStartListeningFromMic:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_audioFormat media.AudioFormat
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6582,6 +7068,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartListeningFromMic(ctx, _arg_audioFormat, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6603,7 +7090,10 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStopListeningFromMic:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopListeningFromMic(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6613,7 +7103,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStartListeningFromExternalSource:
-		_arg_audioStream, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_audioStream, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6659,6 +7151,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_callback = types.NewMicrophoneHotwordDetectionVoiceInteractionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartListeningFromExternalSource(ctx, _arg_audioStream, _arg_audioFormat, _arg_options, _arg_token, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6680,6 +7173,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event soundtrigger.SoundTriggerKeyphraseRecognitionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6703,6 +7198,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerHardwareRecognitionEventForTest(ctx, _arg_event, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6724,6 +7220,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6733,6 +7231,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartListeningVisibleActivityChanged(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6754,6 +7253,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6763,6 +7264,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopListeningVisibleActivityChanged(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6784,6 +7286,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceSetSessionWindowVisible:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6796,6 +7300,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSessionWindowVisible(ctx, _arg_token, _arg_visible)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6817,6 +7322,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceNotifyActivityEventChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityToken binder.IBinder
 		{
 			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6829,11 +7336,15 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyActivityEventChanged(ctx, _arg_activityToken, _arg_type_)
 		return nil, _err
 	case TransactionIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAccessibilityDetectionEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6844,6 +7355,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IVoiceInteractionAccessibilitySettingsListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6855,9 +7368,12 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterAccessibilityDetectionSettingsListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IVoiceInteractionAccessibilitySettingsListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6869,6 +7385,7 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterAccessibilityDetectionSettingsListener(ctx, _arg_listener)
 		return nil, _err
 	default:

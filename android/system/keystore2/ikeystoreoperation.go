@@ -128,6 +128,9 @@ func (p *KeystoreOperationProxy) UpdateAad(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -211,11 +214,24 @@ func (p *KeystoreOperationProxy) Update(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -295,11 +311,24 @@ func (p *KeystoreOperationProxy) Finish(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -371,6 +400,9 @@ func (p *KeystoreOperationProxy) Abort(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -420,13 +452,15 @@ func (s *KeystoreOperationStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIKeystoreOperationUpdateAad:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_aadInput []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -436,6 +470,7 @@ func (s *KeystoreOperationStub) OnTransaction(
 			_arg_aadInput = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateAad(ctx, _arg_aadInput)
 		_reply := parcel.New()
 		if _err != nil {
@@ -445,6 +480,8 @@ func (s *KeystoreOperationStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeystoreOperationUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_input []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -455,6 +492,7 @@ func (s *KeystoreOperationStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Update(ctx, _arg_input)
 		_reply := parcel.New()
 		if _err != nil {
@@ -469,6 +507,8 @@ func (s *KeystoreOperationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeystoreOperationFinish:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_input []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -487,6 +527,7 @@ func (s *KeystoreOperationStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Finish(ctx, _arg_input, _arg_signature)
 		_reply := parcel.New()
 		if _err != nil {
@@ -501,7 +542,10 @@ func (s *KeystoreOperationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeystoreOperationAbort:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Abort(ctx)
 		_reply := parcel.New()
 		if _err != nil {

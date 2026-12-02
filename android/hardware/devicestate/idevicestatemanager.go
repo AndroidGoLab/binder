@@ -125,6 +125,18 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DeviceStateInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -135,6 +147,7 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -222,6 +235,9 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -317,6 +333,9 @@ func (p *DeviceStateManagerProxy) RequestState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -388,6 +407,9 @@ func (p *DeviceStateManagerProxy) CancelStateRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -483,6 +505,9 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -554,6 +579,9 @@ func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -629,6 +657,9 @@ func (p *DeviceStateManagerProxy) OnStateRequestOverlayDismissed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -684,15 +715,18 @@ func (s *DeviceStateManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDeviceStateManagerGetDeviceStateInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result DeviceStateInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceStateInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -706,6 +740,8 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceStateManagerRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IDeviceStateManagerCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -717,6 +753,7 @@ func (s *DeviceStateManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -738,6 +775,8 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceStateManagerRequestState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -754,6 +793,7 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestState(ctx, _arg_token, _arg_state, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -775,7 +815,10 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceStateManagerCancelStateRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelStateRequest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -785,6 +828,8 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceStateManagerRequestBaseStateOverride:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -801,6 +846,7 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestBaseStateOverride(ctx, _arg_token, _arg_state, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -822,7 +868,10 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceStateManagerCancelBaseStateOverride:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelBaseStateOverride(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -832,10 +881,13 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceStateManagerOnStateRequestOverlayDismissed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_shouldCancelRequest, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStateRequestOverlayDismissed(ctx, _arg_shouldCancelRequest)
 		_reply := parcel.New()
 		if _err != nil {

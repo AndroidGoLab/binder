@@ -1008,13 +1008,15 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFaceServiceReceiverOnEnrollResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_face Face
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1031,9 +1033,12 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnEnrollResult(ctx, _arg_face, _arg_remaining)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnAcquired:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_acquiredInfo, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1042,9 +1047,12 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAcquired(ctx, _arg_acquiredInfo, _arg_vendorCode)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnAuthenticationSucceeded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_face Face
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1064,9 +1072,12 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationSucceeded(ctx, _arg_face, _arg_isStrongBiometric)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnFaceDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1078,13 +1089,19 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFaceDetected(ctx, _arg_sensorId, _arg_isStrongBiometric)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnAuthenticationFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationFailed(ctx)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1093,9 +1110,12 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_error_, _arg_vendorCode)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_face Face
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1112,9 +1132,12 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRemoved(ctx, _arg_face, _arg_remaining)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnFeatureSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_success, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1123,9 +1146,12 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFeatureSet(ctx, _arg_success, _arg_feature)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnFeatureGet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_success, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1168,9 +1194,12 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFeatureGet(ctx, _arg_success, _arg_features, _arg_featureState)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnChallengeGenerated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sensorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1182,9 +1211,12 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnChallengeGenerated(ctx, _arg_sensorId, _arg_challenge)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnAuthenticationFrame:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_frame FaceAuthenticationFrame
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1198,9 +1230,12 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationFrame(ctx, _arg_frame)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnEnrollmentFrame:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_frame FaceEnrollFrame
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1214,6 +1249,7 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnEnrollmentFrame(ctx, _arg_frame)
 		return nil, _err
 	default:

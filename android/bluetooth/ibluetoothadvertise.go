@@ -228,6 +228,9 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -325,6 +328,9 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -418,6 +424,9 @@ func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -523,6 +532,9 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -626,6 +638,9 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -729,6 +744,9 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -832,6 +850,9 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -935,6 +956,9 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1038,6 +1062,9 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1135,6 +1162,9 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1196,13 +1226,15 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothAdvertiseStartAdvertisingSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parameters le.AdvertisingSetParameters
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1303,6 +1335,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartAdvertisingSet(ctx, _arg_parameters, _arg_advertiseData, _arg_scanResponse, _arg_periodicParameters, _arg_periodicData, _arg_duration, _arg_maxExtAdvEvents, _arg_gattServerCallback, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1324,6 +1357,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothAdvertiseStopAdvertisingSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback le.IAdvertisingSetCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1347,6 +1382,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopAdvertisingSet(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1368,6 +1404,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothAdvertiseGetOwnAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1384,6 +1422,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetOwnAddress(ctx, _arg_advertiserId, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1405,6 +1444,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothAdvertiseEnableAdvertisingSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1433,6 +1474,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableAdvertisingSet(ctx, _arg_advertiserId, _arg_enable, _arg_duration, _arg_maxExtAdvEvents, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1454,6 +1496,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothAdvertiseSetAdvertisingData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1482,6 +1526,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAdvertisingData(ctx, _arg_advertiserId, _arg_data, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1503,6 +1548,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothAdvertiseSetScanResponseData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1531,6 +1578,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetScanResponseData(ctx, _arg_advertiserId, _arg_data, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1552,6 +1600,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothAdvertiseSetAdvertisingParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1580,6 +1630,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAdvertisingParameters(ctx, _arg_advertiserId, _arg_parameters, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1601,6 +1652,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothAdvertiseSetPeriodicAdvertisingParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1629,6 +1682,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPeriodicAdvertisingParameters(ctx, _arg_advertiserId, _arg_parameters, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1650,6 +1704,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothAdvertiseSetPeriodicAdvertisingData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1678,6 +1734,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPeriodicAdvertisingData(ctx, _arg_advertiserId, _arg_data, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1699,6 +1756,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothAdvertiseSetPeriodicAdvertisingEnable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1719,6 +1778,7 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPeriodicAdvertisingEnable(ctx, _arg_advertiserId, _arg_enable, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true

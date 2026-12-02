@@ -888,21 +888,26 @@ func (s *RadioSimIndicationStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioSimIndicationCarrierInfoForImsiEncryption:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_info, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_info := radio.RadioIndicationType(_raw_info)
+		_decodeScope.Commit()
 		_err = s.Impl.CarrierInfoForImsiEncryption(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimIndicationCdmaSubscriptionSourceChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -913,17 +918,23 @@ func (s *RadioSimIndicationStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_cdmaSource := CdmaSubscriptionSource(_raw_cdmaSource)
+		_decodeScope.Commit()
 		_err = s.Impl.CdmaSubscriptionSourceChanged(ctx, _arg_type_, _arg_cdmaSource)
 		return nil, _err
 	case TransactionIRadioSimIndicationSimPhonebookChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.SimPhonebookChanged(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioSimIndicationSimPhonebookRecordsReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -946,21 +957,26 @@ func (s *RadioSimIndicationStub) OnTransaction(
 			if _count >= 0 {
 				_arg_records = make([]PhonebookRecordInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_records[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_records[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SimPhonebookRecordsReceived(ctx, _arg_type_, _arg_status, _arg_records)
 		return nil, _err
 	case TransactionIRadioSimIndicationSimRefresh:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -978,17 +994,23 @@ func (s *RadioSimIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SimRefresh(ctx, _arg_type_, _arg_refreshResult)
 		return nil, _err
 	case TransactionIRadioSimIndicationSimStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.SimStatusChanged(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioSimIndicationStkEventNotify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -998,9 +1020,12 @@ func (s *RadioSimIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StkEventNotify(ctx, _arg_type_, _arg_cmd)
 		return nil, _err
 	case TransactionIRadioSimIndicationStkProactiveCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1010,17 +1035,23 @@ func (s *RadioSimIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StkProactiveCommand(ctx, _arg_type_, _arg_cmd)
 		return nil, _err
 	case TransactionIRadioSimIndicationStkSessionEnd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.StkSessionEnd(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioSimIndicationSubscriptionStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1030,9 +1061,12 @@ func (s *RadioSimIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SubscriptionStatusChanged(ctx, _arg_type_, _arg_activate)
 		return nil, _err
 	case TransactionIRadioSimIndicationUiccApplicationsEnablementChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1042,6 +1076,7 @@ func (s *RadioSimIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UiccApplicationsEnablementChanged(ctx, _arg_type_, _arg_enabled)
 		return nil, _err
 	default:

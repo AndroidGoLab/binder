@@ -153,6 +153,18 @@ func (p *ContextHubProxy) GetContextHubs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []ContextHubInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -165,17 +177,20 @@ func (p *ContextHubProxy) GetContextHubs(
 	if _count >= 0 {
 		_result = make([]ContextHubInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -265,6 +280,9 @@ func (p *ContextHubProxy) LoadNanoapp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -348,6 +366,9 @@ func (p *ContextHubProxy) UnloadNanoapp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -431,6 +452,9 @@ func (p *ContextHubProxy) DisableNanoapp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -514,6 +538,9 @@ func (p *ContextHubProxy) EnableNanoapp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -593,6 +620,9 @@ func (p *ContextHubProxy) OnSettingChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -668,6 +698,9 @@ func (p *ContextHubProxy) QueryNanoapps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -759,6 +792,9 @@ func (p *ContextHubProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -844,6 +880,9 @@ func (p *ContextHubProxy) SendMessageToHub(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -925,6 +964,9 @@ func (p *ContextHubProxy) OnHostEndpointConnected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1000,6 +1042,9 @@ func (p *ContextHubProxy) OnHostEndpointDisconnected(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1075,6 +1120,18 @@ func (p *ContextHubProxy) GetPreloadedNanoappIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int64
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1093,6 +1150,7 @@ func (p *ContextHubProxy) GetPreloadedNanoappIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1174,6 +1232,9 @@ func (p *ContextHubProxy) OnNanSessionStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1249,6 +1310,9 @@ func (p *ContextHubProxy) SetTestMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1334,6 +1398,9 @@ func (p *ContextHubProxy) SendMessageDeliveryStatusToHub(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1405,15 +1472,18 @@ func (s *ContextHubStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIContextHubGetContextHubs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []ContextHubInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContextHubs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1432,6 +1502,8 @@ func (s *ContextHubStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubLoadNanoapp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1452,6 +1524,7 @@ func (s *ContextHubStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.LoadNanoapp(ctx, _arg_contextHubId, _arg_appBinary, _arg_transactionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1461,6 +1534,8 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubUnloadNanoapp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1473,6 +1548,7 @@ func (s *ContextHubStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnloadNanoapp(ctx, _arg_contextHubId, _arg_appId, _arg_transactionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1482,6 +1558,8 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubDisableNanoapp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1494,6 +1572,7 @@ func (s *ContextHubStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableNanoapp(ctx, _arg_contextHubId, _arg_appId, _arg_transactionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1503,6 +1582,8 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubEnableNanoapp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1515,6 +1596,7 @@ func (s *ContextHubStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableNanoapp(ctx, _arg_contextHubId, _arg_appId, _arg_transactionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1524,6 +1606,8 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubOnSettingChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_setting, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -1533,6 +1617,7 @@ func (s *ContextHubStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSettingChanged(ctx, _arg_setting, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1542,10 +1627,13 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubQueryNanoapps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.QueryNanoapps(ctx, _arg_contextHubId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1555,6 +1643,8 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1569,6 +1659,7 @@ func (s *ContextHubStub) OnTransaction(
 				_arg_cb = NewContextHubCallbackProxy(_cbBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_contextHubId, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1590,6 +1681,8 @@ func (s *ContextHubStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubSendMessageToHub:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1606,6 +1699,7 @@ func (s *ContextHubStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendMessageToHub(ctx, _arg_contextHubId, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1615,6 +1709,8 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubOnHostEndpointConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hostEndpointInfo HostEndpointInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1628,6 +1724,7 @@ func (s *ContextHubStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnHostEndpointConnected(ctx, _arg_hostEndpointInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1637,11 +1734,14 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubOnHostEndpointDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_hostEndpointId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_hostEndpointId := uint16(_raw_hostEndpointId)
+		_decodeScope.Commit()
 		_err = s.Impl.OnHostEndpointDisconnected(ctx, _arg_hostEndpointId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1651,11 +1751,14 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubGetPreloadedNanoappIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreloadedNanoappIds(ctx, _arg_contextHubId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1671,6 +1774,8 @@ func (s *ContextHubStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubOnNanSessionStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_update NanSessionStateUpdate
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1684,6 +1789,7 @@ func (s *ContextHubStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNanSessionStateChanged(ctx, _arg_update)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1693,10 +1799,13 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubSetTestMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestMode(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1706,6 +1815,8 @@ func (s *ContextHubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubSendMessageDeliveryStatusToHub:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1722,6 +1833,7 @@ func (s *ContextHubStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendMessageDeliveryStatusToHub(ctx, _arg_contextHubId, _arg_messageDeliveryStatus)
 		_reply := parcel.New()
 		if _err != nil {

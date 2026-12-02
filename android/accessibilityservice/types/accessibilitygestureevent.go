@@ -26,8 +26,21 @@ func (s *AccessibilityGestureEvent) MarshalParcel(
 
 func (s *AccessibilityGestureEvent) UnmarshalParcel(
 	p *parcel.Parcel,
-) error {
-	var _err error
+) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := s
+	_staged := *s
+	s = &_staged
+	defer
+	// Settle the provisional descriptor reads before publishing the decoded fields.
+	//
+	// Example: leave the old value intact if a later field rejects the body.
+	func() {
+		_fdScope.Finish(&_err)
+		if _err == nil {
+			*_original = _staged
+		}
+	}()
 	s.GestureId, _err = p.ReadInt32()
 	if _err != nil {
 		return _err

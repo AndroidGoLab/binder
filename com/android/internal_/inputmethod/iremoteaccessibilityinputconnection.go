@@ -844,13 +844,15 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRemoteAccessibilityInputConnectionCommitText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -883,9 +885,12 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CommitText(ctx, _arg_header, _arg_text, _arg_newCursorPosition, _arg_textAttribute)
 		return nil, _err
 	case TransactionIRemoteAccessibilityInputConnectionSetSelection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -906,9 +911,12 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSelection(ctx, _arg_header, _arg_start, _arg_end)
 		return nil, _err
 	case TransactionIRemoteAccessibilityInputConnectionGetSurroundingText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -945,9 +953,12 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetSurroundingText(ctx, _arg_header, _arg_beforeLength, _arg_afterLength, _arg_flags, _arg_future)
 		return nil, _err
 	case TransactionIRemoteAccessibilityInputConnectionDeleteSurroundingText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -968,9 +979,12 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteSurroundingText(ctx, _arg_header, _arg_beforeLength, _arg_afterLength)
 		return nil, _err
 	case TransactionIRemoteAccessibilityInputConnectionSendKeyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -996,9 +1010,12 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendKeyEvent(ctx, _arg_header, _arg_event)
 		return nil, _err
 	case TransactionIRemoteAccessibilityInputConnectionPerformEditorAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1015,9 +1032,12 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformEditorAction(ctx, _arg_header, _arg_actionCode)
 		return nil, _err
 	case TransactionIRemoteAccessibilityInputConnectionPerformContextMenuAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1034,9 +1054,12 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformContextMenuAction(ctx, _arg_header, _arg_id)
 		return nil, _err
 	case TransactionIRemoteAccessibilityInputConnectionGetCursorCapsMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1065,9 +1088,12 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetCursorCapsMode(ctx, _arg_header, _arg_reqModes, _arg_future)
 		return nil, _err
 	case TransactionIRemoteAccessibilityInputConnectionClearMetaKeyStates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_header InputConnectionCommandHeader
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1084,6 +1110,7 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearMetaKeyStates(ctx, _arg_header, _arg_states)
 		return nil, _err
 	default:

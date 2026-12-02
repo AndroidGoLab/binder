@@ -161,13 +161,15 @@ func (s *InlineSuggestionsResponseCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInlineSuggestionsResponseCallbackOnInlineSuggestionsResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_fieldId autofill.AutofillId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -193,6 +195,7 @@ func (s *InlineSuggestionsResponseCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnInlineSuggestionsResponse(ctx, _arg_fieldId, _arg_response)
 		return nil, _err
 	default:

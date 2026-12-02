@@ -138,6 +138,9 @@ func (p *LnbProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -213,6 +216,9 @@ func (p *LnbProxy) SetVoltage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -288,6 +294,9 @@ func (p *LnbProxy) SetTone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -363,6 +372,9 @@ func (p *LnbProxy) SetSatellitePosition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -446,6 +458,9 @@ func (p *LnbProxy) SendDiseqcMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -517,6 +532,9 @@ func (p *LnbProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -570,13 +588,15 @@ func (s *LnbStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILnbSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ILnbCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -588,6 +608,7 @@ func (s *LnbStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -609,11 +630,14 @@ func (s *LnbStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILnbSetVoltage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_voltage, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_voltage := LnbVoltage(_raw_voltage)
+		_decodeScope.Commit()
 		_err = s.Impl.SetVoltage(ctx, _arg_voltage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -623,11 +647,14 @@ func (s *LnbStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILnbSetTone:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_tone, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_tone := LnbTone(_raw_tone)
+		_decodeScope.Commit()
 		_err = s.Impl.SetTone(ctx, _arg_tone)
 		_reply := parcel.New()
 		if _err != nil {
@@ -637,11 +664,14 @@ func (s *LnbStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILnbSetSatellitePosition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_position, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_position := LnbPosition(_raw_position)
+		_decodeScope.Commit()
 		_err = s.Impl.SetSatellitePosition(ctx, _arg_position)
 		_reply := parcel.New()
 		if _err != nil {
@@ -651,6 +681,8 @@ func (s *LnbStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILnbSendDiseqcMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_diseqcMessage []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -660,6 +692,7 @@ func (s *LnbStub) OnTransaction(
 			_arg_diseqcMessage = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendDiseqcMessage(ctx, _arg_diseqcMessage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -669,7 +702,10 @@ func (s *LnbStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILnbClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {

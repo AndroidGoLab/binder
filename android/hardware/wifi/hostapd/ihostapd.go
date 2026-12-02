@@ -142,6 +142,9 @@ func (p *HostapdProxy) AddAccessPoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -233,6 +236,9 @@ func (p *HostapdProxy) ForceClientDisconnect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -320,6 +326,9 @@ func (p *HostapdProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -395,6 +404,9 @@ func (p *HostapdProxy) RemoveAccessPoint(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -470,6 +482,9 @@ func (p *HostapdProxy) SetDebugParams(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -583,13 +598,15 @@ func (s *HostapdStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIHostapdAddAccessPoint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ifaceParams IfaceParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -615,6 +632,7 @@ func (s *HostapdStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddAccessPoint(ctx, _arg_ifaceParams, _arg_nwParams)
 		_reply := parcel.New()
 		if _err != nil {
@@ -624,6 +642,8 @@ func (s *HostapdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHostapdForceClientDisconnect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifaceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -641,6 +661,7 @@ func (s *HostapdStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_reasonCode := Ieee80211ReasonCode(_raw_reasonCode)
+		_decodeScope.Commit()
 		_err = s.Impl.ForceClientDisconnect(ctx, _arg_ifaceName, _arg_clientAddress, _arg_reasonCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -650,6 +671,8 @@ func (s *HostapdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHostapdRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IHostapdCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -661,6 +684,7 @@ func (s *HostapdStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -682,10 +706,13 @@ func (s *HostapdStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHostapdRemoveAccessPoint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifaceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAccessPoint(ctx, _arg_ifaceName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -695,11 +722,14 @@ func (s *HostapdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHostapdSetDebugParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_level, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_level := DebugLevel(_raw_level)
+		_decodeScope.Commit()
 		_err = s.Impl.SetDebugParams(ctx, _arg_level)
 		_reply := parcel.New()
 		if _err != nil {
@@ -709,7 +739,10 @@ func (s *HostapdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHostapdTerminate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Terminate(ctx)
 		return nil, _err
 	default:

@@ -603,13 +603,15 @@ func (s *MediaRouter2Stub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaRouter2NotifyRouterRegistered:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_currentRoutes []MediaRoute2Info
 		{
 			_count, _err := _data.ReadInt32()
@@ -622,13 +624,15 @@ func (s *MediaRouter2Stub) OnTransaction(
 			if _count >= 0 {
 				_arg_currentRoutes = make([]MediaRoute2Info, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_currentRoutes[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_currentRoutes[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -647,9 +651,12 @@ func (s *MediaRouter2Stub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRouterRegistered(ctx, _arg_currentRoutes, _arg_currentSystemSessionInfo)
 		return nil, _err
 	case TransactionIMediaRouter2NotifyRoutesUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_routes []MediaRoute2Info
 		{
 			_count, _err := _data.ReadInt32()
@@ -662,22 +669,27 @@ func (s *MediaRouter2Stub) OnTransaction(
 			if _count >= 0 {
 				_arg_routes = make([]MediaRoute2Info, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_routes[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_routes[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRoutesUpdated(ctx, _arg_routes)
 		return nil, _err
 	case TransactionIMediaRouter2NotifySessionCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -695,9 +707,12 @@ func (s *MediaRouter2Stub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySessionCreated(ctx, _arg_requestId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRouter2NotifySessionInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionInfo RoutingSessionInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -711,9 +726,12 @@ func (s *MediaRouter2Stub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySessionInfoChanged(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRouter2NotifySessionReleased:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionInfo RoutingSessionInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -727,9 +745,12 @@ func (s *MediaRouter2Stub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySessionReleased(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRouter2RequestCreateSessionByManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uniqueRequestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -774,6 +795,7 @@ func (s *MediaRouter2Stub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCreateSessionByManager(ctx, _arg_uniqueRequestId, _arg_oldSession, _arg_route, _arg_transferInitiatorUserHandle, _arg_transferInitiatorPackageName)
 		return nil, _err
 	default:

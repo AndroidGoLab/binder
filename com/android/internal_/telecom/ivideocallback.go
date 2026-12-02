@@ -594,13 +594,15 @@ func (s *VideoCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVideoCallbackReceiveSessionModifyRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_videoProfile androidTelecom.VideoProfile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -614,9 +616,12 @@ func (s *VideoCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReceiveSessionModifyRequest(ctx, _arg_videoProfile)
 		return nil, _err
 	case TransactionIVideoCallbackReceiveSessionModifyResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -645,16 +650,22 @@ func (s *VideoCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReceiveSessionModifyResponse(ctx, _arg_status, _arg_requestedProfile, _arg_responseProfile)
 		return nil, _err
 	case TransactionIVideoCallbackHandleCallSessionEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_event, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HandleCallSessionEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIVideoCallbackChangePeerDimensions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -663,16 +674,22 @@ func (s *VideoCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ChangePeerDimensions(ctx, _arg_width, _arg_height)
 		return nil, _err
 	case TransactionIVideoCallbackChangeCallDataUsage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dataUsage, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ChangeCallDataUsage(ctx, _arg_dataUsage)
 		return nil, _err
 	case TransactionIVideoCallbackChangeCameraCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cameraCapabilities androidTelecom.VideoProfileCameraCapabilities
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -686,13 +703,17 @@ func (s *VideoCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ChangeCameraCapabilities(ctx, _arg_cameraCapabilities)
 		return nil, _err
 	case TransactionIVideoCallbackChangeVideoQuality:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_videoQuality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ChangeVideoQuality(ctx, _arg_videoQuality)
 		return nil, _err
 	default:

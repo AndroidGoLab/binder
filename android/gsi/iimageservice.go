@@ -182,6 +182,9 @@ func (p *ImageServiceProxy) CreateBackingImage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -257,6 +260,9 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -337,6 +343,18 @@ func (p *ImageServiceProxy) MapImageDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outMapping, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outMapping MappedImage
+		_outMapping = _zero_outMapping
+	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
@@ -367,6 +385,7 @@ func (p *ImageServiceProxy) MapImageDevice(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outMapping, nil
 }
@@ -442,6 +461,9 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -517,11 +539,24 @@ func (p *ImageServiceProxy) BackingImageExists(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -597,11 +632,24 @@ func (p *ImageServiceProxy) IsImageMapped(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -678,6 +726,20 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outDst, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outDst AvbPublicKey
+		_outDst = _zero_outDst
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -713,6 +775,7 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outDst, nil
 }
@@ -784,6 +847,18 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -802,6 +877,7 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -881,6 +957,9 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -952,6 +1031,9 @@ func (p *ImageServiceProxy) RemoveAllImages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1027,6 +1109,9 @@ func (p *ImageServiceProxy) DisableImage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1098,6 +1183,9 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1173,11 +1261,24 @@ func (p *ImageServiceProxy) IsImageDisabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1253,11 +1354,24 @@ func (p *ImageServiceProxy) GetMappedImageDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1327,13 +1441,15 @@ func (s *ImageServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImageServiceCreateBackingImage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1356,6 +1472,7 @@ func (s *ImageServiceStub) OnTransaction(
 				_arg_on_progress = NewProgressCallbackProxy(_on_progressBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateBackingImage(ctx, _arg_name, _arg_size, _arg_flags, _arg_on_progress)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1377,10 +1494,13 @@ func (s *ImageServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImageServiceDeleteBackingImage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteBackingImage(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1390,6 +1510,8 @@ func (s *ImageServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageServiceMapImageDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1399,6 +1521,7 @@ func (s *ImageServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_mapping MappedImage
+		_decodeScope.Commit()
 		_arg_mapping, _err = s.Impl.MapImageDevice(ctx, _arg_name, _arg_timeout_ms)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1412,10 +1535,13 @@ func (s *ImageServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageServiceUnmapImageDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnmapImageDevice(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1425,11 +1551,14 @@ func (s *ImageServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageServiceBackingImageExists:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.BackingImageExists(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1440,11 +1569,14 @@ func (s *ImageServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImageServiceIsImageMapped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsImageMapped(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1455,12 +1587,15 @@ func (s *ImageServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImageServiceGetAvbPublicKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _arg_dst AvbPublicKey
+		_decodeScope.Commit()
 		_result, _arg_dst, _err = s.Impl.GetAvbPublicKey(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1475,8 +1610,11 @@ func (s *ImageServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageServiceGetAllBackingImages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllBackingImages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1492,6 +1630,8 @@ func (s *ImageServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageServiceZeroFillNewImage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1500,6 +1640,7 @@ func (s *ImageServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ZeroFillNewImage(ctx, _arg_name, _arg_bytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1509,7 +1650,10 @@ func (s *ImageServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageServiceRemoveAllImages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAllImages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1519,10 +1663,13 @@ func (s *ImageServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageServiceDisableImage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableImage(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1532,7 +1679,10 @@ func (s *ImageServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageServiceRemoveDisabledImages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveDisabledImages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1542,11 +1692,14 @@ func (s *ImageServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageServiceIsImageDisabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsImageDisabled(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1557,11 +1710,14 @@ func (s *ImageServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImageServiceGetMappedImageDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMappedImageDevice(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {

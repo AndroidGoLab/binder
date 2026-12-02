@@ -665,13 +665,15 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISessionControllerCallbackOnEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_event, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -688,13 +690,19 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnEvent(ctx, _arg_event, _arg_extras)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnSessionDestroyed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionDestroyed(ctx)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnPlaybackStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_state PlaybackState
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -708,9 +716,12 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPlaybackStateChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnMetadataChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_metadata types.MediaMetadata
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -724,9 +735,12 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnMetadataChanged(ctx, _arg_metadata)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnQueueChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_queue pmTypes.ParceledListSlice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -740,16 +754,22 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnQueueChanged(ctx, _arg_queue)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnQueueTitleChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_title, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnQueueTitleChanged(ctx, _arg_title)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnExtrasChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_extras os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -763,9 +783,12 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnExtrasChanged(ctx, _arg_extras)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnVolumeInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info MediaControllerPlaybackInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -779,6 +802,7 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeInfoChanged(ctx, _arg_info)
 		return nil, _err
 	default:

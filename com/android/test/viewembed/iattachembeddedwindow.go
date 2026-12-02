@@ -150,6 +150,9 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -231,6 +234,9 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -424,13 +430,15 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAttachEmbeddedWindowAttachEmbedded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hostToken binder.IBinder
 		{
 			_hostTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -457,6 +465,7 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 				_arg_callback = NewAttachEmbeddedWindowCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AttachEmbedded(ctx, _arg_hostToken, _arg_width, _arg_height, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -478,6 +487,8 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAttachEmbeddedWindowRelayout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lp view.WindowManagerLayoutParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -491,6 +502,7 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Relayout(ctx, _arg_lp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -500,6 +512,8 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAttachEmbeddedWindowAttachEmbeddedSurfaceControl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parentSurfaceControl view.SurfaceControl
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -528,10 +542,14 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AttachEmbeddedSurfaceControl(ctx, _arg_parentSurfaceControl, _arg_displayId, _arg_inputTransferToken)
 		return nil, _err
 	case TransactionIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TearDownEmbeddedSurfaceControl(ctx)
 		return nil, _err
 	default:

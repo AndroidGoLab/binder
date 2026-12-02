@@ -964,35 +964,49 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsRegistrationListenerRegistrationConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationConnected(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationProgressing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationProgressing(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationConnectedWithRadioTech:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imsRadioTech, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationConnectedWithRadioTech(ctx, _arg_imsRadioTech)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationProgressingWithRadioTech:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imsRadioTech, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationProgressingWithRadioTech(ctx, _arg_imsRadioTech)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_imsReasonInfo ims.ImsReasonInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1006,17 +1020,26 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationDisconnected(ctx, _arg_imsReasonInfo)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationResumed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationResumed(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationSuspended:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationSuspended(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationServiceCapabilityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceClass, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1025,9 +1048,12 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationServiceCapabilityChanged(ctx, _arg_serviceClass, _arg_event)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationFeatureCapabilityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serviceClass, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1070,16 +1096,22 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationFeatureCapabilityChanged(ctx, _arg_serviceClass, _arg_enabledFeatures, _arg_disabledFeatures)
 		return nil, _err
 	case TransactionIImsRegistrationListenerVoiceMessageCountUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_count, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.VoiceMessageCountUpdate(ctx, _arg_count)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationAssociatedUriChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uris []types.Uri
 		{
 			_count, _err := _data.ReadInt32()
@@ -1092,22 +1124,27 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_uris = make([]types.Uri, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_uris[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_uris[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationAssociatedUriChanged(ctx, _arg_uris)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationChangeFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_targetAccessTech, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1124,6 +1161,7 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationChangeFailed(ctx, _arg_targetAccessTech, _arg_imsReasonInfo)
 		return nil, _err
 	default:

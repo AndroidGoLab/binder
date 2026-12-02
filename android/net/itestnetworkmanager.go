@@ -151,6 +151,18 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *TestNetworkInterface
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -161,6 +173,7 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 			return _result, fmt.Errorf("android.net.TestNetworkInterface _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -243,6 +256,9 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -363,6 +379,9 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -438,6 +457,9 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -487,13 +509,15 @@ func (s *TestNetworkManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITestNetworkManagerCreateInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isTun, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -528,6 +552,7 @@ func (s *TestNetworkManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result *TestNetworkInterface
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateInterface(ctx, _arg_isTun, _arg_hasCarrier, _arg_bringUp, _arg_disableIpv6ProvisioningDelay, _arg_addrs, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -541,6 +566,8 @@ func (s *TestNetworkManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionITestNetworkManagerSetCarrierEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_iface *TestNetworkInterface
 		{
 			_marker, _err := _data.ReadInt32()
@@ -555,6 +582,7 @@ func (s *TestNetworkManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCarrierEnabled(ctx, _arg_iface, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -564,6 +592,8 @@ func (s *TestNetworkManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITestNetworkManagerSetupTestNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -609,6 +639,7 @@ func (s *TestNetworkManagerStub) OnTransaction(
 			}
 			_arg_binder_ = _binderBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetupTestNetwork(ctx, _arg_iface, _arg_lp, _arg_isMetered, _arg_administratorUids, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -630,10 +661,13 @@ func (s *TestNetworkManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITestNetworkManagerTeardownTestNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_netId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TeardownTestNetwork(ctx, _arg_netId)
 		_reply := parcel.New()
 		if _err != nil {

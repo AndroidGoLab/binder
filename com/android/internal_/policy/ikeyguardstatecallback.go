@@ -124,6 +124,9 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -199,6 +202,9 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -274,6 +280,9 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -349,6 +358,9 @@ func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -398,13 +410,15 @@ func (s *KeyguardStateCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIKeyguardStateCallbackOnShowingStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_showing, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -412,6 +426,7 @@ func (s *KeyguardStateCallbackStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnShowingStateChanged(ctx, _arg_showing)
 		_reply := parcel.New()
 		if _err != nil {
@@ -421,10 +436,13 @@ func (s *KeyguardStateCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyguardStateCallbackOnSimSecureStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_simSecure, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSimSecureStateChanged(ctx, _arg_simSecure)
 		_reply := parcel.New()
 		if _err != nil {
@@ -434,10 +452,13 @@ func (s *KeyguardStateCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyguardStateCallbackOnInputRestrictedStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inputRestricted, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInputRestrictedStateChanged(ctx, _arg_inputRestricted)
 		_reply := parcel.New()
 		if _err != nil {
@@ -447,10 +468,13 @@ func (s *KeyguardStateCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyguardStateCallbackOnTrustedChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_trusted, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTrustedChanged(ctx, _arg_trusted)
 		_reply := parcel.New()
 		if _err != nil {

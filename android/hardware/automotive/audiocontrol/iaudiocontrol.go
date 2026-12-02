@@ -822,6 +822,9 @@ func (p *AudioControlProxy) SetModuleChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -893,6 +896,9 @@ func (p *AudioControlProxy) ClearModuleChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -956,13 +962,15 @@ func (s *AudioControlStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAudioControlOnAudioFocusChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_usage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -976,9 +984,12 @@ func (s *AudioControlStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_focusChange := AudioFocusChange(_raw_focusChange)
+		_decodeScope.Commit()
 		_err = s.Impl.OnAudioFocusChange(ctx, _arg_usage, _arg_zoneId, _arg_focusChange)
 		return nil, _err
 	case TransactionIAudioControlOnDevicesToDuckChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_duckingInfos []DuckingInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -991,22 +1002,27 @@ func (s *AudioControlStub) OnTransaction(
 			if _count >= 0 {
 				_arg_duckingInfos = make([]DuckingInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_duckingInfos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_duckingInfos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDevicesToDuckChange(ctx, _arg_duckingInfos)
 		return nil, _err
 	case TransactionIAudioControlOnDevicesToMuteChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_mutingInfos []MutingInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -1019,22 +1035,27 @@ func (s *AudioControlStub) OnTransaction(
 			if _count >= 0 {
 				_arg_mutingInfos = make([]MutingInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_mutingInfos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_mutingInfos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDevicesToMuteChange(ctx, _arg_mutingInfos)
 		return nil, _err
 	case TransactionIAudioControlRegisterFocusListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IFocusListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1046,23 +1067,32 @@ func (s *AudioControlStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterFocusListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIAudioControlSetBalanceTowardRight:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBalanceTowardRight(ctx, _arg_value)
 		return nil, _err
 	case TransactionIAudioControlSetFadeTowardFront:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_value, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFadeTowardFront(ctx, _arg_value)
 		return nil, _err
 	case TransactionIAudioControlOnAudioFocusChangeWithMetaData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_playbackMetaData common.PlaybackTrackMetadata
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1084,9 +1114,12 @@ func (s *AudioControlStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_focusChange := AudioFocusChange(_raw_focusChange)
+		_decodeScope.Commit()
 		_err = s.Impl.OnAudioFocusChangeWithMetaData(ctx, _arg_playbackMetaData, _arg_zoneId, _arg_focusChange)
 		return nil, _err
 	case TransactionIAudioControlSetAudioDeviceGainsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_reasons []Reasons
 		{
 			_count, _err := _data.ReadInt32()
@@ -1119,22 +1152,27 @@ func (s *AudioControlStub) OnTransaction(
 			if _count >= 0 {
 				_arg_gains = make([]AudioGainConfigInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_gains[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_gains[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAudioDeviceGainsChanged(ctx, _arg_reasons, _arg_gains)
 		return nil, _err
 	case TransactionIAudioControlRegisterGainCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IAudioGainCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1146,9 +1184,12 @@ func (s *AudioControlStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterGainCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAudioControlSetModuleChangeCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IModuleChangeCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1160,6 +1201,7 @@ func (s *AudioControlStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetModuleChangeCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1181,7 +1223,10 @@ func (s *AudioControlStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioControlClearModuleChangeCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearModuleChangeCallback(ctx)
 		_reply := parcel.New()
 		if _err != nil {

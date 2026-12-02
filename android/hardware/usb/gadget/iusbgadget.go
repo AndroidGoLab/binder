@@ -390,13 +390,15 @@ func (s *UsbGadgetStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIUsbGadgetSetCurrentUsbFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_functions, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -419,9 +421,12 @@ func (s *UsbGadgetStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCurrentUsbFunctions(ctx, _arg_functions, _arg_callback, _arg_timeoutMs, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbGadgetGetCurrentUsbFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IUsbGadgetCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -436,9 +441,12 @@ func (s *UsbGadgetStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetCurrentUsbFunctions(ctx, _arg_callback, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbGadgetGetUsbSpeed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IUsbGadgetCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -453,9 +461,12 @@ func (s *UsbGadgetStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetUsbSpeed(ctx, _arg_callback, _arg_transactionId)
 		return nil, _err
 	case TransactionIUsbGadgetReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IUsbGadgetCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -470,6 +481,7 @@ func (s *UsbGadgetStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Reset(ctx, _arg_callback, _arg_transactionId)
 		return nil, _err
 	default:

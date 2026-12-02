@@ -136,11 +136,24 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -212,11 +225,24 @@ func (p *ImsRcsFeatureProxy) GetFeatureState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -896,15 +922,18 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsRcsFeatureQueryCapabilityStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryCapabilityStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -915,8 +944,11 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsRcsFeatureGetFeatureState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFeatureState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -927,6 +959,8 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsRcsFeatureAddCapabilityCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_c IImsCapabilityCallback
 		{
 			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -938,9 +972,12 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddCapabilityCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRcsFeatureRemoveCapabilityCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_c IImsCapabilityCallback
 		{
 			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -952,9 +989,12 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveCapabilityCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRcsFeatureChangeCapabilitiesConfiguration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_r feature.CapabilityChangeRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -978,9 +1018,12 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ChangeCapabilitiesConfiguration(ctx, _arg_r, _arg_c)
 		return nil, _err
 	case TransactionIImsRcsFeatureQueryCapabilityConfiguration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_capability, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -999,9 +1042,12 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.QueryCapabilityConfiguration(ctx, _arg_capability, _arg_radioTech, _arg_c)
 		return nil, _err
 	case TransactionIImsRcsFeatureSetCapabilityExchangeEventListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ICapabilityExchangeEventListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1013,9 +1059,12 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCapabilityExchangeEventListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIImsRcsFeaturePublishCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pidfXml, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1030,9 +1079,12 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 				_arg_cb = NewPublishResponseCallbackProxy(_cbBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PublishCapabilities(ctx, _arg_pidfXml, _arg_cb)
 		return nil, _err
 	case TransactionIImsRcsFeatureSubscribeForCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uris []types.Uri
 		{
 			_count, _err := _data.ReadInt32()
@@ -1045,13 +1097,15 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 			if _count >= 0 {
 				_arg_uris = make([]types.Uri, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_uris[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_uris[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1068,9 +1122,12 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SubscribeForCapabilities(ctx, _arg_uris, _arg_cb)
 		return nil, _err
 	case TransactionIImsRcsFeatureSendOptionsCapabilityRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_contactUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1113,6 +1170,7 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendOptionsCapabilityRequest(ctx, _arg_contactUri, _arg_myCapabilities, _arg_cb)
 		return nil, _err
 	default:

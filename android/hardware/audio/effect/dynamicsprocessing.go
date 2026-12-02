@@ -270,8 +270,21 @@ func (u *DynamicsProcessing) MarshalParcel(
 
 func (u *DynamicsProcessing) UnmarshalParcel(
 	p *parcel.Parcel,
-) error {
-	var _err error
+) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := u
+	_staged := *u
+	u = &_staged
+	defer
+	// Settle the provisional descriptor reads before publishing the decoded fields.
+	//
+	// Example: leave the old value intact if a later field rejects the body.
+	func() {
+		_fdScope.Finish(&_err)
+		if _err == nil {
+			*_original = _staged
+		}
+	}()
 
 	_tagRaw, _err := p.ReadInt32()
 	if _err != nil {
@@ -304,11 +317,16 @@ func (u *DynamicsProcessing) UnmarshalParcel(
 		if _count0 >= 0 {
 			u.PreEq = make([]DynamicsProcessingChannelConfig, _count0)
 			for _i := int32(0); _i < _count0; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.PreEq[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.PreEq[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -322,11 +340,16 @@ func (u *DynamicsProcessing) UnmarshalParcel(
 		if _count1 >= 0 {
 			u.PostEq = make([]DynamicsProcessingChannelConfig, _count1)
 			for _i := int32(0); _i < _count1; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.PostEq[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.PostEq[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -340,11 +363,16 @@ func (u *DynamicsProcessing) UnmarshalParcel(
 		if _count2 >= 0 {
 			u.PreEqBand = make([]DynamicsProcessingEqBandConfig, _count2)
 			for _i := int32(0); _i < _count2; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.PreEqBand[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.PreEqBand[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -358,11 +386,16 @@ func (u *DynamicsProcessing) UnmarshalParcel(
 		if _count3 >= 0 {
 			u.PostEqBand = make([]DynamicsProcessingEqBandConfig, _count3)
 			for _i := int32(0); _i < _count3; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.PostEqBand[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.PostEqBand[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -376,11 +409,16 @@ func (u *DynamicsProcessing) UnmarshalParcel(
 		if _count4 >= 0 {
 			u.Mbc = make([]DynamicsProcessingChannelConfig, _count4)
 			for _i := int32(0); _i < _count4; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Mbc[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Mbc[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -394,11 +432,16 @@ func (u *DynamicsProcessing) UnmarshalParcel(
 		if _count5 >= 0 {
 			u.MbcBand = make([]DynamicsProcessingMbcBandConfig, _count5)
 			for _i := int32(0); _i < _count5; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.MbcBand[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.MbcBand[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -412,11 +455,16 @@ func (u *DynamicsProcessing) UnmarshalParcel(
 		if _count6 >= 0 {
 			u.Limiter = make([]DynamicsProcessingLimiterConfig, _count6)
 			for _i := int32(0); _i < _count6; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Limiter[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Limiter[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -430,11 +478,16 @@ func (u *DynamicsProcessing) UnmarshalParcel(
 		if _count7 >= 0 {
 			u.InputGain = make([]DynamicsProcessingInputGain, _count7)
 			for _i := int32(0); _i < _count7; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.InputGain[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.InputGain[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}

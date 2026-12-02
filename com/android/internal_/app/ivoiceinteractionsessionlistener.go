@@ -349,28 +349,39 @@ func (s *VoiceInteractionSessionListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVoiceInteractionSessionListenerOnVoiceSessionShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnVoiceSessionShown(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionListenerOnVoiceSessionHidden:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnVoiceSessionHidden(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnVoiceSessionWindowVisibilityChanged(ctx, _arg_visible)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionListenerOnSetUiHints:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_args os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -384,6 +395,7 @@ func (s *VoiceInteractionSessionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetUiHints(ctx, _arg_args)
 		return nil, _err
 	default:

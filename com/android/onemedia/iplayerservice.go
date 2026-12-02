@@ -123,6 +123,18 @@ func (p *PlayerServiceProxy) GetSessionToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result session.MediaSessionToken
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -133,6 +145,7 @@ func (p *PlayerServiceProxy) GetSessionToken(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -220,6 +233,9 @@ func (p *PlayerServiceProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -307,6 +323,9 @@ func (p *PlayerServiceProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -408,6 +427,9 @@ func (p *PlayerServiceProxy) SendRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -489,6 +511,9 @@ func (p *PlayerServiceProxy) SetIcon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -540,15 +565,18 @@ func (s *PlayerServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPlayerServiceGetSessionToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result session.MediaSessionToken
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -562,6 +590,8 @@ func (s *PlayerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPlayerServiceRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb IPlayerCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -573,6 +603,7 @@ func (s *PlayerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -594,6 +625,8 @@ func (s *PlayerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPlayerServiceUnregisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb IPlayerCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -605,6 +638,7 @@ func (s *PlayerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -626,6 +660,8 @@ func (s *PlayerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPlayerServiceSendRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_action, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -652,6 +688,7 @@ func (s *PlayerServiceStub) OnTransaction(
 				_arg_cb = playback.NewRequestCallbackProxy(_cbBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendRequest(ctx, _arg_action, _arg_params, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -673,6 +710,8 @@ func (s *PlayerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPlayerServiceSetIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_icon graphics.Bitmap
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -686,6 +725,7 @@ func (s *PlayerServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetIcon(ctx, _arg_icon)
 		_reply := parcel.New()
 		if _err != nil {

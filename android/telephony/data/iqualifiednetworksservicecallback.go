@@ -312,13 +312,15 @@ func (s *QualifiedNetworksServiceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIQualifiedNetworksServiceCallbackOnQualifiedNetworkTypesChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_apnTypes, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -342,9 +344,12 @@ func (s *QualifiedNetworksServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnQualifiedNetworkTypesChanged(ctx, _arg_apnTypes, _arg_qualifiedNetworkTypes)
 		return nil, _err
 	case TransactionIQualifiedNetworksServiceCallbackOnNetworkValidationRequested:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkCapability, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -359,9 +364,12 @@ func (s *QualifiedNetworksServiceCallbackStub) OnTransaction(
 				_arg_callback = telephony.NewIntegerConsumerProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkValidationRequested(ctx, _arg_networkCapability, _arg_callback)
 		return nil, _err
 	case TransactionIQualifiedNetworksServiceCallbackOnReconnectQualifedNetworkType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_apnTypes, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -370,6 +378,7 @@ func (s *QualifiedNetworksServiceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnReconnectQualifedNetworkType(ctx, _arg_apnTypes, _arg_qualifiedNetworkType)
 		return nil, _err
 	default:

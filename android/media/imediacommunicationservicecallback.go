@@ -225,13 +225,15 @@ func (s *MediaCommunicationServiceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaCommunicationServiceCallbackOnSession2Created:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token *Session2Token
 		{
 			_marker, _err := _data.ReadInt32()
@@ -246,9 +248,12 @@ func (s *MediaCommunicationServiceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSession2Created(ctx, _arg_token, _arg_pid)
 		return nil, _err
 	case TransactionIMediaCommunicationServiceCallbackOnSession2Changed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tokens MediaParceledListSlice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -262,6 +267,7 @@ func (s *MediaCommunicationServiceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSession2Changed(ctx, _arg_tokens)
 		return nil, _err
 	default:

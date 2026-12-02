@@ -911,8 +911,21 @@ func (u *FrontendStatus) MarshalParcel(
 
 func (u *FrontendStatus) UnmarshalParcel(
 	p *parcel.Parcel,
-) error {
-	var _err error
+) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := u
+	_staged := *u
+	u = &_staged
+	defer
+	// Settle the provisional descriptor reads before publishing the decoded fields.
+	//
+	// Example: leave the old value intact if a later field rejects the body.
+	func() {
+		_fdScope.Finish(&_err)
+		if _err == nil {
+			*_original = _staged
+		}
+	}()
 
 	_tagRaw, _err := p.ReadInt32()
 	if _err != nil {
@@ -1053,11 +1066,16 @@ func (u *FrontendStatus) UnmarshalParcel(
 		if _count1 >= 0 {
 			u.PlpInfo = make([]FrontendStatusAtsc3PlpInfo, _count1)
 			for _i := int32(0); _i < _count1; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.PlpInfo[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.PlpInfo[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -1071,11 +1089,16 @@ func (u *FrontendStatus) UnmarshalParcel(
 		if _count2 >= 0 {
 			u.Modulations = make([]FrontendModulation, _count2)
 			for _i := int32(0); _i < _count2; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Modulations[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Modulations[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -1153,11 +1176,16 @@ func (u *FrontendStatus) UnmarshalParcel(
 		if _count5 >= 0 {
 			u.Interleaving = make([]FrontendInterleaveMode, _count5)
 			for _i := int32(0); _i < _count5; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Interleaving[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Interleaving[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -1269,11 +1297,16 @@ func (u *FrontendStatus) UnmarshalParcel(
 		if _count10 >= 0 {
 			u.AllPlpInfo = make([]FrontendScanAtsc3PlpInfo, _count10)
 			for _i := int32(0); _i < _count10; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.AllPlpInfo[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.AllPlpInfo[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}

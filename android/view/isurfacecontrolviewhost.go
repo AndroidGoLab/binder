@@ -340,6 +340,18 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result window.ISurfaceSyncGroup
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -348,6 +360,7 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	if _binder != nil {
 		_result = window.NewSurfaceSyncGroupProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -467,13 +480,15 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISurfaceControlViewHostOnConfigurationChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_newConfig res.Configuration
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -487,13 +502,19 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnConfigurationChanged(ctx, _arg_newConfig)
 		return nil, _err
 	case TransactionISurfaceControlViewHostOnDispatchDetachedFromWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDispatchDetachedFromWindow(ctx)
 		return nil, _err
 	case TransactionISurfaceControlViewHostOnInsetsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_state InsetsState
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -519,11 +540,15 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnInsetsChanged(ctx, _arg_state, _arg_insetFrame)
 		return nil, _err
 	case TransactionISurfaceControlViewHostGetSurfaceSyncGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result window.ISurfaceSyncGroup
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSurfaceSyncGroup(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -548,6 +573,8 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceControlViewHostAttachParentInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parentInterface ISurfaceControlViewHostParent
 		{
 			_parentInterfaceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -559,6 +586,7 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AttachParentInterface(ctx, _arg_parentInterface)
 		return nil, _err
 	default:

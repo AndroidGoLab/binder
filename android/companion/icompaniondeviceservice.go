@@ -299,13 +299,15 @@ func (s *CompanionDeviceServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICompanionDeviceServiceOnDeviceAppeared:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_associationInfo AssociationInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -319,9 +321,12 @@ func (s *CompanionDeviceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceAppeared(ctx, _arg_associationInfo)
 		return nil, _err
 	case TransactionICompanionDeviceServiceOnDeviceDisappeared:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_associationInfo AssociationInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -335,9 +340,12 @@ func (s *CompanionDeviceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceDisappeared(ctx, _arg_associationInfo)
 		return nil, _err
 	case TransactionICompanionDeviceServiceOnDevicePresenceEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event DevicePresenceEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -351,6 +359,7 @@ func (s *CompanionDeviceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDevicePresenceEvent(ctx, _arg_event)
 		return nil, _err
 	default:

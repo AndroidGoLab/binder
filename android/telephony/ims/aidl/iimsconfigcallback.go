@@ -220,13 +220,15 @@ func (s *ImsConfigCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsConfigCallbackOnIntConfigChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_item, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -235,9 +237,12 @@ func (s *ImsConfigCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnIntConfigChanged(ctx, _arg_item, _arg_value)
 		return nil, _err
 	case TransactionIImsConfigCallbackOnStringConfigChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_item, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -246,6 +251,7 @@ func (s *ImsConfigCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStringConfigChanged(ctx, _arg_item, _arg_value)
 		return nil, _err
 	default:

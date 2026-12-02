@@ -206,11 +206,24 @@ func (p *IncrementalServiceProxy) OpenStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -300,11 +313,24 @@ func (p *IncrementalServiceProxy) CreateStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -388,11 +414,24 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -536,11 +575,24 @@ func (p *IncrementalServiceProxy) StartLoading(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -616,6 +668,9 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -703,11 +758,24 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -787,11 +855,24 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -871,11 +952,24 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -955,11 +1049,24 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1057,11 +1164,24 @@ func (p *IncrementalServiceProxy) MakeFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1153,11 +1273,24 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1245,11 +1378,24 @@ func (p *IncrementalServiceProxy) MakeLink(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1329,11 +1475,24 @@ func (p *IncrementalServiceProxy) Unlink(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1413,11 +1572,24 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1493,11 +1665,24 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1573,11 +1758,24 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1657,11 +1855,24 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1741,11 +1952,24 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1821,6 +2045,9 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1896,6 +2123,9 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1987,11 +2217,24 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2067,11 +2310,24 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2163,11 +2419,24 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2243,11 +2512,24 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2323,6 +2605,18 @@ func (p *IncrementalServiceProxy) GetMetrics(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result osTypes.PersistableBundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2333,6 +2627,7 @@ func (p *IncrementalServiceProxy) GetMetrics(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2424,18 +2719,21 @@ func (s *IncrementalServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIIncrementalServiceOpenStorage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenStorage(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2446,6 +2744,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceCreateStorage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2467,6 +2767,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateStorage(ctx, _arg_path, _arg_params, _arg_createMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2477,6 +2778,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceCreateLinkedStorage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2490,6 +2793,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateLinkedStorage(ctx, _arg_path, _arg_otherStorageId, _arg_createMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2500,6 +2804,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceStartLoading:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2560,19 +2866,22 @@ func (s *IncrementalServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_perUidReadTimeouts = make([]PerUidReadTimeouts, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_perUidReadTimeouts[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_perUidReadTimeouts[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartLoading(ctx, _arg_storageId, _arg_params, _arg_statusListener, _arg_healthCheckParams, _arg_healthListener, _arg_perUidReadTimeouts)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2595,10 +2904,13 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIncrementalServiceOnInstallationComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInstallationComplete(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2608,6 +2920,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncrementalServiceMakeBindMount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2625,6 +2939,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MakeBindMount(ctx, _arg_storageId, _arg_sourcePath, _arg_targetFullPath, _arg_bindType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2635,6 +2950,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceDeleteBindMount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2644,6 +2961,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteBindMount(ctx, _arg_storageId, _arg_targetFullPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2654,6 +2972,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceMakeDirectory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2663,6 +2983,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MakeDirectory(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2673,6 +2994,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceMakeDirectories:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2682,6 +3005,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MakeDirectories(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2692,6 +3016,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceMakeFile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2725,6 +3051,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			_arg_content = _bytes
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MakeFile(ctx, _arg_storageId, _arg_path, _arg_mode, _arg_params, _arg_content)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2735,6 +3062,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceMakeFileFromRange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2756,6 +3085,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MakeFileFromRange(ctx, _arg_storageId, _arg_targetPath, _arg_sourcePath, _arg_start, _arg_end)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2766,6 +3096,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceMakeLink:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sourceStorageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2783,6 +3115,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MakeLink(ctx, _arg_sourceStorageId, _arg_sourcePath, _arg_destStorageId, _arg_destPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2793,6 +3126,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceUnlink:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2802,6 +3137,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Unlink(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2812,6 +3148,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceIsFileFullyLoaded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2821,6 +3159,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsFileFullyLoaded(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2831,11 +3170,14 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceIsFullyLoaded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsFullyLoaded(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2846,11 +3188,14 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceGetLoadingProgress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result float32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLoadingProgress(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2861,6 +3206,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceGetMetadataByPath:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2870,6 +3217,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMetadataByPath(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2880,6 +3228,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceGetMetadataById:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2893,6 +3243,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			_arg_fileId = _bytes
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMetadataById(ctx, _arg_storageId, _arg_fileId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2903,10 +3254,13 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceDeleteStorage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteStorage(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2916,10 +3270,13 @@ func (s *IncrementalServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncrementalServiceDisallowReadLogs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisallowReadLogs(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2929,6 +3286,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncrementalServiceConfigureNativeBinaries:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2950,6 +3309,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ConfigureNativeBinaries(ctx, _arg_storageId, _arg_apkFullPath, _arg_libDirRelativePath, _arg_abi, _arg_extractNativeLibs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2960,11 +3320,14 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceWaitForNativeBinariesExtraction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.WaitForNativeBinariesExtraction(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2975,6 +3338,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceRegisterLoadingProgressListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2990,6 +3355,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterLoadingProgressListener(ctx, _arg_storageId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3012,11 +3378,14 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIncrementalServiceUnregisterLoadingProgressListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UnregisterLoadingProgressListener(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3027,11 +3396,14 @@ func (s *IncrementalServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIncrementalServiceGetMetrics:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_storageId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result osTypes.PersistableBundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMetrics(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {

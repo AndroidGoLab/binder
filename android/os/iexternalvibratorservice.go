@@ -128,6 +128,18 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ExternalVibrationScale
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -138,6 +150,7 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -227,6 +240,9 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -272,13 +288,15 @@ func (s *ExternalVibratorServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIExternalVibratorServiceOnExternalVibrationStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_vib ExternalVibration
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -293,6 +311,7 @@ func (s *ExternalVibratorServiceStub) OnTransaction(
 		}
 		var _result ExternalVibrationScale
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnExternalVibrationStart(ctx, _arg_vib)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -318,6 +337,8 @@ func (s *ExternalVibratorServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIExternalVibratorServiceOnExternalVibrationStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_vib ExternalVibration
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -331,6 +352,7 @@ func (s *ExternalVibratorServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnExternalVibrationStop(ctx, _arg_vib)
 		_reply := parcel.New()
 		_replyOwned := true

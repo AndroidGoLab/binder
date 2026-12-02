@@ -240,13 +240,15 @@ func (s *TranslationDirectManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITranslationDirectManagerOnTranslationRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request TranslationRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -283,13 +285,17 @@ func (s *TranslationDirectManagerStub) OnTransaction(
 				_arg_callback = serviceTranslation.NewTranslationCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTranslationRequest(ctx, _arg_request, _arg_sessionId, _arg_transport, _arg_callback)
 		return nil, _err
 	case TransactionITranslationDirectManagerOnFinishTranslationSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFinishTranslationSession(ctx, _arg_sessionId)
 		return nil, _err
 	default:

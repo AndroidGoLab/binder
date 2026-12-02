@@ -126,6 +126,18 @@ func (p *ClientManagerProxy) RegisterSender(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IClientManagerRegistration
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -136,6 +148,7 @@ func (p *ClientManagerProxy) RegisterSender(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -223,6 +236,18 @@ func (p *ClientManagerProxy) RegisterPassiveSender(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IClientManagerRegistration
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -233,6 +258,7 @@ func (p *ClientManagerProxy) RegisterPassiveSender(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -278,13 +304,15 @@ func (s *ClientManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIClientManagerRegisterSender:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bufferPool IAccessor
 		{
 			_bufferPoolBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -297,6 +325,7 @@ func (s *ClientManagerStub) OnTransaction(
 		}
 		var _result IClientManagerRegistration
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterSender(ctx, _arg_bufferPool)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -322,6 +351,8 @@ func (s *ClientManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIClientManagerRegisterPassiveSender:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bufferPool IAccessor
 		{
 			_bufferPoolBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -334,6 +365,7 @@ func (s *ClientManagerStub) OnTransaction(
 		}
 		var _result IClientManagerRegistration
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterPassiveSender(ctx, _arg_bufferPool)
 		_reply := parcel.New()
 		_replyOwned := true

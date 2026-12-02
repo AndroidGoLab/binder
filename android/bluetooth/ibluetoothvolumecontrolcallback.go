@@ -402,13 +402,15 @@ func (s *BluetoothVolumeControlCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothVolumeControlCallbackOnVolumeOffsetChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -429,9 +431,12 @@ func (s *BluetoothVolumeControlCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeOffsetChanged(ctx, _arg_device, _arg_instanceId, _arg_volumeOffset)
 		return nil, _err
 	case TransactionIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -452,9 +457,12 @@ func (s *BluetoothVolumeControlCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeOffsetAudioLocationChanged(ctx, _arg_device, _arg_instanceId, _arg_audioLocation)
 		return nil, _err
 	case TransactionIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -475,9 +483,12 @@ func (s *BluetoothVolumeControlCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeOffsetAudioDescriptionChanged(ctx, _arg_device, _arg_instanceId, _arg_audioDescription)
 		return nil, _err
 	case TransactionIBluetoothVolumeControlCallbackOnDeviceVolumeChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -494,6 +505,7 @@ func (s *BluetoothVolumeControlCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceVolumeChanged(ctx, _arg_device, _arg_volume)
 		return nil, _err
 	default:

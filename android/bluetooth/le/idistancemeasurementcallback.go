@@ -393,13 +393,15 @@ func (s *DistanceMeasurementCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDistanceMeasurementCallbackOnStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device types.BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -413,9 +415,12 @@ func (s *DistanceMeasurementCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStarted(ctx, _arg_device)
 		return nil, _err
 	case TransactionIDistanceMeasurementCallbackOnStartFail:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device types.BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -432,9 +437,12 @@ func (s *DistanceMeasurementCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStartFail(ctx, _arg_device, _arg_reason)
 		return nil, _err
 	case TransactionIDistanceMeasurementCallbackOnStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device types.BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -451,9 +459,12 @@ func (s *DistanceMeasurementCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStopped(ctx, _arg_device, _arg_reason)
 		return nil, _err
 	case TransactionIDistanceMeasurementCallbackOnResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device types.BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -479,6 +490,7 @@ func (s *DistanceMeasurementCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnResult(ctx, _arg_device, _arg_result)
 		return nil, _err
 	default:

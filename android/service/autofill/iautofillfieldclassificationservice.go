@@ -265,13 +265,15 @@ func (s *AutofillFieldClassificationServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAutofillFieldClassificationServiceCalculateScores:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -296,13 +298,15 @@ func (s *AutofillFieldClassificationServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_actualValues = make([]types.AutofillValue, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_actualValues[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_actualValues[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -370,7 +374,9 @@ func (s *AutofillFieldClassificationServiceStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_algorithms = make(map[any]any, _mapCount)
+				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
+					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
@@ -378,6 +384,19 @@ func (s *AutofillFieldClassificationServiceStub) OnTransaction(
 					_mv, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
+					}
+					_entryGroup := _data.GroupFDDecode(_entryMark)
+					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+						if _err := _oldGroup.Discard(); _err != nil {
+							return nil, _err
+						}
+						delete(_mapFDGroups, _mk)
+					}
+					if _entryGroup != nil {
+						if _mapFDGroups == nil {
+							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+						}
+						_mapFDGroups[_mk] = _entryGroup
 					}
 					_arg_algorithms[_mk] = _mv
 				}
@@ -391,7 +410,9 @@ func (s *AutofillFieldClassificationServiceStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_args = make(map[any]any, _mapCount)
+				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
+					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
@@ -400,10 +421,24 @@ func (s *AutofillFieldClassificationServiceStub) OnTransaction(
 					if _err != nil {
 						return nil, _err
 					}
+					_entryGroup := _data.GroupFDDecode(_entryMark)
+					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+						if _err := _oldGroup.Discard(); _err != nil {
+							return nil, _err
+						}
+						delete(_mapFDGroups, _mk)
+					}
+					if _entryGroup != nil {
+						if _mapFDGroups == nil {
+							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+						}
+						_mapFDGroups[_mk] = _entryGroup
+					}
 					_arg_args[_mk] = _mv
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CalculateScores(ctx, _arg_callback, _arg_actualValues, _arg_userDataValues, _arg_categoryIds, _arg_defaultAlgorithm, _arg_defaultArgs, _arg_algorithms, _arg_args)
 		return nil, _err
 	default:

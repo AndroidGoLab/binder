@@ -314,13 +314,15 @@ func (s *LocationListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILocationListenerOnLocationChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_locations []Location
 		{
 			_count, _err := _data.ReadInt32()
@@ -333,13 +335,15 @@ func (s *LocationListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_locations = make([]Location, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_locations[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_locations[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -356,9 +360,12 @@ func (s *LocationListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnLocationChanged(ctx, _arg_locations, _arg_onCompleteCallback)
 		return nil, _err
 	case TransactionILocationListenerOnProviderEnabledChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -367,13 +374,17 @@ func (s *LocationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnProviderEnabledChanged(ctx, _arg_provider, _arg_enabled)
 		return nil, _err
 	case TransactionILocationListenerOnFlushComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFlushComplete(ctx, _arg_requestCode)
 		return nil, _err
 	default:

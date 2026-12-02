@@ -116,11 +116,24 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -192,11 +205,24 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -284,6 +310,9 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -375,6 +404,9 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -424,15 +456,18 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBinderThreadPriorityServiceGetThreadPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetThreadPriority(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -443,8 +478,11 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBinderThreadPriorityServiceGetThreadSchedulerGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetThreadSchedulerGroup(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -455,6 +493,8 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBinderThreadPriorityServiceCallBack:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recurse IBinderThreadPriorityService
 		{
 			_recurseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -466,6 +506,7 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CallBack(ctx, _arg_recurse)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -487,6 +528,8 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBinderThreadPriorityServiceSetPriorityAndCallBack:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_priority, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -501,6 +544,7 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 				_arg_recurse = NewBinderThreadPriorityServiceProxy(_recurseBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPriorityAndCallBack(ctx, _arg_priority, _arg_recurse)
 		_reply := parcel.New()
 		_replyOwned := true

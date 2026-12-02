@@ -521,13 +521,15 @@ func (s *MagnificationConnectionCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -544,9 +546,12 @@ func (s *MagnificationConnectionCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnWindowMagnifierBoundsChanged(ctx, _arg_displayId, _arg_bounds)
 		return nil, _err
 	case TransactionIMagnificationConnectionCallbackOnChangeMagnificationMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -555,9 +560,12 @@ func (s *MagnificationConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnChangeMagnificationMode(ctx, _arg_displayId, _arg_magnificationMode)
 		return nil, _err
 	case TransactionIMagnificationConnectionCallbackOnSourceBoundsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -574,9 +582,12 @@ func (s *MagnificationConnectionCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSourceBoundsChanged(ctx, _arg_displayId, _arg_sourceBounds)
 		return nil, _err
 	case TransactionIMagnificationConnectionCallbackOnPerformScaleAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -589,20 +600,27 @@ func (s *MagnificationConnectionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPerformScaleAction(ctx, _arg_displayId, _arg_scale, _arg_updatePersistence)
 		return nil, _err
 	case TransactionIMagnificationConnectionCallbackOnAccessibilityActionPerformed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAccessibilityActionPerformed(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIMagnificationConnectionCallbackOnMove:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnMove(ctx, _arg_displayId)
 		return nil, _err
 	default:

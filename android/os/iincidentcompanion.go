@@ -357,6 +357,18 @@ func (p *IncidentCompanionProxy) GetPendingReports(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -375,6 +387,7 @@ func (p *IncidentCompanionProxy) GetPendingReports(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -450,6 +463,9 @@ func (p *IncidentCompanionProxy) ApproveReport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -525,6 +541,9 @@ func (p *IncidentCompanionProxy) DenyReport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -604,6 +623,18 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -622,6 +653,7 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -705,6 +737,18 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IncidentManagerIncidentReport
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -715,6 +759,7 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -798,6 +843,9 @@ func (p *IncidentCompanionProxy) DeleteIncidentReports(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -873,6 +921,9 @@ func (p *IncidentCompanionProxy) DeleteAllIncidentReports(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -934,13 +985,15 @@ func (s *IncidentCompanionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIIncidentCompanionAuthorizeReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -969,9 +1022,12 @@ func (s *IncidentCompanionStub) OnTransaction(
 				_arg_callback = NewIncidentAuthListenerProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AuthorizeReport(ctx, _arg_receiverClass, _arg_reportId, _arg_flags, _arg_callback)
 		return nil, _err
 	case TransactionIIncidentCompanionCancelAuthorization:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IIncidentAuthListener
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -983,9 +1039,12 @@ func (s *IncidentCompanionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelAuthorization(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIIncidentCompanionSendReportReadyBroadcast:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -994,11 +1053,15 @@ func (s *IncidentCompanionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendReportReadyBroadcast(ctx, _arg_pkg, _arg_cls)
 		return nil, _err
 	case TransactionIIncidentCompanionGetPendingReports:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPendingReports(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1016,10 +1079,13 @@ func (s *IncidentCompanionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIncidentCompanionApproveReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApproveReport(ctx, _arg_uri)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1029,10 +1095,13 @@ func (s *IncidentCompanionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncidentCompanionDenyReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uri, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DenyReport(ctx, _arg_uri)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1042,6 +1111,8 @@ func (s *IncidentCompanionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncidentCompanionGetIncidentReportList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1051,6 +1122,7 @@ func (s *IncidentCompanionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIncidentReportList(ctx, _arg_pkg, _arg_cls)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1068,6 +1140,8 @@ func (s *IncidentCompanionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIncidentCompanionGetIncidentReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1081,6 +1155,7 @@ func (s *IncidentCompanionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IncidentManagerIncidentReport
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIncidentReport(ctx, _arg_pkg, _arg_cls, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1094,6 +1169,8 @@ func (s *IncidentCompanionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIncidentCompanionDeleteIncidentReports:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1106,6 +1183,7 @@ func (s *IncidentCompanionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteIncidentReports(ctx, _arg_pkg, _arg_cls, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1115,10 +1193,13 @@ func (s *IncidentCompanionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIncidentCompanionDeleteAllIncidentReports:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteAllIncidentReports(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {

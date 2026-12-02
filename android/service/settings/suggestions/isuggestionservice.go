@@ -121,6 +121,18 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Suggestion
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -133,17 +145,20 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 	if _count >= 0 {
 		_result = make([]Suggestion, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -233,6 +248,9 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -322,6 +340,9 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -369,15 +390,18 @@ func (s *SuggestionServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISuggestionServiceGetSuggestions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Suggestion
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSuggestions(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -410,6 +434,8 @@ func (s *SuggestionServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISuggestionServiceDismissSuggestion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_suggestion Suggestion
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -423,6 +449,7 @@ func (s *SuggestionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DismissSuggestion(ctx, _arg_suggestion)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -444,6 +471,8 @@ func (s *SuggestionServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISuggestionServiceLaunchSuggestion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_suggestion Suggestion
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -457,6 +486,7 @@ func (s *SuggestionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.LaunchSuggestion(ctx, _arg_suggestion)
 		_reply := parcel.New()
 		_replyOwned := true

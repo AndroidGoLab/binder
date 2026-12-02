@@ -1788,13 +1788,15 @@ func (s *NotificationListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINotificationListenerOnListenerConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_update NotificationRankingUpdate
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1808,9 +1810,12 @@ func (s *NotificationListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnListenerConnected(ctx, _arg_update)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationPosted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_notificationHolder IStatusBarNotificationHolder
 		{
 			_notificationHolderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1834,16 +1839,22 @@ func (s *NotificationListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationPosted(ctx, _arg_notificationHolder, _arg_update)
 		return nil, _err
 	case TransactionINotificationListenerOnStatusBarIconsBehaviorChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hideSilentStatusIcons, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStatusBarIconsBehaviorChanged(ctx, _arg_hideSilentStatusIcons)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_notificationHolder IStatusBarNotificationHolder
 		{
 			_notificationHolderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1882,9 +1893,12 @@ func (s *NotificationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationRemoved(ctx, _arg_notificationHolder, _arg_update, _arg_stats, _arg_reason)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationRankingUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_update NotificationRankingUpdate
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1898,23 +1912,32 @@ func (s *NotificationListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationRankingUpdate(ctx, _arg_update)
 		return nil, _err
 	case TransactionINotificationListenerOnListenerHintsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hints, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnListenerHintsChanged(ctx, _arg_hints)
 		return nil, _err
 	case TransactionINotificationListenerOnInterruptionFilterChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_interruptionFilter, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInterruptionFilterChanged(ctx, _arg_interruptionFilter)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationChannelModification:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkgName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1947,9 +1970,12 @@ func (s *NotificationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationChannelModification(ctx, _arg_pkgName, _arg_user, _arg_channel, _arg_modificationType)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationChannelGroupModification:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkgName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1982,9 +2008,12 @@ func (s *NotificationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationChannelGroupModification(ctx, _arg_pkgName, _arg_user, _arg_group, _arg_modificationType)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationEnqueuedWithChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_notificationHolder IStatusBarNotificationHolder
 		{
 			_notificationHolderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2020,9 +2049,12 @@ func (s *NotificationListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationEnqueuedWithChannel(ctx, _arg_notificationHolder, _arg_channel, _arg_update)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationSnoozedUntilContext:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_notificationHolder IStatusBarNotificationHolder
 		{
 			_notificationHolderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2037,9 +2069,12 @@ func (s *NotificationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationSnoozedUntilContext(ctx, _arg_notificationHolder, _arg_snoozeCriterionId)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationsSeen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keys []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -2060,20 +2095,29 @@ func (s *NotificationListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationsSeen(ctx, _arg_keys)
 		return nil, _err
 	case TransactionINotificationListenerOnPanelRevealed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_items, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPanelRevealed(ctx, _arg_items)
 		return nil, _err
 	case TransactionINotificationListenerOnPanelHidden:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPanelHidden(ctx)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationVisibilityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2082,9 +2126,12 @@ func (s *NotificationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationVisibilityChanged(ctx, _arg_key, _arg_isVisible)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationExpansionChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2097,16 +2144,22 @@ func (s *NotificationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationExpansionChanged(ctx, _arg_key, _arg_userAction, _arg_expanded)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationDirectReply:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationDirectReply(ctx, _arg_key)
 		return nil, _err
 	case TransactionINotificationListenerOnSuggestedReplySent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2119,9 +2172,12 @@ func (s *NotificationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSuggestedReplySent(ctx, _arg_key, _arg_reply, _arg_source)
 		return nil, _err
 	case TransactionINotificationListenerOnActionClicked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2142,20 +2198,29 @@ func (s *NotificationListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnActionClicked(ctx, _arg_key, _arg_action, _arg_source)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationClicked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationClicked(ctx, _arg_key)
 		return nil, _err
 	case TransactionINotificationListenerOnAllowedAdjustmentsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAllowedAdjustmentsChanged(ctx)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationFeedbackReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2184,6 +2249,7 @@ func (s *NotificationListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationFeedbackReceived(ctx, _arg_key, _arg_update, _arg_feedback)
 		return nil, _err
 	default:

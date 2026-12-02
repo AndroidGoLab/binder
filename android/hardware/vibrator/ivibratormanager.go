@@ -133,11 +133,24 @@ func (p *VibratorManagerProxy) GetCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -209,6 +222,18 @@ func (p *VibratorManagerProxy) GetVibratorIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -227,6 +252,7 @@ func (p *VibratorManagerProxy) GetVibratorIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -310,6 +336,18 @@ func (p *VibratorManagerProxy) GetVibrator(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IVibrator
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -318,6 +356,7 @@ func (p *VibratorManagerProxy) GetVibrator(
 	if _binder != nil {
 		_result = NewVibratorProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -403,6 +442,9 @@ func (p *VibratorManagerProxy) PrepareSynced(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -490,6 +532,9 @@ func (p *VibratorManagerProxy) TriggerSynced(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -561,6 +606,9 @@ func (p *VibratorManagerProxy) CancelSynced(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -614,15 +662,18 @@ func (s *VibratorManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVibratorManagerGetCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -633,8 +684,11 @@ func (s *VibratorManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorManagerGetVibratorIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVibratorIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -650,11 +704,14 @@ func (s *VibratorManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorManagerGetVibrator:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_vibratorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IVibrator
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVibrator(ctx, _arg_vibratorId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -679,6 +736,8 @@ func (s *VibratorManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorManagerPrepareSynced:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_vibratorIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -699,6 +758,7 @@ func (s *VibratorManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareSynced(ctx, _arg_vibratorIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -708,6 +768,8 @@ func (s *VibratorManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorManagerTriggerSynced:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IVibratorCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -719,6 +781,7 @@ func (s *VibratorManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerSynced(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -740,7 +803,10 @@ func (s *VibratorManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorManagerCancelSynced:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelSynced(ctx)
 		_reply := parcel.New()
 		if _err != nil {

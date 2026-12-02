@@ -269,11 +269,24 @@ func (p *ComposerClientProxy) CreateLayer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -361,6 +374,18 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result VirtualDisplay
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -371,6 +396,7 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -450,6 +476,9 @@ func (p *ComposerClientProxy) DestroyLayer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -525,6 +554,9 @@ func (p *ComposerClientProxy) DestroyVirtualDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -616,6 +648,18 @@ func (p *ComposerClientProxy) ExecuteCommands(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []CommandResultPayload
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -628,17 +672,20 @@ func (p *ComposerClientProxy) ExecuteCommands(
 	if _count >= 0 {
 		_result = make([]CommandResultPayload, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -714,11 +761,24 @@ func (p *ComposerClientProxy) GetActiveConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -794,6 +854,18 @@ func (p *ComposerClientProxy) GetColorModes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []ColorMode
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -813,6 +885,7 @@ func (p *ComposerClientProxy) GetColorModes(
 			_result[_i] = ColorMode(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -888,6 +961,18 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []float32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -906,6 +991,7 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -989,11 +1075,24 @@ func (p *ComposerClientProxy) GetDisplayAttribute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1069,6 +1168,18 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []DisplayCapability
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1088,6 +1199,7 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 			_result[_i] = DisplayCapability(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1163,6 +1275,18 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1181,6 +1305,7 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1256,12 +1381,25 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayConnectionType
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = DisplayConnectionType(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1337,6 +1475,18 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayIdentification
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1347,6 +1497,7 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1422,11 +1573,24 @@ func (p *ComposerClientProxy) GetDisplayName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1502,11 +1666,24 @@ func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1590,6 +1767,18 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayContentSample
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1600,6 +1789,7 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1675,6 +1865,18 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayContentSamplingAttributes
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1685,6 +1887,7 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1760,12 +1963,25 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.Transform
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = common.Transform(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1841,6 +2057,18 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result HdrCapabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1851,6 +2079,7 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1922,11 +2151,24 @@ func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2002,6 +2244,18 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []PerFrameMetadataKey
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2021,6 +2275,7 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 			_result[_i] = PerFrameMetadataKey(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2096,6 +2351,18 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ReadbackBufferAttributes
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2106,6 +2373,7 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2118,8 +2386,6 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 	display int64,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetReadbackBufferFence, binder.MethodMetadata{Code: TransactionIComposerClientGetReadbackBufferFence, Signature: []string{"J"}})
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComposerClient+"."+MethodIComposerClientGetReadbackBufferFence, _err)
@@ -2184,10 +2450,23 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2267,6 +2546,18 @@ func (p *ComposerClientProxy) GetRenderIntents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []RenderIntent
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2286,6 +2577,7 @@ func (p *ComposerClientProxy) GetRenderIntents(
 			_result[_i] = RenderIntent(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2361,6 +2653,18 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []ContentType
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2380,6 +2684,7 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 			_result[_i] = ContentType(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2455,6 +2760,18 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.DisplayDecorationSupport
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2465,6 +2782,7 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2552,6 +2870,9 @@ func (p *ComposerClientProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2631,6 +2952,9 @@ func (p *ComposerClientProxy) SetActiveConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2720,6 +3044,18 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result VsyncPeriodChangeTimeline
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2730,6 +3066,7 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2809,6 +3146,9 @@ func (p *ComposerClientProxy) SetBootDisplayConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2884,6 +3224,9 @@ func (p *ComposerClientProxy) ClearBootDisplayConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2959,11 +3302,24 @@ func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3043,6 +3399,9 @@ func (p *ComposerClientProxy) SetAutoLowLatencyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3122,6 +3481,9 @@ func (p *ComposerClientProxy) SetClientTargetSlotCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3205,6 +3567,9 @@ func (p *ComposerClientProxy) SetColorMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3284,6 +3649,9 @@ func (p *ComposerClientProxy) SetContentType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3371,6 +3739,9 @@ func (p *ComposerClientProxy) SetDisplayedContentSamplingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3450,6 +3821,9 @@ func (p *ComposerClientProxy) SetPowerMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3547,6 +3921,9 @@ func (p *ComposerClientProxy) SetReadbackBuffer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3626,6 +4003,9 @@ func (p *ComposerClientProxy) SetVsyncEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3705,6 +4085,9 @@ func (p *ComposerClientProxy) SetIdleTimerEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3776,6 +4159,18 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result OverlayProperties
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3786,6 +4181,7 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3857,6 +4253,18 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.HdrConversionCapability
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3869,17 +4277,20 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 	if _count >= 0 {
 		_result = make([]common.HdrConversionCapability, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3961,12 +4372,25 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.Hdr
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = common.Hdr(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4046,6 +4470,9 @@ func (p *ComposerClientProxy) SetRefreshRateChangedCallbackDebugEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4125,6 +4552,18 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []DisplayConfiguration
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4137,17 +4576,20 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 	if _count >= 0 {
 		_result = make([]DisplayConfiguration, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4361,13 +4803,15 @@ func (s *ComposerClientStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIComposerClientCreateLayer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4377,6 +4821,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateLayer(ctx, _arg_display, _arg_bufferSlotCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4387,6 +4832,8 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIComposerClientCreateVirtualDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4405,6 +4852,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result VirtualDisplay
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateVirtualDisplay(ctx, _arg_width, _arg_height, _arg_formatHint, _arg_outputBufferSlotCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4418,6 +4866,8 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientDestroyLayer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4426,6 +4876,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyLayer(ctx, _arg_display, _arg_layer)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4435,10 +4886,13 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientDestroyVirtualDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyVirtualDisplay(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4448,6 +4902,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientExecuteCommands:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_commands []DisplayCommand
 		{
 			_count, _err := _data.ReadInt32()
@@ -4460,13 +4916,15 @@ func (s *ComposerClientStub) OnTransaction(
 			if _count >= 0 {
 				_arg_commands = make([]DisplayCommand, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_commands[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_commands[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4474,6 +4932,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		var _result []CommandResultPayload
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteCommands(ctx, _arg_commands)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4492,11 +4951,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetActiveConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveConfig(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4507,11 +4969,14 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetColorModes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []ColorMode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetColorModes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4527,12 +4992,15 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDataspaceSaturationMatrix:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_dataspace, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_dataspace := common.Dataspace(_raw_dataspace)
 		var _result []float32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDataspaceSaturationMatrix(ctx, _arg_dataspace)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4548,6 +5016,8 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayAttribute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4562,6 +5032,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		_arg_attribute := DisplayAttribute(_raw_attribute)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayAttribute(ctx, _arg_display, _arg_config, _arg_attribute)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4572,11 +5043,14 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []DisplayCapability
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayCapabilities(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4592,11 +5066,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayConfigs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayConfigs(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4612,11 +5089,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayConnectionType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DisplayConnectionType
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayConnectionType(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4627,11 +5107,14 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayIdentificationData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DisplayIdentification
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayIdentificationData(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4645,11 +5128,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayName(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4660,11 +5146,14 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayVsyncPeriod:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayVsyncPeriod(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4675,6 +5164,8 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayedContentSample:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4688,6 +5179,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result DisplayContentSample
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayedContentSample(ctx, _arg_display, _arg_maxFrames, _arg_timestamp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4701,11 +5193,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayedContentSamplingAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DisplayContentSamplingAttributes
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayedContentSamplingAttributes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4719,11 +5214,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayPhysicalOrientation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.Transform
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayPhysicalOrientation(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4734,11 +5232,14 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIComposerClientGetHdrCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result HdrCapabilities
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrCapabilities(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4752,8 +5253,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetMaxVirtualDisplayCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxVirtualDisplayCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4764,11 +5268,14 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetPerFrameMetadataKeys:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []PerFrameMetadataKey
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPerFrameMetadataKeys(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4784,11 +5291,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetReadbackBufferAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ReadbackBufferAttributes
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReadbackBufferAttributes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4802,11 +5312,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetReadbackBufferFence:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReadbackBufferFence(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4817,6 +5330,8 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIComposerClientGetRenderIntents:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4827,6 +5342,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		_arg_mode := ColorMode(_raw_mode)
 		var _result []RenderIntent
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRenderIntents(ctx, _arg_display, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4842,11 +5358,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetSupportedContentTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []ContentType
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedContentTypes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4862,11 +5381,14 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayDecorationSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.DisplayDecorationSupport
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayDecorationSupport(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4880,6 +5402,8 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IComposerCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4891,6 +5415,7 @@ func (s *ComposerClientStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4912,6 +5437,8 @@ func (s *ComposerClientStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComposerClientSetActiveConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4920,6 +5447,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetActiveConfig(ctx, _arg_display, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4929,6 +5457,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetActiveConfigWithConstraints:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4950,6 +5480,7 @@ func (s *ComposerClientStub) OnTransaction(
 			}
 		}
 		var _result VsyncPeriodChangeTimeline
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetActiveConfigWithConstraints(ctx, _arg_display, _arg_config, _arg_vsyncPeriodChangeConstraints)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4963,6 +5494,8 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientSetBootDisplayConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -4971,6 +5504,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBootDisplayConfig(ctx, _arg_display, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4980,10 +5514,13 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientClearBootDisplayConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearBootDisplayConfig(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4993,11 +5530,14 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientGetPreferredBootDisplayConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreferredBootDisplayConfig(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5008,6 +5548,8 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIComposerClientSetAutoLowLatencyMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5016,6 +5558,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAutoLowLatencyMode(ctx, _arg_display, _arg_on)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5025,6 +5568,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetClientTargetSlotCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5033,6 +5578,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetClientTargetSlotCount(ctx, _arg_display, _arg_clientTargetSlotCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5042,6 +5588,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetColorMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5056,6 +5604,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_intent := RenderIntent(_raw_intent)
+		_decodeScope.Commit()
 		_err = s.Impl.SetColorMode(ctx, _arg_display, _arg_mode, _arg_intent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5065,6 +5614,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetContentType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5074,6 +5625,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := ContentType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.SetContentType(ctx, _arg_display, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5083,6 +5635,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetDisplayedContentSamplingEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5100,6 +5654,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayedContentSamplingEnabled(ctx, _arg_display, _arg_enable, _arg_componentMask, _arg_maxFrames)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5109,6 +5664,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetPowerMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5118,6 +5675,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_mode := PowerMode(_raw_mode)
+		_decodeScope.Commit()
 		_err = s.Impl.SetPowerMode(ctx, _arg_display, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5127,6 +5685,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetReadbackBuffer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5143,11 +5703,12 @@ func (s *ComposerClientStub) OnTransaction(
 				}
 			}
 		}
-		_raw_releaseFence, _err := _data.ReadParcelFileDescriptor()
+		_raw_releaseFence, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_releaseFence := &_raw_releaseFence
+		_decodeScope.Commit()
 		_err = s.Impl.SetReadbackBuffer(ctx, _arg_display, _arg_buffer, _arg_releaseFence)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5157,6 +5718,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetVsyncEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5165,6 +5728,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVsyncEnabled(ctx, _arg_display, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5174,6 +5738,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientSetIdleTimerEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5182,6 +5748,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetIdleTimerEnabled(ctx, _arg_display, _arg_timeoutMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5191,8 +5758,11 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientGetOverlaySupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result OverlayProperties
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlaySupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5206,8 +5776,11 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetHdrConversionCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.HdrConversionCapability
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrConversionCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5226,6 +5799,8 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientSetHdrConversionStrategy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_conversionStrategy common.HdrConversionStrategy
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5240,6 +5815,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		var _result common.Hdr
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetHdrConversionStrategy(ctx, _arg_conversionStrategy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5250,6 +5826,8 @@ func (s *ComposerClientStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIComposerClientSetRefreshRateChangedCallbackDebugEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5258,6 +5836,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRefreshRateChangedCallbackDebugEnabled(ctx, _arg_display, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5267,6 +5846,8 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientGetDisplayConfigurations:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5276,6 +5857,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []DisplayConfiguration
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayConfigurations(ctx, _arg_display, _arg_maxFrameIntervalNs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5294,6 +5876,8 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientNotifyExpectedPresent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_display, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5314,6 +5898,7 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyExpectedPresent(ctx, _arg_display, _arg_expectedPresentTime, _arg_frameIntervalNs)
 		return nil, _err
 	default:

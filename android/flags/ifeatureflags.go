@@ -146,6 +146,18 @@ func (p *FeatureFlagsProxy) SyncFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SyncableFlag
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -158,17 +170,20 @@ func (p *FeatureFlagsProxy) SyncFlags(
 	if _count >= 0 {
 		_result = make([]SyncableFlag, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -256,6 +271,9 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -343,6 +361,9 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -438,6 +459,18 @@ func (p *FeatureFlagsProxy) QueryFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SyncableFlag
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -450,17 +483,20 @@ func (p *FeatureFlagsProxy) QueryFlags(
 	if _count >= 0 {
 		_result = make([]SyncableFlag, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -542,6 +578,9 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -623,6 +662,9 @@ func (p *FeatureFlagsProxy) ResetFlag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -676,13 +718,15 @@ func (s *FeatureFlagsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFeatureFlagsSyncFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_flagList []SyncableFlag
 		{
 			_count, _err := _data.ReadInt32()
@@ -695,13 +739,15 @@ func (s *FeatureFlagsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_flagList = make([]SyncableFlag, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_flagList[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_flagList[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -709,6 +755,7 @@ func (s *FeatureFlagsStub) OnTransaction(
 		}
 		var _result []SyncableFlag
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SyncFlags(ctx, _arg_flagList)
 		_reply := parcel.New()
 		if _err != nil {
@@ -729,6 +776,8 @@ func (s *FeatureFlagsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFeatureFlagsRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IFeatureFlagsCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -740,6 +789,7 @@ func (s *FeatureFlagsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -761,6 +811,8 @@ func (s *FeatureFlagsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFeatureFlagsUnregisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IFeatureFlagsCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -772,6 +824,7 @@ func (s *FeatureFlagsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -793,6 +846,8 @@ func (s *FeatureFlagsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFeatureFlagsQueryFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_flagList []SyncableFlag
 		{
 			_count, _err := _data.ReadInt32()
@@ -805,13 +860,15 @@ func (s *FeatureFlagsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_flagList = make([]SyncableFlag, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_flagList[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_flagList[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -819,6 +876,7 @@ func (s *FeatureFlagsStub) OnTransaction(
 		}
 		var _result []SyncableFlag
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryFlags(ctx, _arg_flagList)
 		_reply := parcel.New()
 		if _err != nil {
@@ -839,6 +897,8 @@ func (s *FeatureFlagsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFeatureFlagsOverrideFlag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_flag SyncableFlag
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -852,6 +912,7 @@ func (s *FeatureFlagsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OverrideFlag(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -861,6 +922,8 @@ func (s *FeatureFlagsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFeatureFlagsResetFlag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_flag SyncableFlag
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -874,6 +937,7 @@ func (s *FeatureFlagsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResetFlag(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {

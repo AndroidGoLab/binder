@@ -130,6 +130,9 @@ func (p *AudioRecordProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -201,6 +204,9 @@ func (p *AudioRecordProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -276,6 +282,18 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outActiveMicrophones, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outActiveMicrophones []MicrophoneInfoFw
+		_outActiveMicrophones = _zero_outActiveMicrophones
+	}()
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -287,11 +305,16 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 		if _outCount0 >= 0 {
 			_outActiveMicrophones = make([]MicrophoneInfoFw, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _outActiveMicrophones, _err
-				}
-				if _err = _outActiveMicrophones[_i].UnmarshalParcel(_reply); _err != nil {
-					return _outActiveMicrophones, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _outActiveMicrophones, _err
+					}
+					if _present != 0 {
+						if _err = _outActiveMicrophones[_i].UnmarshalParcel(_reply); _err != nil {
+							return _outActiveMicrophones, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -311,11 +334,16 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 				if _outCount1 >= 0 {
 					_outActiveMicrophones = make([]MicrophoneInfoFw, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _outActiveMicrophones, _err
-						}
-						if _err = _outActiveMicrophones[_i].UnmarshalParcel(_reply); _err != nil {
-							return _outActiveMicrophones, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _outActiveMicrophones, _err
+							}
+							if _present != 0 {
+								if _err = _outActiveMicrophones[_i].UnmarshalParcel(_reply); _err != nil {
+									return _outActiveMicrophones, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -324,6 +352,7 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outActiveMicrophones, nil
 }
@@ -399,6 +428,9 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -474,6 +506,9 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneFieldDimension(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -553,6 +588,9 @@ func (p *AudioRecordProxy) ShareAudioHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -606,13 +644,15 @@ func (s *AudioRecordStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAudioRecordStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_event, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -621,6 +661,7 @@ func (s *AudioRecordStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx, _arg_event, _arg_triggerSession)
 		_reply := parcel.New()
 		if _err != nil {
@@ -630,7 +671,10 @@ func (s *AudioRecordStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioRecordStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -640,6 +684,8 @@ func (s *AudioRecordStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioRecordGetActiveMicrophones:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activeMicrophonesLen int
 		{
 			_outLen, _err := _data.ReadInt32()
@@ -653,6 +699,7 @@ func (s *AudioRecordStub) OnTransaction(
 		}
 		var _arg_activeMicrophones []MicrophoneInfoFw
 		var _err error
+		_decodeScope.Commit()
 		_arg_activeMicrophones, _err = s.Impl.GetActiveMicrophones(ctx, _arg_activeMicrophonesLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -671,10 +718,13 @@ func (s *AudioRecordStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioRecordSetPreferredMicrophoneDirection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_direction, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPreferredMicrophoneDirection(ctx, _arg_direction)
 		_reply := parcel.New()
 		if _err != nil {
@@ -684,10 +734,13 @@ func (s *AudioRecordStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioRecordSetPreferredMicrophoneFieldDimension:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_zoom, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPreferredMicrophoneFieldDimension(ctx, _arg_zoom)
 		_reply := parcel.New()
 		if _err != nil {
@@ -697,6 +750,8 @@ func (s *AudioRecordStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioRecordShareAudioHistory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sharedAudioPackageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -705,6 +760,7 @@ func (s *AudioRecordStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShareAudioHistory(ctx, _arg_sharedAudioPackageName, _arg_sharedAudioStartMs)
 		_reply := parcel.New()
 		if _err != nil {

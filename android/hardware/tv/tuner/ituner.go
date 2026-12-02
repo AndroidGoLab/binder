@@ -152,6 +152,18 @@ func (p *TunerProxy) GetFrontendIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -170,6 +182,7 @@ func (p *TunerProxy) GetFrontendIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -253,6 +266,18 @@ func (p *TunerProxy) OpenFrontendById(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IFrontend
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -261,6 +286,7 @@ func (p *TunerProxy) OpenFrontendById(
 	if _binder != nil {
 		_result = NewFrontendProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -344,6 +370,20 @@ func (p *TunerProxy) OpenDemux(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outDemuxId, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDemux
+		_result = _zero_result
+		var _zero_outDemuxId []int32
+		_outDemuxId = _zero_outDemuxId
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -396,6 +436,7 @@ func (p *TunerProxy) OpenDemux(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outDemuxId, nil
 }
@@ -467,6 +508,18 @@ func (p *TunerProxy) GetDemuxCaps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DemuxCapabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -477,6 +530,7 @@ func (p *TunerProxy) GetDemuxCaps(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -556,6 +610,18 @@ func (p *TunerProxy) OpenDescrambler(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDescrambler
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -564,6 +630,7 @@ func (p *TunerProxy) OpenDescrambler(
 	if _binder != nil {
 		_result = NewDescramblerProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -639,6 +706,18 @@ func (p *TunerProxy) GetFrontendInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result FrontendInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -649,6 +728,7 @@ func (p *TunerProxy) GetFrontendInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -720,6 +800,18 @@ func (p *TunerProxy) GetLnbIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -738,6 +830,7 @@ func (p *TunerProxy) GetLnbIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -821,6 +914,18 @@ func (p *TunerProxy) OpenLnbById(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ILnb
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -829,6 +934,7 @@ func (p *TunerProxy) OpenLnbById(
 	if _binder != nil {
 		_result = NewLnbProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -916,6 +1022,20 @@ func (p *TunerProxy) OpenLnbByName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outLnbId, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ILnb
+		_result = _zero_result
+		var _zero_outLnbId []int32
+		_outLnbId = _zero_outLnbId
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -968,6 +1088,7 @@ func (p *TunerProxy) OpenLnbByName(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outLnbId, nil
 }
@@ -1043,6 +1164,9 @@ func (p *TunerProxy) SetLna(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1122,6 +1246,9 @@ func (p *TunerProxy) SetMaxNumberOfFrontends(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1197,11 +1324,24 @@ func (p *TunerProxy) GetMaxNumberOfFrontends(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1273,11 +1413,24 @@ func (p *TunerProxy) IsLnaSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1349,6 +1502,18 @@ func (p *TunerProxy) GetDemuxIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1367,6 +1532,7 @@ func (p *TunerProxy) GetDemuxIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1450,6 +1616,18 @@ func (p *TunerProxy) OpenDemuxById(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDemux
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1458,6 +1636,7 @@ func (p *TunerProxy) OpenDemuxById(
 	if _binder != nil {
 		_result = NewDemuxProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1533,6 +1712,18 @@ func (p *TunerProxy) GetDemuxInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DemuxInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1543,6 +1734,7 @@ func (p *TunerProxy) GetDemuxInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1616,15 +1808,18 @@ func (s *TunerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITunerGetFrontendIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFrontendIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1640,11 +1835,14 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerOpenFrontendById:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IFrontend
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenFrontendById(ctx, _arg_frontendId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1669,6 +1867,8 @@ func (s *TunerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerOpenDemux:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_demuxIdLen int
 		{
 			_outLen, _err := _data.ReadInt32()
@@ -1683,6 +1883,7 @@ func (s *TunerStub) OnTransaction(
 		var _result IDemux
 		var _arg_demuxId []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_demuxId, _err = s.Impl.OpenDemux(ctx, _arg_demuxIdLen)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1713,8 +1914,11 @@ func (s *TunerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerGetDemuxCaps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result DemuxCapabilities
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDemuxCaps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1728,8 +1932,11 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerOpenDescrambler:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IDescrambler
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenDescrambler(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1754,11 +1961,14 @@ func (s *TunerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerGetFrontendInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result FrontendInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFrontendInfo(ctx, _arg_frontendId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1772,8 +1982,11 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerGetLnbIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLnbIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1789,11 +2002,14 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerOpenLnbById:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lnbId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ILnb
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenLnbById(ctx, _arg_lnbId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1818,6 +2034,8 @@ func (s *TunerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerOpenLnbByName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lnbName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1835,6 +2053,7 @@ func (s *TunerStub) OnTransaction(
 		}
 		var _result ILnb
 		var _arg_lnbId []int32
+		_decodeScope.Commit()
 		_result, _arg_lnbId, _err = s.Impl.OpenLnbByName(ctx, _arg_lnbName, _arg_lnbIdLen)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1865,10 +2084,13 @@ func (s *TunerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerSetLna:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bEnable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLna(ctx, _arg_bEnable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1878,6 +2100,8 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerSetMaxNumberOfFrontends:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_frontendType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1887,6 +2111,7 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMaxNumberOfFrontends(ctx, _arg_frontendType, _arg_maxNumber)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1896,12 +2121,15 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerGetMaxNumberOfFrontends:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_frontendType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_frontendType := FrontendType(_raw_frontendType)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxNumberOfFrontends(ctx, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1912,8 +2140,11 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITunerIsLnaSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLnaSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1924,8 +2155,11 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerGetDemuxIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDemuxIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1941,11 +2175,14 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerOpenDemuxById:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_demuxId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IDemux
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenDemuxById(ctx, _arg_demuxId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1970,11 +2207,14 @@ func (s *TunerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerGetDemuxInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_demuxId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DemuxInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDemuxInfo(ctx, _arg_demuxId)
 		_reply := parcel.New()
 		if _err != nil {

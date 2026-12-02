@@ -138,6 +138,9 @@ func (p *WifiRttControllerProxy) DisableResponder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -237,6 +240,9 @@ func (p *WifiRttControllerProxy) EnableResponder(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -316,6 +322,18 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IWifiStaIface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -324,6 +342,7 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 	if _binder != nil {
 		_result = NewWifiStaIfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -395,6 +414,18 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result RttCapabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -405,6 +436,7 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -476,6 +508,18 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result RttResponder
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -486,6 +530,7 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -581,6 +626,9 @@ func (p *WifiRttControllerProxy) RangeCancel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -676,6 +724,9 @@ func (p *WifiRttControllerProxy) RangeRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -763,6 +814,9 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -848,6 +902,9 @@ func (p *WifiRttControllerProxy) SetLci(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -933,6 +990,9 @@ func (p *WifiRttControllerProxy) SetLcr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -994,17 +1054,20 @@ func (s *WifiRttControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWifiRttControllerDisableResponder:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableResponder(ctx, _arg_cmdId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1014,6 +1077,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiRttControllerEnableResponder:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1046,6 +1111,7 @@ func (s *WifiRttControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableResponder(ctx, _arg_cmdId, _arg_channelHint, _arg_maxDurationInSeconds, _arg_info)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1055,8 +1121,11 @@ func (s *WifiRttControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiRttControllerGetBoundIface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWifiStaIface
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBoundIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1081,8 +1150,11 @@ func (s *WifiRttControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiRttControllerGetCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result RttCapabilities
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1096,8 +1168,11 @@ func (s *WifiRttControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiRttControllerGetResponderInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result RttResponder
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetResponderInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1111,6 +1186,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiRttControllerRangeCancel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1127,18 +1204,21 @@ func (s *WifiRttControllerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_addrs = make([]MacAddress, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_addrs[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_addrs[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RangeCancel(ctx, _arg_cmdId, _arg_addrs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1148,6 +1228,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiRttControllerRangeRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1164,18 +1246,21 @@ func (s *WifiRttControllerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_rttConfigs = make([]RttConfig, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_rttConfigs[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_rttConfigs[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RangeRequest(ctx, _arg_cmdId, _arg_rttConfigs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1185,6 +1270,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiRttControllerRegisterEventCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IWifiRttControllerEventCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1196,6 +1283,7 @@ func (s *WifiRttControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterEventCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1217,6 +1305,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiRttControllerSetLci:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1233,6 +1323,7 @@ func (s *WifiRttControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLci(ctx, _arg_cmdId, _arg_lci)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1242,6 +1333,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiRttControllerSetLcr:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1258,6 +1351,7 @@ func (s *WifiRttControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLcr(ctx, _arg_cmdId, _arg_lcr)
 		_reply := parcel.New()
 		if _err != nil {

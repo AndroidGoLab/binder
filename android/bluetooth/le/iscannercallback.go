@@ -459,13 +459,15 @@ func (s *ScannerCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIScannerCallbackOnScannerRegistered:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -474,9 +476,12 @@ func (s *ScannerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnScannerRegistered(ctx, _arg_status, _arg_scannerId)
 		return nil, _err
 	case TransactionIScannerCallbackOnScanResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_scanResult ScanResult
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -490,9 +495,12 @@ func (s *ScannerCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnScanResult(ctx, _arg_scanResult)
 		return nil, _err
 	case TransactionIScannerCallbackOnBatchScanResults:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_batchResults []ScanResult
 		{
 			_count, _err := _data.ReadInt32()
@@ -505,22 +513,27 @@ func (s *ScannerCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_batchResults = make([]ScanResult, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_batchResults[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_batchResults[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBatchScanResults(ctx, _arg_batchResults)
 		return nil, _err
 	case TransactionIScannerCallbackOnFoundOrLost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_onFound, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -537,13 +550,17 @@ func (s *ScannerCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFoundOrLost(ctx, _arg_onFound, _arg_scanResult)
 		return nil, _err
 	case TransactionIScannerCallbackOnScanManagerErrorCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnScanManagerErrorCallback(ctx, _arg_errorCode)
 		return nil, _err
 	default:

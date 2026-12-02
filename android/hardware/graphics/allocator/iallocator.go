@@ -132,6 +132,18 @@ func (p *AllocatorProxy) Allocate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AllocationResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -142,6 +154,7 @@ func (p *AllocatorProxy) Allocate(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -227,6 +240,18 @@ func (p *AllocatorProxy) Allocate2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AllocationResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -237,6 +262,7 @@ func (p *AllocatorProxy) Allocate2(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -318,11 +344,24 @@ func (p *AllocatorProxy) IsSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -394,11 +433,24 @@ func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -448,13 +500,15 @@ func (s *AllocatorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAllocatorAllocate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_descriptor []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -468,6 +522,7 @@ func (s *AllocatorStub) OnTransaction(
 			return nil, _err
 		}
 		var _result AllocationResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Allocate(ctx, _arg_descriptor, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -481,6 +536,8 @@ func (s *AllocatorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAllocatorAllocate2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_descriptor BufferDescriptorInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -498,6 +555,7 @@ func (s *AllocatorStub) OnTransaction(
 			return nil, _err
 		}
 		var _result AllocationResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Allocate2(ctx, _arg_descriptor, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -511,6 +569,8 @@ func (s *AllocatorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAllocatorIsSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_descriptor BufferDescriptorInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -525,6 +585,7 @@ func (s *AllocatorStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSupported(ctx, _arg_descriptor)
 		_reply := parcel.New()
 		if _err != nil {
@@ -535,8 +596,11 @@ func (s *AllocatorStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAllocatorGetIMapperLibrarySuffix:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIMapperLibrarySuffix(ctx)
 		_reply := parcel.New()
 		if _err != nil {

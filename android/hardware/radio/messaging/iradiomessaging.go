@@ -1829,13 +1829,15 @@ func (s *RadioMessagingStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioMessagingAcknowledgeIncomingGsmSmsWithPdu:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1848,9 +1850,12 @@ func (s *RadioMessagingStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeIncomingGsmSmsWithPdu(ctx, _arg_serial, _arg_success, _arg_ackPdu)
 		return nil, _err
 	case TransactionIRadioMessagingAcknowledgeLastIncomingCdmaSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1867,9 +1872,12 @@ func (s *RadioMessagingStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeLastIncomingCdmaSms(ctx, _arg_serial, _arg_smsAck)
 		return nil, _err
 	case TransactionIRadioMessagingAcknowledgeLastIncomingGsmSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1883,9 +1891,12 @@ func (s *RadioMessagingStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_cause := SmsAcknowledgeFailCause(_raw_cause)
+		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeLastIncomingGsmSms(ctx, _arg_serial, _arg_success, _arg_cause)
 		return nil, _err
 	case TransactionIRadioMessagingDeleteSmsOnRuim:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1894,9 +1905,12 @@ func (s *RadioMessagingStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteSmsOnRuim(ctx, _arg_serial, _arg_index)
 		return nil, _err
 	case TransactionIRadioMessagingDeleteSmsOnSim:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1905,30 +1919,42 @@ func (s *RadioMessagingStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteSmsOnSim(ctx, _arg_serial, _arg_index)
 		return nil, _err
 	case TransactionIRadioMessagingGetCdmaBroadcastConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetCdmaBroadcastConfig(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioMessagingGetGsmBroadcastConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetGsmBroadcastConfig(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioMessagingGetSmscAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetSmscAddress(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioMessagingReportSmsMemoryStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1937,13 +1963,19 @@ func (s *RadioMessagingStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportSmsMemoryStatus(ctx, _arg_serial, _arg_available)
 		return nil, _err
 	case TransactionIRadioMessagingResponseAcknowledgement:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioMessagingSendCdmaSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1960,9 +1992,12 @@ func (s *RadioMessagingStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendCdmaSms(ctx, _arg_serial, _arg_sms)
 		return nil, _err
 	case TransactionIRadioMessagingSendCdmaSmsExpectMore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1979,9 +2014,12 @@ func (s *RadioMessagingStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendCdmaSmsExpectMore(ctx, _arg_serial, _arg_sms)
 		return nil, _err
 	case TransactionIRadioMessagingSendImsSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1998,9 +2036,12 @@ func (s *RadioMessagingStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendImsSms(ctx, _arg_serial, _arg_message)
 		return nil, _err
 	case TransactionIRadioMessagingSendSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2017,9 +2058,12 @@ func (s *RadioMessagingStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendSms(ctx, _arg_serial, _arg_message)
 		return nil, _err
 	case TransactionIRadioMessagingSendSmsExpectMore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2036,9 +2080,12 @@ func (s *RadioMessagingStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendSmsExpectMore(ctx, _arg_serial, _arg_message)
 		return nil, _err
 	case TransactionIRadioMessagingSetCdmaBroadcastActivation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2047,9 +2094,12 @@ func (s *RadioMessagingStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCdmaBroadcastActivation(ctx, _arg_serial, _arg_activate)
 		return nil, _err
 	case TransactionIRadioMessagingSetCdmaBroadcastConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2066,21 +2116,26 @@ func (s *RadioMessagingStub) OnTransaction(
 			if _count >= 0 {
 				_arg_configInfo = make([]CdmaBroadcastSmsConfigInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_configInfo[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_configInfo[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCdmaBroadcastConfig(ctx, _arg_serial, _arg_configInfo)
 		return nil, _err
 	case TransactionIRadioMessagingSetGsmBroadcastActivation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2089,9 +2144,12 @@ func (s *RadioMessagingStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetGsmBroadcastActivation(ctx, _arg_serial, _arg_activate)
 		return nil, _err
 	case TransactionIRadioMessagingSetGsmBroadcastConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2108,21 +2166,26 @@ func (s *RadioMessagingStub) OnTransaction(
 			if _count >= 0 {
 				_arg_configInfo = make([]GsmBroadcastSmsConfigInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_configInfo[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_configInfo[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetGsmBroadcastConfig(ctx, _arg_serial, _arg_configInfo)
 		return nil, _err
 	case TransactionIRadioMessagingSetResponseFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_radioMessagingResponse IRadioMessagingResponse
 		{
 			_radioMessagingResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2144,9 +2207,12 @@ func (s *RadioMessagingStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioMessagingResponse, _arg_radioMessagingIndication)
 		return nil, _err
 	case TransactionIRadioMessagingSetSmscAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2155,9 +2221,12 @@ func (s *RadioMessagingStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSmscAddress(ctx, _arg_serial, _arg_smsc)
 		return nil, _err
 	case TransactionIRadioMessagingWriteSmsToRuim:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2174,9 +2243,12 @@ func (s *RadioMessagingStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.WriteSmsToRuim(ctx, _arg_serial, _arg_cdmaSms)
 		return nil, _err
 	case TransactionIRadioMessagingWriteSmsToSim:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2193,6 +2265,7 @@ func (s *RadioMessagingStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.WriteSmsToSim(ctx, _arg_serial, _arg_smsWriteArgs)
 		return nil, _err
 	default:

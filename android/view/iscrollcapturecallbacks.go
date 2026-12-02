@@ -284,17 +284,22 @@ func (s *ScrollCaptureCallbacksStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIScrollCaptureCallbacksOnCaptureStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureStarted(ctx)
 		return nil, _err
 	case TransactionIScrollCaptureCallbacksOnImageRequestCompleted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -311,10 +316,14 @@ func (s *ScrollCaptureCallbacksStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnImageRequestCompleted(ctx, _arg_flags, _arg_capturedArea)
 		return nil, _err
 	case TransactionIScrollCaptureCallbacksOnCaptureEnded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureEnded(ctx)
 		return nil, _err
 	default:

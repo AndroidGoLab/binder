@@ -457,20 +457,25 @@ func (s *TrustListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITrustListenerOnEnabledTrustAgentsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnEnabledTrustAgentsChanged(ctx)
 		return nil, _err
 	case TransactionITrustListenerOnTrustChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -505,9 +510,12 @@ func (s *TrustListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTrustChanged(ctx, _arg_enabled, _arg_newlyUnlocked, _arg_flags, _arg_trustGrantedMessages)
 		return nil, _err
 	case TransactionITrustListenerOnTrustManagedChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_managed, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -515,16 +523,22 @@ func (s *TrustListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTrustManagedChanged(ctx, _arg_managed)
 		return nil, _err
 	case TransactionITrustListenerOnTrustError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTrustError(ctx, _arg_message)
 		return nil, _err
 	case TransactionITrustListenerOnIsActiveUnlockRunningChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isRunning, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -532,6 +546,7 @@ func (s *TrustListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnIsActiveUnlockRunningChanged(ctx, _arg_isRunning)
 		return nil, _err
 	default:

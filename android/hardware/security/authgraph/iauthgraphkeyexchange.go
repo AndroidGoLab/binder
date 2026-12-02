@@ -116,6 +116,18 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SessionInitiationInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -126,6 +138,7 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -233,6 +246,18 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeInitResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -243,6 +268,7 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -370,6 +396,18 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SessionInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -380,6 +418,7 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -481,6 +520,18 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Arc
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -493,17 +544,20 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	if _count >= 0 {
 		_result = make([]Arc, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -553,15 +607,18 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAuthGraphKeyExchangeCreate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result SessionInitiationInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Create(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -575,6 +632,8 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAuthGraphKeyExchangeInit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_peerPubKey PubKey
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -612,6 +671,7 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 			return nil, _err
 		}
 		var _result KeInitResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Init(ctx, _arg_peerPubKey, _arg_peerId, _arg_peerNonce, _arg_peerVersion)
 		_reply := parcel.New()
 		if _err != nil {
@@ -625,6 +685,8 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAuthGraphKeyExchangeFinish:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_peerPubKey PubKey
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -686,6 +748,7 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 			}
 		}
 		var _result SessionInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Finish(ctx, _arg_peerPubKey, _arg_peerId, _arg_peerSignature, _arg_peerNonce, _arg_peerVersion, _arg_ownKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -699,6 +762,8 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAuthGraphKeyExchangeAuthenticationComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_peerSignature SessionIdSignature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -723,13 +788,15 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 			if _count >= 0 {
 				_arg_sharedKeys = make([]Arc, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_sharedKeys[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_sharedKeys[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -737,6 +804,7 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 		}
 		var _result []Arc
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AuthenticationComplete(ctx, _arg_peerSignature, _arg_sharedKeys)
 		_reply := parcel.New()
 		if _err != nil {

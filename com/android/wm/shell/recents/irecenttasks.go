@@ -272,6 +272,18 @@ func (p *RecentTasksProxy) GetRecentTasks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []util.GroupedRecentTaskInfo
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -285,6 +297,7 @@ func (p *RecentTasksProxy) GetRecentTasks(
 			_result = []util.GroupedRecentTaskInfo{}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -360,6 +373,18 @@ func (p *RecentTasksProxy) GetRunningTasks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []app.ActivityManagerRunningTaskInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -372,17 +397,20 @@ func (p *RecentTasksProxy) GetRunningTasks(
 	if _count >= 0 {
 		_result = make([]app.ActivityManagerRunningTaskInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -540,13 +568,15 @@ func (s *RecentTasksStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRecentTasksRegisterRecentTasksListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IRecentTasksListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -558,9 +588,12 @@ func (s *RecentTasksStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterRecentTasksListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIRecentTasksUnregisterRecentTasksListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IRecentTasksListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -572,9 +605,12 @@ func (s *RecentTasksStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterRecentTasksListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIRecentTasksGetRecentTasks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_maxNum, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -587,6 +623,7 @@ func (s *RecentTasksStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []util.GroupedRecentTaskInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -604,11 +641,14 @@ func (s *RecentTasksStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRecentTasksGetRunningTasks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_maxNum, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []app.ActivityManagerRunningTaskInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRunningTasks(ctx, _arg_maxNum)
 		_reply := parcel.New()
 		if _err != nil {
@@ -629,6 +669,8 @@ func (s *RecentTasksStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRecentTasksStartRecentsTransition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -686,6 +728,7 @@ func (s *RecentTasksStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartRecentsTransition(ctx, _arg_intent, _arg_fillIn, _arg_options, _arg_appThread, _arg_listener)
 		return nil, _err
 	default:

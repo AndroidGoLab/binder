@@ -154,6 +154,9 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -241,6 +244,9 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -319,6 +325,9 @@ func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -397,6 +406,9 @@ func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -475,6 +487,9 @@ func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -553,6 +568,9 @@ func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -624,6 +642,18 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []app.HotspotNetwork
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -637,6 +667,7 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 			_result = []app.HotspotNetwork{}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -708,6 +739,18 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []app.KnownNetwork
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -721,6 +764,7 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 			_result = []app.KnownNetwork{}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -792,6 +836,18 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *app.SharedConnectivitySettingsState
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -802,6 +858,7 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -873,6 +930,18 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *app.HotspotNetworkConnectionStatus
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -883,6 +952,7 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -954,6 +1024,18 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *app.KnownNetworkConnectionStatus
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -964,6 +1046,7 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1027,13 +1110,15 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISharedConnectivityServiceRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ISharedConnectivityCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1045,6 +1130,7 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1066,6 +1152,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISharedConnectivityServiceUnregisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ISharedConnectivityCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1077,6 +1165,7 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1098,6 +1187,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISharedConnectivityServiceConnectHotspotNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network *app.HotspotNetwork
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1109,6 +1200,7 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ConnectHotspotNetwork(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1118,6 +1210,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceDisconnectHotspotNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network *app.HotspotNetwork
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1129,6 +1223,7 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DisconnectHotspotNetwork(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1138,6 +1233,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceConnectKnownNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network *app.KnownNetwork
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1149,6 +1246,7 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ConnectKnownNetwork(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1158,6 +1256,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceForgetKnownNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_network *app.KnownNetwork
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1169,6 +1269,7 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ForgetKnownNetwork(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1178,8 +1279,11 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetHotspotNetworks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []app.HotspotNetwork
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHotspotNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1197,8 +1301,11 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetKnownNetworks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []app.KnownNetwork
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKnownNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1216,8 +1323,11 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetSettingsState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result *app.SharedConnectivitySettingsState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSettingsState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1231,8 +1341,11 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetHotspotNetworkConnectionStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result *app.HotspotNetworkConnectionStatus
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHotspotNetworkConnectionStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1246,8 +1359,11 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetKnownNetworkConnectionStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result *app.KnownNetworkConnectionStatus
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKnownNetworkConnectionStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {

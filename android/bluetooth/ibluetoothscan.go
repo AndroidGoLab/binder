@@ -180,6 +180,9 @@ func (p *BluetoothScanProxy) RegisterScanner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -273,6 +276,9 @@ func (p *BluetoothScanProxy) UnregisterScanner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -396,6 +402,9 @@ func (p *BluetoothScanProxy) StartScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -525,6 +534,9 @@ func (p *BluetoothScanProxy) RegisterPiAndStartScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -618,6 +630,9 @@ func (p *BluetoothScanProxy) StopScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -717,6 +732,9 @@ func (p *BluetoothScanProxy) StopScanForIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -810,6 +828,9 @@ func (p *BluetoothScanProxy) FlushPendingBatchResults(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -925,6 +946,9 @@ func (p *BluetoothScanProxy) RegisterSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1022,6 +1046,9 @@ func (p *BluetoothScanProxy) UnregisterSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1129,6 +1156,9 @@ func (p *BluetoothScanProxy) TransferSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1244,6 +1274,9 @@ func (p *BluetoothScanProxy) TransferSetInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1333,11 +1366,24 @@ func (p *BluetoothScanProxy) NumHwTrackFiltersAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1403,13 +1449,15 @@ func (s *BluetoothScanStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothScanRegisterScanner:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback le.IScannerCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1445,6 +1493,7 @@ func (s *BluetoothScanStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterScanner(ctx, _arg_callback, _arg_workSource, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1466,6 +1515,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanUnregisterScanner:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_scannerId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1482,6 +1533,7 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterScanner(ctx, _arg_scannerId, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1503,6 +1555,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanStartScan:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_scannerId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1531,13 +1585,15 @@ func (s *BluetoothScanStub) OnTransaction(
 			if _count >= 0 {
 				_arg_filters = make([]le.ScanFilter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_filters[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_filters[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1555,6 +1611,7 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartScan(ctx, _arg_scannerId, _arg_settings, _arg_filters, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1576,6 +1633,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanRegisterPiAndStartScan:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1612,13 +1671,15 @@ func (s *BluetoothScanStub) OnTransaction(
 			if _count >= 0 {
 				_arg_filters = make([]le.ScanFilter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_filters[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_filters[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1637,6 +1698,7 @@ func (s *BluetoothScanStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterPiAndStartScan(ctx, _arg_intent, _arg_settings, _arg_filters, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1658,6 +1720,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanStopScan:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_scannerId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1674,6 +1738,7 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopScan(ctx, _arg_scannerId, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1695,6 +1760,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanStopScanForIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1720,6 +1787,7 @@ func (s *BluetoothScanStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopScanForIntent(ctx, _arg_intent, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1741,6 +1809,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanFlushPendingBatchResults:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_scannerId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1757,6 +1827,7 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FlushPendingBatchResults(ctx, _arg_scannerId, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1778,6 +1849,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanRegisterSync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_scanResult le.ScanResult
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1820,6 +1893,7 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterSync(ctx, _arg_scanResult, _arg_skip, _arg_timeout, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1841,6 +1915,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanUnregisterSync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback le.IPeriodicAdvertisingCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1864,6 +1940,7 @@ func (s *BluetoothScanStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterSync(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1885,6 +1962,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanTransferSync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bda BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1917,6 +1996,7 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TransferSync(ctx, _arg_bda, _arg_serviceData, _arg_syncHandle, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1938,6 +2018,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanTransferSetInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bda BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1980,6 +2062,7 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TransferSetInfo(ctx, _arg_bda, _arg_serviceData, _arg_advertisingHandle, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2001,6 +2084,8 @@ func (s *BluetoothScanStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothScanNumHwTrackFiltersAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attributionSource content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2015,6 +2100,7 @@ func (s *BluetoothScanStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.NumHwTrackFiltersAvailable(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true

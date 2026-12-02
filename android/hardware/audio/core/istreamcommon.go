@@ -126,6 +126,9 @@ func (p *StreamCommonProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -197,6 +200,9 @@ func (p *StreamCommonProxy) PrepareToClose(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -272,6 +278,9 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -357,6 +366,18 @@ func (p *StreamCommonProxy) GetVendorParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []VendorParameter
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -369,17 +390,20 @@ func (p *StreamCommonProxy) GetVendorParameters(
 	if _count >= 0 {
 		_result = make([]VendorParameter, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -475,6 +499,9 @@ func (p *StreamCommonProxy) SetVendorParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -562,6 +589,9 @@ func (p *StreamCommonProxy) AddEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -649,6 +679,9 @@ func (p *StreamCommonProxy) RemoveEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -704,14 +737,17 @@ func (s *StreamCommonStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIStreamCommonClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -721,7 +757,10 @@ func (s *StreamCommonStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamCommonPrepareToClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareToClose(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -731,10 +770,13 @@ func (s *StreamCommonStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamCommonUpdateHwAvSyncId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hwAvSyncId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateHwAvSyncId(ctx, _arg_hwAvSyncId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -744,6 +786,8 @@ func (s *StreamCommonStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamCommonGetVendorParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ids []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -765,6 +809,7 @@ func (s *StreamCommonStub) OnTransaction(
 		}
 		var _result []VendorParameter
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVendorParameters(ctx, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {
@@ -783,6 +828,8 @@ func (s *StreamCommonStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStreamCommonSetVendorParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parameters []VendorParameter
 		{
 			_count, _err := _data.ReadInt32()
@@ -795,13 +842,15 @@ func (s *StreamCommonStub) OnTransaction(
 			if _count >= 0 {
 				_arg_parameters = make([]VendorParameter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_parameters[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_parameters[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -811,6 +860,7 @@ func (s *StreamCommonStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVendorParameters(ctx, _arg_parameters, _arg_async)
 		_reply := parcel.New()
 		if _err != nil {
@@ -820,6 +870,8 @@ func (s *StreamCommonStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamCommonAddEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_effect audioEffect.IEffect
 		{
 			_effectBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -831,6 +883,7 @@ func (s *StreamCommonStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddEffect(ctx, _arg_effect)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -852,6 +905,8 @@ func (s *StreamCommonStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStreamCommonRemoveEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_effect audioEffect.IEffect
 		{
 			_effectBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -863,6 +918,7 @@ func (s *StreamCommonStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveEffect(ctx, _arg_effect)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -134,6 +134,9 @@ func (p *DumpstateProxy) PreDumpUiData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -248,6 +251,9 @@ func (p *DumpstateProxy) StartBugreport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -326,6 +332,9 @@ func (p *DumpstateProxy) CancelBugreport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -435,6 +444,9 @@ func (p *DumpstateProxy) RetrieveBugreport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -484,17 +496,20 @@ func (s *DumpstateStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDumpstatePreDumpUiData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PreDumpUiData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -504,17 +519,19 @@ func (s *DumpstateStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDumpstateStartBugreport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_arg_bugreportFd, _err := _data.ReadFileDescriptor()
+		_arg_bugreportFd, _err := _data.ReadTypedFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
-		_arg_screenshotFd, _err := _data.ReadFileDescriptor()
+		_arg_screenshotFd, _err := _data.ReadTypedFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -540,6 +557,7 @@ func (s *DumpstateStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartBugreport(ctx, _arg_bugreportFd, _arg_screenshotFd, _arg_bugreportMode, _arg_bugreportFlags, _arg_listener, _arg_isScreenshotRequested)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -561,6 +579,8 @@ func (s *DumpstateStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDumpstateCancelBugreport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -568,6 +588,7 @@ func (s *DumpstateStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelBugreport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -577,6 +598,8 @@ func (s *DumpstateStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDumpstateRetrieveBugreport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -586,7 +609,7 @@ func (s *DumpstateStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_arg_bugreportFd, _err := _data.ReadFileDescriptor()
+		_arg_bugreportFd, _err := _data.ReadTypedFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -608,6 +631,7 @@ func (s *DumpstateStub) OnTransaction(
 				_arg_listener = NewDumpstateListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RetrieveBugreport(ctx, _arg_bugreportFd, _arg_bugreportFile, _arg_keepBugreportOnRetrieval, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true

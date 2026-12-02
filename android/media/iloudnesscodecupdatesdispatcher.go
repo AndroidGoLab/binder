@@ -154,13 +154,15 @@ func (s *LoudnessCodecUpdatesDispatcherStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -177,6 +179,7 @@ func (s *LoudnessCodecUpdatesDispatcherStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchLoudnessCodecParameterChange(ctx, _arg_sessionId, _arg_params)
 		return nil, _err
 	default:

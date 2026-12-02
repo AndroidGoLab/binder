@@ -1327,13 +1327,15 @@ func (s *InCallServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInCallServiceSetInCallAdapter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inCallAdapter IInCallAdapter
 		{
 			_inCallAdapterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1345,9 +1347,12 @@ func (s *InCallServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetInCallAdapter(ctx, _arg_inCallAdapter)
 		return nil, _err
 	case TransactionIInCallServiceAddCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_call androidTelecom.ParcelableCall
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1361,9 +1366,12 @@ func (s *InCallServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddCall(ctx, _arg_call)
 		return nil, _err
 	case TransactionIInCallServiceUpdateCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_call androidTelecom.ParcelableCall
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1377,9 +1385,12 @@ func (s *InCallServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCall(ctx, _arg_call)
 		return nil, _err
 	case TransactionIInCallServiceSetPostDial:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1388,9 +1399,12 @@ func (s *InCallServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPostDial(ctx, _arg_callId, _arg_remaining)
 		return nil, _err
 	case TransactionIInCallServiceSetPostDialWait:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1399,9 +1413,12 @@ func (s *InCallServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPostDialWait(ctx, _arg_callId, _arg_remaining)
 		return nil, _err
 	case TransactionIInCallServiceOnCallAudioStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callAudioState androidTelecom.CallAudioState
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1415,9 +1432,12 @@ func (s *InCallServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCallAudioStateChanged(ctx, _arg_callAudioState)
 		return nil, _err
 	case TransactionIInCallServiceOnCallEndpointChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callEndpoint androidTelecom.CallEndpoint
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1431,9 +1451,12 @@ func (s *InCallServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCallEndpointChanged(ctx, _arg_callEndpoint)
 		return nil, _err
 	case TransactionIInCallServiceOnAvailableCallEndpointsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_availableCallEndpoints []androidTelecom.CallEndpoint
 		{
 			_count, _err := _data.ReadInt32()
@@ -1446,47 +1469,64 @@ func (s *InCallServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_availableCallEndpoints = make([]androidTelecom.CallEndpoint, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_availableCallEndpoints[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_availableCallEndpoints[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAvailableCallEndpointsChanged(ctx, _arg_availableCallEndpoints)
 		return nil, _err
 	case TransactionIInCallServiceOnMuteStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isMuted, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnMuteStateChanged(ctx, _arg_isMuted)
 		return nil, _err
 	case TransactionIInCallServiceBringToForeground:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_showDialpad, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.BringToForeground(ctx, _arg_showDialpad)
 		return nil, _err
 	case TransactionIInCallServiceOnCanAddCallChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_canAddCall, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCanAddCallChanged(ctx, _arg_canAddCall)
 		return nil, _err
 	case TransactionIInCallServiceSilenceRinger:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SilenceRinger(ctx)
 		return nil, _err
 	case TransactionIInCallServiceOnConnectionEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1507,9 +1547,12 @@ func (s *InCallServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectionEvent(ctx, _arg_callId, _arg_event, _arg_extras)
 		return nil, _err
 	case TransactionIInCallServiceOnRttUpgradeRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1518,9 +1561,12 @@ func (s *InCallServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRttUpgradeRequest(ctx, _arg_callId, _arg_id)
 		return nil, _err
 	case TransactionIInCallServiceOnRttInitiationFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1529,9 +1575,12 @@ func (s *InCallServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRttInitiationFailure(ctx, _arg_callId, _arg_reason)
 		return nil, _err
 	case TransactionIInCallServiceOnHandoverFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1540,13 +1589,17 @@ func (s *InCallServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnHandoverFailed(ctx, _arg_callId, _arg_error_)
 		return nil, _err
 	case TransactionIInCallServiceOnHandoverComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnHandoverComplete(ctx, _arg_callId)
 		return nil, _err
 	default:

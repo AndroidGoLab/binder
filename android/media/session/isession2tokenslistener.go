@@ -155,13 +155,15 @@ func (s *Session2TokensListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISession2TokensListenerOnSession2TokensChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tokens []types.Session2Token
 		{
 			_marker, _err := _data.ReadInt32()
@@ -176,6 +178,7 @@ func (s *Session2TokensListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSession2TokensChanged(ctx, _arg_tokens)
 		return nil, _err
 	default:

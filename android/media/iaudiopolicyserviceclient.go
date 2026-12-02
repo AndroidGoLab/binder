@@ -628,13 +628,15 @@ func (s *AudioPolicyServiceClientStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAudioPolicyServiceClientOnAudioVolumeGroupChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_group, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -643,17 +645,26 @@ func (s *AudioPolicyServiceClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAudioVolumeGroupChanged(ctx, _arg_group, _arg_flags)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnAudioPortListUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAudioPortListUpdate(ctx)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnAudioPatchListUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAudioPatchListUpdate(ctx)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_regId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -662,9 +673,12 @@ func (s *AudioPolicyServiceClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDynamicPolicyMixStateUpdate(ctx, _arg_regId, _arg_state)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnRecordingConfigurationUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_event, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -705,13 +719,15 @@ func (s *AudioPolicyServiceClientStub) OnTransaction(
 			if _count >= 0 {
 				_arg_clientEffects = make([]EffectDescriptor, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_clientEffects[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_clientEffects[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -741,13 +757,15 @@ func (s *AudioPolicyServiceClientStub) OnTransaction(
 			if _count >= 0 {
 				_arg_effects = make([]EffectDescriptor, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_effects[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_effects[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -762,14 +780,21 @@ func (s *AudioPolicyServiceClientStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_source := common.AudioSource(_raw_source)
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecordingConfigurationUpdate(ctx, _arg_event, _arg_clientInfo, _arg_clientConfig, _arg_clientEffects, _arg_deviceConfig, _arg_effects, _arg_patchHandle, _arg_source)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnRoutingUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRoutingUpdated(ctx)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnVolumeRangeInitRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeRangeInitRequest(ctx)
 		return nil, _err
 	default:

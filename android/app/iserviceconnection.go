@@ -162,13 +162,15 @@ func (s *ServiceConnectionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIServiceConnectionConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_name content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -193,6 +195,7 @@ func (s *ServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Connected(ctx, _arg_name, _arg_service, _arg_dead)
 		return nil, _err
 	default:

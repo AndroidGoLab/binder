@@ -209,11 +209,24 @@ func (p *WifiStaIfaceProxy) GetName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -295,6 +308,9 @@ func (p *WifiStaIfaceProxy) ConfigureRoaming(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -366,6 +382,9 @@ func (p *WifiStaIfaceProxy) DisableLinkLayerStatsCollection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -441,6 +460,9 @@ func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -516,6 +538,9 @@ func (p *WifiStaIfaceProxy) EnableNdOffload(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -587,6 +612,18 @@ func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result StaApfPacketFilterCapabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -597,6 +634,7 @@ func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -668,6 +706,18 @@ func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result StaBackgroundScanCapabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -678,6 +728,7 @@ func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -749,11 +800,24 @@ func (p *WifiStaIfaceProxy) GetFeatureSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -825,6 +889,18 @@ func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []WifiDebugRxPacketFateReport
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -837,17 +913,20 @@ func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 	if _count >= 0 {
 		_result = make([]WifiDebugRxPacketFateReport, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -919,6 +998,18 @@ func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []WifiDebugTxPacketFateReport
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -931,17 +1022,20 @@ func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 	if _count >= 0 {
 		_result = make([]WifiDebugTxPacketFateReport, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1013,11 +1107,24 @@ func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1089,6 +1196,18 @@ func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result StaLinkLayerStats
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1099,6 +1218,7 @@ func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1170,6 +1290,18 @@ func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result StaRoamingCapabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1180,6 +1312,7 @@ func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1263,6 +1396,9 @@ func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1334,11 +1470,24 @@ func (p *WifiStaIfaceProxy) ReadApfPacketFilterData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1426,6 +1575,9 @@ func (p *WifiStaIfaceProxy) RegisterEventCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1509,6 +1661,9 @@ func (p *WifiStaIfaceProxy) SetMacAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1584,6 +1739,9 @@ func (p *WifiStaIfaceProxy) SetRoamingState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1659,6 +1817,9 @@ func (p *WifiStaIfaceProxy) SetScanMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1744,6 +1905,9 @@ func (p *WifiStaIfaceProxy) StartBackgroundScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1815,6 +1979,9 @@ func (p *WifiStaIfaceProxy) StartDebugPacketFateMonitoring(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1898,6 +2065,9 @@ func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2017,6 +2187,9 @@ func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2092,6 +2265,9 @@ func (p *WifiStaIfaceProxy) StopBackgroundScan(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2167,6 +2343,9 @@ func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2242,6 +2421,9 @@ func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2317,6 +2499,9 @@ func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2388,6 +2573,18 @@ func (p *WifiStaIfaceProxy) GetCachedScanData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CachedScanData
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2398,6 +2595,7 @@ func (p *WifiStaIfaceProxy) GetCachedScanData(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2469,6 +2667,18 @@ func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result TwtCapabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2479,6 +2689,7 @@ func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2564,6 +2775,9 @@ func (p *WifiStaIfaceProxy) TwtSessionSetup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2653,6 +2867,9 @@ func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2732,6 +2949,9 @@ func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2811,6 +3031,9 @@ func (p *WifiStaIfaceProxy) TwtSessionResume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2890,6 +3113,9 @@ func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2969,6 +3195,9 @@ func (p *WifiStaIfaceProxy) TwtSessionGetStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3080,15 +3309,18 @@ func (s *WifiStaIfaceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWifiStaIfaceGetName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3099,6 +3331,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIWifiStaIfaceConfigureRoaming:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config StaRoamingConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3112,6 +3346,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ConfigureRoaming(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3121,7 +3356,10 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceDisableLinkLayerStatsCollection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DisableLinkLayerStatsCollection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3131,10 +3369,13 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceEnableLinkLayerStatsCollection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_debug, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableLinkLayerStatsCollection(ctx, _arg_debug)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3144,10 +3385,13 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceEnableNdOffload:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableNdOffload(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3157,8 +3401,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetApfPacketFilterCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result StaApfPacketFilterCapabilities
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApfPacketFilterCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3172,8 +3419,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetBackgroundScanCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result StaBackgroundScanCapabilities
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackgroundScanCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3187,8 +3437,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetFeatureSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFeatureSet(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3199,8 +3452,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetDebugRxPacketFates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []WifiDebugRxPacketFateReport
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDebugRxPacketFates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3219,8 +3475,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetDebugTxPacketFates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []WifiDebugTxPacketFateReport
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDebugTxPacketFates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3239,8 +3498,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetFactoryMacAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFactoryMacAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3255,8 +3517,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetLinkLayerStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result StaLinkLayerStats
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLinkLayerStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3270,8 +3535,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetRoamingCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result StaRoamingCapabilities
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRoamingCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3285,6 +3553,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceInstallApfPacketFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_program []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3294,6 +3564,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 			_arg_program = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InstallApfPacketFilter(ctx, _arg_program)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3303,8 +3574,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceReadApfPacketFilterData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ReadApfPacketFilterData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3319,6 +3593,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceRegisterEventCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IWifiStaIfaceEventCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3330,6 +3606,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterEventCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3351,6 +3628,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiStaIfaceSetMacAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_mac []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -3360,6 +3639,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 			_arg_mac = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetMacAddress(ctx, _arg_mac)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3369,11 +3649,14 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceSetRoamingState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_state, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_state := StaRoamingState(_raw_state)
+		_decodeScope.Commit()
 		_err = s.Impl.SetRoamingState(ctx, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3383,10 +3666,13 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceSetScanMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetScanMode(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3396,6 +3682,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceStartBackgroundScan:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3412,6 +3700,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartBackgroundScan(ctx, _arg_cmdId, _arg_params)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3421,7 +3710,10 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceStartDebugPacketFateMonitoring:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartDebugPacketFateMonitoring(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3431,6 +3723,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceStartRssiMonitoring:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3443,6 +3737,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartRssiMonitoring(ctx, _arg_cmdId, _arg_maxRssi, _arg_minRssi)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3452,6 +3747,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceStartSendingKeepAlivePackets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3489,6 +3786,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartSendingKeepAlivePackets(ctx, _arg_cmdId, _arg_ipPacketData, _arg_etherType, _arg_srcAddress, _arg_dstAddress, _arg_periodInMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3498,10 +3796,13 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceStopBackgroundScan:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopBackgroundScan(ctx, _arg_cmdId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3511,10 +3812,13 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceStopRssiMonitoring:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopRssiMonitoring(ctx, _arg_cmdId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3524,10 +3828,13 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceStopSendingKeepAlivePackets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopSendingKeepAlivePackets(ctx, _arg_cmdId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3537,10 +3844,13 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceSetDtimMultiplier:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_multiplier, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDtimMultiplier(ctx, _arg_multiplier)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3550,8 +3860,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetCachedScanData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CachedScanData
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCachedScanData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3565,8 +3878,11 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceTwtGetCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result TwtCapabilities
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.TwtGetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3580,6 +3896,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceTwtSessionSetup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3596,6 +3914,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TwtSessionSetup(ctx, _arg_cmdId, _arg_twtRequest)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3605,6 +3924,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceTwtSessionUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3625,6 +3946,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TwtSessionUpdate(ctx, _arg_cmdId, _arg_sessionId, _arg_twtRequest)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3634,6 +3956,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceTwtSessionSuspend:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3642,6 +3966,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TwtSessionSuspend(ctx, _arg_cmdId, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3651,6 +3976,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceTwtSessionResume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3659,6 +3986,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TwtSessionResume(ctx, _arg_cmdId, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3668,6 +3996,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceTwtSessionTeardown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3676,6 +4006,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TwtSessionTeardown(ctx, _arg_cmdId, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3685,6 +4016,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceTwtSessionGetStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3693,6 +4026,7 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TwtSessionGetStats(ctx, _arg_cmdId, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {

@@ -130,6 +130,18 @@ func (p *ConnectionProxy) Fetch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []IConnectionFetchResult
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -142,17 +154,20 @@ func (p *ConnectionProxy) Fetch(
 	if _count >= 0 {
 		_result = make([]IConnectionFetchResult, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -224,6 +239,9 @@ func (p *ConnectionProxy) Sync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -269,13 +287,15 @@ func (s *ConnectionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIConnectionFetch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_fetchInfos []IConnectionFetchInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -288,13 +308,15 @@ func (s *ConnectionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_fetchInfos = make([]IConnectionFetchInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_fetchInfos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_fetchInfos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -302,6 +324,7 @@ func (s *ConnectionStub) OnTransaction(
 		}
 		var _result []IConnectionFetchResult
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Fetch(ctx, _arg_fetchInfos)
 		_reply := parcel.New()
 		if _err != nil {
@@ -320,7 +343,10 @@ func (s *ConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectionSync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Sync(ctx)
 		_reply := parcel.New()
 		if _err != nil {

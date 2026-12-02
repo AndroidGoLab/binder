@@ -178,11 +178,24 @@ func (p *JobSchedulerProxy) Schedule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -286,11 +299,24 @@ func (p *JobSchedulerProxy) Enqueue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -396,11 +422,24 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -480,6 +519,9 @@ func (p *JobSchedulerProxy) Cancel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -551,6 +593,9 @@ func (p *JobSchedulerProxy) CancelAll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -626,6 +671,9 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -705,6 +753,18 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[string]pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -713,22 +773,43 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string]pm.ParceledListSlice, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
 				}
 				var _mv pm.ParceledListSlice
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _present != 0 {
+						if _err = _mv.UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
-				if _err = _mv.UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
 				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -812,6 +893,18 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -822,6 +915,7 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -909,6 +1003,18 @@ func (p *JobSchedulerProxy) GetPendingJob(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result JobInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -919,6 +1025,7 @@ func (p *JobSchedulerProxy) GetPendingJob(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -998,11 +1105,24 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1078,11 +1198,24 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1162,11 +1295,24 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1246,6 +1392,18 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []JobInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1258,17 +1416,20 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 	if _count >= 0 {
 		_result = make([]JobInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1340,6 +1501,18 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1350,6 +1523,7 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1437,6 +1611,9 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1524,6 +1701,9 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1607,6 +1787,9 @@ func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1682,13 +1865,15 @@ func (s *JobSchedulerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIJobSchedulerSchedule:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_namespace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1706,6 +1891,7 @@ func (s *JobSchedulerStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Schedule(ctx, _arg_namespace, _arg_job)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1728,6 +1914,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerEnqueue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_namespace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1757,6 +1945,7 @@ func (s *JobSchedulerStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Enqueue(ctx, _arg_namespace, _arg_job, _arg_work)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1779,6 +1968,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerScheduleAsPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_namespace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1807,6 +1998,7 @@ func (s *JobSchedulerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ScheduleAsPackage(ctx, _arg_namespace, _arg_job, _arg_packageName, _arg_tag)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1829,6 +2021,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerCancel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_namespace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1837,6 +2031,7 @@ func (s *JobSchedulerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Cancel(ctx, _arg_namespace, _arg_jobId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1846,7 +2041,10 @@ func (s *JobSchedulerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobSchedulerCancelAll:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelAll(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1856,10 +2054,13 @@ func (s *JobSchedulerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobSchedulerCancelAllInNamespace:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_namespace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelAllInNamespace(ctx, _arg_namespace)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1869,8 +2070,11 @@ func (s *JobSchedulerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobSchedulerGetAllPendingJobs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result map[string]pm.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPendingJobs(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1904,11 +2108,14 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerGetAllPendingJobsInNamespace:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_namespace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPendingJobsInNamespace(ctx, _arg_namespace)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1934,6 +2141,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerGetPendingJob:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_namespace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1943,6 +2152,7 @@ func (s *JobSchedulerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result JobInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPendingJob(ctx, _arg_namespace, _arg_jobId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1968,6 +2178,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerGetPendingJobReason:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_namespace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1977,6 +2189,7 @@ func (s *JobSchedulerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPendingJobReason(ctx, _arg_namespace, _arg_jobId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1987,11 +2200,14 @@ func (s *JobSchedulerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIJobSchedulerCanRunUserInitiatedJobs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CanRunUserInitiatedJobs(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2002,6 +2218,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIJobSchedulerHasRunUserInitiatedJobsPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2010,6 +2228,7 @@ func (s *JobSchedulerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasRunUserInitiatedJobsPermission(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2020,8 +2239,11 @@ func (s *JobSchedulerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIJobSchedulerGetStartedJobs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []JobInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStartedJobs(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2054,8 +2276,11 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerGetAllJobSnapshots:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllJobSnapshots(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2069,6 +2294,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIJobSchedulerRegisterUserVisibleJobObserver:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_observer IUserVisibleJobObserver
 		{
 			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2080,6 +2307,7 @@ func (s *JobSchedulerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterUserVisibleJobObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2101,6 +2329,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerUnregisterUserVisibleJobObserver:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_observer IUserVisibleJobObserver
 		{
 			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2112,6 +2342,7 @@ func (s *JobSchedulerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterUserVisibleJobObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2133,6 +2364,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerNotePendingUserRequestedAppStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2144,6 +2377,7 @@ func (s *JobSchedulerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotePendingUserRequestedAppStop(ctx, _arg_packageName, _arg_debugReason)
 		_reply := parcel.New()
 		if _err != nil {

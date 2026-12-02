@@ -253,13 +253,15 @@ func (s *SpellCheckerSessionListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISpellCheckerSessionListenerOnGetSuggestions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_results []viewTextservice.SuggestionsInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -272,22 +274,27 @@ func (s *SpellCheckerSessionListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_results = make([]viewTextservice.SuggestionsInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_results[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_results[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGetSuggestions(ctx, _arg_results)
 		return nil, _err
 	case TransactionISpellCheckerSessionListenerOnGetSentenceSuggestions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result []viewTextservice.SentenceSuggestionsInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -300,19 +307,22 @@ func (s *SpellCheckerSessionListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_result = make([]viewTextservice.SentenceSuggestionsInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_result[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_result[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGetSentenceSuggestions(ctx, _arg_result)
 		return nil, _err
 	default:

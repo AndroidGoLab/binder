@@ -154,6 +154,18 @@ func (p *HintManagerProxy) CreateHintSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IHintSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -162,6 +174,7 @@ func (p *HintManagerProxy) CreateHintSession(
 	if _binder != nil {
 		_result = NewHintSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -233,11 +246,24 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -343,6 +369,9 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -430,6 +459,18 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -448,6 +489,7 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -497,13 +539,15 @@ func (s *HintManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIHintManagerCreateHintSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -536,6 +580,7 @@ func (s *HintManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IHintSession
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateHintSession(ctx, _arg_token, _arg_tids, _arg_durationNanos)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -560,8 +605,11 @@ func (s *HintManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHintManagerGetHintSessionPreferredRate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHintSessionPreferredRate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -572,6 +620,8 @@ func (s *HintManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIHintManagerSetHintSessionThreads:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hintSession IHintSession
 		{
 			_hintSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -602,6 +652,7 @@ func (s *HintManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetHintSessionThreads(ctx, _arg_hintSession, _arg_tids)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -623,6 +674,8 @@ func (s *HintManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHintManagerGetHintSessionThreadIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hintSession IHintSession
 		{
 			_hintSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -635,6 +688,7 @@ func (s *HintManagerStub) OnTransaction(
 		}
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHintSessionThreadIds(ctx, _arg_hintSession)
 		_reply := parcel.New()
 		_replyOwned := true

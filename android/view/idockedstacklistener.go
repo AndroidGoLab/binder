@@ -431,27 +431,35 @@ func (s *DockedStackListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDockedStackListenerOnDividerVisibilityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDividerVisibilityChanged(ctx, _arg_visible)
 		return nil, _err
 	case TransactionIDockedStackListenerOnDockedStackExistsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_exists, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDockedStackExistsChanged(ctx, _arg_exists)
 		return nil, _err
 	case TransactionIDockedStackListenerOnDockedStackMinimizedChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_minimized, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -464,9 +472,12 @@ func (s *DockedStackListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDockedStackMinimizedChanged(ctx, _arg_minimized, _arg_animDuration, _arg_isHomeStackResizable)
 		return nil, _err
 	case TransactionIDockedStackListenerOnAdjustedForImeChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_adjustedForIme, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -475,13 +486,17 @@ func (s *DockedStackListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdjustedForImeChanged(ctx, _arg_adjustedForIme, _arg_animDuration)
 		return nil, _err
 	case TransactionIDockedStackListenerOnDockSideChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newDockSide, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDockSideChanged(ctx, _arg_newDockSide)
 		return nil, _err
 	default:

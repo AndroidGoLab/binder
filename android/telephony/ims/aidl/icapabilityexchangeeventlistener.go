@@ -386,24 +386,32 @@ func (s *CapabilityExchangeEventListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICapabilityExchangeEventListenerOnRequestPublishCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_publishTriggerType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestPublishCapabilities(ctx, _arg_publishTriggerType)
 		return nil, _err
 	case TransactionICapabilityExchangeEventListenerOnUnpublish:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnUnpublish(ctx)
 		return nil, _err
 	case TransactionICapabilityExchangeEventListenerOnPublishUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_details ims.SipDetails
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -417,9 +425,12 @@ func (s *CapabilityExchangeEventListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPublishUpdated(ctx, _arg_details)
 		return nil, _err
 	case TransactionICapabilityExchangeEventListenerOnRemoteCapabilityRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_contactUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -462,6 +473,7 @@ func (s *CapabilityExchangeEventListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRemoteCapabilityRequest(ctx, _arg_contactUri, _arg_remoteCapabilities, _arg_cb)
 		return nil, _err
 	default:

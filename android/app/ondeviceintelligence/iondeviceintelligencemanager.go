@@ -801,13 +801,15 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOnDeviceIntelligenceManagerGetVersion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_remoteCallback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -821,9 +823,12 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetVersion(ctx, _arg_remoteCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerGetFeature:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_featureId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -838,9 +843,12 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 				_arg_remoteCallback = NewFeatureCallbackProxy(_remoteCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetFeature(ctx, _arg_featureId, _arg_remoteCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerListFeatures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listFeaturesCallback IListFeaturesCallback
 		{
 			_listFeaturesCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -852,9 +860,12 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ListFeatures(ctx, _arg_listFeaturesCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerGetFeatureDetails:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -878,9 +889,12 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetFeatureDetails(ctx, _arg_feature, _arg_featureDetailsCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerRequestFeatureDownload:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -914,9 +928,12 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestFeatureDownload(ctx, _arg_feature, _arg_signal, _arg_callback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerRequestTokenCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -962,9 +979,12 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestTokenCount(ctx, _arg_feature, _arg_request, _arg_signal, _arg_tokenCountcallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerProcessRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1023,9 +1043,12 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 				_arg_responseCallback = NewResponseCallbackProxy(_responseCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProcessRequest(ctx, _arg_feature, _arg_request, _arg_requestType, _arg_cancellationSignal, _arg_signal, _arg_responseCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerProcessRequestStreaming:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1084,6 +1107,7 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 				_arg_streamingCallback = NewStreamingResponseCallbackProxy(_streamingCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProcessRequestStreaming(ctx, _arg_feature, _arg_request, _arg_requestType, _arg_cancellationSignal, _arg_signal, _arg_streamingCallback)
 		return nil, _err
 	default:

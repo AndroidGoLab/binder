@@ -144,11 +144,24 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -236,6 +249,9 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -307,11 +323,24 @@ func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -399,6 +428,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -470,6 +502,9 @@ func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -553,6 +588,18 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IPreviewExtenderImpl
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -561,6 +608,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	if _binder != nil {
 		_result = NewPreviewExtenderImplProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -644,6 +692,18 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IImageCaptureExtenderImpl
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -652,6 +712,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	if _binder != nil {
 		_result = NewImageCaptureExtenderImplProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -735,6 +796,18 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IAdvancedExtenderImpl
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -743,6 +816,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 	if _binder != nil {
 		_result = NewAdvancedExtenderImplProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -800,13 +874,15 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICameraExtensionsProxyServiceRegisterClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -817,6 +893,7 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterClient(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -839,6 +916,8 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraExtensionsProxyServiceUnregisterClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -848,6 +927,7 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterClient(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -869,8 +949,11 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraExtensionsProxyServiceAdvancedExtensionsSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AdvancedExtensionsSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -881,6 +964,8 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICameraExtensionsProxyServiceInitializeSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb IInitializeSessionCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -892,6 +977,7 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InitializeSession(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -913,7 +999,10 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraExtensionsProxyServiceReleaseSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -923,11 +1012,14 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraExtensionsProxyServiceInitializePreviewExtension:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_extensionType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IPreviewExtenderImpl
+		_decodeScope.Commit()
 		_result, _err = s.Impl.InitializePreviewExtension(ctx, _arg_extensionType)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -952,11 +1044,14 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraExtensionsProxyServiceInitializeImageExtension:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_extensionType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IImageCaptureExtenderImpl
+		_decodeScope.Commit()
 		_result, _err = s.Impl.InitializeImageExtension(ctx, _arg_extensionType)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -981,11 +1076,14 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraExtensionsProxyServiceInitializeAdvancedExtension:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_extensionType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IAdvancedExtenderImpl
+		_decodeScope.Commit()
 		_result, _err = s.Impl.InitializeAdvancedExtension(ctx, _arg_extensionType)
 		_reply := parcel.New()
 		_replyOwned := true

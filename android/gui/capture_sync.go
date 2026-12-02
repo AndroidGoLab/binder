@@ -146,7 +146,9 @@ func decodeCaptureReply(
 	code binder.TransactionCode,
 	p *parcel.Parcel,
 	profile binder.SurfaceComposerCapture,
-) (*ScreenCaptureResults, error) {
+) (_ *ScreenCaptureResults, err error) {
+	scope := p.BeginTypedFDDecode()
+	defer scope.Finish(&err)
 	if code != TransactionIScreenCaptureListenerOnScreenCaptureCompleted {
 		return nil, fmt.Errorf("unexpected capture callback code %d", code)
 	}
@@ -169,10 +171,10 @@ func decodeCaptureReply(
 		return nil, err
 	}
 	if result.FenceStatus != 0 {
-		return nil, errors.Join(fmt.Errorf("capture failed: status %d", result.FenceStatus), result.Close())
+		return nil, fmt.Errorf("capture failed: status %d", result.FenceStatus)
 	}
 	if result.Buffer == nil {
-		return nil, errors.Join(errors.New("capture returned no buffer"), result.Close())
+		return nil, errors.New("capture returned no buffer")
 	}
 	return result, nil
 }

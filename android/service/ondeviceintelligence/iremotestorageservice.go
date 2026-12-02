@@ -241,13 +241,15 @@ func (s *RemoteStorageServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRemoteStorageServiceGetReadOnlyFileDescriptor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_filePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -264,9 +266,12 @@ func (s *RemoteStorageServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetReadOnlyFileDescriptor(ctx, _arg_filePath, _arg_future)
 		return nil, _err
 	case TransactionIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature appOndeviceintelligence.Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -292,6 +297,7 @@ func (s *RemoteStorageServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetReadOnlyFeatureFileDescriptorMap(ctx, _arg_feature, _arg_remoteCallback)
 		return nil, _err
 	default:

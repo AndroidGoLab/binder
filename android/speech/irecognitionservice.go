@@ -504,13 +504,15 @@ func (s *RecognitionServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRecognitionServiceStartListening:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognizerIntent content.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -546,9 +548,12 @@ func (s *RecognitionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartListening(ctx, _arg_recognizerIntent, _arg_listener, _arg_attributionSource)
 		return nil, _err
 	case TransactionIRecognitionServiceStopListening:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IRecognitionListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -560,9 +565,12 @@ func (s *RecognitionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopListening(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIRecognitionServiceCancel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IRecognitionListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -577,9 +585,12 @@ func (s *RecognitionServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Cancel(ctx, _arg_listener, _arg_isShutdown)
 		return nil, _err
 	case TransactionIRecognitionServiceCheckRecognitionSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognizerIntent content.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -615,9 +626,12 @@ func (s *RecognitionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CheckRecognitionSupport(ctx, _arg_recognizerIntent, _arg_attributionSource, _arg_listener)
 		return nil, _err
 	case TransactionIRecognitionServiceTriggerModelDownload:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognizerIntent content.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -653,6 +667,7 @@ func (s *RecognitionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerModelDownload(ctx, _arg_recognizerIntent, _arg_attributionSource, _arg_listener)
 		return nil, _err
 	default:

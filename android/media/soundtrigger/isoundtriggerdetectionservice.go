@@ -495,13 +495,15 @@ func (s *SoundTriggerDetectionServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISoundTriggerDetectionServiceSetClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -537,9 +539,12 @@ func (s *SoundTriggerDetectionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetClient(ctx, _arg_uuid, _arg_params, _arg_client)
 		return nil, _err
 	case TransactionISoundTriggerDetectionServiceRemoveClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -553,9 +558,12 @@ func (s *SoundTriggerDetectionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveClient(ctx, _arg_uuid)
 		return nil, _err
 	case TransactionISoundTriggerDetectionServiceOnGenericRecognitionEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -584,9 +592,12 @@ func (s *SoundTriggerDetectionServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGenericRecognitionEvent(ctx, _arg_uuid, _arg_opId, _arg_event)
 		return nil, _err
 	case TransactionISoundTriggerDetectionServiceOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -607,9 +618,12 @@ func (s *SoundTriggerDetectionServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_uuid, _arg_opId, _arg_status)
 		return nil, _err
 	case TransactionISoundTriggerDetectionServiceOnStopOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uuid os.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -626,6 +640,7 @@ func (s *SoundTriggerDetectionServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStopOperation(ctx, _arg_uuid, _arg_opId)
 		return nil, _err
 	default:

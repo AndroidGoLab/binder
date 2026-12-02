@@ -537,13 +537,15 @@ func (s *RadioModemIndicationStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioModemIndicationHardwareConfigChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -561,21 +563,26 @@ func (s *RadioModemIndicationStub) OnTransaction(
 			if _count >= 0 {
 				_arg_configs = make([]HardwareConfig, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_configs[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_configs[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HardwareConfigChanged(ctx, _arg_type_, _arg_configs)
 		return nil, _err
 	case TransactionIRadioModemIndicationModemReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -585,9 +592,12 @@ func (s *RadioModemIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ModemReset(ctx, _arg_type_, _arg_reason)
 		return nil, _err
 	case TransactionIRadioModemIndicationRadioCapabilityIndication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -605,9 +615,12 @@ func (s *RadioModemIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RadioCapabilityIndication(ctx, _arg_type_, _arg_rc)
 		return nil, _err
 	case TransactionIRadioModemIndicationRadioStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -618,17 +631,23 @@ func (s *RadioModemIndicationStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_radioState := RadioState(_raw_radioState)
+		_decodeScope.Commit()
 		_err = s.Impl.RadioStateChanged(ctx, _arg_type_, _arg_radioState)
 		return nil, _err
 	case TransactionIRadioModemIndicationRilConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.RilConnected(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioModemIndicationOnImeiMappingChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -646,6 +665,7 @@ func (s *RadioModemIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnImeiMappingChanged(ctx, _arg_type_, _arg_imeiInfo)
 		return nil, _err
 	default:

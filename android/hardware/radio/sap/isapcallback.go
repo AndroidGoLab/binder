@@ -901,13 +901,15 @@ func (s *SapCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISapCallbackApduResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -925,9 +927,12 @@ func (s *SapCallbackStub) OnTransaction(
 			}
 			_arg_apduRsp = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApduResponse(ctx, _arg_serial, _arg_resultCode, _arg_apduRsp)
 		return nil, _err
 	case TransactionISapCallbackConnectResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -941,9 +946,12 @@ func (s *SapCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ConnectResponse(ctx, _arg_serial, _arg_sapConnectRsp, _arg_maxMsgSizeBytes)
 		return nil, _err
 	case TransactionISapCallbackDisconnectIndication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -953,23 +961,32 @@ func (s *SapCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_disconnectType := SapDisconnectType(_raw_disconnectType)
+		_decodeScope.Commit()
 		_err = s.Impl.DisconnectIndication(ctx, _arg_serial, _arg_disconnectType)
 		return nil, _err
 	case TransactionISapCallbackDisconnectResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisconnectResponse(ctx, _arg_serial)
 		return nil, _err
 	case TransactionISapCallbackErrorResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ErrorResponse(ctx, _arg_serial)
 		return nil, _err
 	case TransactionISapCallbackPowerResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -979,9 +996,12 @@ func (s *SapCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_resultCode := SapResultCode(_raw_resultCode)
+		_decodeScope.Commit()
 		_err = s.Impl.PowerResponse(ctx, _arg_serial, _arg_resultCode)
 		return nil, _err
 	case TransactionISapCallbackResetSimResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -991,9 +1011,12 @@ func (s *SapCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_resultCode := SapResultCode(_raw_resultCode)
+		_decodeScope.Commit()
 		_err = s.Impl.ResetSimResponse(ctx, _arg_serial, _arg_resultCode)
 		return nil, _err
 	case TransactionISapCallbackStatusIndication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1003,9 +1026,12 @@ func (s *SapCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_status := SapStatus(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.StatusIndication(ctx, _arg_serial, _arg_status)
 		return nil, _err
 	case TransactionISapCallbackTransferAtrResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1023,9 +1049,12 @@ func (s *SapCallbackStub) OnTransaction(
 			}
 			_arg_atr = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TransferAtrResponse(ctx, _arg_serial, _arg_resultCode, _arg_atr)
 		return nil, _err
 	case TransactionISapCallbackTransferCardReaderStatusResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1039,9 +1068,12 @@ func (s *SapCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TransferCardReaderStatusResponse(ctx, _arg_serial, _arg_resultCode, _arg_cardReaderStatus)
 		return nil, _err
 	case TransactionISapCallbackTransferProtocolResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1051,6 +1083,7 @@ func (s *SapCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_resultCode := SapResultCode(_raw_resultCode)
+		_decodeScope.Commit()
 		_err = s.Impl.TransferProtocolResponse(ctx, _arg_serial, _arg_resultCode)
 		return nil, _err
 	default:

@@ -312,13 +312,15 @@ func (s *RadioImsIndicationStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioImsIndicationOnConnectionSetupFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -340,9 +342,12 @@ func (s *RadioImsIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectionSetupFailure(ctx, _arg_type_, _arg_token, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsIndicationNotifyAnbr:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -362,9 +367,12 @@ func (s *RadioImsIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAnbr(ctx, _arg_type_, _arg_mediaType, _arg_direction, _arg_bitsPerSecond)
 		return nil, _err
 	case TransactionIRadioImsIndicationTriggerImsDeregistration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -375,6 +383,7 @@ func (s *RadioImsIndicationStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_reason := ImsDeregistrationReason(_raw_reason)
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerImsDeregistration(ctx, _arg_type_, _arg_reason)
 		return nil, _err
 	default:

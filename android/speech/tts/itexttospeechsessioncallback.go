@@ -289,13 +289,15 @@ func (s *TextToSpeechSessionCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITextToSpeechSessionCallbackOnConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_session ITextToSpeechSession
 		{
 			_sessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -315,17 +317,24 @@ func (s *TextToSpeechSessionCallbackStub) OnTransaction(
 			_arg_serviceBinder = _serviceBinderBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx, _arg_session, _arg_serviceBinder)
 		return nil, _err
 	case TransactionITextToSpeechSessionCallbackOnDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionITextToSpeechSessionCallbackOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorInfo, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_errorInfo)
 		return nil, _err
 	default:

@@ -295,21 +295,29 @@ func (s *CallRedirectionAdapterStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICallRedirectionAdapterCancelCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelCall(ctx)
 		return nil, _err
 	case TransactionICallRedirectionAdapterPlaceCallUnmodified:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PlaceCallUnmodified(ctx)
 		return nil, _err
 	case TransactionICallRedirectionAdapterRedirectCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -338,6 +346,7 @@ func (s *CallRedirectionAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RedirectCall(ctx, _arg_handle, _arg_targetPhoneAccount, _arg_confirmFirst)
 		return nil, _err
 	default:

@@ -171,6 +171,18 @@ func (p *FactoryProxy) QueryEffects(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Descriptor
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -183,17 +195,20 @@ func (p *FactoryProxy) QueryEffects(
 	if _count >= 0 {
 		_result = make([]Descriptor, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -283,6 +298,18 @@ func (p *FactoryProxy) QueryProcessing(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Processing
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -295,17 +322,20 @@ func (p *FactoryProxy) QueryProcessing(
 	if _count >= 0 {
 		_result = make([]Processing, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -395,6 +425,18 @@ func (p *FactoryProxy) CreateEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IEffect
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -403,6 +445,7 @@ func (p *FactoryProxy) CreateEffect(
 	if _binder != nil {
 		_result = NewEffectProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -490,6 +533,9 @@ func (p *FactoryProxy) DestroyEffect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -539,13 +585,15 @@ func (s *FactoryStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIFactoryQueryEffects:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_type_ *common.AudioUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -587,6 +635,7 @@ func (s *FactoryStub) OnTransaction(
 		}
 		var _result []Descriptor
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryEffects(ctx, _arg_type_, _arg_implementation, _arg_proxy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -605,6 +654,8 @@ func (s *FactoryStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFactoryQueryProcessing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_type_ *ProcessingType
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -620,6 +671,7 @@ func (s *FactoryStub) OnTransaction(
 		}
 		var _result []Processing
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryProcessing(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -638,6 +690,8 @@ func (s *FactoryStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFactoryCreateEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_implUuid common.AudioUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -652,6 +706,7 @@ func (s *FactoryStub) OnTransaction(
 		}
 		var _result IEffect
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateEffect(ctx, _arg_implUuid)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -676,6 +731,8 @@ func (s *FactoryStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFactoryDestroyEffect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle IEffect
 		{
 			_handleBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -687,6 +744,7 @@ func (s *FactoryStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyEffect(ctx, _arg_handle)
 		_reply := parcel.New()
 		_replyOwned := true

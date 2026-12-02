@@ -120,6 +120,18 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outOutChannel, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outOutChannel BitTube
+		_outOutChannel = _zero_outOutChannel
+	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
@@ -150,6 +162,7 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outOutChannel, nil
 }
@@ -225,6 +238,9 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -356,6 +372,18 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ParcelableVsyncEventData
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -366,6 +394,7 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -437,6 +466,18 @@ func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SchedulingPolicy
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -447,6 +488,7 @@ func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -498,15 +540,18 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDisplayEventConnectionStealReceiveChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_outChannel BitTube
 		var _err error
+		_decodeScope.Commit()
 		_arg_outChannel, _err = s.Impl.StealReceiveChannel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -520,10 +565,13 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayEventConnectionSetVsyncRate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_count, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVsyncRate(ctx, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
@@ -533,12 +581,18 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayEventConnectionRequestNextVsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestNextVsync(ctx)
 		return nil, _err
 	case TransactionIDisplayEventConnectionGetLatestVsyncEventData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ParcelableVsyncEventData
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLatestVsyncEventData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -552,8 +606,11 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayEventConnectionGetSchedulingPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result SchedulingPolicy
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSchedulingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {

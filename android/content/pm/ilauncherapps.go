@@ -250,6 +250,9 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -337,6 +340,9 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -426,6 +432,18 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -436,6 +454,7 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -531,6 +550,18 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LauncherActivityInfoInternal
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -541,6 +572,7 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -675,6 +707,9 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -809,6 +844,9 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -912,6 +950,18 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result app.PendingIntent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -922,6 +972,7 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1003,6 +1054,18 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LauncherUserInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1013,6 +1076,7 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1094,6 +1158,18 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1112,6 +1188,7 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1209,6 +1286,18 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.IntentSender
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1219,6 +1308,7 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1298,6 +1388,18 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.IntentSender
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1308,6 +1410,7 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1442,6 +1545,9 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1531,11 +1637,24 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1629,6 +1748,18 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.Bundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1639,6 +1770,7 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1734,11 +1866,24 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1832,6 +1977,18 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ApplicationInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1842,6 +1999,7 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1931,6 +2089,18 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LauncherAppsAppUsageLimit
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1941,6 +2111,7 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2036,6 +2207,18 @@ func (p *LauncherAppsProxy) GetShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2046,6 +2229,7 @@ func (p *LauncherAppsProxy) GetShortcuts(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2151,6 +2335,9 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2258,6 +2445,9 @@ func (p *LauncherAppsProxy) PinShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2376,11 +2566,24 @@ func (p *LauncherAppsProxy) StartShortcut(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2467,11 +2670,24 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2485,8 +2701,6 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 	id string,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
@@ -2561,10 +2775,23 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2640,11 +2867,24 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2730,11 +2970,24 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2824,6 +3077,18 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2834,6 +3099,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2937,6 +3203,18 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.IntentSender
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2947,6 +3225,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3058,6 +3337,18 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result app.PendingIntent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3068,6 +3359,7 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3159,6 +3451,9 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3234,6 +3529,18 @@ func (p *LauncherAppsProxy) GetAllSessions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3244,6 +3551,7 @@ func (p *LauncherAppsProxy) GetAllSessions(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3345,6 +3653,9 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3436,6 +3747,9 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3547,6 +3861,9 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3658,6 +3975,9 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3744,11 +4064,24 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3827,6 +4160,18 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[string]LauncherActivityInfoInternal
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -3835,22 +4180,43 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[string]LauncherActivityInfoInternal, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
 				}
 				var _mv LauncherActivityInfoInternal
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _present != 0 {
+						if _err = _mv.UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
-				if _err = _mv.UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
 				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3938,6 +4304,9 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4025,6 +4394,9 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4104,6 +4476,9 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4175,6 +4550,18 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []os.UserHandle
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4187,17 +4574,20 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 	if _count >= 0 {
 		_result = make([]os.UserHandle, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4319,13 +4709,15 @@ func (s *LauncherAppsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILauncherAppsAddOnAppsChangedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4340,6 +4732,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddOnAppsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4361,6 +4754,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsRemoveOnAppsChangedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IOnAppsChangedListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4372,6 +4767,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveOnAppsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4393,6 +4789,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetLauncherActivities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4413,6 +4811,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _result ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLauncherActivities(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4426,6 +4825,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsResolveLauncherActivityInternal:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4455,6 +4856,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _result LauncherActivityInfoInternal
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ResolveLauncherActivityInternal(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4468,6 +4870,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsStartSessionDetailsActivityAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller app.IApplicationThread
 		{
 			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4533,6 +4937,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartSessionDetailsActivityAsUser(ctx, _arg_caller, _arg_sessionInfo, _arg_sourceBounds, _arg_opts, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4554,6 +4959,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsStartActivityAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller app.IApplicationThread
 		{
 			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4619,6 +5026,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartActivityAsUser(ctx, _arg_caller, _arg_component, _arg_sourceBounds, _arg_opts, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4640,6 +5048,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetActivityLaunchIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4669,6 +5079,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _result app.PendingIntent
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActivityLaunchIntent(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4694,6 +5105,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetLauncherUserInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4708,6 +5121,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _result LauncherUserInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLauncherUserInfo(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4721,6 +5135,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsGetPreInstalledSystemPackages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_user os.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4735,6 +5151,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreInstalledSystemPackages(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4752,6 +5169,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsGetAppMarketActivityIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4772,6 +5191,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _result content.IntentSender
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppMarketActivityIntent(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4797,8 +5217,11 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetPrivateSpaceSettingsIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.IntentSender
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrivateSpaceSettingsIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4824,6 +5247,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsShowAppDetailsAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_caller app.IApplicationThread
 		{
 			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4889,6 +5314,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ShowAppDetailsAsUser(ctx, _arg_caller, _arg_component, _arg_sourceBounds, _arg_opts, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4910,6 +5336,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsIsPackageEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -4930,6 +5358,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPackageEnabled(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4940,6 +5369,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILauncherAppsGetSuspendedPackageLauncherExtras:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4957,6 +5388,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _result os.Bundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSuspendedPackageLauncherExtras(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4982,6 +5414,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsIsActivityEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5011,6 +5445,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsActivityEnabled(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5021,6 +5456,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILauncherAppsGetApplicationInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5045,6 +5482,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _result ApplicationInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApplicationInfo(ctx, _arg_packageName, _arg_flags, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5058,6 +5496,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsGetAppUsageLimit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5078,6 +5518,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _result LauncherAppsAppUsageLimit
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAppUsageLimit(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5091,6 +5532,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcuts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5120,6 +5563,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _result ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcuts(ctx, _arg_query, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5133,6 +5577,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutsAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5173,6 +5619,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetShortcutsAsync(ctx, _arg_query, _arg_user, _arg_cb)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5182,6 +5629,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherAppsPinShortcuts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5220,6 +5669,7 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PinShortcuts(ctx, _arg_packageName, _arg_shortcutIds, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5229,6 +5679,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherAppsStartShortcut:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5272,6 +5724,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartShortcut(ctx, _arg_packageName, _arg_featureId, _arg_id, _arg_sourceBounds, _arg_startActivityOptions)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5294,6 +5747,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutIconResId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5309,6 +5764,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutIconResId(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5319,6 +5775,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutIconFd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5334,6 +5792,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutIconFd(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5344,11 +5803,14 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionILauncherAppsHasShortcutHostPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasShortcutHostPermission(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5359,6 +5821,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILauncherAppsShouldHideFromSuggestions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5376,6 +5840,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldHideFromSuggestions(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5386,6 +5851,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutConfigActivities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5406,6 +5873,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _result ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutConfigActivities(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5419,6 +5887,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutConfigActivityIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5448,6 +5918,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _result content.IntentSender
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutConfigActivityIntent(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5473,6 +5944,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5509,6 +5982,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _result app.PendingIntent
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutIntent(ctx, _arg_packageName, _arg_shortcutId, _arg_opts, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5534,6 +6008,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsRegisterPackageInstallerCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5548,6 +6024,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterPackageInstallerCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5569,11 +6046,14 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetAllSessions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5587,6 +6067,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsRegisterShortcutChangeCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5613,6 +6095,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterShortcutChangeCallback(ctx, _arg_query, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5634,6 +6117,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsUnregisterShortcutChangeCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5648,6 +6133,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterShortcutChangeCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5669,6 +6155,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsCacheShortcuts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5711,6 +6199,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CacheShortcuts(ctx, _arg_packageName, _arg_shortcutIds, _arg_user, _arg_cacheFlags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5720,6 +6209,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherAppsUncacheShortcuts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5762,6 +6253,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UncacheShortcuts(ctx, _arg_packageName, _arg_shortcutIds, _arg_user, _arg_cacheFlags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5771,6 +6263,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutIconUri:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5786,6 +6280,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShortcutIconUri(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5796,6 +6291,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILauncherAppsGetActivityOverrides:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -5804,6 +6301,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _result map[string]LauncherActivityInfoInternal
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActivityOverrides(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5825,6 +6323,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILauncherAppsRegisterDumpCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb window.IDumpCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5836,6 +6336,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterDumpCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5857,6 +6358,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsUnRegisterDumpCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb window.IDumpCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5868,6 +6371,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnRegisterDumpCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5889,6 +6393,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsSetArchiveCompatibilityOptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enableIconOverlay, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -5897,6 +6403,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetArchiveCompatibilityOptions(ctx, _arg_enableIconOverlay, _arg_enableUnarchivalConfirmation)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5906,8 +6413,11 @@ func (s *LauncherAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherAppsGetUserProfiles:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []os.UserHandle
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {

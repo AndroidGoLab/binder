@@ -386,13 +386,15 @@ func (s *QualifiedNetworksServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIQualifiedNetworksServiceCreateNetworkAvailabilityProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -407,16 +409,22 @@ func (s *QualifiedNetworksServiceStub) OnTransaction(
 				_arg_callback = NewQualifiedNetworksServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateNetworkAvailabilityProvider(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveNetworkAvailabilityProvider(ctx, _arg_slotId)
 		return nil, _err
 	case TransactionIQualifiedNetworksServiceReportThrottleStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -433,21 +441,26 @@ func (s *QualifiedNetworksServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_statuses = make([]ThrottleStatus, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_statuses[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_statuses[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportThrottleStatusChanged(ctx, _arg_slotId, _arg_statuses)
 		return nil, _err
 	case TransactionIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -456,6 +469,7 @@ func (s *QualifiedNetworksServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportEmergencyDataNetworkPreferredTransportChanged(ctx, _arg_slotId, _arg_transportType)
 		return nil, _err
 	default:

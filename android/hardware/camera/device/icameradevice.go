@@ -141,6 +141,18 @@ func (p *CameraDeviceProxy) GetCameraCharacteristics(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CameraMetadata
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -151,6 +163,7 @@ func (p *CameraDeviceProxy) GetCameraCharacteristics(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -226,6 +239,18 @@ func (p *CameraDeviceProxy) GetPhysicalCameraCharacteristics(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CameraMetadata
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -236,6 +261,7 @@ func (p *CameraDeviceProxy) GetPhysicalCameraCharacteristics(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -307,6 +333,18 @@ func (p *CameraDeviceProxy) GetResourceCost(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.CameraResourceCost
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -317,6 +355,7 @@ func (p *CameraDeviceProxy) GetResourceCost(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -398,11 +437,24 @@ func (p *CameraDeviceProxy) IsStreamCombinationSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -490,6 +542,18 @@ func (p *CameraDeviceProxy) Open(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ICameraDeviceSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -498,6 +562,7 @@ func (p *CameraDeviceProxy) Open(
 	if _binder != nil {
 		_result = NewCameraDeviceSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -585,6 +650,18 @@ func (p *CameraDeviceProxy) OpenInjectionSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ICameraInjectionSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -593,6 +670,7 @@ func (p *CameraDeviceProxy) OpenInjectionSession(
 	if _binder != nil {
 		_result = NewCameraInjectionSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -668,6 +746,9 @@ func (p *CameraDeviceProxy) SetTorchMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -743,6 +824,9 @@ func (p *CameraDeviceProxy) TurnOnTorchWithStrengthLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -814,11 +898,24 @@ func (p *CameraDeviceProxy) GetTorchStrengthLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -894,6 +991,18 @@ func (p *CameraDeviceProxy) ConstructDefaultRequestSettings(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CameraMetadata
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -904,6 +1013,7 @@ func (p *CameraDeviceProxy) ConstructDefaultRequestSettings(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -985,11 +1095,24 @@ func (p *CameraDeviceProxy) IsStreamCombinationWithSettingsSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1071,6 +1194,18 @@ func (p *CameraDeviceProxy) GetSessionCharacteristics(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CameraMetadata
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1081,6 +1216,7 @@ func (p *CameraDeviceProxy) GetSessionCharacteristics(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1146,15 +1282,18 @@ func (s *CameraDeviceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICameraDeviceGetCameraCharacteristics:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CameraMetadata
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraCharacteristics(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1168,11 +1307,14 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceGetPhysicalCameraCharacteristics:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_physicalCameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result CameraMetadata
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhysicalCameraCharacteristics(ctx, _arg_physicalCameraId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1186,8 +1328,11 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceGetResourceCost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result common.CameraResourceCost
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetResourceCost(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1201,6 +1346,8 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceIsStreamCombinationSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_streams StreamConfiguration
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1215,6 +1362,7 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsStreamCombinationSupported(ctx, _arg_streams)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1225,6 +1373,8 @@ func (s *CameraDeviceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICameraDeviceOpen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ICameraDeviceCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1237,6 +1387,7 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		var _result ICameraDeviceSession
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Open(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1261,6 +1412,8 @@ func (s *CameraDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraDeviceOpenInjectionSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ICameraDeviceCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1273,6 +1426,7 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		var _result ICameraInjectionSession
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenInjectionSession(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1297,10 +1451,13 @@ func (s *CameraDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraDeviceSetTorchMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_on, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTorchMode(ctx, _arg_on)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1310,10 +1467,13 @@ func (s *CameraDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceTurnOnTorchWithStrengthLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_torchStrength, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TurnOnTorchWithStrengthLevel(ctx, _arg_torchStrength)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1323,8 +1483,11 @@ func (s *CameraDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceGetTorchStrengthLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTorchStrengthLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1335,12 +1498,15 @@ func (s *CameraDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionICameraDeviceConstructDefaultRequestSettings:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := RequestTemplate(_raw_type_)
 		var _result CameraMetadata
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ConstructDefaultRequestSettings(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1354,6 +1520,8 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceIsStreamCombinationWithSettingsSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_streams StreamConfiguration
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1368,6 +1536,7 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsStreamCombinationWithSettingsSupported(ctx, _arg_streams)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1378,6 +1547,8 @@ func (s *CameraDeviceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICameraDeviceGetSessionCharacteristics:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionConfig StreamConfiguration
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1392,6 +1563,7 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		var _result CameraMetadata
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionCharacteristics(ctx, _arg_sessionConfig)
 		_reply := parcel.New()
 		if _err != nil {

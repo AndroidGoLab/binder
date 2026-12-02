@@ -139,11 +139,24 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -227,6 +240,18 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.PackageInfoLite
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -237,6 +262,7 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -312,6 +338,18 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result res.ObbInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -322,6 +360,7 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -401,11 +440,24 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -455,13 +507,15 @@ func (s *MediaContainerServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaContainerServiceCopyPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packagePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -477,6 +531,7 @@ func (s *MediaContainerServiceStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CopyPackage(ctx, _arg_packagePath, _arg_target)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -499,6 +554,8 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaContainerServiceGetMinimalPackageInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packagePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -512,6 +569,7 @@ func (s *MediaContainerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.PackageInfoLite
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMinimalPackageInfo(ctx, _arg_packagePath, _arg_flags, _arg_abiOverride)
 		_reply := parcel.New()
 		if _err != nil {
@@ -525,11 +583,14 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMediaContainerServiceGetObbInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_filename, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result res.ObbInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetObbInfo(ctx, _arg_filename)
 		_reply := parcel.New()
 		if _err != nil {
@@ -543,6 +604,8 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMediaContainerServiceCalculateInstalledSize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packagePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -552,6 +615,7 @@ func (s *MediaContainerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CalculateInstalledSize(ctx, _arg_packagePath, _arg_abiOverride)
 		_reply := parcel.New()
 		if _err != nil {

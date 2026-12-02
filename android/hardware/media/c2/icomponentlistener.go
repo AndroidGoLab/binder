@@ -483,13 +483,15 @@ func (s *ComponentListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIComponentListenerOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_status Status
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -506,9 +508,12 @@ func (s *ComponentListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_status, _arg_errorCode)
 		return nil, _err
 	case TransactionIComponentListenerOnFramesRendered:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_renderedFrames []IComponentListenerRenderedFrame
 		{
 			_count, _err := _data.ReadInt32()
@@ -521,22 +526,27 @@ func (s *ComponentListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_renderedFrames = make([]IComponentListenerRenderedFrame, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_renderedFrames[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_renderedFrames[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnFramesRendered(ctx, _arg_renderedFrames)
 		return nil, _err
 	case TransactionIComponentListenerOnInputBuffersReleased:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inputBuffers []IComponentListenerInputBuffer
 		{
 			_count, _err := _data.ReadInt32()
@@ -549,22 +559,27 @@ func (s *ComponentListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_inputBuffers = make([]IComponentListenerInputBuffer, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_inputBuffers[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_inputBuffers[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnInputBuffersReleased(ctx, _arg_inputBuffers)
 		return nil, _err
 	case TransactionIComponentListenerOnTripped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_settingResults []SettingResult
 		{
 			_count, _err := _data.ReadInt32()
@@ -577,22 +592,27 @@ func (s *ComponentListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_settingResults = make([]SettingResult, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_settingResults[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_settingResults[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTripped(ctx, _arg_settingResults)
 		return nil, _err
 	case TransactionIComponentListenerOnWorkDone:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_workBundle WorkBundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -606,6 +626,7 @@ func (s *ComponentListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnWorkDone(ctx, _arg_workBundle)
 		return nil, _err
 	default:

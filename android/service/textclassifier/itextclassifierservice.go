@@ -939,13 +939,15 @@ func (s *TextClassifierServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITextClassifierServiceOnSuggestSelection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -981,9 +983,12 @@ func (s *TextClassifierServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSuggestSelection(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnClassifyText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1019,9 +1024,12 @@ func (s *TextClassifierServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnClassifyText(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnGenerateLinks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1057,9 +1065,12 @@ func (s *TextClassifierServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGenerateLinks(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnSelectionEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1085,9 +1096,12 @@ func (s *TextClassifierServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSelectionEvent(ctx, _arg_sessionId, _arg_event)
 		return nil, _err
 	case TransactionITextClassifierServiceOnTextClassifierEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1113,9 +1127,12 @@ func (s *TextClassifierServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTextClassifierEvent(ctx, _arg_sessionId, _arg_event)
 		return nil, _err
 	case TransactionITextClassifierServiceOnCreateTextClassificationSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_context_ viewTextclassifier.TextClassificationContext
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1141,9 +1158,12 @@ func (s *TextClassifierServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCreateTextClassificationSession(ctx, _arg_context_, _arg_sessionId)
 		return nil, _err
 	case TransactionITextClassifierServiceOnDestroyTextClassificationSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1157,9 +1177,12 @@ func (s *TextClassifierServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDestroyTextClassificationSession(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionITextClassifierServiceOnDetectLanguage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1195,9 +1218,12 @@ func (s *TextClassifierServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDetectLanguage(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnSuggestConversationActions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1233,13 +1259,17 @@ func (s *TextClassifierServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSuggestConversationActions(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnConnectedStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectedStateChanged(ctx, _arg_connected)
 		return nil, _err
 	default:

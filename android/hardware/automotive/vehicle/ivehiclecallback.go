@@ -378,13 +378,15 @@ func (s *VehicleCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVehicleCallbackOnGetValues:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_responses GetValueResults
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -398,9 +400,12 @@ func (s *VehicleCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGetValues(ctx, _arg_responses)
 		return nil, _err
 	case TransactionIVehicleCallbackOnSetValues:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_responses SetValueResults
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -414,9 +419,12 @@ func (s *VehicleCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetValues(ctx, _arg_responses)
 		return nil, _err
 	case TransactionIVehicleCallbackOnPropertyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_propValues VehiclePropValues
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -433,9 +441,12 @@ func (s *VehicleCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPropertyEvent(ctx, _arg_propValues, _arg_sharedMemoryFileCount)
 		return nil, _err
 	case TransactionIVehicleCallbackOnPropertySetError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_errors VehiclePropErrors
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -449,6 +460,7 @@ func (s *VehicleCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPropertySetError(ctx, _arg_errors)
 		return nil, _err
 	default:

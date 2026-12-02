@@ -435,11 +435,24 @@ func (p *EuiccControllerProxy) GetEid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -515,11 +528,24 @@ func (p *EuiccControllerProxy) GetOtaStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -697,6 +723,18 @@ func (p *EuiccControllerProxy) GetEuiccInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result telephonyEuicc.EuiccInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -707,6 +745,7 @@ func (p *EuiccControllerProxy) GetEuiccInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1362,6 +1401,9 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1437,6 +1479,18 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1455,6 +1509,7 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1530,11 +1585,24 @@ func (p *EuiccControllerProxy) IsSupportedCountry(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1618,11 +1686,24 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1698,11 +1779,24 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1782,11 +1876,24 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1876,6 +1983,9 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1951,11 +2061,24 @@ func (p *EuiccControllerProxy) IsPsimConversionSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2035,11 +2158,24 @@ func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2127,13 +2263,15 @@ func (s *EuiccControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEuiccControllerContinueOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2162,9 +2300,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ContinueOperation(ctx, _arg_cardId, _arg_resolutionIntent, _arg_resolutionExtras)
 		return nil, _err
 	case TransactionIEuiccControllerGetDownloadableSubscriptionMetadata:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2196,9 +2337,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetDownloadableSubscriptionMetadata(ctx, _arg_cardId, _arg_subscription, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerGetDefaultDownloadableSubscriptionList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2218,9 +2362,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetDefaultDownloadableSubscriptionList(ctx, _arg_cardId, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerGetEid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2229,6 +2376,7 @@ func (s *EuiccControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEid(ctx, _arg_cardId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2239,11 +2387,14 @@ func (s *EuiccControllerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIEuiccControllerGetOtaStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOtaStatus(ctx, _arg_cardId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2254,6 +2405,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIEuiccControllerDownloadSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2301,14 +2454,18 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DownloadSubscription(ctx, _arg_cardId, _arg_subscription, _arg_switchAfterDownload, _arg_resolvedBundle, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerGetEuiccInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result telephonyEuicc.EuiccInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEuiccInfo(ctx, _arg_cardId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2322,6 +2479,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEuiccControllerDeleteSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2345,9 +2504,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteSubscription(ctx, _arg_cardId, _arg_subscriptionId, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerSwitchToSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2371,9 +2533,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SwitchToSubscription(ctx, _arg_cardId, _arg_subscriptionId, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerSwitchToSubscriptionWithPort:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2401,9 +2566,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SwitchToSubscriptionWithPort(ctx, _arg_cardId, _arg_subscriptionId, _arg_portIndex, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerUpdateSubscriptionNickname:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2431,9 +2599,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateSubscriptionNickname(ctx, _arg_cardId, _arg_subscriptionId, _arg_nickname, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerEraseSubscriptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2450,9 +2621,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EraseSubscriptions(ctx, _arg_cardId, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerEraseSubscriptionsWithOptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2473,9 +2647,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EraseSubscriptionsWithOptions(ctx, _arg_cardId, _arg_options, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerRetainSubscriptionsForFactoryReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2492,9 +2669,12 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RetainSubscriptionsForFactoryReset(ctx, _arg_cardId, _arg_callbackIntent)
 		return nil, _err
 	case TransactionIEuiccControllerSetSupportedCountries:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isSupported, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -2518,6 +2698,7 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSupportedCountries(ctx, _arg_isSupported, _arg_countriesList)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2527,11 +2708,14 @@ func (s *EuiccControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEuiccControllerGetSupportedCountries:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isSupported, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedCountries(ctx, _arg_isSupported)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2549,11 +2733,14 @@ func (s *EuiccControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEuiccControllerIsSupportedCountry:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_countryIso, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSupportedCountry(ctx, _arg_countryIso)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2564,6 +2751,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIEuiccControllerIsSimPortAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2576,6 +2765,7 @@ func (s *EuiccControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSimPortAvailable(ctx, _arg_cardId, _arg_portIndex)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2586,11 +2776,14 @@ func (s *EuiccControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasCarrierPrivilegesForPackageOnAnyPhone(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2601,6 +2794,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIEuiccControllerIsCompatChangeEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -2609,6 +2804,7 @@ func (s *EuiccControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsCompatChangeEnabled(ctx, _arg_changeId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2619,6 +2815,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIEuiccControllerSetPsimConversionSupportedCarriers:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_carrierIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -2639,6 +2837,7 @@ func (s *EuiccControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetPsimConversionSupportedCarriers(ctx, _arg_carrierIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2648,11 +2847,14 @@ func (s *EuiccControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEuiccControllerIsPsimConversionSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_carrierId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsPsimConversionSupported(ctx, _arg_carrierId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2663,6 +2865,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIEuiccControllerGetAvailableMemoryInBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cardId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2671,6 +2875,7 @@ func (s *EuiccControllerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableMemoryInBytes(ctx, _arg_cardId)
 		_reply := parcel.New()
 		if _err != nil {

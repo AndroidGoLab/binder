@@ -226,11 +226,24 @@ func (p *VirtualDeviceProxy) GetAssociationId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -302,11 +315,24 @@ func (p *VirtualDeviceProxy) GetDeviceId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -378,11 +404,24 @@ func (p *VirtualDeviceProxy) GetPersistentDeviceId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -454,6 +493,18 @@ func (p *VirtualDeviceProxy) GetDisplayIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -472,6 +523,7 @@ func (p *VirtualDeviceProxy) GetDisplayIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -547,11 +599,24 @@ func (p *VirtualDeviceProxy) GetDevicePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -623,6 +688,9 @@ func (p *VirtualDeviceProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -702,6 +770,9 @@ func (p *VirtualDeviceProxy) SetDevicePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -783,6 +854,9 @@ func (p *VirtualDeviceProxy) AddActivityPolicyExemption(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -864,6 +938,9 @@ func (p *VirtualDeviceProxy) RemoveActivityPolicyExemption(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -963,6 +1040,9 @@ func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1034,6 +1114,9 @@ func (p *VirtualDeviceProxy) OnAudioSessionEnded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1131,6 +1214,9 @@ func (p *VirtualDeviceProxy) CreateVirtualDpad(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1228,6 +1314,9 @@ func (p *VirtualDeviceProxy) CreateVirtualKeyboard(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1325,6 +1414,9 @@ func (p *VirtualDeviceProxy) CreateVirtualMouse(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1422,6 +1514,9 @@ func (p *VirtualDeviceProxy) CreateVirtualTouchscreen(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1519,6 +1614,9 @@ func (p *VirtualDeviceProxy) CreateVirtualNavigationTouchpad(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1616,6 +1714,9 @@ func (p *VirtualDeviceProxy) CreateVirtualStylus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1703,6 +1804,9 @@ func (p *VirtualDeviceProxy) UnregisterInputDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1790,11 +1894,24 @@ func (p *VirtualDeviceProxy) GetInputDeviceId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1892,11 +2009,24 @@ func (p *VirtualDeviceProxy) SendDpadKeyEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1994,11 +2124,24 @@ func (p *VirtualDeviceProxy) SendKeyEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2096,11 +2239,24 @@ func (p *VirtualDeviceProxy) SendButtonEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2198,11 +2354,24 @@ func (p *VirtualDeviceProxy) SendRelativeEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2300,11 +2469,24 @@ func (p *VirtualDeviceProxy) SendScrollEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2402,11 +2584,24 @@ func (p *VirtualDeviceProxy) SendTouchEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2504,11 +2699,24 @@ func (p *VirtualDeviceProxy) SendStylusMotionEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2606,11 +2814,24 @@ func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2690,6 +2911,18 @@ func (p *VirtualDeviceProxy) GetVirtualSensorList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []sensor.VirtualSensor
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2702,17 +2935,20 @@ func (p *VirtualDeviceProxy) GetVirtualSensorList(
 	if _count >= 0 {
 		_result = make([]sensor.VirtualSensor, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2810,11 +3046,24 @@ func (p *VirtualDeviceProxy) SendSensorEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2918,6 +3167,9 @@ func (p *VirtualDeviceProxy) LaunchPendingIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3005,6 +3257,18 @@ func (p *VirtualDeviceProxy) GetCursorPosition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result graphics.PointF
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3015,6 +3279,7 @@ func (p *VirtualDeviceProxy) GetCursorPosition(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3090,6 +3355,9 @@ func (p *VirtualDeviceProxy) SetShowPointerIcon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3169,6 +3437,9 @@ func (p *VirtualDeviceProxy) SetDisplayImePolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3266,6 +3537,9 @@ func (p *VirtualDeviceProxy) RegisterIntentInterceptor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3353,6 +3627,9 @@ func (p *VirtualDeviceProxy) UnregisterIntentInterceptor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3434,6 +3711,9 @@ func (p *VirtualDeviceProxy) RegisterVirtualCamera(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3515,6 +3795,9 @@ func (p *VirtualDeviceProxy) UnregisterVirtualCamera(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3596,11 +3879,24 @@ func (p *VirtualDeviceProxy) GetVirtualCameraId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3718,15 +4014,18 @@ func (s *VirtualDeviceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVirtualDeviceGetAssociationId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAssociationId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3737,8 +4036,11 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceGetDeviceId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3749,8 +4051,11 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceGetPersistentDeviceId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPersistentDeviceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3761,8 +4066,11 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceGetDisplayIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3780,11 +4088,14 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVirtualDeviceGetDevicePolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policyType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicePolicy(ctx, _arg_policyType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3795,7 +4106,10 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3805,6 +4119,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceSetDevicePolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policyType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3813,6 +4129,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDevicePolicy(ctx, _arg_policyType, _arg_devicePolicy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3822,6 +4139,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceAddActivityPolicyExemption:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_exemption content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3835,6 +4154,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddActivityPolicyExemption(ctx, _arg_exemption)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3844,6 +4164,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceRemoveActivityPolicyExemption:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_exemption content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3857,6 +4179,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveActivityPolicyExemption(ctx, _arg_exemption)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3866,6 +4189,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceOnAudioSessionStarting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3890,6 +4215,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 				_arg_configChangedCallback = audio.NewAudioConfigChangedCallbackProxy(_configChangedCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAudioSessionStarting(ctx, _arg_displayId, _arg_routingCallback, _arg_configChangedCallback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3911,7 +4237,10 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceOnAudioSessionEnded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAudioSessionEnded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3921,6 +4250,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceCreateVirtualDpad:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config input.VirtualDpadConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3942,6 +4273,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateVirtualDpad(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3963,6 +4295,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceCreateVirtualKeyboard:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config input.VirtualKeyboardConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3984,6 +4318,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateVirtualKeyboard(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4005,6 +4340,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceCreateVirtualMouse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config input.VirtualMouseConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4026,6 +4363,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateVirtualMouse(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4047,6 +4385,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceCreateVirtualTouchscreen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config input.VirtualTouchscreenConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4068,6 +4408,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateVirtualTouchscreen(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4089,6 +4430,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceCreateVirtualNavigationTouchpad:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config input.VirtualNavigationTouchpadConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4110,6 +4453,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateVirtualNavigationTouchpad(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4131,6 +4475,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceCreateVirtualStylus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config input.VirtualStylusConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4152,6 +4498,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateVirtualStylus(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4173,6 +4520,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceUnregisterInputDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4182,6 +4531,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterInputDevice(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4203,6 +4553,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceGetInputDeviceId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4213,6 +4565,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputDeviceId(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4235,6 +4588,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSendDpadKeyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4257,6 +4612,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendDpadKeyEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4279,6 +4635,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSendKeyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4301,6 +4659,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendKeyEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4323,6 +4682,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSendButtonEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4345,6 +4706,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendButtonEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4367,6 +4729,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSendRelativeEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4389,6 +4753,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendRelativeEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4411,6 +4776,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSendScrollEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4433,6 +4800,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendScrollEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4455,6 +4823,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSendTouchEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4477,6 +4847,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendTouchEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4499,6 +4870,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSendStylusMotionEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4521,6 +4894,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendStylusMotionEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4543,6 +4917,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSendStylusButtonEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4565,6 +4941,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendStylusButtonEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4587,8 +4964,11 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceGetVirtualSensorList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []sensor.VirtualSensor
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVirtualSensorList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4621,6 +5001,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSendSensorEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4643,6 +5025,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendSensorEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4665,6 +5048,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceLaunchPendingIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4693,6 +5078,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.LaunchPendingIntent(ctx, _arg_displayId, _arg_pendingIntent, _arg_resultReceiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4714,6 +5100,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceGetCursorPosition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4724,6 +5112,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result graphics.PointF
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCursorPosition(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4749,10 +5138,13 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceSetShowPointerIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_showPointerIcon, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetShowPointerIcon(ctx, _arg_showPointerIcon)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4762,6 +5154,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceSetDisplayImePolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4770,6 +5164,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayImePolicy(ctx, _arg_displayId, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4779,6 +5174,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceRegisterIntentInterceptor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intentInterceptor IVirtualDeviceIntentInterceptor
 		{
 			_intentInterceptorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4802,6 +5199,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterIntentInterceptor(ctx, _arg_intentInterceptor, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4823,6 +5221,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceUnregisterIntentInterceptor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intentInterceptor IVirtualDeviceIntentInterceptor
 		{
 			_intentInterceptorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4834,6 +5234,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterIntentInterceptor(ctx, _arg_intentInterceptor)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4855,6 +5256,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceRegisterVirtualCamera:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_camera virtualCamera.VirtualCameraConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4868,6 +5271,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterVirtualCamera(ctx, _arg_camera)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4877,6 +5281,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceUnregisterVirtualCamera:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_camera virtualCamera.VirtualCameraConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4890,6 +5296,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterVirtualCamera(ctx, _arg_camera)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4899,6 +5306,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVirtualDeviceGetVirtualCameraId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_camera virtualCamera.VirtualCameraConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4913,6 +5322,7 @@ func (s *VirtualDeviceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVirtualCameraId(ctx, _arg_camera)
 		_reply := parcel.New()
 		if _err != nil {

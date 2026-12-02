@@ -357,13 +357,15 @@ func (s *CallStreamingServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICallStreamingServiceSetStreamingCallAdapter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_streamingCallAdapter IStreamingCallAdapter
 		{
 			_streamingCallAdapterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -375,9 +377,12 @@ func (s *CallStreamingServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetStreamingCallAdapter(ctx, _arg_streamingCallAdapter)
 		return nil, _err
 	case TransactionICallStreamingServiceOnCallStreamingStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_call androidTelecom.StreamingCall
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -391,17 +396,24 @@ func (s *CallStreamingServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCallStreamingStarted(ctx, _arg_call)
 		return nil, _err
 	case TransactionICallStreamingServiceOnCallStreamingStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCallStreamingStopped(ctx)
 		return nil, _err
 	case TransactionICallStreamingServiceOnCallStreamingStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCallStreamingStateChanged(ctx, _arg_state)
 		return nil, _err
 	default:

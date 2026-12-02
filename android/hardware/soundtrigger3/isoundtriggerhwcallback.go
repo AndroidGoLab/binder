@@ -118,6 +118,9 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -203,6 +206,9 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -288,6 +294,9 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -335,17 +344,20 @@ func (s *SoundTriggerHwCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISoundTriggerHwCallbackModelUnloaded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_model, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ModelUnloaded(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {
@@ -355,6 +367,8 @@ func (s *SoundTriggerHwCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundTriggerHwCallbackPhraseRecognitionCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_model, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -371,6 +385,7 @@ func (s *SoundTriggerHwCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PhraseRecognitionCallback(ctx, _arg_model, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
@@ -380,6 +395,8 @@ func (s *SoundTriggerHwCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundTriggerHwCallbackRecognitionCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_model, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -396,6 +413,7 @@ func (s *SoundTriggerHwCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RecognitionCallback(ctx, _arg_model, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {

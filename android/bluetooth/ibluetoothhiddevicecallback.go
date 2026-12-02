@@ -139,6 +139,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -224,6 +227,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -317,6 +323,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -410,6 +419,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -495,6 +507,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -584,6 +599,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -665,6 +683,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -720,13 +741,15 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothHidDeviceCallbackOnAppStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -743,6 +766,7 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAppStatusChanged(ctx, _arg_device, _arg_registered)
 		_reply := parcel.New()
 		if _err != nil {
@@ -752,6 +776,8 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHidDeviceCallbackOnConnectionStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -768,6 +794,7 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectionStateChanged(ctx, _arg_device, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
@@ -777,6 +804,8 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHidDeviceCallbackOnGetReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -801,6 +830,7 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGetReport(ctx, _arg_device, _arg_type_, _arg_id, _arg_bufferSize)
 		_reply := parcel.New()
 		if _err != nil {
@@ -810,6 +840,8 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHidDeviceCallbackOnSetReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -838,6 +870,7 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetReport(ctx, _arg_device, _arg_type_, _arg_id, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
@@ -847,6 +880,8 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHidDeviceCallbackOnSetProtocol:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -863,6 +898,7 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetProtocol(ctx, _arg_device, _arg_protocol)
 		_reply := parcel.New()
 		if _err != nil {
@@ -872,6 +908,8 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHidDeviceCallbackOnInterruptData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -896,6 +934,7 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInterruptData(ctx, _arg_device, _arg_reportId, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
@@ -905,6 +944,8 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHidDeviceCallbackOnVirtualCableUnplug:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -918,6 +959,7 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnVirtualCableUnplug(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {

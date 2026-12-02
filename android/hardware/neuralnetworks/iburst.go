@@ -149,6 +149,18 @@ func (p *BurstProxy) ExecuteSynchronously(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ExecutionResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -159,6 +171,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -234,6 +247,9 @@ func (p *BurstProxy) ReleaseMemoryResource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -343,6 +359,18 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ExecutionResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -353,6 +381,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -400,13 +429,15 @@ func (s *BurstStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBurstExecuteSynchronously:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request Request
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -451,6 +482,7 @@ func (s *BurstStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ExecutionResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteSynchronously(ctx, _arg_request, _arg_memoryIdentifierTokens, _arg_measureTiming, _arg_deadlineNs, _arg_loopTimeoutDurationNs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -464,10 +496,13 @@ func (s *BurstStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBurstReleaseMemoryResource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_memoryIdentifierToken, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseMemoryResource(ctx, _arg_memoryIdentifierToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -477,6 +512,8 @@ func (s *BurstStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBurstExecuteSynchronouslyWithConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request Request
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -525,6 +562,7 @@ func (s *BurstStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ExecutionResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteSynchronouslyWithConfig(ctx, _arg_request, _arg_memoryIdentifierTokens, _arg_config, _arg_deadlineNs)
 		_reply := parcel.New()
 		if _err != nil {

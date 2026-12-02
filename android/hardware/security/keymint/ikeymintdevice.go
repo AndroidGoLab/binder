@@ -160,6 +160,18 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeyMintHardwareInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -170,6 +182,7 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -253,6 +266,9 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -362,6 +378,18 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeyCreationResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -372,6 +400,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -497,6 +526,18 @@ func (p *KeyMintDeviceProxy) ImportKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeyCreationResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -507,6 +548,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -642,6 +684,18 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result KeyCreationResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -652,6 +706,7 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -755,11 +810,24 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -843,6 +911,9 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -914,6 +985,9 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -985,6 +1059,9 @@ func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1118,6 +1195,18 @@ func (p *KeyMintDeviceProxy) Begin(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result BeginResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1128,6 +1217,7 @@ func (p *KeyMintDeviceProxy) Begin(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1221,6 +1311,9 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1292,6 +1385,9 @@ func (p *KeyMintDeviceProxy) EarlyBootEnded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1375,11 +1471,24 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1487,6 +1596,18 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []KeyCharacteristics
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1499,17 +1620,20 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 	if _count >= 0 {
 		_result = make([]KeyCharacteristics, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1581,11 +1705,24 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1669,11 +1806,24 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1757,6 +1907,9 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1832,15 +1985,18 @@ func (s *KeyMintDeviceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIKeyMintDeviceGetHardwareInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result KeyMintHardwareInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHardwareInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1854,6 +2010,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceAddRngEntropy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1863,6 +2021,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			_arg_data = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddRngEntropy(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1872,6 +2031,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyMintDeviceGenerateKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyParams []KeyParameter
 		{
 			_count, _err := _data.ReadInt32()
@@ -1884,13 +2045,15 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_keyParams = make([]KeyParameter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_keyParams[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_keyParams[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1911,6 +2074,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		var _result KeyCreationResult
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GenerateKey(ctx, _arg_keyParams, _arg_attestationKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1924,6 +2088,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceImportKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyParams []KeyParameter
 		{
 			_count, _err := _data.ReadInt32()
@@ -1936,13 +2102,15 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_keyParams = make([]KeyParameter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_keyParams[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_keyParams[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1975,6 +2143,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			}
 		}
 		var _result KeyCreationResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ImportKey(ctx, _arg_keyParams, _arg_keyFormat, _arg_keyData, _arg_attestationKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1988,6 +2157,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceImportWrappedKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_wrappedKeyData []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2024,13 +2195,15 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_unwrappingParams = make([]KeyParameter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_unwrappingParams[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_unwrappingParams[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2045,6 +2218,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result KeyCreationResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ImportWrappedKey(ctx, _arg_wrappedKeyData, _arg_wrappingKeyBlob, _arg_maskingKey, _arg_unwrappingParams, _arg_passwordSid, _arg_biometricSid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2058,6 +2232,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceUpgradeKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyBlobToUpgrade []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2078,13 +2254,15 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_upgradeParams = make([]KeyParameter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_upgradeParams[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_upgradeParams[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2092,6 +2270,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UpgradeKey(ctx, _arg_keyBlobToUpgrade, _arg_upgradeParams)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2106,6 +2285,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceDeleteKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyBlob []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2115,6 +2296,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			_arg_keyBlob = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteKey(ctx, _arg_keyBlob)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2124,7 +2306,10 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyMintDeviceDeleteAllKeys:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteAllKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2134,7 +2319,10 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyMintDeviceDestroyAttestationIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyAttestationIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2144,6 +2332,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyMintDeviceBegin:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_purpose, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2169,13 +2359,15 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_params = make([]KeyParameter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_params[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_params[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2195,6 +2387,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			}
 		}
 		var _result BeginResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Begin(ctx, _arg_purpose, _arg_keyBlob, _arg_params, _arg_authToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2220,6 +2413,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIKeyMintDeviceDeviceLocked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_passwordOnly, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -2237,6 +2432,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeviceLocked(ctx, _arg_passwordOnly, _arg_timestampToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2246,7 +2442,10 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyMintDeviceEarlyBootEnded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.EarlyBootEnded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2256,6 +2455,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyMintDeviceConvertStorageKeyToEphemeral:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_storageKeyBlob []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2266,6 +2467,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ConvertStorageKeyToEphemeral(ctx, _arg_storageKeyBlob)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2280,6 +2482,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceGetKeyCharacteristics:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keyBlob []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2306,6 +2510,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		var _result []KeyCharacteristics
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyCharacteristics(ctx, _arg_keyBlob, _arg_appId, _arg_appData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2324,8 +2529,11 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceGetRootOfTrustChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRootOfTrustChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2340,6 +2548,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceGetRootOfTrust:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_challenge []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2350,6 +2560,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRootOfTrust(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2364,6 +2575,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceSendRootOfTrust:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_rootOfTrust []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2373,6 +2586,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			_arg_rootOfTrust = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendRootOfTrust(ctx, _arg_rootOfTrust)
 		_reply := parcel.New()
 		if _err != nil {

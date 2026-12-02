@@ -390,13 +390,15 @@ func (s *ImsSmsListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsSmsListenerOnSendSmsResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -417,9 +419,12 @@ func (s *ImsSmsListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSendSmsResult(ctx, _arg_token, _arg_messageRef, _arg_status, _arg_reason, _arg_networkErrorCode)
 		return nil, _err
 	case TransactionIImsSmsListenerOnSmsStatusReportReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -436,9 +441,12 @@ func (s *ImsSmsListenerStub) OnTransaction(
 			}
 			_arg_pdu = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSmsStatusReportReceived(ctx, _arg_token, _arg_format, _arg_pdu)
 		return nil, _err
 	case TransactionIImsSmsListenerOnSmsReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -455,9 +463,12 @@ func (s *ImsSmsListenerStub) OnTransaction(
 			}
 			_arg_pdu = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSmsReceived(ctx, _arg_token, _arg_format, _arg_pdu)
 		return nil, _err
 	case TransactionIImsSmsListenerOnMemoryAvailableResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -470,6 +481,7 @@ func (s *ImsSmsListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnMemoryAvailableResult(ctx, _arg_token, _arg_status, _arg_networkErrorCode)
 		return nil, _err
 	default:

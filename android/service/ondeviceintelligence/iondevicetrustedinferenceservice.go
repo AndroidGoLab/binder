@@ -559,13 +559,15 @@ func (s *OnDeviceTrustedInferenceServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_storageService IRemoteStorageService
 		{
 			_storageServiceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -577,9 +579,12 @@ func (s *OnDeviceTrustedInferenceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterRemoteStorageService(ctx, _arg_storageService)
 		return nil, _err
 	case TransactionIOnDeviceTrustedInferenceServiceRequestTokenCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature appOndeviceintelligence.Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -625,9 +630,12 @@ func (s *OnDeviceTrustedInferenceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestTokenCount(ctx, _arg_feature, _arg_request, _arg_cancellationSignal, _arg_tokenCountCallback)
 		return nil, _err
 	case TransactionIOnDeviceTrustedInferenceServiceProcessRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature appOndeviceintelligence.Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -686,9 +694,12 @@ func (s *OnDeviceTrustedInferenceServiceStub) OnTransaction(
 				_arg_callback = appOndeviceintelligence.NewResponseCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProcessRequest(ctx, _arg_feature, _arg_request, _arg_requestType, _arg_cancellationSignal, _arg_processingSignal, _arg_callback)
 		return nil, _err
 	case TransactionIOnDeviceTrustedInferenceServiceProcessRequestStreaming:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature appOndeviceintelligence.Feature
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -747,9 +758,12 @@ func (s *OnDeviceTrustedInferenceServiceStub) OnTransaction(
 				_arg_callback = appOndeviceintelligence.NewStreamingResponseCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProcessRequestStreaming(ctx, _arg_feature, _arg_request, _arg_requestType, _arg_cancellationSignal, _arg_processingSignal, _arg_callback)
 		return nil, _err
 	case TransactionIOnDeviceTrustedInferenceServiceUpdateProcessingState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_processingState os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -773,6 +787,7 @@ func (s *OnDeviceTrustedInferenceServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateProcessingState(ctx, _arg_processingState, _arg_callback)
 		return nil, _err
 	default:

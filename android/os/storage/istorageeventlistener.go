@@ -599,20 +599,25 @@ func (s *StorageEventListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIStorageEventListenerOnUsbMassStorageConnectionChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUsbMassStorageConnectionChanged(ctx, _arg_connected)
 		return nil, _err
 	case TransactionIStorageEventListenerOnVolumeStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_vol VolumeInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -633,9 +638,12 @@ func (s *StorageEventListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeStateChanged(ctx, _arg_vol, _arg_oldState, _arg_newState)
 		return nil, _err
 	case TransactionIStorageEventListenerOnVolumeRecordChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_rec VolumeRecord
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -649,16 +657,22 @@ func (s *StorageEventListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeRecordChanged(ctx, _arg_rec)
 		return nil, _err
 	case TransactionIStorageEventListenerOnVolumeForgotten:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_fsUuid, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnVolumeForgotten(ctx, _arg_fsUuid)
 		return nil, _err
 	case TransactionIStorageEventListenerOnDiskScanned:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_disk DiskInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -675,9 +689,12 @@ func (s *StorageEventListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDiskScanned(ctx, _arg_disk, _arg_volumeCount)
 		return nil, _err
 	case TransactionIStorageEventListenerOnDiskDestroyed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_disk DiskInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -691,6 +708,7 @@ func (s *StorageEventListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDiskDestroyed(ctx, _arg_disk)
 		return nil, _err
 	default:

@@ -134,6 +134,18 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result graphics.Rect
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -144,6 +156,7 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -225,6 +238,18 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result assist.AssistStructureViewNodeParcelable
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -235,6 +260,7 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -362,6 +388,9 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -481,6 +510,9 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -566,6 +598,9 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -651,11 +686,24 @@ func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -709,13 +757,15 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAugmentedAutofillManagerClientGetViewCoordinates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_id AutofillId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -730,6 +780,7 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 		}
 		var _result graphics.Rect
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetViewCoordinates(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -743,6 +794,8 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAugmentedAutofillManagerClientGetViewNodeParcelable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_id AutofillId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -757,6 +810,7 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 		}
 		var _result assist.AssistStructureViewNodeParcelable
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetViewNodeParcelable(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -770,6 +824,8 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAugmentedAutofillManagerClientAutofill:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -786,13 +842,15 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 			if _count >= 0 {
 				_arg_ids = make([]AutofillId, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_ids[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_ids[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -810,13 +868,15 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 			if _count >= 0 {
 				_arg_values = make([]AutofillValue, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_values[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_values[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -826,6 +886,7 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Autofill(ctx, _arg_sessionId, _arg_ids, _arg_values, _arg_hideHighlight)
 		_reply := parcel.New()
 		if _err != nil {
@@ -835,6 +896,8 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAugmentedAutofillManagerClientRequestShowFillUi:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -881,6 +944,7 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 				_arg_presenter = NewAutofillWindowPresenterProxy(_presenterBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestShowFillUi(ctx, _arg_sessionId, _arg_id, _arg_width, _arg_height, _arg_anchorBounds, _arg_presenter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -902,6 +966,8 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAugmentedAutofillManagerClientRequestHideFillUi:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -918,6 +984,7 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestHideFillUi(ctx, _arg_sessionId, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -927,6 +994,8 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAugmentedAutofillManagerClientRequestAutofill:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -944,6 +1013,7 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestAutofill(ctx, _arg_sessionId, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {

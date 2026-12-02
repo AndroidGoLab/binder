@@ -222,13 +222,15 @@ func (s *BluetoothOobDataCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothOobDataCallbackOnOobData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transport, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -245,13 +247,17 @@ func (s *BluetoothOobDataCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnOobData(ctx, _arg_transport, _arg_oobData)
 		return nil, _err
 	case TransactionIBluetoothOobDataCallbackOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_errorCode)
 		return nil, _err
 	default:

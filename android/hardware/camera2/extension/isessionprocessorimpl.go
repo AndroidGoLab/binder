@@ -212,6 +212,18 @@ func (p *SessionProcessorImplProxy) InitSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CameraSessionConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -222,6 +234,7 @@ func (p *SessionProcessorImplProxy) InitSession(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -309,6 +322,9 @@ func (p *SessionProcessorImplProxy) DeInitSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -400,6 +416,9 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionStart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -471,6 +490,9 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionEnd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -558,11 +580,24 @@ func (p *SessionProcessorImplProxy) StartRepeating(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -634,6 +669,9 @@ func (p *SessionProcessorImplProxy) StopRepeating(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -725,11 +763,24 @@ func (p *SessionProcessorImplProxy) StartCapture(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -811,6 +862,9 @@ func (p *SessionProcessorImplProxy) SetParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -908,11 +962,24 @@ func (p *SessionProcessorImplProxy) StartTrigger(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -984,6 +1051,18 @@ func (p *SessionProcessorImplProxy) GetRealtimeCaptureLatency(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LatencyPair
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -994,6 +1073,7 @@ func (p *SessionProcessorImplProxy) GetRealtimeCaptureLatency(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1055,13 +1135,15 @@ func (s *SessionProcessorImplStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISessionProcessorImplInitSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1082,17 +1164,37 @@ func (s *SessionProcessorImplStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_charsMap = make(map[string]impl.CameraMetadataNative, _mapCount)
+				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
+					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
 					}
 					var _mv impl.CameraMetadataNative
-					if _, _err = _data.ReadInt32(); _err != nil {
-						return nil, _err
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
+							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _mv.UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
+						}
 					}
-					if _err = _mv.UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					_entryGroup := _data.GroupFDDecode(_entryMark)
+					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+						if _err := _oldGroup.Discard(); _err != nil {
+							return nil, _err
+						}
+						delete(_mapFDGroups, _mk)
+					}
+					if _entryGroup != nil {
+						if _mapFDGroups == nil {
+							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+						}
+						_mapFDGroups[_mk] = _entryGroup
 					}
 					_arg_charsMap[_mk] = _mv
 				}
@@ -1135,6 +1237,7 @@ func (s *SessionProcessorImplStub) OnTransaction(
 			}
 		}
 		var _result CameraSessionConfig
+		_decodeScope.Commit()
 		_result, _err = s.Impl.InitSession(ctx, _arg_token, _arg_cameraId, _arg_charsMap, _arg_previewSurface, _arg_imageCaptureSurface, _arg_postviewSurface)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1160,6 +1263,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplDeInitSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1169,6 +1274,7 @@ func (s *SessionProcessorImplStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeInitSession(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1190,6 +1296,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplOnCaptureSessionStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_requestProcessor IRequestProcessorImpl
 		{
 			_requestProcessorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1204,6 +1312,7 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureSessionStart(ctx, _arg_requestProcessor, _arg_statsKey)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1225,7 +1334,10 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplOnCaptureSessionEnd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCaptureSessionEnd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1235,6 +1347,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionProcessorImplStartRepeating:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ICaptureCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1247,6 +1361,7 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartRepeating(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1269,7 +1384,10 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplStopRepeating:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopRepeating(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1279,6 +1397,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionProcessorImplStartCapture:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ICaptureCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1294,6 +1414,7 @@ func (s *SessionProcessorImplStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartCapture(ctx, _arg_callback, _arg_isPostviewRequested)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1316,6 +1437,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplSetParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_captureRequest camera2.CaptureRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1329,6 +1452,7 @@ func (s *SessionProcessorImplStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetParameters(ctx, _arg_captureRequest)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1338,6 +1462,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionProcessorImplStartTrigger:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_captureRequest camera2.CaptureRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1362,6 +1488,7 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartTrigger(ctx, _arg_captureRequest, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1384,8 +1511,11 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplGetRealtimeCaptureLatency:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result LatencyPair
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRealtimeCaptureLatency(ctx)
 		_reply := parcel.New()
 		if _err != nil {

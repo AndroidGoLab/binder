@@ -608,13 +608,15 @@ func (s *RadioMessagingIndicationStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioMessagingIndicationCdmaNewSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -632,17 +634,23 @@ func (s *RadioMessagingIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CdmaNewSms(ctx, _arg_type_, _arg_msg)
 		return nil, _err
 	case TransactionIRadioMessagingIndicationCdmaRuimSmsStorageFull:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.CdmaRuimSmsStorageFull(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioMessagingIndicationNewBroadcastSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -656,9 +664,12 @@ func (s *RadioMessagingIndicationStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NewBroadcastSms(ctx, _arg_type_, _arg_data)
 		return nil, _err
 	case TransactionIRadioMessagingIndicationNewSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -672,9 +683,12 @@ func (s *RadioMessagingIndicationStub) OnTransaction(
 			}
 			_arg_pdu = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NewSms(ctx, _arg_type_, _arg_pdu)
 		return nil, _err
 	case TransactionIRadioMessagingIndicationNewSmsOnSim:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -684,9 +698,12 @@ func (s *RadioMessagingIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NewSmsOnSim(ctx, _arg_type_, _arg_recordNumber)
 		return nil, _err
 	case TransactionIRadioMessagingIndicationNewSmsStatusReport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -700,14 +717,18 @@ func (s *RadioMessagingIndicationStub) OnTransaction(
 			}
 			_arg_pdu = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NewSmsStatusReport(ctx, _arg_type_, _arg_pdu)
 		return nil, _err
 	case TransactionIRadioMessagingIndicationSimSmsStorageFull:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.SimSmsStorageFull(ctx, _arg_type_)
 		return nil, _err
 	default:

@@ -122,6 +122,18 @@ func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CarPowerPolicy
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -132,6 +144,7 @@ func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -207,11 +220,24 @@ func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -309,6 +335,9 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -396,6 +425,9 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -471,6 +503,9 @@ func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -546,6 +581,9 @@ func (p *CarPowerPolicyServerProxy) SetPowerPolicyGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -599,15 +637,18 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICarPowerPolicyServerGetCurrentPowerPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CarPowerPolicy
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentPowerPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -621,12 +662,15 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICarPowerPolicyServerGetPowerComponentState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_componentId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_componentId := PowerComponent(_raw_componentId)
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPowerComponentState(ctx, _arg_componentId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -637,6 +681,8 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICarPowerPolicyServerRegisterPowerPolicyChangeCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ICarPowerPolicyChangeCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -660,6 +706,7 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterPowerPolicyChangeCallback(ctx, _arg_callback, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -681,6 +728,8 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICarPowerPolicyServerUnregisterPowerPolicyChangeCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ICarPowerPolicyChangeCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -692,6 +741,7 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterPowerPolicyChangeCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -713,10 +763,13 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICarPowerPolicyServerApplyPowerPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policyId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyPowerPolicy(ctx, _arg_policyId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -726,10 +779,13 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarPowerPolicyServerSetPowerPolicyGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_policyGroupId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPowerPolicyGroup(ctx, _arg_policyGroupId)
 		_reply := parcel.New()
 		if _err != nil {

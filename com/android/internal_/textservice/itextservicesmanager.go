@@ -140,6 +140,18 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result viewTextservice.SpellCheckerInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -150,6 +162,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -229,6 +242,18 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result viewTextservice.SpellCheckerSubtype
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -239,6 +264,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -488,11 +514,24 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -576,6 +615,18 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []viewTextservice.SpellCheckerInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -588,17 +639,20 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	if _count >= 0 {
 		_result = make([]viewTextservice.SpellCheckerInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -652,13 +706,15 @@ func (s *TextServicesManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITextServicesManagerGetCurrentSpellChecker:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -667,6 +723,7 @@ func (s *TextServicesManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result viewTextservice.SpellCheckerInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentSpellChecker(ctx, _arg_locale)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -692,6 +749,8 @@ func (s *TextServicesManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextServicesManagerGetCurrentSpellCheckerSubtype:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -700,6 +759,7 @@ func (s *TextServicesManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result viewTextservice.SpellCheckerSubtype
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentSpellCheckerSubtype(ctx, _arg_allowImplicitlySelectedSubtype)
 		_reply := parcel.New()
 		if _err != nil {
@@ -713,6 +773,8 @@ func (s *TextServicesManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextServicesManagerGetSpellCheckerService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -760,9 +822,12 @@ func (s *TextServicesManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetSpellCheckerService(ctx, _arg_sciId, _arg_locale, _arg_tsListener, _arg_scListener, _arg_bundle, _arg_supportedAttributes)
 		return nil, _err
 	case TransactionITextServicesManagerFinishSpellCheckerService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -777,14 +842,18 @@ func (s *TextServicesManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FinishSpellCheckerService(ctx, _arg_listener)
 		return nil, _err
 	case TransactionITextServicesManagerIsSpellCheckerEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSpellCheckerEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -795,11 +864,14 @@ func (s *TextServicesManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITextServicesManagerGetEnabledSpellCheckers:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []viewTextservice.SpellCheckerInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnabledSpellCheckers(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

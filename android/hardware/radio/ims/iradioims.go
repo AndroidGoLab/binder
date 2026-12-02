@@ -725,13 +725,15 @@ func (s *RadioImsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioImsSetSrvccCallInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -748,21 +750,26 @@ func (s *RadioImsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_srvccCalls = make([]SrvccCall, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_srvccCalls[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_srvccCalls[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSrvccCallInfo(ctx, _arg_serial, _arg_srvccCalls)
 		return nil, _err
 	case TransactionIRadioImsUpdateImsRegistrationInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -779,9 +786,12 @@ func (s *RadioImsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateImsRegistrationInfo(ctx, _arg_serial, _arg_imsRegistration)
 		return nil, _err
 	case TransactionIRadioImsStartImsTraffic:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -805,9 +815,12 @@ func (s *RadioImsStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_trafficDirection := ImsCallDirection(_raw_trafficDirection)
+		_decodeScope.Commit()
 		_err = s.Impl.StartImsTraffic(ctx, _arg_serial, _arg_token, _arg_imsTrafficType, _arg_accessNetworkType, _arg_trafficDirection)
 		return nil, _err
 	case TransactionIRadioImsStopImsTraffic:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -816,9 +829,12 @@ func (s *RadioImsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopImsTraffic(ctx, _arg_serial, _arg_token)
 		return nil, _err
 	case TransactionIRadioImsTriggerEpsFallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -828,9 +844,12 @@ func (s *RadioImsStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_reason := EpsFallbackReason(_raw_reason)
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerEpsFallback(ctx, _arg_serial, _arg_reason)
 		return nil, _err
 	case TransactionIRadioImsSetResponseFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_radioImsResponse IRadioImsResponse
 		{
 			_radioImsResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -852,9 +871,12 @@ func (s *RadioImsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioImsResponse, _arg_radioImsIndication)
 		return nil, _err
 	case TransactionIRadioImsSendAnbrQuery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -873,9 +895,12 @@ func (s *RadioImsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendAnbrQuery(ctx, _arg_serial, _arg_mediaType, _arg_direction, _arg_bitsPerSecond)
 		return nil, _err
 	case TransactionIRadioImsUpdateImsCallStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -892,18 +917,21 @@ func (s *RadioImsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_imsCalls = make([]ImsCall, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_imsCalls[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_imsCalls[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateImsCallStatus(ctx, _arg_serial, _arg_imsCalls)
 		return nil, _err
 	default:

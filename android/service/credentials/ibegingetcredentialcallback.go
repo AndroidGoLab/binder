@@ -296,13 +296,15 @@ func (s *BeginGetCredentialCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBeginGetCredentialCallbackOnSuccess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response BeginGetCredentialResponse
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -316,9 +318,12 @@ func (s *BeginGetCredentialCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSuccess(ctx, _arg_response)
 		return nil, _err
 	case TransactionIBeginGetCredentialCallbackOnFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -327,9 +332,12 @@ func (s *BeginGetCredentialCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFailure(ctx, _arg_errorType, _arg_message)
 		return nil, _err
 	case TransactionIBeginGetCredentialCallbackOnCancellable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cancellation os.ICancellationSignal
 		{
 			_cancellationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -341,6 +349,7 @@ func (s *BeginGetCredentialCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCancellable(ctx, _arg_cancellation)
 		return nil, _err
 	default:

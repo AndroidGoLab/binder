@@ -158,11 +158,24 @@ func (p *BlobStoreManagerProxy) CreateSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -250,6 +263,18 @@ func (p *BlobStoreManagerProxy) OpenSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IBlobStoreSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -258,6 +283,7 @@ func (p *BlobStoreManagerProxy) OpenSession(
 	if _binder != nil {
 		_result = NewBlobStoreSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -271,8 +297,6 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 	packageName string,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
@@ -346,10 +370,23 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -429,6 +466,9 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -534,6 +574,9 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -619,6 +662,9 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -694,6 +740,9 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -769,11 +818,24 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -863,6 +925,9 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -938,6 +1003,18 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []BlobInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -950,17 +1027,20 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 	if _count >= 0 {
 		_result = make([]BlobInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1036,6 +1116,9 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1111,6 +1194,18 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []BlobHandle
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1123,17 +1218,20 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 	if _count >= 0 {
 		_result = make([]BlobHandle, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1219,6 +1317,18 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LeaseInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1229,6 +1339,7 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1296,13 +1407,15 @@ func (s *BlobStoreManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBlobStoreManagerCreateSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle BlobHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1320,6 +1433,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateSession(ctx, _arg_handle, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1330,6 +1444,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBlobStoreManagerOpenSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1339,6 +1455,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IBlobStoreSession
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenSession(ctx, _arg_sessionId, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1363,6 +1480,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBlobStoreManagerOpenBlob:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle BlobHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1380,6 +1499,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenBlob(ctx, _arg_handle, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1390,6 +1510,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIBlobStoreManagerAbandonSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1398,6 +1520,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AbandonSession(ctx, _arg_sessionId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1407,6 +1530,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreManagerAcquireLease:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle BlobHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1435,6 +1560,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcquireLease(ctx, _arg_handle, _arg_descriptionResId, _arg_description, _arg_leaseTimeoutMillis, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1456,6 +1582,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBlobStoreManagerReleaseLease:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle BlobHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1472,6 +1600,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseLease(ctx, _arg_handle, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1481,10 +1610,13 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreManagerReleaseAllLeases:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseAllLeases(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1494,11 +1626,14 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreManagerGetRemainingLeaseQuotaBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemainingLeaseQuotaBytes(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1509,6 +1644,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBlobStoreManagerWaitForIdle:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1522,6 +1659,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.WaitForIdle(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1543,11 +1681,14 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBlobStoreManagerQueryBlobsForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result []BlobInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryBlobsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1568,10 +1709,13 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBlobStoreManagerDeleteBlob:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_blobId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteBlob(ctx, _arg_blobId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1581,11 +1725,14 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreManagerGetLeasedBlobs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []BlobHandle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLeasedBlobs(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1606,6 +1753,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBlobStoreManagerGetLeaseInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_blobHandle BlobHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1623,6 +1772,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result LeaseInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLeaseInfo(ctx, _arg_blobHandle, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

@@ -157,13 +157,15 @@ func (s *ContextHubCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIContextHubCallbackOnMessageReceipt:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_hubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -184,6 +186,7 @@ func (s *ContextHubCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnMessageReceipt(ctx, _arg_hubId, _arg_nanoAppId, _arg_msg)
 		return nil, _err
 	default:

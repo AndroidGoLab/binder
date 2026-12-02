@@ -686,13 +686,15 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsMediaSessionListenerOnModifySessionResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config RtpConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -710,9 +712,12 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_error_ := RtpError(_raw_error_)
+		_decodeScope.Commit()
 		_err = s.Impl.OnModifySessionResponse(ctx, _arg_config, _arg_error_)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerOnFirstMediaPacketReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config RtpConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -726,9 +731,12 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnFirstMediaPacketReceived(ctx, _arg_config)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerOnHeaderExtensionReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_extensions []RtpHeaderExtension
 		{
 			_count, _err := _data.ReadInt32()
@@ -741,22 +749,27 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_extensions = make([]RtpHeaderExtension, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_extensions[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_extensions[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnHeaderExtensionReceived(ctx, _arg_extensions)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerNotifyMediaQualityStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_quality MediaQualityStatus
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -770,9 +783,12 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyMediaQualityStatus(ctx, _arg_quality)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerTriggerAnbrQuery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config RtpConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -786,9 +802,12 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerAnbrQuery(ctx, _arg_config)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerOnDtmfReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_dtmfDigit, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -798,9 +817,12 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDtmfReceived(ctx, _arg_dtmfDigit, _arg_durationMs)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerOnCallQualityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callQuality CallQuality
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -814,9 +836,12 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCallQualityChanged(ctx, _arg_callQuality)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerNotifyRtpReceptionStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_stats RtpReceptionStats
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -830,6 +855,7 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRtpReceptionStats(ctx, _arg_stats)
 		return nil, _err
 	default:

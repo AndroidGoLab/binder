@@ -192,6 +192,9 @@ func (p *SliceManagerProxy) PinSlice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -293,6 +296,9 @@ func (p *SliceManagerProxy) UnpinSlice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -368,11 +374,24 @@ func (p *SliceManagerProxy) HasSliceAccess(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -466,6 +485,18 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SliceSpec
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -478,17 +509,20 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	if _count >= 0 {
 		_result = make([]SliceSpec, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -572,6 +606,18 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []net.Uri
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -584,17 +630,20 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	if _count >= 0 {
 		_result = make([]net.Uri, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -670,11 +719,24 @@ func (p *SliceManagerProxy) GetBackupPayload(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -754,6 +816,9 @@ func (p *SliceManagerProxy) ApplyRestore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -851,6 +916,9 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -948,6 +1016,9 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1067,11 +1138,24 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1173,6 +1257,9 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1236,13 +1323,15 @@ func (s *SliceManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISliceManagerPinSlice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1271,13 +1360,15 @@ func (s *SliceManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_specs = make([]SliceSpec, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_specs[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_specs[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1291,6 +1382,7 @@ func (s *SliceManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PinSlice(ctx, _arg_pkg, _arg_uri, _arg_specs, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1312,6 +1404,8 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerUnpinSlice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1336,6 +1430,7 @@ func (s *SliceManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnpinSlice(ctx, _arg_pkg, _arg_uri, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1357,11 +1452,14 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerHasSliceAccess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasSliceAccess(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1372,6 +1470,8 @@ func (s *SliceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISliceManagerGetPinnedSpecs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1389,6 +1489,7 @@ func (s *SliceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []SliceSpec
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPinnedSpecs(ctx, _arg_uri, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1421,11 +1522,14 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerGetPinnedSlices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []net.Uri
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPinnedSlices(ctx, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1458,11 +1562,14 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerGetBackupPayload:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_user, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackupPayload(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1473,6 +1580,8 @@ func (s *SliceManagerStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionISliceManagerApplyRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_payload []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1485,6 +1594,7 @@ func (s *SliceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyRestore(ctx, _arg_payload, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1494,6 +1604,8 @@ func (s *SliceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISliceManagerGrantSlicePermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1514,6 +1626,7 @@ func (s *SliceManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GrantSlicePermission(ctx, _arg_callingPkg, _arg_toPkg, _arg_uri)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1535,6 +1648,8 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerRevokeSlicePermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callingPkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1555,6 +1670,7 @@ func (s *SliceManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RevokeSlicePermission(ctx, _arg_callingPkg, _arg_toPkg, _arg_uri)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1576,6 +1692,8 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerCheckSlicePermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1620,6 +1738,7 @@ func (s *SliceManagerStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckSlicePermission(ctx, _arg_uri, _arg_callingPkg, _arg_pid, _arg_uid, _arg_autoGrantPermissions)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1642,6 +1761,8 @@ func (s *SliceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerGrantPermissionFromUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1666,6 +1787,7 @@ func (s *SliceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GrantPermissionFromUser(ctx, _arg_uri, _arg_pkg, _arg_callingPkg, _arg_allSlices)
 		_reply := parcel.New()
 		_replyOwned := true

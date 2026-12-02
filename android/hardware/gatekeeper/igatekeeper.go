@@ -124,6 +124,9 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -199,6 +202,9 @@ func (p *GatekeeperProxy) DeleteUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -310,6 +316,18 @@ func (p *GatekeeperProxy) Enroll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result GatekeeperEnrollResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -320,6 +338,7 @@ func (p *GatekeeperProxy) Enroll(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -423,6 +442,18 @@ func (p *GatekeeperProxy) Verify(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result GatekeeperVerifyResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -433,6 +464,7 @@ func (p *GatekeeperProxy) Verify(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -482,14 +514,17 @@ func (s *GatekeeperStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGatekeeperDeleteAllUsers:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteAllUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -499,10 +534,13 @@ func (s *GatekeeperStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGatekeeperDeleteUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteUser(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -512,6 +550,8 @@ func (s *GatekeeperStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGatekeeperEnroll:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -541,6 +581,7 @@ func (s *GatekeeperStub) OnTransaction(
 			_arg_desiredPassword = _bytes
 		}
 		var _result GatekeeperEnrollResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Enroll(ctx, _arg_uid, _arg_currentPasswordHandle, _arg_currentPassword, _arg_desiredPassword)
 		_reply := parcel.New()
 		if _err != nil {
@@ -554,6 +595,8 @@ func (s *GatekeeperStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIGatekeeperVerify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -579,6 +622,7 @@ func (s *GatekeeperStub) OnTransaction(
 			_arg_providedPassword = _bytes
 		}
 		var _result GatekeeperVerifyResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Verify(ctx, _arg_uid, _arg_challenge, _arg_enrolledPasswordHandle, _arg_providedPassword)
 		_reply := parcel.New()
 		if _err != nil {

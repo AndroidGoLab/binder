@@ -914,13 +914,15 @@ func (s *InputMethodSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputMethodSessionUpdateExtractedText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -937,9 +939,12 @@ func (s *InputMethodSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateExtractedText(ctx, _arg_token, _arg_text)
 		return nil, _err
 	case TransactionIInputMethodSessionUpdateSelection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_oldSelStart, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -964,16 +969,22 @@ func (s *InputMethodSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateSelection(ctx, _arg_oldSelStart, _arg_oldSelEnd, _arg_newSelStart, _arg_newSelEnd, _arg_candidatesStart, _arg_candidatesEnd)
 		return nil, _err
 	case TransactionIInputMethodSessionViewClicked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_focusChanged, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ViewClicked(ctx, _arg_focusChanged)
 		return nil, _err
 	case TransactionIInputMethodSessionUpdateCursor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_newCursor graphics.Rect
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -987,9 +998,12 @@ func (s *InputMethodSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCursor(ctx, _arg_newCursor)
 		return nil, _err
 	case TransactionIInputMethodSessionDisplayCompletions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_completions []viewInputmethod.CompletionInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -1002,22 +1016,27 @@ func (s *InputMethodSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_completions = make([]viewInputmethod.CompletionInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_completions[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_completions[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DisplayCompletions(ctx, _arg_completions)
 		return nil, _err
 	case TransactionIInputMethodSessionAppPrivateCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_action, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1034,13 +1053,19 @@ func (s *InputMethodSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AppPrivateCommand(ctx, _arg_action, _arg_data)
 		return nil, _err
 	case TransactionIInputMethodSessionFinishSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FinishSession(ctx)
 		return nil, _err
 	case TransactionIInputMethodSessionUpdateCursorAnchorInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cursorAnchorInfo viewInputmethod.CursorAnchorInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1054,17 +1079,26 @@ func (s *InputMethodSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCursorAnchorInfo(ctx, _arg_cursorAnchorInfo)
 		return nil, _err
 	case TransactionIInputMethodSessionRemoveImeSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveImeSurface(ctx)
 		return nil, _err
 	case TransactionIInputMethodSessionFinishInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FinishInput(ctx)
 		return nil, _err
 	case TransactionIInputMethodSessionInvalidateInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_editorInfo viewInputmethod.EditorInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1091,6 +1125,7 @@ func (s *InputMethodSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InvalidateInput(ctx, _arg_editorInfo, _arg_inputConnection, _arg_sessionId)
 		return nil, _err
 	default:

@@ -114,6 +114,18 @@ func (p *TelephonyProxy) GetSupportedAudioModes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []common.AudioMode
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -133,6 +145,7 @@ func (p *TelephonyProxy) GetSupportedAudioModes(
 			_result[_i] = common.AudioMode(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -208,6 +221,9 @@ func (p *TelephonyProxy) SwitchAudioMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -289,6 +305,18 @@ func (p *TelephonyProxy) SetTelecomConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ITelephonyTelecomConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -299,6 +327,7 @@ func (p *TelephonyProxy) SetTelecomConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -346,15 +375,18 @@ func (s *TelephonyStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITelephonyGetSupportedAudioModes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []common.AudioMode
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedAudioModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -370,11 +402,14 @@ func (s *TelephonyStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelephonySwitchAudioMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_mode := common.AudioMode(_raw_mode)
+		_decodeScope.Commit()
 		_err = s.Impl.SwitchAudioMode(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -384,6 +419,8 @@ func (s *TelephonyStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonySetTelecomConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config ITelephonyTelecomConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -398,6 +435,7 @@ func (s *TelephonyStub) OnTransaction(
 		}
 		var _result ITelephonyTelecomConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetTelecomConfig(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {

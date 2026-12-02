@@ -118,14 +118,41 @@ func (s *CdmaInformationRecord) MarshalParcel(
 
 func (s *CdmaInformationRecord) UnmarshalParcel(
 	p *parcel.Parcel,
-) error {
+) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := s
+	_staged := *s
+	s = &_staged
+	defer
+	// Settle the provisional descriptor reads before publishing the decoded fields.
+	//
+	// Example: leave the old value intact if a later field rejects the body.
+	func() {
+		_fdScope.Finish(&_err)
+		if _err == nil {
+			*_original = _staged
+		}
+	}()
 	_endPos, _err := parcel.ReadParcelableHeader(p)
 	if _err != nil {
 		return _err
 	}
+	_previousLimit := p.ReadLimit()
+	p.SetReadLimit(_endPos)
+	defer
+	// Restore the enclosing extent and settle the sized body.
+	//
+	// Example: leave a failed read at its current position for the caller.
+	func() {
+		p.SetReadLimit(_previousLimit)
+		if _err != nil {
+			parcel.SkipToParcelableEnd(p, p.Position())
+			return
+		}
+		parcel.SkipToParcelableEnd(p, _endPos)
+	}()
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -135,7 +162,6 @@ func (s *CdmaInformationRecord) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -147,17 +173,21 @@ func (s *CdmaInformationRecord) UnmarshalParcel(
 	if _count0 >= 0 {
 		s.Display = make([]CdmaDisplayInfoRecord, _count0)
 		for _i := int32(0); _i < _count0; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.Display[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.Display[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -169,17 +199,21 @@ func (s *CdmaInformationRecord) UnmarshalParcel(
 	if _count1 >= 0 {
 		s.Number = make([]CdmaNumberInfoRecord, _count1)
 		for _i := int32(0); _i < _count1; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.Number[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.Number[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -191,17 +225,21 @@ func (s *CdmaInformationRecord) UnmarshalParcel(
 	if _count2 >= 0 {
 		s.Signal = make([]CdmaSignalInfoRecord, _count2)
 		for _i := int32(0); _i < _count2; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.Signal[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.Signal[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -213,17 +251,21 @@ func (s *CdmaInformationRecord) UnmarshalParcel(
 	if _count3 >= 0 {
 		s.Redir = make([]CdmaRedirectingNumberInfoRecord, _count3)
 		for _i := int32(0); _i < _count3; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.Redir[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.Redir[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -235,17 +277,21 @@ func (s *CdmaInformationRecord) UnmarshalParcel(
 	if _count4 >= 0 {
 		s.LineCtrl = make([]CdmaLineControlInfoRecord, _count4)
 		for _i := int32(0); _i < _count4; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.LineCtrl[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.LineCtrl[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -257,17 +303,21 @@ func (s *CdmaInformationRecord) UnmarshalParcel(
 	if _count5 >= 0 {
 		s.Clir = make([]CdmaT53ClirInfoRecord, _count5)
 		for _i := int32(0); _i < _count5; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.Clir[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.Clir[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -279,15 +329,19 @@ func (s *CdmaInformationRecord) UnmarshalParcel(
 	if _count6 >= 0 {
 		s.AudioCtrl = make([]CdmaT53AudioControlInfoRecord, _count6)
 		for _i := int32(0); _i < _count6; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.AudioCtrl[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.AudioCtrl[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
-	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil
 }

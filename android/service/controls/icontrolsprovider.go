@@ -399,13 +399,15 @@ func (s *ControlsProviderStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIControlsProviderLoad:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_subscriber IControlsSubscriber
 		{
 			_subscriberBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -417,9 +419,12 @@ func (s *ControlsProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Load(ctx, _arg_subscriber)
 		return nil, _err
 	case TransactionIControlsProviderLoadSuggested:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_subscriber IControlsSubscriber
 		{
 			_subscriberBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -431,9 +436,12 @@ func (s *ControlsProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.LoadSuggested(ctx, _arg_subscriber)
 		return nil, _err
 	case TransactionIControlsProviderSubscribe:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_controlIds []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -464,9 +472,12 @@ func (s *ControlsProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Subscribe(ctx, _arg_controlIds, _arg_subscriber)
 		return nil, _err
 	case TransactionIControlsProviderAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_controlId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -493,6 +504,7 @@ func (s *ControlsProviderStub) OnTransaction(
 				_arg_cb = NewControlsActionCallbackProxy(_cbBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Action(ctx, _arg_controlId, _arg_action, _arg_cb)
 		return nil, _err
 	default:

@@ -649,13 +649,15 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICarrierMessagingServiceFilterSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pdu MessagePdu
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -690,9 +692,12 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FilterSms(ctx, _arg_pdu, _arg_format, _arg_destPort, _arg_subId, _arg_callback)
 		return nil, _err
 	case TransactionICarrierMessagingServiceSendTextSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_text, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -719,9 +724,12 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendTextSms(ctx, _arg_text, _arg_subId, _arg_destAddress, _arg_sendSmsFlag, _arg_callback)
 		return nil, _err
 	case TransactionICarrierMessagingServiceSendDataSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -756,9 +764,12 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendDataSms(ctx, _arg_data, _arg_subId, _arg_destAddress, _arg_destPort, _arg_sendSmsFlag, _arg_callback)
 		return nil, _err
 	case TransactionICarrierMessagingServiceSendMultipartTextSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parts []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -800,9 +811,12 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendMultipartTextSms(ctx, _arg_parts, _arg_subId, _arg_destAddress, _arg_sendSmsFlag, _arg_callback)
 		return nil, _err
 	case TransactionICarrierMessagingServiceSendMms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pduUri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -841,9 +855,12 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendMms(ctx, _arg_pduUri, _arg_subId, _arg_location, _arg_callback)
 		return nil, _err
 	case TransactionICarrierMessagingServiceDownloadMms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pduUri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -882,6 +899,7 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DownloadMms(ctx, _arg_pduUri, _arg_subId, _arg_location, _arg_callback)
 		return nil, _err
 	default:

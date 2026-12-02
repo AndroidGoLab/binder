@@ -251,6 +251,18 @@ func (p *UsbManagerProxy) GetDeviceList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outDevices, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outDevices os.Bundle
+		_outDevices = _zero_outDevices
+	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
@@ -281,6 +293,7 @@ func (p *UsbManagerProxy) GetDeviceList(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outDevices, nil
 }
@@ -294,8 +307,6 @@ func (p *UsbManagerProxy) OpenDevice(
 	packageName string,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerOpenDevice, _err)
@@ -363,10 +374,23 @@ func (p *UsbManagerProxy) OpenDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -446,6 +470,18 @@ func (p *UsbManagerProxy) GetCurrentAccessory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result UsbAccessory
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -456,6 +492,7 @@ func (p *UsbManagerProxy) GetCurrentAccessory(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -468,8 +505,6 @@ func (p *UsbManagerProxy) OpenAccessory(
 	accessory UsbAccessory,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory)
 	if _err != nil {
@@ -548,10 +583,23 @@ func (p *UsbManagerProxy) OpenAccessory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -649,6 +697,9 @@ func (p *UsbManagerProxy) SetDevicePackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -746,6 +797,9 @@ func (p *UsbManagerProxy) SetAccessoryPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -863,6 +917,9 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -980,6 +1037,9 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1097,6 +1157,9 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1214,6 +1277,9 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1321,6 +1387,9 @@ func (p *UsbManagerProxy) SetDevicePersistentPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1428,6 +1497,9 @@ func (p *UsbManagerProxy) SetAccessoryPersistentPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1521,11 +1593,24 @@ func (p *UsbManagerProxy) HasDevicePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1627,11 +1712,24 @@ func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1721,11 +1819,24 @@ func (p *UsbManagerProxy) HasAccessoryPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1823,11 +1934,24 @@ func (p *UsbManagerProxy) HasAccessoryPermissionWithIdentity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1931,6 +2055,9 @@ func (p *UsbManagerProxy) RequestDevicePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2034,6 +2161,9 @@ func (p *UsbManagerProxy) RequestAccessoryPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2127,6 +2257,9 @@ func (p *UsbManagerProxy) GrantDevicePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2220,6 +2353,9 @@ func (p *UsbManagerProxy) GrantAccessoryPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2299,11 +2435,24 @@ func (p *UsbManagerProxy) HasDefaults(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2383,6 +2532,9 @@ func (p *UsbManagerProxy) ClearDefaults(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2458,11 +2610,24 @@ func (p *UsbManagerProxy) IsFunctionEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2542,6 +2707,9 @@ func (p *UsbManagerProxy) SetCurrentFunctions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2625,6 +2793,9 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2696,11 +2867,24 @@ func (p *UsbManagerProxy) GetCurrentFunctions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2772,11 +2956,24 @@ func (p *UsbManagerProxy) GetCurrentUsbSpeed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2848,11 +3045,24 @@ func (p *UsbManagerProxy) GetGadgetHalVersion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2928,6 +3138,9 @@ func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2999,11 +3212,24 @@ func (p *UsbManagerProxy) GetScreenUnlockedFunctions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3075,6 +3301,9 @@ func (p *UsbManagerProxy) ResetUsbGadget(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3170,6 +3399,9 @@ func (p *UsbManagerProxy) ResetUsbPort(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3269,11 +3501,24 @@ func (p *UsbManagerProxy) EnableUsbData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3369,6 +3614,9 @@ func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3440,11 +3688,24 @@ func (p *UsbManagerProxy) GetUsbHalVersion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3457,8 +3718,6 @@ func (p *UsbManagerProxy) GetControlFd(
 	function int64,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetControlFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetControlFd, _err)
@@ -3523,10 +3782,23 @@ func (p *UsbManagerProxy) GetControlFd(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3598,6 +3870,18 @@ func (p *UsbManagerProxy) GetPorts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []ParcelableUsbPort
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3610,17 +3894,20 @@ func (p *UsbManagerProxy) GetPorts(
 	if _count >= 0 {
 		_result = make([]ParcelableUsbPort, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3696,6 +3983,18 @@ func (p *UsbManagerProxy) GetPortStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result UsbPortStatus
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3706,6 +4005,7 @@ func (p *UsbManagerProxy) GetPortStatus(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3781,11 +4081,24 @@ func (p *UsbManagerProxy) IsModeChangeSupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3869,6 +4182,9 @@ func (p *UsbManagerProxy) SetPortRoles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3968,6 +4284,9 @@ func (p *UsbManagerProxy) EnableLimitPowerTransfer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4047,6 +4366,9 @@ func (p *UsbManagerProxy) EnableContaminantDetection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4128,6 +4450,9 @@ func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4215,11 +4540,24 @@ func (p *UsbManagerProxy) RegisterForDisplayPortEvents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4307,6 +4645,9 @@ func (p *UsbManagerProxy) UnregisterForDisplayPortEvents(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4438,15 +4779,18 @@ func (s *UsbManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIUsbManagerGetDeviceList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_devices os.Bundle
 		var _err error
+		_decodeScope.Commit()
 		_arg_devices, _err = s.Impl.GetDeviceList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4472,6 +4816,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerOpenDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4481,6 +4827,7 @@ func (s *UsbManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenDevice(ctx, _arg_deviceName, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4491,8 +4838,11 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIUsbManagerGetCurrentAccessory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result UsbAccessory
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentAccessory(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4518,6 +4868,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerOpenAccessory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessory UsbAccessory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4532,6 +4884,7 @@ func (s *UsbManagerStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenAccessory(ctx, _arg_accessory)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4554,6 +4907,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerSetDevicePackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device UsbDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4573,6 +4928,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDevicePackage(ctx, _arg_device, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4594,6 +4950,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerSetAccessoryPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessory UsbAccessory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4613,6 +4971,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAccessoryPackage(ctx, _arg_accessory, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4634,6 +4993,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerAddDevicePackagesToPreferenceDenied:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device UsbDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4678,6 +5039,7 @@ func (s *UsbManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddDevicePackagesToPreferenceDenied(ctx, _arg_device, _arg_packageNames, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4699,6 +5061,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerAddAccessoryPackagesToPreferenceDenied:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessory UsbAccessory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4743,6 +5107,7 @@ func (s *UsbManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddAccessoryPackagesToPreferenceDenied(ctx, _arg_accessory, _arg_packageNames, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4764,6 +5129,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerRemoveDevicePackagesFromPreferenceDenied:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device UsbDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4808,6 +5175,7 @@ func (s *UsbManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveDevicePackagesFromPreferenceDenied(ctx, _arg_device, _arg_packageNames, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4829,6 +5197,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device UsbAccessory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4873,6 +5243,7 @@ func (s *UsbManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAccessoryPackagesFromPreferenceDenied(ctx, _arg_device, _arg_packageNames, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4894,6 +5265,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerSetDevicePersistentPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device UsbDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4926,6 +5299,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDevicePersistentPermission(ctx, _arg_device, _arg_uid, _arg_user, _arg_shouldBeGranted)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4947,6 +5321,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerSetAccessoryPersistentPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessory UsbAccessory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4979,6 +5355,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAccessoryPersistentPermission(ctx, _arg_accessory, _arg_uid, _arg_user, _arg_shouldBeGranted)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5000,6 +5377,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerHasDevicePermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device UsbDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5017,6 +5396,7 @@ func (s *UsbManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasDevicePermission(ctx, _arg_device, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5039,6 +5419,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerHasDevicePermissionWithIdentity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device UsbDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5064,6 +5446,7 @@ func (s *UsbManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasDevicePermissionWithIdentity(ctx, _arg_device, _arg_packageName, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5086,6 +5469,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerHasAccessoryPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessory UsbAccessory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5100,6 +5485,7 @@ func (s *UsbManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasAccessoryPermission(ctx, _arg_accessory)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5122,6 +5508,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerHasAccessoryPermissionWithIdentity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessory UsbAccessory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5143,6 +5531,7 @@ func (s *UsbManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasAccessoryPermissionWithIdentity(ctx, _arg_accessory, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5165,6 +5554,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerRequestDevicePermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device UsbDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5193,6 +5584,7 @@ func (s *UsbManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestDevicePermission(ctx, _arg_device, _arg_packageName, _arg_pi)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5214,6 +5606,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerRequestAccessoryPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessory UsbAccessory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5242,6 +5636,7 @@ func (s *UsbManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestAccessoryPermission(ctx, _arg_accessory, _arg_packageName, _arg_pi)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5263,6 +5658,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerGrantDevicePermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device UsbDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5279,6 +5676,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GrantDevicePermission(ctx, _arg_device, _arg_uid)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5300,6 +5698,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerGrantAccessoryPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessory UsbAccessory
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5316,6 +5716,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GrantAccessoryPermission(ctx, _arg_accessory, _arg_uid)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5337,6 +5738,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerHasDefaults:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5345,6 +5748,7 @@ func (s *UsbManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasDefaults(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5355,6 +5759,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUsbManagerClearDefaults:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5362,6 +5768,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearDefaults(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5371,11 +5778,14 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerIsFunctionEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_function, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsFunctionEnabled(ctx, _arg_function)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5386,6 +5796,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUsbManagerSetCurrentFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_functions, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5394,6 +5806,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCurrentFunctions(ctx, _arg_functions, _arg_operationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5403,6 +5816,8 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerSetCurrentFunction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_function, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5415,6 +5830,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCurrentFunction(ctx, _arg_function, _arg_usbDataUnlocked, _arg_operationId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5424,8 +5840,11 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerGetCurrentFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentFunctions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5436,8 +5855,11 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIUsbManagerGetCurrentUsbSpeed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentUsbSpeed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5448,8 +5870,11 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUsbManagerGetGadgetHalVersion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGadgetHalVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5460,10 +5885,13 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUsbManagerSetScreenUnlockedFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_functions, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetScreenUnlockedFunctions(ctx, _arg_functions)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5473,8 +5901,11 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerGetScreenUnlockedFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetScreenUnlockedFunctions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5485,7 +5916,10 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIUsbManagerResetUsbGadget:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResetUsbGadget(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5495,6 +5929,8 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerResetUsbPort:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5513,6 +5949,7 @@ func (s *UsbManagerStub) OnTransaction(
 				_arg_callback = NewUsbOperationInternalProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetUsbPort(ctx, _arg_portId, _arg_operationId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5534,6 +5971,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerEnableUsbData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5557,6 +5996,7 @@ func (s *UsbManagerStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableUsbData(ctx, _arg_portId, _arg_enable, _arg_operationId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5579,6 +6019,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerEnableUsbDataWhileDocked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5597,6 +6039,7 @@ func (s *UsbManagerStub) OnTransaction(
 				_arg_callback = NewUsbOperationInternalProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableUsbDataWhileDocked(ctx, _arg_portId, _arg_operationId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5618,8 +6061,11 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerGetUsbHalVersion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUsbHalVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5630,11 +6076,14 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUsbManagerGetControlFd:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_function, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetControlFd(ctx, _arg_function)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5645,8 +6094,11 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIUsbManagerGetPorts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []ParcelableUsbPort
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPorts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5667,11 +6119,14 @@ func (s *UsbManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsbManagerGetPortStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result UsbPortStatus
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPortStatus(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5685,11 +6140,14 @@ func (s *UsbManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUsbManagerIsModeChangeSupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsModeChangeSupported(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5700,6 +6158,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUsbManagerSetPortRoles:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5712,6 +6172,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPortRoles(ctx, _arg_portId, _arg_powerRole, _arg_dataRole)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5721,6 +6182,8 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerEnableLimitPowerTransfer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5743,6 +6206,7 @@ func (s *UsbManagerStub) OnTransaction(
 				_arg_callback = NewUsbOperationInternalProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableLimitPowerTransfer(ctx, _arg_portId, _arg_limit, _arg_operationId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5764,6 +6228,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerEnableContaminantDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5772,6 +6238,7 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableContaminantDetection(ctx, _arg_portId, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5781,6 +6248,8 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerSetUsbDeviceConnectionHandler:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_usbDeviceConnectionHandler content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5794,6 +6263,7 @@ func (s *UsbManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetUsbDeviceConnectionHandler(ctx, _arg_usbDeviceConnectionHandler)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5803,6 +6273,8 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerRegisterForDisplayPortEvents:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IDisplayPortAltModeInfoListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5815,6 +6287,7 @@ func (s *UsbManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterForDisplayPortEvents(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5837,6 +6310,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerUnregisterForDisplayPortEvents:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IDisplayPortAltModeInfoListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5848,6 +6323,7 @@ func (s *UsbManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterForDisplayPortEvents(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true

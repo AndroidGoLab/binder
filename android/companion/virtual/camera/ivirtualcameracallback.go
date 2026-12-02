@@ -308,13 +308,15 @@ func (s *VirtualCameraCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVirtualCameraCallbackOnStreamConfigured:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -343,9 +345,12 @@ func (s *VirtualCameraCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStreamConfigured(ctx, _arg_streamId, _arg_surface, _arg_width, _arg_height, _arg_format)
 		return nil, _err
 	case TransactionIVirtualCameraCallbackOnProcessCaptureRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -354,13 +359,17 @@ func (s *VirtualCameraCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnProcessCaptureRequest(ctx, _arg_streamId, _arg_frameId)
 		return nil, _err
 	case TransactionIVirtualCameraCallbackOnStreamClosed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStreamClosed(ctx, _arg_streamId)
 		return nil, _err
 	default:

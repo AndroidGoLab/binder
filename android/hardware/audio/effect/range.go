@@ -455,8 +455,21 @@ func (u *Range) MarshalParcel(
 
 func (u *Range) UnmarshalParcel(
 	p *parcel.Parcel,
-) error {
-	var _err error
+) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := u
+	_staged := *u
+	u = &_staged
+	defer
+	// Settle the provisional descriptor reads before publishing the decoded fields.
+	//
+	// Example: leave the old value intact if a later field rejects the body.
+	func() {
+		_fdScope.Finish(&_err)
+		if _err == nil {
+			*_original = _staged
+		}
+	}()
 
 	_tagRaw, _err := p.ReadInt32()
 	if _err != nil {
@@ -475,11 +488,16 @@ func (u *Range) UnmarshalParcel(
 		if _count0 >= 0 {
 			u.VendorExtension = make([]RangeVendorExtensionRange, _count0)
 			for _i := int32(0); _i < _count0; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.VendorExtension[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.VendorExtension[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -493,11 +511,16 @@ func (u *Range) UnmarshalParcel(
 		if _count1 >= 0 {
 			u.AcousticEchoCanceler = make([]RangeAcousticEchoCancelerRange, _count1)
 			for _i := int32(0); _i < _count1; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.AcousticEchoCanceler[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.AcousticEchoCanceler[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -511,11 +534,16 @@ func (u *Range) UnmarshalParcel(
 		if _count2 >= 0 {
 			u.AutomaticGainControlV1 = make([]RangeAutomaticGainControlV1Range, _count2)
 			for _i := int32(0); _i < _count2; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.AutomaticGainControlV1[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.AutomaticGainControlV1[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -529,11 +557,16 @@ func (u *Range) UnmarshalParcel(
 		if _count3 >= 0 {
 			u.AutomaticGainControlV2 = make([]RangeAutomaticGainControlV2Range, _count3)
 			for _i := int32(0); _i < _count3; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.AutomaticGainControlV2[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.AutomaticGainControlV2[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -547,11 +580,16 @@ func (u *Range) UnmarshalParcel(
 		if _count4 >= 0 {
 			u.BassBoost = make([]RangeBassBoostRange, _count4)
 			for _i := int32(0); _i < _count4; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.BassBoost[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.BassBoost[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -565,11 +603,16 @@ func (u *Range) UnmarshalParcel(
 		if _count5 >= 0 {
 			u.Downmix = make([]RangeDownmixRange, _count5)
 			for _i := int32(0); _i < _count5; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Downmix[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Downmix[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -583,11 +626,16 @@ func (u *Range) UnmarshalParcel(
 		if _count6 >= 0 {
 			u.DynamicsProcessing = make([]RangeDynamicsProcessingRange, _count6)
 			for _i := int32(0); _i < _count6; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.DynamicsProcessing[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.DynamicsProcessing[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -601,11 +649,16 @@ func (u *Range) UnmarshalParcel(
 		if _count7 >= 0 {
 			u.EnvironmentalReverb = make([]RangeEnvironmentalReverbRange, _count7)
 			for _i := int32(0); _i < _count7; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.EnvironmentalReverb[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.EnvironmentalReverb[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -619,11 +672,16 @@ func (u *Range) UnmarshalParcel(
 		if _count8 >= 0 {
 			u.Equalizer = make([]RangeEqualizerRange, _count8)
 			for _i := int32(0); _i < _count8; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Equalizer[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Equalizer[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -637,11 +695,16 @@ func (u *Range) UnmarshalParcel(
 		if _count9 >= 0 {
 			u.HapticGenerator = make([]RangeHapticGeneratorRange, _count9)
 			for _i := int32(0); _i < _count9; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.HapticGenerator[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.HapticGenerator[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -655,11 +718,16 @@ func (u *Range) UnmarshalParcel(
 		if _count10 >= 0 {
 			u.LoudnessEnhancer = make([]RangeLoudnessEnhancerRange, _count10)
 			for _i := int32(0); _i < _count10; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.LoudnessEnhancer[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.LoudnessEnhancer[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -673,11 +741,16 @@ func (u *Range) UnmarshalParcel(
 		if _count11 >= 0 {
 			u.NoiseSuppression = make([]RangeNoiseSuppressionRange, _count11)
 			for _i := int32(0); _i < _count11; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.NoiseSuppression[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.NoiseSuppression[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -691,11 +764,16 @@ func (u *Range) UnmarshalParcel(
 		if _count12 >= 0 {
 			u.PresetReverb = make([]RangePresetReverbRange, _count12)
 			for _i := int32(0); _i < _count12; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.PresetReverb[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.PresetReverb[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -709,11 +787,16 @@ func (u *Range) UnmarshalParcel(
 		if _count13 >= 0 {
 			u.Virtualizer = make([]RangeVirtualizerRange, _count13)
 			for _i := int32(0); _i < _count13; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Virtualizer[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Virtualizer[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -727,11 +810,16 @@ func (u *Range) UnmarshalParcel(
 		if _count14 >= 0 {
 			u.Visualizer = make([]RangeVisualizerRange, _count14)
 			for _i := int32(0); _i < _count14; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Visualizer[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Visualizer[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -745,11 +833,16 @@ func (u *Range) UnmarshalParcel(
 		if _count15 >= 0 {
 			u.Volume = make([]RangeVolumeRange, _count15)
 			for _i := int32(0); _i < _count15; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Volume[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Volume[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -763,11 +856,16 @@ func (u *Range) UnmarshalParcel(
 		if _count16 >= 0 {
 			u.Spatializer = make([]RangeSpatializerRange, _count16)
 			for _i := int32(0); _i < _count16; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Spatializer[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Spatializer[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}

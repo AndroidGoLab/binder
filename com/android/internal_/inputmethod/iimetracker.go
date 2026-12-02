@@ -150,6 +150,18 @@ func (p *ImeTrackerProxy) OnStart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result viewInputmethod.ImeTrackerToken
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -160,6 +172,7 @@ func (p *ImeTrackerProxy) OnStart(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -591,11 +604,24 @@ func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -651,13 +677,15 @@ func (s *ImeTrackerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImeTrackerOnStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tag, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -683,6 +711,7 @@ func (s *ImeTrackerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result viewInputmethod.ImeTrackerToken
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnStart(ctx, _arg_tag, _arg_uid, _arg_type_, _arg_origin, _arg_reason, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
@@ -696,6 +725,8 @@ func (s *ImeTrackerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImeTrackerOnProgress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_binder_ binder.IBinder
 		{
 			_binderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -708,9 +739,12 @@ func (s *ImeTrackerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnProgress(ctx, _arg_binder_, _arg_phase)
 		return nil, _err
 	case TransactionIImeTrackerOnFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -727,9 +761,12 @@ func (s *ImeTrackerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFailed(ctx, _arg_statsToken, _arg_phase)
 		return nil, _err
 	case TransactionIImeTrackerOnCancelled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -746,9 +783,12 @@ func (s *ImeTrackerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCancelled(ctx, _arg_statsToken, _arg_phase)
 		return nil, _err
 	case TransactionIImeTrackerOnShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -762,9 +802,12 @@ func (s *ImeTrackerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnShown(ctx, _arg_statsToken)
 		return nil, _err
 	case TransactionIImeTrackerOnHidden:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -778,11 +821,15 @@ func (s *ImeTrackerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnHidden(ctx, _arg_statsToken)
 		return nil, _err
 	case TransactionIImeTrackerHasPendingImeVisibilityRequests:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasPendingImeVisibilityRequests(ctx)
 		_reply := parcel.New()
 		if _err != nil {

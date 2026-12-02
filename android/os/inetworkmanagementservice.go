@@ -241,6 +241,9 @@ func (p *NetworkManagementServiceProxy) RegisterObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -328,6 +331,9 @@ func (p *NetworkManagementServiceProxy) UnregisterObserver(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -399,6 +405,18 @@ func (p *NetworkManagementServiceProxy) ListInterfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -417,6 +435,7 @@ func (p *NetworkManagementServiceProxy) ListInterfaces(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -492,6 +511,18 @@ func (p *NetworkManagementServiceProxy) GetInterfaceConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result net.InterfaceConfiguration
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -502,6 +533,7 @@ func (p *NetworkManagementServiceProxy) GetInterfaceConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -587,6 +619,9 @@ func (p *NetworkManagementServiceProxy) SetInterfaceConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -662,6 +697,9 @@ func (p *NetworkManagementServiceProxy) ClearInterfaceAddresses(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -737,6 +775,9 @@ func (p *NetworkManagementServiceProxy) SetInterfaceDown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -812,6 +853,9 @@ func (p *NetworkManagementServiceProxy) SetInterfaceUp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -891,6 +935,9 @@ func (p *NetworkManagementServiceProxy) SetInterfaceIpv6PrivacyExtensions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -966,6 +1013,9 @@ func (p *NetworkManagementServiceProxy) DisableIpv6(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1041,6 +1091,9 @@ func (p *NetworkManagementServiceProxy) EnableIpv6(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1120,6 +1173,9 @@ func (p *NetworkManagementServiceProxy) SetIPv6AddrGenMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1191,6 +1247,9 @@ func (p *NetworkManagementServiceProxy) Shutdown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1262,11 +1321,24 @@ func (p *NetworkManagementServiceProxy) GetIpForwardingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1342,6 +1414,9 @@ func (p *NetworkManagementServiceProxy) SetIpForwardingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1431,6 +1506,9 @@ func (p *NetworkManagementServiceProxy) StartTethering(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1502,6 +1580,9 @@ func (p *NetworkManagementServiceProxy) StopTethering(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1573,11 +1654,24 @@ func (p *NetworkManagementServiceProxy) IsTetheringStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1653,6 +1747,9 @@ func (p *NetworkManagementServiceProxy) TetherInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1728,6 +1825,9 @@ func (p *NetworkManagementServiceProxy) UntetherInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1799,6 +1899,18 @@ func (p *NetworkManagementServiceProxy) ListTetheredInterfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1817,6 +1929,7 @@ func (p *NetworkManagementServiceProxy) ListTetheredInterfaces(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1896,6 +2009,9 @@ func (p *NetworkManagementServiceProxy) EnableNat(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1975,6 +2091,9 @@ func (p *NetworkManagementServiceProxy) DisableNat(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2054,6 +2173,9 @@ func (p *NetworkManagementServiceProxy) SetInterfaceQuota(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2129,6 +2251,9 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceQuota(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2208,6 +2333,9 @@ func (p *NetworkManagementServiceProxy) SetInterfaceAlert(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2283,6 +2411,9 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceAlert(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2362,6 +2493,9 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkDenylist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2441,6 +2575,9 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkAllowlist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2516,11 +2653,24 @@ func (p *NetworkManagementServiceProxy) SetDataSaverModeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2600,6 +2750,9 @@ func (p *NetworkManagementServiceProxy) SetUidCleartextNetworkPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2671,11 +2824,24 @@ func (p *NetworkManagementServiceProxy) IsBandwidthControlEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2751,6 +2917,9 @@ func (p *NetworkManagementServiceProxy) SetFirewallEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2822,11 +2991,24 @@ func (p *NetworkManagementServiceProxy) IsFirewallEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2910,6 +3092,9 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRule(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3021,6 +3206,9 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3100,6 +3288,9 @@ func (p *NetworkManagementServiceProxy) SetFirewallChainEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3175,6 +3366,9 @@ func (p *NetworkManagementServiceProxy) AllowProtect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3250,6 +3444,9 @@ func (p *NetworkManagementServiceProxy) DenyProtect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3325,11 +3522,24 @@ func (p *NetworkManagementServiceProxy) IsNetworkRestricted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3451,13 +3661,15 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetworkManagementServiceRegisterObserver:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_obs net.INetworkManagementEventObserver
 		{
 			_obsBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3469,6 +3681,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterObserver(ctx, _arg_obs)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3490,6 +3703,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkManagementServiceUnregisterObserver:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_obs net.INetworkManagementEventObserver
 		{
 			_obsBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -3501,6 +3716,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterObserver(ctx, _arg_obs)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3522,8 +3738,11 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkManagementServiceListInterfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3541,11 +3760,14 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkManagementServiceGetInterfaceConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result net.InterfaceConfiguration
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInterfaceConfig(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3559,6 +3781,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetInterfaceConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3575,6 +3799,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInterfaceConfig(ctx, _arg_iface, _arg_cfg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3584,10 +3809,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceClearInterfaceAddresses:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearInterfaceAddresses(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3597,10 +3825,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetInterfaceDown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInterfaceDown(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3610,10 +3841,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetInterfaceUp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInterfaceUp(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3623,6 +3857,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3631,6 +3867,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInterfaceIpv6PrivacyExtensions(ctx, _arg_iface, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3640,10 +3877,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceDisableIpv6:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableIpv6(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3653,10 +3893,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceEnableIpv6:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableIpv6(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3666,6 +3909,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetIPv6AddrGenMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3674,6 +3919,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetIPv6AddrGenMode(ctx, _arg_iface, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3683,7 +3929,10 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceShutdown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Shutdown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3693,8 +3942,11 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceGetIpForwardingEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIpForwardingEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3705,10 +3957,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetIpForwardingEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetIpForwardingEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3718,6 +3973,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceStartTethering:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_dhcpRanges []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -3738,6 +3995,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartTethering(ctx, _arg_dhcpRanges)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3747,7 +4005,10 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceStopTethering:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopTethering(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3757,8 +4018,11 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceIsTetheringStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsTetheringStarted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3769,10 +4033,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkManagementServiceTetherInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TetherInterface(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3782,10 +4049,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceUntetherInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UntetherInterface(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3795,8 +4065,11 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceListTetheredInterfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListTetheredInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3814,6 +4087,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkManagementServiceEnableNat:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_internalInterface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3822,6 +4097,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableNat(ctx, _arg_internalInterface, _arg_externalInterface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3831,6 +4107,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceDisableNat:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_internalInterface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3839,6 +4117,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableNat(ctx, _arg_internalInterface, _arg_externalInterface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3848,6 +4127,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetInterfaceQuota:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3856,6 +4137,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInterfaceQuota(ctx, _arg_iface, _arg_quotaBytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3865,10 +4147,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceRemoveInterfaceQuota:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveInterfaceQuota(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3878,6 +4163,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetInterfaceAlert:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3886,6 +4173,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInterfaceAlert(ctx, _arg_iface, _arg_alertBytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3895,10 +4183,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceRemoveInterfaceAlert:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveInterfaceAlert(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3908,6 +4199,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetUidOnMeteredNetworkDenylist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3916,6 +4209,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUidOnMeteredNetworkDenylist(ctx, _arg_uid, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3925,6 +4219,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetUidOnMeteredNetworkAllowlist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3933,6 +4229,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUidOnMeteredNetworkAllowlist(ctx, _arg_uid, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3942,11 +4239,14 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetDataSaverModeEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetDataSaverModeEnabled(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3957,6 +4257,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetUidCleartextNetworkPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3965,6 +4267,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUidCleartextNetworkPolicy(ctx, _arg_uid, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3974,8 +4277,11 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceIsBandwidthControlEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsBandwidthControlEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3986,10 +4292,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetFirewallEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFirewallEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3999,8 +4308,11 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceIsFirewallEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsFirewallEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4011,6 +4323,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetFirewallUidRule:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4023,6 +4337,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFirewallUidRule(ctx, _arg_chain, _arg_uid, _arg_rule)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4032,6 +4347,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetFirewallUidRules:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4074,6 +4391,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFirewallUidRules(ctx, _arg_chain, _arg_uids, _arg_rules)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4083,6 +4401,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceSetFirewallChainEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_chain, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4091,6 +4411,7 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFirewallChainEnabled(ctx, _arg_chain, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4100,10 +4421,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceAllowProtect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AllowProtect(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4113,10 +4437,13 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceDenyProtect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DenyProtect(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4126,11 +4453,14 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceIsNetworkRestricted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNetworkRestricted(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {

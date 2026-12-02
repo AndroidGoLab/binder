@@ -465,13 +465,15 @@ func (s *MediaRoute2ProviderServiceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaRoute2ProviderServiceCallbackNotifyProviderUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_providerInfo MediaRoute2ProviderInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -485,9 +487,12 @@ func (s *MediaRoute2ProviderServiceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyProviderUpdated(ctx, _arg_providerInfo)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceCallbackNotifySessionCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -504,9 +509,12 @@ func (s *MediaRoute2ProviderServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySessionCreated(ctx, _arg_requestId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceCallbackNotifySessionsUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionInfo []RoutingSessionInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -519,22 +527,27 @@ func (s *MediaRoute2ProviderServiceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_sessionInfo = make([]RoutingSessionInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_sessionInfo[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_sessionInfo[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySessionsUpdated(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceCallbackNotifySessionReleased:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionInfo RoutingSessionInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -548,9 +561,12 @@ func (s *MediaRoute2ProviderServiceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySessionReleased(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceCallbackNotifyRequestFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -559,6 +575,7 @@ func (s *MediaRoute2ProviderServiceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRequestFailed(ctx, _arg_requestId, _arg_reason)
 		return nil, _err
 	default:

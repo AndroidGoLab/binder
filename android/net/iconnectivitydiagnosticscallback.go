@@ -303,13 +303,15 @@ func (s *ConnectivityDiagnosticsCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_report ConnectivityDiagnosticsManagerConnectivityReport
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -323,9 +325,12 @@ func (s *ConnectivityDiagnosticsCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectivityReportAvailable(ctx, _arg_report)
 		return nil, _err
 	case TransactionIConnectivityDiagnosticsCallbackOnDataStallSuspected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_report ConnectivityDiagnosticsManagerDataStallReport
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -339,9 +344,12 @@ func (s *ConnectivityDiagnosticsCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDataStallSuspected(ctx, _arg_report)
 		return nil, _err
 	case TransactionIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_n Network
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -358,6 +366,7 @@ func (s *ConnectivityDiagnosticsCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNetworkConnectivityReported(ctx, _arg_n, _arg_hasConnectivity)
 		return nil, _err
 	default:

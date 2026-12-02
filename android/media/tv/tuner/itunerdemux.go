@@ -151,6 +151,9 @@ func (p *TunerDemuxProxy) SetFrontendDataSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -226,6 +229,9 @@ func (p *TunerDemuxProxy) SetFrontendDataSourceById(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -327,6 +333,18 @@ func (p *TunerDemuxProxy) OpenFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ITunerFilter
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -335,6 +353,7 @@ func (p *TunerDemuxProxy) OpenFilter(
 	if _binder != nil {
 		_result = NewTunerFilterProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -414,6 +433,18 @@ func (p *TunerDemuxProxy) OpenTimeFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ITunerTimeFilter
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -422,6 +453,7 @@ func (p *TunerDemuxProxy) OpenTimeFilter(
 	if _binder != nil {
 		_result = NewTunerTimeFilterProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -509,11 +541,24 @@ func (p *TunerDemuxProxy) GetAvSyncHwId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -589,11 +634,24 @@ func (p *TunerDemuxProxy) GetAvSyncTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -689,6 +747,18 @@ func (p *TunerDemuxProxy) OpenDvr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ITunerDvr
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -697,6 +767,7 @@ func (p *TunerDemuxProxy) OpenDvr(
 	if _binder != nil {
 		_result = NewTunerDvrProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -772,6 +843,9 @@ func (p *TunerDemuxProxy) ConnectCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -843,6 +917,9 @@ func (p *TunerDemuxProxy) DisconnectCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -914,6 +991,9 @@ func (p *TunerDemuxProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -975,13 +1055,15 @@ func (s *TunerDemuxStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITunerDemuxSetFrontendDataSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_frontend ITunerFrontend
 		{
 			_frontendBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -993,6 +1075,7 @@ func (s *TunerDemuxStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetFrontendDataSource(ctx, _arg_frontend)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1014,10 +1097,13 @@ func (s *TunerDemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDemuxSetFrontendDataSourceById:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFrontendDataSourceById(ctx, _arg_frontendId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1027,6 +1113,8 @@ func (s *TunerDemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDemuxOpenFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_type_ tvTuner.DemuxFilterType
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1054,6 +1142,7 @@ func (s *TunerDemuxStub) OnTransaction(
 			}
 		}
 		var _result ITunerFilter
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenFilter(ctx, _arg_type_, _arg_bufferSize, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1078,8 +1167,11 @@ func (s *TunerDemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDemuxOpenTimeFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ITunerTimeFilter
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenTimeFilter(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1104,6 +1196,8 @@ func (s *TunerDemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDemuxGetAvSyncHwId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tunerFilter ITunerFilter
 		{
 			_tunerFilterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1116,6 +1210,7 @@ func (s *TunerDemuxStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvSyncHwId(ctx, _arg_tunerFilter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1138,11 +1233,14 @@ func (s *TunerDemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDemuxGetAvSyncTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_avSyncHwId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvSyncTime(ctx, _arg_avSyncHwId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1153,6 +1251,8 @@ func (s *TunerDemuxStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionITunerDemuxOpenDvr:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_dvbType, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -1173,6 +1273,7 @@ func (s *TunerDemuxStub) OnTransaction(
 			}
 		}
 		var _result ITunerDvr
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenDvr(ctx, _arg_dvbType, _arg_bufferSize, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1197,10 +1298,13 @@ func (s *TunerDemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDemuxConnectCiCam:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ciCamId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ConnectCiCam(ctx, _arg_ciCamId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1210,7 +1314,10 @@ func (s *TunerDemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDemuxDisconnectCiCam:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DisconnectCiCam(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1220,7 +1327,10 @@ func (s *TunerDemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDemuxClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {

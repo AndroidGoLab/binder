@@ -129,12 +129,25 @@ func (p *OccupantAwarenessProxy) StartDetection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result OccupantAwarenessStatus
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = OccupantAwarenessStatus(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -206,12 +219,25 @@ func (p *OccupantAwarenessProxy) StopDetection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result OccupantAwarenessStatus
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = OccupantAwarenessStatus(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -287,11 +313,24 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -371,12 +410,25 @@ func (p *OccupantAwarenessProxy) GetState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result OccupantAwarenessStatus
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = OccupantAwarenessStatus(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -464,6 +516,9 @@ func (p *OccupantAwarenessProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -536,6 +591,18 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outDetections, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outDetections OccupantDetections
+		_outDetections = _zero_outDetections
+	}()
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
@@ -566,6 +633,7 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outDetections, nil
 }
@@ -619,15 +687,18 @@ func (s *OccupantAwarenessStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOccupantAwarenessStartDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result OccupantAwarenessStatus
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -638,8 +709,11 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIOccupantAwarenessStopDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result OccupantAwarenessStatus
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StopDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -650,12 +724,15 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIOccupantAwarenessGetCapabilityForRole:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_occupantRole, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_occupantRole := Role(_raw_occupantRole)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapabilityForRole(ctx, _arg_occupantRole)
 		_reply := parcel.New()
 		if _err != nil {
@@ -666,6 +743,8 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIOccupantAwarenessGetState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_occupantRole, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -676,6 +755,7 @@ func (s *OccupantAwarenessStub) OnTransaction(
 			return nil, _err
 		}
 		var _result OccupantAwarenessStatus
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetState(ctx, _arg_occupantRole, _arg_detectionCapability)
 		_reply := parcel.New()
 		if _err != nil {
@@ -686,6 +766,8 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIOccupantAwarenessSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IOccupantAwarenessClientCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -697,6 +779,7 @@ func (s *OccupantAwarenessStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -718,8 +801,11 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIOccupantAwarenessGetLatestDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_detections OccupantDetections
 		var _err error
+		_decodeScope.Commit()
 		_arg_detections, _err = s.Impl.GetLatestDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {

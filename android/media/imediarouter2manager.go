@@ -631,13 +631,15 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaRouter2ManagerNotifySessionCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -654,9 +656,12 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySessionCreated(ctx, _arg_requestId, _arg_session)
 		return nil, _err
 	case TransactionIMediaRouter2ManagerNotifySessionUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_session RoutingSessionInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -670,9 +675,12 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySessionUpdated(ctx, _arg_session)
 		return nil, _err
 	case TransactionIMediaRouter2ManagerNotifySessionReleased:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_session RoutingSessionInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -686,9 +694,12 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifySessionReleased(ctx, _arg_session)
 		return nil, _err
 	case TransactionIMediaRouter2ManagerNotifyDiscoveryPreferenceChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -705,9 +716,12 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyDiscoveryPreferenceChanged(ctx, _arg_packageName, _arg_discoveryPreference)
 		return nil, _err
 	case TransactionIMediaRouter2ManagerNotifyRouteListingPreferenceChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -725,9 +739,12 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRouteListingPreferenceChange(ctx, _arg_packageName, _arg_routeListingPreference)
 		return nil, _err
 	case TransactionIMediaRouter2ManagerNotifyRoutesUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_routes []MediaRoute2Info
 		{
 			_count, _err := _data.ReadInt32()
@@ -740,22 +757,27 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_routes = make([]MediaRoute2Info, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_routes[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_routes[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRoutesUpdated(ctx, _arg_routes)
 		return nil, _err
 	case TransactionIMediaRouter2ManagerNotifyRequestFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -764,6 +786,7 @@ func (s *MediaRouter2ManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyRequestFailed(ctx, _arg_requestId, _arg_reason)
 		return nil, _err
 	default:

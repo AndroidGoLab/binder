@@ -163,13 +163,15 @@ func (s *GnssAntennaInfoListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGnssAntennaInfoListenerOnGnssAntennaInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_antennaInfos []GnssAntennaInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -182,19 +184,22 @@ func (s *GnssAntennaInfoListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_antennaInfos = make([]GnssAntennaInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_antennaInfos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_antennaInfos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGnssAntennaInfoChanged(ctx, _arg_antennaInfos)
 		return nil, _err
 	default:

@@ -138,6 +138,18 @@ func (p *TimeDetectorServiceProxy) GetCapabilitiesAndConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result appTime.TimeCapabilitiesAndConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -148,6 +160,7 @@ func (p *TimeDetectorServiceProxy) GetCapabilitiesAndConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -235,6 +248,9 @@ func (p *TimeDetectorServiceProxy) AddListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -322,6 +338,9 @@ func (p *TimeDetectorServiceProxy) RemoveListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -403,11 +422,24 @@ func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -479,6 +511,18 @@ func (p *TimeDetectorServiceProxy) GetTimeState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result appTime.TimeState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -489,6 +533,7 @@ func (p *TimeDetectorServiceProxy) GetTimeState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -570,11 +615,24 @@ func (p *TimeDetectorServiceProxy) ConfirmTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -656,11 +714,24 @@ func (p *TimeDetectorServiceProxy) SetManualTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -742,6 +813,9 @@ func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -823,11 +897,24 @@ func (p *TimeDetectorServiceProxy) SuggestManualTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -909,6 +996,9 @@ func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -980,6 +1070,18 @@ func (p *TimeDetectorServiceProxy) LatestNetworkTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result appTime.UnixEpochTime
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -990,6 +1092,7 @@ func (p *TimeDetectorServiceProxy) LatestNetworkTime(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1053,15 +1156,18 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITimeDetectorServiceGetCapabilitiesAndConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result appTime.TimeCapabilitiesAndConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapabilitiesAndConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1075,6 +1181,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITimeDetectorServiceAddListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener appTime.ITimeDetectorListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1086,6 +1194,7 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1107,6 +1216,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITimeDetectorServiceRemoveListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener appTime.ITimeDetectorListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1118,6 +1229,7 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1139,6 +1251,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITimeDetectorServiceUpdateConfiguration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_timeConfiguration appTime.TimeConfiguration
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1153,6 +1267,7 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdateConfiguration(ctx, _arg_timeConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1163,8 +1278,11 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITimeDetectorServiceGetTimeState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result appTime.TimeState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTimeState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1178,6 +1296,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITimeDetectorServiceConfirmTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_time appTime.UnixEpochTime
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1192,6 +1312,7 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ConfirmTime(ctx, _arg_time)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1202,6 +1323,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITimeDetectorServiceSetManualTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_timeZoneSuggestion ManualTimeSuggestion
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1216,6 +1339,7 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetManualTime(ctx, _arg_timeZoneSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1226,6 +1350,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITimeDetectorServiceSuggestExternalTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_timeSuggestion appTime.ExternalTimeSuggestion
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1239,6 +1365,7 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SuggestExternalTime(ctx, _arg_timeSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1248,6 +1375,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITimeDetectorServiceSuggestManualTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_timeSuggestion ManualTimeSuggestion
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1262,6 +1391,7 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SuggestManualTime(ctx, _arg_timeSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1272,6 +1402,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITimeDetectorServiceSuggestTelephonyTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_timeSuggestion TelephonyTimeSuggestion
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1285,6 +1417,7 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SuggestTelephonyTime(ctx, _arg_timeSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1294,8 +1427,11 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITimeDetectorServiceLatestNetworkTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result appTime.UnixEpochTime
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.LatestNetworkTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {

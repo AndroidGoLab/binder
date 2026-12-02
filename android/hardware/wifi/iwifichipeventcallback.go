@@ -611,28 +611,36 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWifiChipEventCallbackOnChipReconfigureFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_status := WifiStatusCode(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.OnChipReconfigureFailure(ctx, _arg_status)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnChipReconfigured:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modeId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnChipReconfigured(ctx, _arg_modeId)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnDebugErrorAlert:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -645,9 +653,12 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 			}
 			_arg_debugData = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDebugErrorAlert(ctx, _arg_errorCode, _arg_debugData)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnDebugRingBufferDataAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_status WifiDebugRingBufferStatus
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -669,9 +680,12 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 			_arg_data = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDebugRingBufferDataAvailable(ctx, _arg_status, _arg_data)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnIfaceAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -681,9 +695,12 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnIfaceAdded(ctx, _arg_type_, _arg_name)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnIfaceRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -693,9 +710,12 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnIfaceRemoved(ctx, _arg_type_, _arg_name)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnRadioModeChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_radioModeInfos []IWifiChipEventCallbackRadioModeInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -708,19 +728,22 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_radioModeInfos = make([]IWifiChipEventCallbackRadioModeInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_radioModeInfos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_radioModeInfos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRadioModeChange(ctx, _arg_radioModeInfos)
 		return nil, _err
 	default:

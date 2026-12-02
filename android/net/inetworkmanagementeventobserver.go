@@ -899,13 +899,15 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetworkManagementEventObserverInterfaceStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -914,9 +916,12 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InterfaceStatusChanged(ctx, _arg_iface, _arg_up)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverInterfaceLinkStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -925,23 +930,32 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InterfaceLinkStateChanged(ctx, _arg_iface, _arg_up)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverInterfaceAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InterfaceAdded(ctx, _arg_iface)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverInterfaceRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InterfaceRemoved(ctx, _arg_iface)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverAddressUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -956,9 +970,12 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.LinkAddress _arg_address: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddressUpdated(ctx, _arg_iface, _arg_address)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverAddressRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -973,9 +990,12 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.LinkAddress _arg_address: %w", parcel.ErrIncompleteCodec)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddressRemoved(ctx, _arg_iface, _arg_address)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverLimitReached:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_limitName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -984,9 +1004,12 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.LimitReached(ctx, _arg_limitName, _arg_iface)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverInterfaceClassDataActivityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_label, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1003,9 +1026,12 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InterfaceClassDataActivityChanged(ctx, _arg_label, _arg_active, _arg_tsNanos, _arg_uid)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverInterfaceDnsServerInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1033,9 +1059,12 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InterfaceDnsServerInfo(ctx, _arg_iface, _arg_lifetime, _arg_servers)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverRouteUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_route *RouteInfo
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1047,9 +1076,12 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RouteUpdated(ctx, _arg_route)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverRouteRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_route *RouteInfo
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1061,6 +1093,7 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RouteRemoved(ctx, _arg_route)
 		return nil, _err
 	default:

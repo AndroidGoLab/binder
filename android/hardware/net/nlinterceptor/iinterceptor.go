@@ -128,6 +128,18 @@ func (p *InterceptorProxy) CreateSocket(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result InterceptedSocket
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -138,6 +150,7 @@ func (p *InterceptorProxy) CreateSocket(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -219,6 +232,9 @@ func (p *InterceptorProxy) CloseSocket(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -304,6 +320,9 @@ func (p *InterceptorProxy) SubscribeGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -389,6 +408,9 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -438,13 +460,15 @@ func (s *InterceptorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInterceptorCreateSocket:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nlFamily, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -458,6 +482,7 @@ func (s *InterceptorStub) OnTransaction(
 			return nil, _err
 		}
 		var _result InterceptedSocket
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateSocket(ctx, _arg_nlFamily, _arg_clientNlPid, _arg_clientName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -471,6 +496,8 @@ func (s *InterceptorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInterceptorCloseSocket:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle InterceptedSocket
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -484,6 +511,7 @@ func (s *InterceptorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CloseSocket(ctx, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -493,6 +521,8 @@ func (s *InterceptorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInterceptorSubscribeGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle InterceptedSocket
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -509,6 +539,7 @@ func (s *InterceptorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SubscribeGroup(ctx, _arg_handle, _arg_nlGroup)
 		_reply := parcel.New()
 		if _err != nil {
@@ -518,6 +549,8 @@ func (s *InterceptorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInterceptorUnsubscribeGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle InterceptedSocket
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -534,6 +567,7 @@ func (s *InterceptorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnsubscribeGroup(ctx, _arg_handle, _arg_nlGroup)
 		_reply := parcel.New()
 		if _err != nil {

@@ -151,13 +151,15 @@ func (s *ThreadChipCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIThreadChipCallbackOnReceiveSpinelFrame:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_frame []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -167,6 +169,7 @@ func (s *ThreadChipCallbackStub) OnTransaction(
 			_arg_frame = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnReceiveSpinelFrame(ctx, _arg_frame)
 		return nil, _err
 	default:

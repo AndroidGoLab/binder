@@ -182,11 +182,24 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectionState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -294,6 +307,18 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetDevicesMatchingConnectionStates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []BluetoothDevice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -306,17 +331,20 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetDevicesMatchingConnectionStates(
 	if _count >= 0 {
 		_result = make([]BluetoothDevice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -406,6 +434,18 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectedDevices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []BluetoothDevice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -418,17 +458,20 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectedDevices(
 	if _count >= 0 {
 		_result = make([]BluetoothDevice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -532,11 +575,24 @@ func (p *BluetoothLeBroadcastAssistantProxy) SetConnectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -636,11 +692,24 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectionPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -738,6 +807,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -835,6 +907,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) UnregisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -948,6 +1023,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) StartSearchingForSources(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1037,6 +1115,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) StopSearchingForSources(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1126,11 +1207,24 @@ func (p *BluetoothLeBroadcastAssistantProxy) IsSearchInProgress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1244,6 +1338,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) AddSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1357,6 +1454,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) ModifySource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1460,6 +1560,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) RemoveSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1559,6 +1662,18 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetAllSources(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []BluetoothLeBroadcastReceiveState
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1571,17 +1686,20 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetAllSources(
 	if _count >= 0 {
 		_result = make([]BluetoothLeBroadcastReceiveState, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1681,11 +1799,24 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetMaximumSourceCapacity(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1789,6 +1920,18 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetSourceMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result BluetoothLeBroadcastMetadata
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1799,6 +1942,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetSourceMetadata(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1872,13 +2016,15 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothLeBroadcastAssistantGetConnectionState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sink BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1905,6 +2051,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConnectionState(ctx, _arg_sink, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1927,6 +2074,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantGetDevicesMatchingConnectionStates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_states []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -1960,6 +2109,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		}
 		var _result []BluetoothDevice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1992,6 +2142,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantGetConnectedDevices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_source content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2006,6 +2158,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		}
 		var _result []BluetoothDevice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConnectedDevices(ctx, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2038,6 +2191,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantSetConnectionPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2067,6 +2222,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2089,6 +2245,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantGetConnectionPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_device BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2115,6 +2273,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2137,6 +2296,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb IBluetoothLeBroadcastAssistantCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2160,6 +2321,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_cb, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2181,6 +2343,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantUnregisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb IBluetoothLeBroadcastAssistantCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2204,6 +2368,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCallback(ctx, _arg_cb, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2225,6 +2390,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantStartSearchingForSources:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_filters []le.ScanFilter
 		{
 			_count, _err := _data.ReadInt32()
@@ -2237,13 +2404,15 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 			if _count >= 0 {
 				_arg_filters = make([]le.ScanFilter, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_filters[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_filters[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2262,6 +2431,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartSearchingForSources(ctx, _arg_filters, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2283,6 +2453,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantStopSearchingForSources:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_source content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2296,6 +2468,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopSearchingForSources(ctx, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2317,6 +2490,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantIsSearchInProgress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_source content.AttributionSource
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2331,6 +2506,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSearchInProgress(ctx, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2353,6 +2529,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantAddSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sink BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2393,6 +2571,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddSource(ctx, _arg_sink, _arg_sourceMetadata, _arg_isGroupOp, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2414,6 +2593,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantModifySource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sink BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2454,6 +2635,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ModifySource(ctx, _arg_sink, _arg_sourceId, _arg_updatedMetadata, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2475,6 +2657,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantRemoveSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sink BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2503,6 +2687,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveSource(ctx, _arg_sink, _arg_sourceId, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2524,6 +2709,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantGetAllSources:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sink BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2550,6 +2737,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		}
 		var _result []BluetoothLeBroadcastReceiveState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllSources(ctx, _arg_sink, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2582,6 +2770,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantGetMaximumSourceCapacity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sink BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2608,6 +2798,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaximumSourceCapacity(ctx, _arg_sink, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2630,6 +2821,8 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLeBroadcastAssistantGetSourceMetadata:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sink BluetoothDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2659,6 +2852,7 @@ func (s *BluetoothLeBroadcastAssistantStub) OnTransaction(
 			}
 		}
 		var _result BluetoothLeBroadcastMetadata
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSourceMetadata(ctx, _arg_sink, _arg_sourceId, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true

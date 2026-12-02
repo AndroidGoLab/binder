@@ -2269,13 +2269,15 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISupplicantP2pIfaceCallbackOnDeviceFound:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_srcAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2326,9 +2328,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 			_arg_wfdDeviceInfo = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceFound(ctx, _arg_srcAddress, _arg_p2pDeviceAddress, _arg_primaryDeviceType, _arg_deviceName, _arg_configMethods, _arg_deviceCapabilities, _arg_groupCapabilities, _arg_wfdDeviceInfo)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnDeviceLost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_p2pDeviceAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2338,21 +2343,30 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			_arg_p2pDeviceAddress = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceLost(ctx, _arg_p2pDeviceAddress)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnFindStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnFindStopped(ctx)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGoNegotiationCompleted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_status := P2pStatusCode(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.OnGoNegotiationCompleted(ctx, _arg_status)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGoNegotiationRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_srcAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2366,20 +2380,29 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_passwordId := WpsDevPasswordId(_raw_passwordId)
+		_decodeScope.Commit()
 		_err = s.Impl.OnGoNegotiationRequest(ctx, _arg_srcAddress, _arg_passwordId)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGroupFormationFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_failureReason, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupFormationFailure(ctx, _arg_failureReason)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGroupFormationSuccess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupFormationSuccess(ctx)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGroupRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupIfname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2388,9 +2411,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupRemoved(ctx, _arg_groupIfname, _arg_isGroupOwner)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGroupStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupIfname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2435,9 +2461,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupStarted(ctx, _arg_groupIfname, _arg_isGroupOwner, _arg_ssid, _arg_frequency, _arg_psk, _arg_passphrase, _arg_goDeviceAddress, _arg_isPersistent)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnInvitationReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_srcAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2470,9 +2499,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInvitationReceived(ctx, _arg_srcAddress, _arg_goDeviceAddress, _arg_bssid, _arg_persistentNetworkId, _arg_operatingFrequency)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnInvitationResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bssid []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2486,9 +2518,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_status := P2pStatusCode(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.OnInvitationResult(ctx, _arg_bssid, _arg_status)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_p2pDeviceAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2515,9 +2550,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnProvisionDiscoveryCompleted(ctx, _arg_p2pDeviceAddress, _arg_isRequest, _arg_status, _arg_configMethods, _arg_generatedPin)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnR2DeviceFound:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_srcAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2576,9 +2614,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 			_arg_wfdR2DeviceInfo = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnR2DeviceFound(ctx, _arg_srcAddress, _arg_p2pDeviceAddress, _arg_primaryDeviceType, _arg_deviceName, _arg_configMethods, _arg_deviceCapabilities, _arg_groupCapabilities, _arg_wfdDeviceInfo, _arg_wfdR2DeviceInfo)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_srcAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2600,9 +2641,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 			_arg_tlvs = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnServiceDiscoveryResponse(ctx, _arg_srcAddress, _arg_updateIndicator, _arg_tlvs)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnStaAuthorized:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_srcAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2620,9 +2664,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			_arg_p2pDeviceAddress = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStaAuthorized(ctx, _arg_srcAddress, _arg_p2pDeviceAddress)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnStaDeauthorized:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_srcAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2640,9 +2687,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			_arg_p2pDeviceAddress = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStaDeauthorized(ctx, _arg_srcAddress, _arg_p2pDeviceAddress)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGroupFrequencyChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_groupIfname, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2651,9 +2701,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupFrequencyChanged(ctx, _arg_groupIfname, _arg_frequency)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_srcAddress []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -2720,9 +2773,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 			_arg_vendorElemBytes = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceFoundWithVendorElements(ctx, _arg_srcAddress, _arg_p2pDeviceAddress, _arg_primaryDeviceType, _arg_deviceName, _arg_configMethods, _arg_deviceCapabilities, _arg_groupCapabilities, _arg_wfdDeviceInfo, _arg_wfdR2DeviceInfo, _arg_vendorElemBytes)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGroupStartedWithParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_groupStartedEventParams P2pGroupStartedEventParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2736,9 +2792,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGroupStartedWithParams(ctx, _arg_groupStartedEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnPeerClientJoined:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientJoinedEventParams P2pPeerClientJoinedEventParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2752,9 +2811,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPeerClientJoined(ctx, _arg_clientJoinedEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnPeerClientDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientDisconnectedEventParams P2pPeerClientDisconnectedEventParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2768,9 +2830,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPeerClientDisconnected(ctx, _arg_clientDisconnectedEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_provisionDiscoveryCompletedEventParams P2pProvisionDiscoveryCompletedEventParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2784,9 +2849,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnProvisionDiscoveryCompletedEvent(ctx, _arg_provisionDiscoveryCompletedEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnDeviceFoundWithParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_deviceFoundEventParams P2pDeviceFoundEventParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2800,9 +2868,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceFoundWithParams(ctx, _arg_deviceFoundEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params P2pGoNegotiationReqEventParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2816,9 +2887,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGoNegotiationRequestWithParams(ctx, _arg_params)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params P2pInvitationEventParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2832,6 +2906,7 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnInvitationReceivedWithParams(ctx, _arg_params)
 		return nil, _err
 	default:

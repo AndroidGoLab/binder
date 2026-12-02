@@ -123,6 +123,9 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -202,6 +205,9 @@ func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -289,6 +295,18 @@ func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IInputThread
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -297,6 +315,7 @@ func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 	if _binder != nil {
 		_result = NewInputThreadProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -344,13 +363,15 @@ func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputFilterIInputFilterCallbacksSendKeyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event KeyEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -364,6 +385,7 @@ func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendKeyEvent(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
@@ -373,6 +395,8 @@ func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputFilterIInputFilterCallbacksOnModifierStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modifierState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -381,6 +405,7 @@ func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnModifierStateChanged(ctx, _arg_modifierState, _arg_lockedModifierState)
 		_reply := parcel.New()
 		if _err != nil {
@@ -390,6 +415,8 @@ func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputFilterIInputFilterCallbacksCreateInputFilterThread:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IInputThreadIInputThreadCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -402,6 +429,7 @@ func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(
 		}
 		var _result IInputThread
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateInputFilterThread(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

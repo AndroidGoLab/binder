@@ -451,6 +451,18 @@ func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -469,6 +481,7 @@ func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -552,12 +565,25 @@ func (p *TvInputServiceProxy) GetExtensionInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -633,11 +659,24 @@ func (p *TvInputServiceProxy) GetExtensionInterfacePermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1053,13 +1092,15 @@ func (s *TvInputServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITvInputServiceRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITvInputServiceCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1071,9 +1112,12 @@ func (s *TvInputServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvInputServiceUnregisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITvInputServiceCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1085,9 +1129,12 @@ func (s *TvInputServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvInputServiceCreateSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_channel view.InputChannel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1130,9 +1177,12 @@ func (s *TvInputServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateSession(ctx, _arg_channel, _arg_callback, _arg_inputId, _arg_sessionId, _arg_tvAppAttributionSource)
 		return nil, _err
 	case TransactionITvInputServiceCreateRecordingSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITvInputSessionCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1151,11 +1201,15 @@ func (s *TvInputServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateRecordingSession(ctx, _arg_callback, _arg_inputId, _arg_sessionId)
 		return nil, _err
 	case TransactionITvInputServiceGetAvailableExtensionInterfaceNames:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvailableExtensionInterfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1173,11 +1227,14 @@ func (s *TvInputServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITvInputServiceGetExtensionInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result binder.IBinder
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionInterface(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1202,11 +1259,14 @@ func (s *TvInputServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInputServiceGetExtensionInterfacePermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionInterfacePermission(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1217,6 +1277,8 @@ func (s *TvInputServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionITvInputServiceNotifyHardwareAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hardwareInfo TvInputHardwareInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1230,9 +1292,12 @@ func (s *TvInputServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyHardwareAdded(ctx, _arg_hardwareInfo)
 		return nil, _err
 	case TransactionITvInputServiceNotifyHardwareRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hardwareInfo TvInputHardwareInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1246,9 +1311,12 @@ func (s *TvInputServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyHardwareRemoved(ctx, _arg_hardwareInfo)
 		return nil, _err
 	case TransactionITvInputServiceNotifyHdmiDeviceAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_deviceInfo hdmi.HdmiDeviceInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1262,9 +1330,12 @@ func (s *TvInputServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyHdmiDeviceAdded(ctx, _arg_deviceInfo)
 		return nil, _err
 	case TransactionITvInputServiceNotifyHdmiDeviceRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_deviceInfo hdmi.HdmiDeviceInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1278,9 +1349,12 @@ func (s *TvInputServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyHdmiDeviceRemoved(ctx, _arg_deviceInfo)
 		return nil, _err
 	case TransactionITvInputServiceNotifyHdmiDeviceUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_deviceInfo hdmi.HdmiDeviceInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1294,6 +1368,7 @@ func (s *TvInputServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyHdmiDeviceUpdated(ctx, _arg_deviceInfo)
 		return nil, _err
 	default:

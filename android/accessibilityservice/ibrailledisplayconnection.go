@@ -208,17 +208,22 @@ func (s *BrailleDisplayConnectionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBrailleDisplayConnectionDisconnect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Disconnect(ctx)
 		return nil, _err
 	case TransactionIBrailleDisplayConnectionWrite:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_output []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -228,6 +233,7 @@ func (s *BrailleDisplayConnectionStub) OnTransaction(
 			_arg_output = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Write(ctx, _arg_output)
 		return nil, _err
 	default:

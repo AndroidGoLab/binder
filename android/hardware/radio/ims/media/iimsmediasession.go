@@ -727,13 +727,15 @@ func (s *ImsMediaSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsMediaSessionSetListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionListener IImsMediaSessionListener
 		{
 			_sessionListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -745,9 +747,12 @@ func (s *ImsMediaSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetListener(ctx, _arg_sessionListener)
 		return nil, _err
 	case TransactionIImsMediaSessionModifySession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config RtpConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -761,9 +766,12 @@ func (s *ImsMediaSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ModifySession(ctx, _arg_config)
 		return nil, _err
 	case TransactionIImsMediaSessionSendDtmf:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_dtmfDigit, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -773,21 +781,30 @@ func (s *ImsMediaSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendDtmf(ctx, _arg_dtmfDigit, _arg_duration)
 		return nil, _err
 	case TransactionIImsMediaSessionStartDtmf:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_dtmfDigit, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_dtmfDigit := uint16(_raw_dtmfDigit)
+		_decodeScope.Commit()
 		_err = s.Impl.StartDtmf(ctx, _arg_dtmfDigit)
 		return nil, _err
 	case TransactionIImsMediaSessionStopDtmf:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopDtmf(ctx)
 		return nil, _err
 	case TransactionIImsMediaSessionSendHeaderExtension:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_extensions []RtpHeaderExtension
 		{
 			_count, _err := _data.ReadInt32()
@@ -800,22 +817,27 @@ func (s *ImsMediaSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_extensions = make([]RtpHeaderExtension, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_extensions[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_extensions[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendHeaderExtension(ctx, _arg_extensions)
 		return nil, _err
 	case TransactionIImsMediaSessionSetMediaQualityThreshold:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_threshold MediaQualityThreshold
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -829,20 +851,27 @@ func (s *ImsMediaSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetMediaQualityThreshold(ctx, _arg_threshold)
 		return nil, _err
 	case TransactionIImsMediaSessionRequestRtpReceptionStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_intervalMs, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestRtpReceptionStats(ctx, _arg_intervalMs)
 		return nil, _err
 	case TransactionIImsMediaSessionAdjustDelay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_delayMs, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AdjustDelay(ctx, _arg_delayMs)
 		return nil, _err
 	default:

@@ -227,13 +227,15 @@ func (s *PackageDeleteObserver2Stub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPackageDeleteObserver2OnUserActionRequired:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent content.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -247,9 +249,12 @@ func (s *PackageDeleteObserver2Stub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnUserActionRequired(ctx, _arg_intent)
 		return nil, _err
 	case TransactionIPackageDeleteObserver2OnPackageDeleted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -262,6 +267,7 @@ func (s *PackageDeleteObserver2Stub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPackageDeleted(ctx, _arg_packageName, _arg_returnCode, _arg_msg)
 		return nil, _err
 	default:

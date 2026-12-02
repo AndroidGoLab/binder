@@ -828,13 +828,15 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAdvertisingSetCallbackOnAdvertisingSetStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_advertiseBinder binder.IBinder
 		{
 			_advertiseBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -855,9 +857,12 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdvertisingSetStarted(ctx, _arg_advertiseBinder, _arg_advertiserId, _arg_tx_power, _arg_status)
 		return nil, _err
 	case TransactionIAdvertisingSetCallbackOnOwnAddressRead:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -870,16 +875,22 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnOwnAddressRead(ctx, _arg_advertiserId, _arg_addressType, _arg_address)
 		return nil, _err
 	case TransactionIAdvertisingSetCallbackOnAdvertisingSetStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdvertisingSetStopped(ctx, _arg_advertiserId)
 		return nil, _err
 	case TransactionIAdvertisingSetCallbackOnAdvertisingEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -892,9 +903,12 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdvertisingEnabled(ctx, _arg_advertiserId, _arg_enable, _arg_status)
 		return nil, _err
 	case TransactionIAdvertisingSetCallbackOnAdvertisingDataSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -903,9 +917,12 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdvertisingDataSet(ctx, _arg_advertiserId, _arg_status)
 		return nil, _err
 	case TransactionIAdvertisingSetCallbackOnScanResponseDataSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -914,9 +931,12 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnScanResponseDataSet(ctx, _arg_advertiserId, _arg_status)
 		return nil, _err
 	case TransactionIAdvertisingSetCallbackOnAdvertisingParametersUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -929,9 +949,12 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdvertisingParametersUpdated(ctx, _arg_advertiserId, _arg_tx_power, _arg_status)
 		return nil, _err
 	case TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -940,9 +963,12 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPeriodicAdvertisingParametersUpdated(ctx, _arg_advertiserId, _arg_status)
 		return nil, _err
 	case TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -951,9 +977,12 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPeriodicAdvertisingDataSet(ctx, _arg_advertiserId, _arg_status)
 		return nil, _err
 	case TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -966,6 +995,7 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPeriodicAdvertisingEnabled(ctx, _arg_advertiserId, _arg_enable, _arg_status)
 		return nil, _err
 	default:

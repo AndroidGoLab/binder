@@ -1990,6 +1990,18 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []view.RemoteAnimationTarget
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2002,17 +2014,20 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	if _count >= 0 {
 		_result = make([]view.RemoteAnimationTarget, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2108,6 +2123,18 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []view.RemoteAnimationTarget
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2120,17 +2147,20 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	if _count >= 0 {
 		_result = make([]view.RemoteAnimationTarget, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2274,13 +2304,15 @@ func (s *SplitScreenStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISplitScreenRegisterSplitScreenListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ISplitScreenListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2292,9 +2324,12 @@ func (s *SplitScreenStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterSplitScreenListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenUnregisterSplitScreenListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ISplitScreenListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2306,9 +2341,12 @@ func (s *SplitScreenStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterSplitScreenListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenRegisterSplitSelectListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ISplitSelectListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2320,9 +2358,12 @@ func (s *SplitScreenStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterSplitSelectListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenUnregisterSplitSelectListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ISplitSelectListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2334,30 +2375,42 @@ func (s *SplitScreenStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterSplitSelectListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenRemoveFromSideStage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveFromSideStage(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionISplitScreenExitSplitScreen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_toTopTaskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ExitSplitScreen(ctx, _arg_toTopTaskId)
 		return nil, _err
 	case TransactionISplitScreenExitSplitScreenOnHide:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_exitSplitScreenOnHide, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ExitSplitScreenOnHide(ctx, _arg_exitSplitScreenOnHide)
 		return nil, _err
 	case TransactionISplitScreenStartTask:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2378,9 +2431,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartTask(ctx, _arg_taskId, _arg_position, _arg_options)
 		return nil, _err
 	case TransactionISplitScreenStartShortcut:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2429,9 +2485,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartShortcut(ctx, _arg_packageName, _arg_shortcutId, _arg_position, _arg_options, _arg_user, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenStartIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2487,9 +2546,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartIntent(ctx, _arg_intent, _arg_fillInIntent, _arg_position, _arg_options, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenStartTasks:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId1, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2554,9 +2616,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartTasks(ctx, _arg_taskId1, _arg_options1, _arg_taskId2, _arg_options2, _arg_splitPosition, _arg_snapPosition, _arg_remoteTransition, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenStartIntentAndTask:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pendingIntent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2633,9 +2698,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartIntentAndTask(ctx, _arg_pendingIntent, _arg_userId1, _arg_options1, _arg_taskId, _arg_options2, _arg_sidePosition, _arg_snapPosition, _arg_remoteTransition, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenStartShortcutAndTask:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_shortcutInfo pm.ShortcutInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2708,9 +2776,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartShortcutAndTask(ctx, _arg_shortcutInfo, _arg_options1, _arg_taskId, _arg_options2, _arg_splitPosition, _arg_snapPosition, _arg_remoteTransition, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenStartTasksWithLegacyTransition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId1, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2775,9 +2846,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartTasksWithLegacyTransition(ctx, _arg_taskId1, _arg_options1, _arg_taskId2, _arg_options2, _arg_splitPosition, _arg_snapPosition, _arg_adapter, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenStartIntentAndTaskWithLegacyTransition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pendingIntent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2854,9 +2928,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartIntentAndTaskWithLegacyTransition(ctx, _arg_pendingIntent, _arg_userId1, _arg_options1, _arg_taskId, _arg_options2, _arg_splitPosition, _arg_snapPosition, _arg_adapter, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenStartShortcutAndTaskWithLegacyTransition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_shortcutInfo pm.ShortcutInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2929,9 +3006,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartShortcutAndTaskWithLegacyTransition(ctx, _arg_shortcutInfo, _arg_options1, _arg_taskId, _arg_options2, _arg_splitPosition, _arg_snapPosition, _arg_adapter, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenStartIntentsWithLegacyTransition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pendingIntent1 app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3044,9 +3124,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartIntentsWithLegacyTransition(ctx, _arg_pendingIntent1, _arg_userId1, _arg_shortcutInfo1, _arg_options1, _arg_pendingIntent2, _arg_userId2, _arg_shortcutInfo2, _arg_options2, _arg_splitPosition, _arg_snapPosition, _arg_adapter, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenStartIntents:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pendingIntent1 app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3159,9 +3242,12 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartIntents(ctx, _arg_pendingIntent1, _arg_userId1, _arg_shortcutInfo1, _arg_options1, _arg_pendingIntent2, _arg_userId2, _arg_shortcutInfo2, _arg_options2, _arg_splitPosition, _arg_snapPosition, _arg_remoteTransition, _arg_instanceId)
 		return nil, _err
 	case TransactionISplitScreenOnGoingToRecentsLegacy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_appTargets []view.RemoteAnimationTarget
 		{
 			_count, _err := _data.ReadInt32()
@@ -3174,13 +3260,15 @@ func (s *SplitScreenStub) OnTransaction(
 			if _count >= 0 {
 				_arg_appTargets = make([]view.RemoteAnimationTarget, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_appTargets[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_appTargets[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -3188,6 +3276,7 @@ func (s *SplitScreenStub) OnTransaction(
 		}
 		var _result []view.RemoteAnimationTarget
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnGoingToRecentsLegacy(ctx, _arg_appTargets)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3208,6 +3297,8 @@ func (s *SplitScreenStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISplitScreenOnStartingSplitLegacy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_appTargets []view.RemoteAnimationTarget
 		{
 			_count, _err := _data.ReadInt32()
@@ -3220,13 +3311,15 @@ func (s *SplitScreenStub) OnTransaction(
 			if _count >= 0 {
 				_arg_appTargets = make([]view.RemoteAnimationTarget, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_appTargets[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_appTargets[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -3234,6 +3327,7 @@ func (s *SplitScreenStub) OnTransaction(
 		}
 		var _result []view.RemoteAnimationTarget
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnStartingSplitLegacy(ctx, _arg_appTargets)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3254,7 +3348,10 @@ func (s *SplitScreenStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISplitScreenSwitchSplitPosition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SwitchSplitPosition(ctx)
 		return nil, _err
 	default:

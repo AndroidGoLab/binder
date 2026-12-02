@@ -119,6 +119,18 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayDesc
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -129,6 +141,7 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -200,12 +213,25 @@ func (p *EvsDisplayProxy) GetDisplayState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayState
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = DisplayState(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -277,6 +303,18 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result BufferDesc
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -287,6 +325,7 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -368,6 +407,9 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -443,6 +485,9 @@ func (p *EvsDisplayProxy) SetDisplayState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -494,15 +539,18 @@ func (s *EvsDisplayStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEvsDisplayGetDisplayInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result DisplayDesc
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -516,8 +564,11 @@ func (s *EvsDisplayStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsDisplayGetDisplayState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result DisplayState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -528,8 +579,11 @@ func (s *EvsDisplayStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIEvsDisplayGetTargetBuffer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result BufferDesc
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTargetBuffer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -543,6 +597,8 @@ func (s *EvsDisplayStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsDisplayReturnTargetBufferForDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_buffer BufferDesc
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -556,6 +612,7 @@ func (s *EvsDisplayStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReturnTargetBufferForDisplay(ctx, _arg_buffer)
 		_reply := parcel.New()
 		if _err != nil {
@@ -565,11 +622,14 @@ func (s *EvsDisplayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsDisplaySetDisplayState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_state := DisplayState(_raw_state)
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayState(ctx, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {

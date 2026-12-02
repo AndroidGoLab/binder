@@ -230,13 +230,15 @@ func (s *MusicRecognitionServiceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMusicRecognitionServiceCallbackOnRecognitionSucceeded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result media.MediaMetadata
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -262,13 +264,17 @@ func (s *MusicRecognitionServiceCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionSucceeded(ctx, _arg_result, _arg_extras)
 		return nil, _err
 	case TransactionIMusicRecognitionServiceCallbackOnRecognitionFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_failureCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionFailed(ctx, _arg_failureCode)
 		return nil, _err
 	default:

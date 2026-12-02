@@ -49,8 +49,6 @@ func (p *ParcelFileDescriptorFactoryProxy) Open(
 	mode int32,
 ) (_result int32, _err error) {
 	_result = parcel.AbsentFileDescriptor
-	var _replyFD_result parcel.ReplyFileDescriptor
-	defer _replyFD_result.Finalize(&_result, &_err)
 	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s: %w", DescriptorIParcelFileDescriptorFactory+"."+MethodIParcelFileDescriptorFactoryOpen, _err)
@@ -118,10 +116,23 @@ func (p *ParcelFileDescriptorFactoryProxy) Open(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_result = parcel.AbsentFileDescriptor
+	}()
 
-	if _err = _replyFD_result.ReadParcelable(_reply); _err != nil {
+	_result, _err = _reply.ReadTypedParcelFileDescriptor()
+	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -165,13 +176,15 @@ func (s *ParcelFileDescriptorFactoryStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIParcelFileDescriptorFactoryOpen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -181,6 +194,7 @@ func (s *ParcelFileDescriptorFactoryStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Open(ctx, _arg_name, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {

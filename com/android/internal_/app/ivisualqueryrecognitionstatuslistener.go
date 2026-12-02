@@ -204,18 +204,24 @@ func (s *VisualQueryRecognitionStatusListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVisualQueryRecognitionStatusListenerOnStartPerceiving:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStartPerceiving(ctx)
 		return nil, _err
 	case TransactionIVisualQueryRecognitionStatusListenerOnStopPerceiving:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnStopPerceiving(ctx)
 		return nil, _err
 	default:

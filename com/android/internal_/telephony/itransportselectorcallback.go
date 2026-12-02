@@ -358,13 +358,15 @@ func (s *TransportSelectorCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITransportSelectorCallbackOnCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_selector IDomainSelector
 		{
 			_selectorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -376,16 +378,22 @@ func (s *TransportSelectorCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCreated(ctx, _arg_selector)
 		return nil, _err
 	case TransactionITransportSelectorCallbackOnWlanSelected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_useEmergencyPdn, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnWlanSelected(ctx, _arg_useEmergencyPdn)
 		return nil, _err
 	case TransactionITransportSelectorCallbackOnWwanSelectedAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_cb ITransportSelectorResultCallback
 		{
 			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -397,13 +405,17 @@ func (s *TransportSelectorCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnWwanSelectedAsync(ctx, _arg_cb)
 		return nil, _err
 	case TransactionITransportSelectorCallbackOnSelectionTerminated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cause, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSelectionTerminated(ctx, _arg_cause)
 		return nil, _err
 	default:

@@ -156,11 +156,24 @@ func (p *AidlTestProxy) IntMethod(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -242,6 +255,18 @@ func (p *AidlTestProxy) ParcelableIn(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AidlTestTestParcelable
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -252,6 +277,7 @@ func (p *AidlTestProxy) ParcelableIn(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -324,6 +350,20 @@ func (p *AidlTestProxy) ParcelableOut(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outP_, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AidlTestTestParcelable
+		_result = _zero_result
+		var _zero_outP_ AidlTestTestParcelable
+		_outP_ = _zero_outP_
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -364,6 +404,7 @@ func (p *AidlTestProxy) ParcelableOut(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outP_, nil
 }
@@ -446,6 +487,19 @@ func (p *AidlTestProxy) ParcelableInOut(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outP_, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AidlTestTestParcelable
+		_result = _zero_result
+		_outP_ = p_
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -457,6 +511,7 @@ func (p *AidlTestProxy) ParcelableInOut(
 		}
 	}
 	if _paramMap == nil {
+		_outP_ = *new(AidlTestTestParcelable)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -472,6 +527,7 @@ func (p *AidlTestProxy) ParcelableInOut(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_outP_ = *new(AidlTestTestParcelable)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -486,6 +542,7 @@ func (p *AidlTestProxy) ParcelableInOut(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outP_, nil
 }
@@ -586,6 +643,19 @@ func (p *AidlTestProxy) ListParcelableLonger(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outList, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AidlTestTestParcelable
+		_result = _zero_result
+		_outList = list
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -597,6 +667,7 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		}
 	}
 	if _paramMap == nil {
+		_outList = *new([]AidlTestTestParcelable)
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outList, _err
@@ -607,11 +678,16 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		if _outCount0 >= 0 {
 			_outList = make([]AidlTestTestParcelable, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _outList, _err
-				}
-				if _err = _outList[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _outList, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _outList, _err
+					}
+					if _present != 0 {
+						if _err = _outList[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outList, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -621,6 +697,7 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_outList = *new([]AidlTestTestParcelable)
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outList, _err
@@ -631,11 +708,16 @@ func (p *AidlTestProxy) ListParcelableLonger(
 				if _outCount1 >= 0 {
 					_outList = make([]AidlTestTestParcelable, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _outList, _err
-						}
-						if _err = _outList[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _outList, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _result, _outList, _err
+							}
+							if _present != 0 {
+								if _err = _outList[_i].UnmarshalParcel(_reply); _err != nil {
+									return _result, _outList, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -644,6 +726,7 @@ func (p *AidlTestProxy) ListParcelableLonger(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outList, nil
 }
@@ -744,12 +827,26 @@ func (p *AidlTestProxy) ListParcelableShorter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outList, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		_outList = list
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _outList, _err
 	}
 	if _paramMap == nil {
+		_outList = *new([]AidlTestTestParcelable)
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outList, _err
@@ -760,11 +857,16 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		if _outCount0 >= 0 {
 			_outList = make([]AidlTestTestParcelable, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _outList, _err
-				}
-				if _err = _outList[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _outList, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _outList, _err
+					}
+					if _present != 0 {
+						if _err = _outList[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outList, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -774,6 +876,7 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_outList = *new([]AidlTestTestParcelable)
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outList, _err
@@ -784,11 +887,16 @@ func (p *AidlTestProxy) ListParcelableShorter(
 				if _outCount1 >= 0 {
 					_outList = make([]AidlTestTestParcelable, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _outList, _err
-						}
-						if _err = _outList[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _outList, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _result, _outList, _err
+							}
+							if _present != 0 {
+								if _err = _outList[_i].UnmarshalParcel(_reply); _err != nil {
+									return _result, _outList, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -797,6 +905,7 @@ func (p *AidlTestProxy) ListParcelableShorter(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outList, nil
 }
@@ -909,6 +1018,21 @@ func (p *AidlTestProxy) BooleanArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outA1, _outA2, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []bool
+		_result = _zero_result
+		var _zero_outA1 []bool
+		_outA1 = _zero_outA1
+		_outA2 = a2
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -946,6 +1070,7 @@ func (p *AidlTestProxy) BooleanArray(
 		} else {
 			_outA1 = nil
 		}
+		_outA2 = *new([]bool)
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outA1, _outA2, _err
@@ -987,6 +1112,7 @@ func (p *AidlTestProxy) BooleanArray(
 					_outA1 = nil
 				}
 			case 2:
+				_outA2 = *new([]bool)
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outA1, _outA2, _err
@@ -1008,6 +1134,7 @@ func (p *AidlTestProxy) BooleanArray(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outA1, _outA2, nil
 }
@@ -1120,6 +1247,21 @@ func (p *AidlTestProxy) CharArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outA1, _outA2, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []uint16
+		_result = _zero_result
+		var _zero_outA1 []uint16
+		_outA1 = _zero_outA1
+		_outA2 = a2
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1159,6 +1301,7 @@ func (p *AidlTestProxy) CharArray(
 		} else {
 			_outA1 = nil
 		}
+		_outA2 = *new([]uint16)
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outA1, _outA2, _err
@@ -1202,6 +1345,7 @@ func (p *AidlTestProxy) CharArray(
 					_outA1 = nil
 				}
 			case 2:
+				_outA2 = *new([]uint16)
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outA1, _outA2, _err
@@ -1224,6 +1368,7 @@ func (p *AidlTestProxy) CharArray(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outA1, _outA2, nil
 }
@@ -1336,6 +1481,21 @@ func (p *AidlTestProxy) IntArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outA1, _outA2, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+		var _zero_outA1 []int32
+		_outA1 = _zero_outA1
+		_outA2 = a2
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1373,6 +1533,7 @@ func (p *AidlTestProxy) IntArray(
 		} else {
 			_outA1 = nil
 		}
+		_outA2 = *new([]int32)
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outA1, _outA2, _err
@@ -1414,6 +1575,7 @@ func (p *AidlTestProxy) IntArray(
 					_outA1 = nil
 				}
 			case 2:
+				_outA2 = *new([]int32)
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outA1, _outA2, _err
@@ -1435,6 +1597,7 @@ func (p *AidlTestProxy) IntArray(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outA1, _outA2, nil
 }
@@ -1547,6 +1710,21 @@ func (p *AidlTestProxy) LongArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outA1, _outA2, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int64
+		_result = _zero_result
+		var _zero_outA1 []int64
+		_outA1 = _zero_outA1
+		_outA2 = a2
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1584,6 +1762,7 @@ func (p *AidlTestProxy) LongArray(
 		} else {
 			_outA1 = nil
 		}
+		_outA2 = *new([]int64)
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outA1, _outA2, _err
@@ -1625,6 +1804,7 @@ func (p *AidlTestProxy) LongArray(
 					_outA1 = nil
 				}
 			case 2:
+				_outA2 = *new([]int64)
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outA1, _outA2, _err
@@ -1646,6 +1826,7 @@ func (p *AidlTestProxy) LongArray(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outA1, _outA2, nil
 }
@@ -1758,6 +1939,21 @@ func (p *AidlTestProxy) FloatArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outA1, _outA2, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []float32
+		_result = _zero_result
+		var _zero_outA1 []float32
+		_outA1 = _zero_outA1
+		_outA2 = a2
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1795,6 +1991,7 @@ func (p *AidlTestProxy) FloatArray(
 		} else {
 			_outA1 = nil
 		}
+		_outA2 = *new([]float32)
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outA1, _outA2, _err
@@ -1836,6 +2033,7 @@ func (p *AidlTestProxy) FloatArray(
 					_outA1 = nil
 				}
 			case 2:
+				_outA2 = *new([]float32)
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outA1, _outA2, _err
@@ -1857,6 +2055,7 @@ func (p *AidlTestProxy) FloatArray(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outA1, _outA2, nil
 }
@@ -1969,6 +2168,21 @@ func (p *AidlTestProxy) DoubleArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outA1, _outA2, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []float64
+		_result = _zero_result
+		var _zero_outA1 []float64
+		_outA1 = _zero_outA1
+		_outA2 = a2
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2006,6 +2220,7 @@ func (p *AidlTestProxy) DoubleArray(
 		} else {
 			_outA1 = nil
 		}
+		_outA2 = *new([]float64)
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outA1, _outA2, _err
@@ -2047,6 +2262,7 @@ func (p *AidlTestProxy) DoubleArray(
 					_outA1 = nil
 				}
 			case 2:
+				_outA2 = *new([]float64)
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outA1, _outA2, _err
@@ -2068,6 +2284,7 @@ func (p *AidlTestProxy) DoubleArray(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outA1, _outA2, nil
 }
@@ -2180,6 +2397,21 @@ func (p *AidlTestProxy) StringArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outA1, _outA2, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+		var _zero_outA1 []string
+		_outA1 = _zero_outA1
+		_outA2 = a2
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2217,6 +2449,7 @@ func (p *AidlTestProxy) StringArray(
 		} else {
 			_outA1 = nil
 		}
+		_outA2 = *new([]string)
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outA1, _outA2, _err
@@ -2258,6 +2491,7 @@ func (p *AidlTestProxy) StringArray(
 					_outA1 = nil
 				}
 			case 2:
+				_outA2 = *new([]string)
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outA1, _outA2, _err
@@ -2279,6 +2513,7 @@ func (p *AidlTestProxy) StringArray(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outA1, _outA2, nil
 }
@@ -2403,6 +2638,21 @@ func (p *AidlTestProxy) ParcelableArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outA1, _outA2, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []AidlTestTestParcelable
+		_result = _zero_result
+		var _zero_outA1 []AidlTestTestParcelable
+		_outA1 = _zero_outA1
+		_outA2 = a2
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2415,13 +2665,15 @@ func (p *AidlTestProxy) ParcelableArray(
 	if _count >= 0 {
 		_result = make([]AidlTestTestParcelable, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _outA1, _outA2, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _outA1, _outA2, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _outA1, _outA2, _err
+					}
 				}
 			}
 		}
@@ -2437,16 +2689,22 @@ func (p *AidlTestProxy) ParcelableArray(
 		if _outCount0 >= 0 {
 			_outA1 = make([]AidlTestTestParcelable, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _outA1, _outA2, _err
-				}
-				if _err = _outA1[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _outA1, _outA2, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _outA1, _outA2, _err
+					}
+					if _present != 0 {
+						if _err = _outA1[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outA1, _outA2, _err
+						}
+					}
 				}
 			}
 		} else {
 			_outA1 = nil
 		}
+		_outA2 = *new([]AidlTestTestParcelable)
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _outA1, _outA2, _err
@@ -2457,11 +2715,16 @@ func (p *AidlTestProxy) ParcelableArray(
 		if _outCount1 >= 0 {
 			_outA2 = make([]AidlTestTestParcelable, _outCount1)
 			for _i := int32(0); _i < _outCount1; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _outA1, _outA2, _err
-				}
-				if _err = _outA2[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _outA1, _outA2, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _outA1, _outA2, _err
+					}
+					if _present != 0 {
+						if _err = _outA2[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outA1, _outA2, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -2481,17 +2744,23 @@ func (p *AidlTestProxy) ParcelableArray(
 				if _outCount2 >= 0 {
 					_outA1 = make([]AidlTestTestParcelable, _outCount2)
 					for _i := int32(0); _i < _outCount2; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _outA1, _outA2, _err
-						}
-						if _err = _outA1[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _outA1, _outA2, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _result, _outA1, _outA2, _err
+							}
+							if _present != 0 {
+								if _err = _outA1[_i].UnmarshalParcel(_reply); _err != nil {
+									return _result, _outA1, _outA2, _err
+								}
+							}
 						}
 					}
 				} else {
 					_outA1 = nil
 				}
 			case 2:
+				_outA2 = *new([]AidlTestTestParcelable)
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
 					return _result, _outA1, _outA2, _err
@@ -2502,11 +2771,16 @@ func (p *AidlTestProxy) ParcelableArray(
 				if _outCount3 >= 0 {
 					_outA2 = make([]AidlTestTestParcelable, _outCount3)
 					for _i := int32(0); _i < _outCount3; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _outA1, _outA2, _err
-						}
-						if _err = _outA2[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _outA1, _outA2, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _result, _outA1, _outA2, _err
+							}
+							if _present != 0 {
+								if _err = _outA2[_i].UnmarshalParcel(_reply); _err != nil {
+									return _result, _outA1, _outA2, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -2515,6 +2789,7 @@ func (p *AidlTestProxy) ParcelableArray(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outA1, _outA2, nil
 }
@@ -2586,6 +2861,9 @@ func (p *AidlTestProxy) VoidSecurityException(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2657,11 +2935,24 @@ func (p *AidlTestProxy) IntSecurityException(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2735,18 +3026,21 @@ func (s *AidlTestStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAidlTestIntMethod:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_a, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IntMethod(ctx, _arg_a)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2757,6 +3051,8 @@ func (s *AidlTestStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAidlTestParcelableIn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_p_ AidlTestTestParcelable
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2771,6 +3067,7 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		var _result AidlTestTestParcelable
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ParcelableIn(ctx, _arg_p_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2784,9 +3081,12 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestParcelableOut:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result AidlTestTestParcelable
 		var _arg_p_ AidlTestTestParcelable
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_p_, _err = s.Impl.ParcelableOut(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2804,6 +3104,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestParcelableInOut:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_p_ AidlTestTestParcelable
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2818,6 +3120,7 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		var _result AidlTestTestParcelable
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_p_, _err = s.Impl.ParcelableInOut(ctx, _arg_p_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2835,6 +3138,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestListParcelableLonger:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_list []AidlTestTestParcelable
 		{
 			_count, _err := _data.ReadInt32()
@@ -2847,13 +3152,15 @@ func (s *AidlTestStub) OnTransaction(
 			if _count >= 0 {
 				_arg_list = make([]AidlTestTestParcelable, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_list[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_list[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2864,6 +3171,7 @@ func (s *AidlTestStub) OnTransaction(
 			return nil, _err
 		}
 		var _result AidlTestTestParcelable
+		_decodeScope.Commit()
 		_result, _arg_list, _err = s.Impl.ListParcelableLonger(ctx, _arg_list, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2888,6 +3196,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestListParcelableShorter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_list []AidlTestTestParcelable
 		{
 			_count, _err := _data.ReadInt32()
@@ -2900,13 +3210,15 @@ func (s *AidlTestStub) OnTransaction(
 			if _count >= 0 {
 				_arg_list = make([]AidlTestTestParcelable, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_list[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_list[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2917,6 +3229,7 @@ func (s *AidlTestStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _arg_list, _err = s.Impl.ListParcelableShorter(ctx, _arg_list, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2938,6 +3251,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestBooleanArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a0 []bool
 		{
 			_count, _err := _data.ReadInt32()
@@ -2990,6 +3305,7 @@ func (s *AidlTestStub) OnTransaction(
 		var _result []bool
 		var _arg_a1 []bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_a1, _arg_a2, _err = s.Impl.BooleanArray(ctx, _arg_a0, _arg_a1Len, _arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3023,6 +3339,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestCharArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a0 []uint16
 		{
 			_count, _err := _data.ReadInt32()
@@ -3077,6 +3395,7 @@ func (s *AidlTestStub) OnTransaction(
 		var _result []uint16
 		var _arg_a1 []uint16
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_a1, _arg_a2, _err = s.Impl.CharArray(ctx, _arg_a0, _arg_a1Len, _arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3110,6 +3429,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestIntArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a0 []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -3162,6 +3483,7 @@ func (s *AidlTestStub) OnTransaction(
 		var _result []int32
 		var _arg_a1 []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_a1, _arg_a2, _err = s.Impl.IntArray(ctx, _arg_a0, _arg_a1Len, _arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3195,6 +3517,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestLongArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a0 []int64
 		{
 			_count, _err := _data.ReadInt32()
@@ -3247,6 +3571,7 @@ func (s *AidlTestStub) OnTransaction(
 		var _result []int64
 		var _arg_a1 []int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_a1, _arg_a2, _err = s.Impl.LongArray(ctx, _arg_a0, _arg_a1Len, _arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3280,6 +3605,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestFloatArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a0 []float32
 		{
 			_count, _err := _data.ReadInt32()
@@ -3332,6 +3659,7 @@ func (s *AidlTestStub) OnTransaction(
 		var _result []float32
 		var _arg_a1 []float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_a1, _arg_a2, _err = s.Impl.FloatArray(ctx, _arg_a0, _arg_a1Len, _arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3365,6 +3693,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestDoubleArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a0 []float64
 		{
 			_count, _err := _data.ReadInt32()
@@ -3417,6 +3747,7 @@ func (s *AidlTestStub) OnTransaction(
 		var _result []float64
 		var _arg_a1 []float64
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_a1, _arg_a2, _err = s.Impl.DoubleArray(ctx, _arg_a0, _arg_a1Len, _arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3450,6 +3781,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestStringArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a0 []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -3502,6 +3835,7 @@ func (s *AidlTestStub) OnTransaction(
 		var _result []string
 		var _arg_a1 []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_a1, _arg_a2, _err = s.Impl.StringArray(ctx, _arg_a0, _arg_a1Len, _arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3535,6 +3869,8 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestParcelableArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_a0 []AidlTestTestParcelable
 		{
 			_count, _err := _data.ReadInt32()
@@ -3547,13 +3883,15 @@ func (s *AidlTestStub) OnTransaction(
 			if _count >= 0 {
 				_arg_a0 = make([]AidlTestTestParcelable, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_a0[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_a0[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -3582,13 +3920,15 @@ func (s *AidlTestStub) OnTransaction(
 			if _count >= 0 {
 				_arg_a2 = make([]AidlTestTestParcelable, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_a2[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_a2[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -3597,6 +3937,7 @@ func (s *AidlTestStub) OnTransaction(
 		var _result []AidlTestTestParcelable
 		var _arg_a1 []AidlTestTestParcelable
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_a1, _arg_a2, _err = s.Impl.ParcelableArray(ctx, _arg_a0, _arg_a1Len, _arg_a2)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3639,7 +3980,10 @@ func (s *AidlTestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAidlTestVoidSecurityException:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.VoidSecurityException(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3649,8 +3993,11 @@ func (s *AidlTestStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAidlTestIntSecurityException:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IntSecurityException(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -126,6 +126,18 @@ func (p *InputFlingerProxy) CreateInputChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result InputChannelCore
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -136,6 +148,7 @@ func (p *InputFlingerProxy) CreateInputChannel(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -223,6 +236,9 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -340,18 +356,21 @@ func (s *InputFlingerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputFlingerCreateInputChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result InputChannelCore
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateInputChannel(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -377,6 +396,8 @@ func (s *InputFlingerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputFlingerRemoveInputChannel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_connectionToken binder.IBinder
 		{
 			_connectionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -386,6 +407,7 @@ func (s *InputFlingerStub) OnTransaction(
 			_arg_connectionToken = _connectionTokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveInputChannel(ctx, _arg_connectionToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -407,6 +429,8 @@ func (s *InputFlingerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputFlingerSetFocusedWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request gui.FocusRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -420,6 +444,7 @@ func (s *InputFlingerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetFocusedWindow(ctx, _arg_request)
 		return nil, _err
 	default:

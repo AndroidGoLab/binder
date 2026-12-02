@@ -131,6 +131,9 @@ func (p *BluetoothHciCallbacksProxy) AclDataReceived(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -214,6 +217,9 @@ func (p *BluetoothHciCallbacksProxy) HciEventReceived(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -289,6 +295,9 @@ func (p *BluetoothHciCallbacksProxy) InitializationComplete(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -372,6 +381,9 @@ func (p *BluetoothHciCallbacksProxy) IsoDataReceived(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -455,6 +467,9 @@ func (p *BluetoothHciCallbacksProxy) ScoDataReceived(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -506,13 +521,15 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothHciCallbacksAclDataReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -522,6 +539,7 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 			_arg_data = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AclDataReceived(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
@@ -531,6 +549,8 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHciCallbacksHciEventReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -540,6 +560,7 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 			_arg_event = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.HciEventReceived(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
@@ -549,11 +570,14 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHciCallbacksInitializationComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_status := Status(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.InitializationComplete(ctx, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
@@ -563,6 +587,8 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHciCallbacksIsoDataReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -572,6 +598,7 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 			_arg_data = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.IsoDataReceived(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
@@ -581,6 +608,8 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothHciCallbacksScoDataReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_data []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -590,6 +619,7 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 			_arg_data = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScoDataReceived(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {

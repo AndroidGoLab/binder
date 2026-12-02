@@ -374,27 +374,35 @@ func (s *EffectClientStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEffectClientControlStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_controlGranted, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ControlStatusChanged(ctx, _arg_controlGranted)
 		return nil, _err
 	case TransactionIEffectClientEnableStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableStatusChanged(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionIEffectClientCommandExecuted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -415,13 +423,17 @@ func (s *EffectClientStub) OnTransaction(
 			}
 			_arg_replyData = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CommandExecuted(ctx, _arg_cmdCode, _arg_cmdData, _arg_replyData)
 		return nil, _err
 	case TransactionIEffectClientFramesProcessed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frames, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FramesProcessed(ctx, _arg_frames)
 		return nil, _err
 	default:

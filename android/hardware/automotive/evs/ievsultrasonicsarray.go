@@ -129,6 +129,9 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -200,6 +203,18 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result UltrasonicsArrayDesc
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -210,6 +225,7 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -285,6 +301,9 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -372,6 +391,9 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -443,6 +465,9 @@ func (p *EvsUltrasonicsArrayProxy) StopStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -494,13 +519,15 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEvsUltrasonicsArrayDoneWithDataFrame:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_dataFrameDesc UltrasonicsDataFrameDesc
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -514,6 +541,7 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DoneWithDataFrame(ctx, _arg_dataFrameDesc)
 		_reply := parcel.New()
 		if _err != nil {
@@ -523,8 +551,11 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result UltrasonicsArrayDesc
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUltrasonicArrayInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -538,10 +569,13 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArraySetMaxFramesInFlight:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bufferCount, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMaxFramesInFlight(ctx, _arg_bufferCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -551,6 +585,8 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArrayStartStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_stream IEvsUltrasonicsArrayStream
 		{
 			_streamBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -562,6 +598,7 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartStream(ctx, _arg_stream)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -583,7 +620,10 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArrayStopStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {

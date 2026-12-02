@@ -115,6 +115,9 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -190,6 +193,9 @@ func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -235,18 +241,21 @@ func (s *TunerDvrCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITunerDvrCallbackOnRecordStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_status, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_status := tvTuner.RecordStatus(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecordStatus(ctx, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
@@ -256,11 +265,14 @@ func (s *TunerDvrCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDvrCallbackOnPlaybackStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_status := tvTuner.PlaybackStatus(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.OnPlaybackStatus(ctx, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {

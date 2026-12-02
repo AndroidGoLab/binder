@@ -136,6 +136,18 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result HardwareInformation
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -146,6 +158,7 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -233,6 +246,18 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IWritableIdentityCredential
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -241,6 +266,7 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 	if _binder != nil {
 		_result = NewWritableIdentityCredentialProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -336,6 +362,18 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IIdentityCredential
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -344,6 +382,7 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 	if _binder != nil {
 		_result = NewIdentityCredentialProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -427,6 +466,18 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IPresentationSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -435,6 +486,7 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	if _binder != nil {
 		_result = NewPresentationSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -514,6 +566,18 @@ func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result keymint.IRemotelyProvisionedComponent
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -522,6 +586,7 @@ func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	if _binder != nil {
 		_result = keymint.NewRemotelyProvisionedComponentProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -573,15 +638,18 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIIdentityCredentialStoreGetHardwareInformation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result HardwareInformation
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHardwareInformation(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -595,6 +663,8 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialStoreCreateCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_docType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -604,6 +674,7 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IWritableIdentityCredential
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateCredential(ctx, _arg_docType, _arg_testCredential)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -628,6 +699,8 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIdentityCredentialStoreGetCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cipherSuite, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -642,6 +715,7 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 			_arg_credentialData = _bytes
 		}
 		var _result IIdentityCredential
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredential(ctx, _arg_cipherSuite, _arg_credentialData)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -666,12 +740,15 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIdentityCredentialStoreCreatePresentationSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_cipherSuite, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_cipherSuite := CipherSuite(_raw_cipherSuite)
 		var _result IPresentationSession
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreatePresentationSession(ctx, _arg_cipherSuite)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -696,8 +773,11 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIdentityCredentialStoreGetRemotelyProvisionedComponent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result keymint.IRemotelyProvisionedComponent
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRemotelyProvisionedComponent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

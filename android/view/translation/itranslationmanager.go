@@ -871,13 +871,15 @@ func (s *TranslationManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITranslationManagerOnTranslationCapabilitiesRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sourceFormat, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -901,9 +903,12 @@ func (s *TranslationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTranslationCapabilitiesRequest(ctx, _arg_sourceFormat, _arg_destFormat, _arg_receiver)
 		return nil, _err
 	case TransactionITranslationManagerRegisterTranslationCapabilityCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.IRemoteCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -918,9 +923,12 @@ func (s *TranslationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterTranslationCapabilityCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationManagerUnregisterTranslationCapabilityCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.IRemoteCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -935,9 +943,12 @@ func (s *TranslationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterTranslationCapabilityCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationManagerOnSessionCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_translationContext TranslationContext
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -967,9 +978,12 @@ func (s *TranslationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionCreated(ctx, _arg_translationContext, _arg_sessionId, _arg_receiver)
 		return nil, _err
 	case TransactionITranslationManagerUpdateUiTranslationState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1010,13 +1024,15 @@ func (s *TranslationManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_viewIds = make([]autofill.AutofillId, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_viewIds[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_viewIds[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1049,9 +1065,12 @@ func (s *TranslationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateUiTranslationState(ctx, _arg_state, _arg_sourceSpec, _arg_targetSpec, _arg_viewIds, _arg_token, _arg_taskId, _arg_uiTranslationSpec)
 		return nil, _err
 	case TransactionITranslationManagerRegisterUiTranslationStateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.IRemoteCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1066,9 +1085,12 @@ func (s *TranslationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterUiTranslationStateCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationManagerUnregisterUiTranslationStateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.IRemoteCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1083,9 +1105,12 @@ func (s *TranslationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterUiTranslationStateCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationManagerGetServiceSettingsActivity:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result internalOs.IResultReceiver
 		{
 			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1100,9 +1125,12 @@ func (s *TranslationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetServiceSettingsActivity(ctx, _arg_result)
 		return nil, _err
 	case TransactionITranslationManagerOnTranslationFinished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_activityDestroyed, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1130,6 +1158,7 @@ func (s *TranslationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTranslationFinished(ctx, _arg_activityDestroyed, _arg_token, _arg_componentName)
 		return nil, _err
 	default:

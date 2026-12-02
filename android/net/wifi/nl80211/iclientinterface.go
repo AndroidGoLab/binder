@@ -122,6 +122,18 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -140,6 +152,7 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -211,6 +224,18 @@ func (p *ClientInterfaceProxy) SignalPoll(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -229,6 +254,7 @@ func (p *ClientInterfaceProxy) SignalPoll(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -300,11 +326,24 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -376,11 +415,24 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -460,6 +512,18 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IWifiScannerImpl
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -468,6 +532,7 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	if _binder != nil {
 		_result = NewWifiScannerImplProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -605,15 +670,18 @@ func (s *ClientInterfaceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIClientInterfaceGetPacketCounters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPacketCounters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -629,8 +697,11 @@ func (s *ClientInterfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIClientInterfaceSignalPoll:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SignalPoll(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -646,8 +717,11 @@ func (s *ClientInterfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIClientInterfaceGetMacAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMacAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -662,8 +736,11 @@ func (s *ClientInterfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIClientInterfaceGetInterfaceName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInterfaceName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -674,8 +751,11 @@ func (s *ClientInterfaceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIClientInterfaceGetWifiScannerImpl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWifiScannerImpl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWifiScannerImpl(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -700,6 +780,8 @@ func (s *ClientInterfaceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIClientInterfaceSendMgmtFrame:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_frame []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -722,6 +804,7 @@ func (s *ClientInterfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendMgmtFrame(ctx, _arg_frame, _arg_callback, _arg_mcs)
 		return nil, _err
 	default:

@@ -371,27 +371,35 @@ func (s *DownloadCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDownloadCallbackOnDownloadStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bytesToDownload, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDownloadStarted(ctx, _arg_bytesToDownload)
 		return nil, _err
 	case TransactionIDownloadCallbackOnDownloadProgress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bytesDownloaded, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDownloadProgress(ctx, _arg_bytesDownloaded)
 		return nil, _err
 	case TransactionIDownloadCallbackOnDownloadFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_failureStatus, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -412,9 +420,12 @@ func (s *DownloadCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDownloadFailed(ctx, _arg_failureStatus, _arg_errorMessage, _arg_errorParams)
 		return nil, _err
 	case TransactionIDownloadCallbackOnDownloadCompleted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_downloadParams os.PersistableBundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -428,6 +439,7 @@ func (s *DownloadCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDownloadCompleted(ctx, _arg_downloadParams)
 		return nil, _err
 	default:

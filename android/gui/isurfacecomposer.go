@@ -314,6 +314,9 @@ func (p *SurfaceComposerProxy) BootFinished(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -409,6 +412,18 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDisplayEventConnection
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -417,6 +432,7 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 	if _binder != nil {
 		_result = NewDisplayEventConnectionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -496,6 +512,18 @@ func (p *SurfaceComposerProxy) CreateConnection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ISurfaceComposerClient
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -504,6 +532,7 @@ func (p *SurfaceComposerProxy) CreateConnection(
 	if _binder != nil {
 		_result = NewSurfaceComposerClientProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -595,12 +624,25 @@ func (p *SurfaceComposerProxy) CreateDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -688,6 +730,9 @@ func (p *SurfaceComposerProxy) DestroyDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -759,6 +804,18 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int64
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -777,6 +834,7 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -860,12 +918,25 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -937,6 +1008,18 @@ func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []FrameEvent
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -956,6 +1039,7 @@ func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 			_result[_i] = FrameEvent(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1047,6 +1131,9 @@ func (p *SurfaceComposerProxy) SetPowerMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1134,6 +1221,18 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayStatInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1144,6 +1243,7 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1231,6 +1331,18 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayState
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1241,6 +1353,7 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1316,6 +1429,18 @@ func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result StaticDisplayInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1326,6 +1451,7 @@ func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1401,6 +1527,18 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DynamicDisplayInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1411,6 +1549,7 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1498,6 +1637,18 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DynamicDisplayInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1508,6 +1659,7 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1595,6 +1747,18 @@ func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayPrimaries
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1605,6 +1769,7 @@ func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1696,6 +1861,9 @@ func (p *SurfaceComposerProxy) SetActiveColorMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1787,6 +1955,9 @@ func (p *SurfaceComposerProxy) SetBootDisplayMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1874,6 +2045,9 @@ func (p *SurfaceComposerProxy) ClearBootDisplayMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1945,11 +2119,24 @@ func (p *SurfaceComposerProxy) GetBootDisplayModeSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2021,6 +2208,18 @@ func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []HdrConversionCapability
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2033,17 +2232,20 @@ func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 	if _count >= 0 {
 		_result = make([]HdrConversionCapability, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2125,11 +2327,24 @@ func (p *SurfaceComposerProxy) SetHdrConversionStrategy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2201,11 +2416,24 @@ func (p *SurfaceComposerProxy) GetHdrOutputConversionSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2297,6 +2525,9 @@ func (p *SurfaceComposerProxy) SetAutoLowLatencyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2388,6 +2619,9 @@ func (p *SurfaceComposerProxy) SetGameContentType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2605,6 +2839,18 @@ func (p *SurfaceComposerProxy) CaptureLayersSync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ScreenCaptureResults
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2615,6 +2861,7 @@ func (p *SurfaceComposerProxy) CaptureLayersSync(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2764,6 +3011,9 @@ func (p *SurfaceComposerProxy) ClearAnimationFrameStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2835,6 +3085,18 @@ func (p *SurfaceComposerProxy) GetAnimationFrameStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result FrameStats
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2845,6 +3107,7 @@ func (p *SurfaceComposerProxy) GetAnimationFrameStats(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2946,6 +3209,9 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3021,6 +3287,18 @@ func (p *SurfaceComposerProxy) OnPullAtom(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result PullAtomData
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3031,6 +3309,7 @@ func (p *SurfaceComposerProxy) OnPullAtom(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3102,6 +3381,18 @@ func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []LayerDebugInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3114,17 +3405,20 @@ func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 	if _count >= 0 {
 		_result = make([]LayerDebugInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3196,6 +3490,18 @@ func (p *SurfaceComposerProxy) GetCompositionPreference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CompositionPreference
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3206,6 +3512,7 @@ func (p *SurfaceComposerProxy) GetCompositionPreference(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3293,6 +3600,18 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ContentSamplingAttributes
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3303,6 +3622,7 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3402,6 +3722,9 @@ func (p *SurfaceComposerProxy) SetDisplayContentSamplingEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3497,6 +3820,18 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayedFrameStats
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3507,6 +3842,7 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3578,11 +3914,24 @@ func (p *SurfaceComposerProxy) GetProtectedContentSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3670,11 +4019,24 @@ func (p *SurfaceComposerProxy) IsWideColorDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3780,6 +4142,9 @@ func (p *SurfaceComposerProxy) AddRegionSamplingListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3867,6 +4232,9 @@ func (p *SurfaceComposerProxy) RemoveRegionSamplingListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3958,6 +4326,9 @@ func (p *SurfaceComposerProxy) AddFpsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4045,6 +4416,9 @@ func (p *SurfaceComposerProxy) RemoveFpsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4132,6 +4506,9 @@ func (p *SurfaceComposerProxy) AddTunnelModeEnabledListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4219,6 +4596,9 @@ func (p *SurfaceComposerProxy) RemoveTunnelModeEnabledListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4316,6 +4696,9 @@ func (p *SurfaceComposerProxy) SetDesiredDisplayModeSpecs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4403,6 +4786,18 @@ func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayModeSpecs
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4413,6 +4808,7 @@ func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4500,11 +4896,24 @@ func (p *SurfaceComposerProxy) GetDisplayBrightnessSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4602,6 +5011,9 @@ func (p *SurfaceComposerProxy) SetDisplayBrightness(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4697,6 +5109,9 @@ func (p *SurfaceComposerProxy) AddHdrLayerInfoListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4792,6 +5207,9 @@ func (p *SurfaceComposerProxy) RemoveHdrLayerInfoListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5035,6 +5453,18 @@ func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayDecorationSupport
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5045,6 +5475,7 @@ func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5124,6 +5555,9 @@ func (p *SurfaceComposerProxy) SetGameModeFrameRateOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5203,6 +5637,9 @@ func (p *SurfaceComposerProxy) SetGameDefaultFrameRateOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5434,6 +5871,9 @@ func (p *SurfaceComposerProxy) EnableRefreshRateOverlay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5509,6 +5949,9 @@ func (p *SurfaceComposerProxy) SetDebugFlash(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5580,6 +6023,9 @@ func (p *SurfaceComposerProxy) ScheduleComposite(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5651,6 +6097,9 @@ func (p *SurfaceComposerProxy) ScheduleCommit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5726,6 +6175,9 @@ func (p *SurfaceComposerProxy) ForceClientComposition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5797,11 +6249,24 @@ func (p *SurfaceComposerProxy) GetGpuContextPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5873,11 +6338,24 @@ func (p *SurfaceComposerProxy) GetMaxAcquiredBufferCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5965,6 +6443,18 @@ func (p *SurfaceComposerProxy) AddWindowInfosListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WindowInfosListenerInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5975,6 +6465,7 @@ func (p *SurfaceComposerProxy) AddWindowInfosListener(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6062,6 +6553,9 @@ func (p *SurfaceComposerProxy) RemoveWindowInfosListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6133,6 +6627,18 @@ func (p *SurfaceComposerProxy) GetOverlaySupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result OverlayProperties
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6143,6 +6649,7 @@ func (p *SurfaceComposerProxy) GetOverlaySupport(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6218,6 +6725,18 @@ func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result StalledTransactionInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6228,6 +6747,7 @@ func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6299,6 +6819,18 @@ func (p *SurfaceComposerProxy) GetSchedulingPolicy(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result SchedulingPolicy
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6309,6 +6841,7 @@ func (p *SurfaceComposerProxy) GetSchedulingPolicy(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6490,14 +7023,17 @@ func (s *SurfaceComposerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISurfaceComposerBootFinished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.BootFinished(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6507,6 +7043,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerCreateDisplayEventConnection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_vsyncSource, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6526,6 +7064,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			_arg_layerHandle = _layerHandleBinder
 		}
 		var _result IDisplayEventConnection
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateDisplayEventConnection(ctx, _arg_vsyncSource, _arg_eventRegistration, _arg_layerHandle)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6550,8 +7089,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerCreateConnection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ISurfaceComposerClient
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateConnection(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6576,6 +7118,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerCreateDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6589,6 +7133,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result binder.IBinder
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateDisplay(ctx, _arg_displayName, _arg_secure, _arg_requestedRefreshRate)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6613,6 +7158,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerDestroyDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6622,6 +7169,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			_arg_display = _displayBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyDisplay(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6643,8 +7191,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetPhysicalDisplayIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhysicalDisplayIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6660,11 +7211,14 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetPhysicalDisplayToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result binder.IBinder
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhysicalDisplayToken(ctx, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6689,8 +7243,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetSupportedFrameTimestamps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []FrameEvent
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedFrameTimestamps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6706,6 +7263,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerSetPowerMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6718,6 +7277,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPowerMode(ctx, _arg_display, _arg_mode)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6739,6 +7299,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6749,6 +7311,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayStatInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayStats(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6774,6 +7337,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6784,6 +7349,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayState(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6809,11 +7375,14 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetStaticDisplayInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result StaticDisplayInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStaticDisplayInfo(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6827,11 +7396,14 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetDynamicDisplayInfoFromId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DynamicDisplayInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDynamicDisplayInfoFromId(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6845,6 +7417,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetDynamicDisplayInfoFromToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6855,6 +7429,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DynamicDisplayInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDynamicDisplayInfoFromToken(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6880,6 +7455,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayNativePrimaries:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6890,6 +7467,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayPrimaries
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayNativePrimaries(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6915,6 +7493,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetActiveColorMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6927,6 +7507,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetActiveColorMode(ctx, _arg_display, _arg_colorMode)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6948,6 +7529,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetBootDisplayMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6960,6 +7543,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBootDisplayMode(ctx, _arg_display, _arg_displayModeId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6981,6 +7565,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerClearBootDisplayMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6990,6 +7576,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			_arg_display = _displayBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearBootDisplayMode(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7011,8 +7598,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetBootDisplayModeSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBootDisplayModeSupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7023,8 +7613,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerGetHdrConversionCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []HdrConversionCapability
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrConversionCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7043,6 +7636,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerSetHdrConversionStrategy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hdrConversionStrategy HdrConversionStrategy
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7057,6 +7652,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetHdrConversionStrategy(ctx, _arg_hdrConversionStrategy)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7067,8 +7663,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerGetHdrOutputConversionSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHdrOutputConversionSupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7079,6 +7678,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerSetAutoLowLatencyMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7091,6 +7692,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAutoLowLatencyMode(ctx, _arg_display, _arg_on)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7112,6 +7714,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetGameContentType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7124,6 +7728,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetGameContentType(ctx, _arg_display, _arg_on)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7145,6 +7750,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerCaptureDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_args DisplayCaptureArgs
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7168,9 +7775,12 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CaptureDisplay(ctx, _arg_args, _arg_listener)
 		return nil, _err
 	case TransactionISurfaceComposerCaptureDisplayById:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -7197,9 +7807,12 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewScreenCaptureListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CaptureDisplayById(ctx, _arg_displayId, _arg_args, _arg_listener)
 		return nil, _err
 	case TransactionISurfaceComposerCaptureLayersSync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_args LayerCaptureArgs
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7214,6 +7827,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result ScreenCaptureResults
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CaptureLayersSync(ctx, _arg_args)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7239,6 +7853,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerCaptureLayers:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_args LayerCaptureArgs
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7262,10 +7878,14 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CaptureLayers(ctx, _arg_args, _arg_listener)
 		return nil, _err
 	case TransactionISurfaceComposerClearAnimationFrameStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7275,8 +7895,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerGetAnimationFrameStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result FrameStats
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7290,6 +7913,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerOverrideHdrTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7318,6 +7943,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OverrideHdrTypes(ctx, _arg_display, _arg_hdrTypes)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7339,11 +7965,14 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerOnPullAtom:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_atomId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result PullAtomData
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnPullAtom(ctx, _arg_atomId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7357,8 +7986,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetLayerDebugInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []LayerDebugInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLayerDebugInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7377,8 +8009,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetCompositionPreference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CompositionPreference
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCompositionPreference(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7392,6 +8027,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayedContentSamplingAttributes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7402,6 +8039,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result ContentSamplingAttributes
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayedContentSamplingAttributes(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7427,6 +8065,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetDisplayContentSamplingEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7447,6 +8087,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayContentSamplingEnabled(ctx, _arg_display, _arg_enable, _arg_componentMask, _arg_maxFrames)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7468,6 +8109,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayedContentSample:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display binder.IBinder
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7485,6 +8128,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result DisplayedFrameStats
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayedContentSample(ctx, _arg_display, _arg_maxFrames, _arg_timestamp)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7510,8 +8154,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetProtectedContentSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProtectedContentSupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7522,6 +8169,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerIsWideColorDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7532,6 +8181,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsWideColorDisplay(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7554,6 +8204,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerAddRegionSamplingListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_samplingArea ARect
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7585,6 +8237,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddRegionSamplingListener(ctx, _arg_samplingArea, _arg_stopLayerHandle, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7606,6 +8259,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerRemoveRegionSamplingListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IRegionSamplingListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7617,6 +8272,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveRegionSamplingListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7638,6 +8294,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerAddFpsListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7652,6 +8310,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewFpsListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddFpsListener(ctx, _arg_taskId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7673,6 +8332,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerRemoveFpsListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IFpsListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7684,6 +8345,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveFpsListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7705,6 +8367,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerAddTunnelModeEnabledListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ITunnelModeEnabledListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7716,6 +8380,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddTunnelModeEnabledListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7737,6 +8402,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerRemoveTunnelModeEnabledListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ITunnelModeEnabledListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7748,6 +8415,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveTunnelModeEnabledListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7769,6 +8437,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetDesiredDisplayModeSpecs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7790,6 +8460,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetDesiredDisplayModeSpecs(ctx, _arg_displayToken, _arg_specs)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7811,6 +8482,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDesiredDisplayModeSpecs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7821,6 +8494,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayModeSpecs
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDesiredDisplayModeSpecs(ctx, _arg_displayToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7846,6 +8520,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetDisplayBrightnessSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7856,6 +8532,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayBrightnessSupport(ctx, _arg_displayToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7878,6 +8555,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetDisplayBrightness:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7899,6 +8578,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayBrightness(ctx, _arg_displayToken, _arg_brightness)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7920,6 +8600,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerAddHdrLayerInfoListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7939,6 +8621,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddHdrLayerInfoListener(ctx, _arg_displayToken, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7960,6 +8643,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerRemoveHdrLayerInfoListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7979,6 +8664,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveHdrLayerInfoListener(ctx, _arg_displayToken, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8000,13 +8686,18 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerNotifyPowerBoost:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_boostId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyPowerBoost(ctx, _arg_boostId)
 		return nil, _err
 	case TransactionISurfaceComposerSetGlobalShadowSettings:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ambientColor Color
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8043,9 +8734,12 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetGlobalShadowSettings(ctx, _arg_ambientColor, _arg_spotColor, _arg_lightPosY, _arg_lightPosZ, _arg_lightRadius)
 		return nil, _err
 	case TransactionISurfaceComposerGetDisplayDecorationSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_displayToken binder.IBinder
 		{
 			_displayTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8056,6 +8750,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result DisplayDecorationSupport
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayDecorationSupport(ctx, _arg_displayToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8081,6 +8776,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerSetGameModeFrameRateOverride:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8089,6 +8786,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetGameModeFrameRateOverride(ctx, _arg_uid, _arg_frameRate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8098,6 +8796,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerSetGameDefaultFrameRateOverride:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8106,6 +8806,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetGameDefaultFrameRateOverride(ctx, _arg_uid, _arg_frameRate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8115,6 +8816,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerUpdateSmallAreaDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_appIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -8154,9 +8857,12 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateSmallAreaDetection(ctx, _arg_appIds, _arg_thresholds)
 		return nil, _err
 	case TransactionISurfaceComposerSetSmallAreaDetectionThreshold:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_appId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8165,13 +8871,17 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSmallAreaDetectionThreshold(ctx, _arg_appId, _arg_threshold)
 		return nil, _err
 	case TransactionISurfaceComposerEnableRefreshRateOverlay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_active, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableRefreshRateOverlay(ctx, _arg_active)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8181,10 +8891,13 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerSetDebugFlash:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_delay, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDebugFlash(ctx, _arg_delay)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8194,7 +8907,10 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerScheduleComposite:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleComposite(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8204,7 +8920,10 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerScheduleCommit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleCommit(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8214,10 +8933,13 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerForceClientComposition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ForceClientComposition(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8227,8 +8949,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerGetGpuContextPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGpuContextPriority(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8239,8 +8964,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerGetMaxAcquiredBufferCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxAcquiredBufferCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8251,6 +8979,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerAddWindowInfosListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowInfosListener IWindowInfosListener
 		{
 			_windowInfosListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8263,6 +8993,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		var _result WindowInfosListenerInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddWindowInfosListener(ctx, _arg_windowInfosListener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8288,6 +9019,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerRemoveWindowInfosListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_windowInfosListener IWindowInfosListener
 		{
 			_windowInfosListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8299,6 +9032,7 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveWindowInfosListener(ctx, _arg_windowInfosListener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8320,8 +9054,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetOverlaySupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result OverlayProperties
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlaySupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8335,11 +9072,14 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetStalledTransactionInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result StalledTransactionInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStalledTransactionInfo(ctx, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8353,8 +9093,11 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetSchedulingPolicy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result SchedulingPolicy
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSchedulingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -113,6 +113,18 @@ func (p *SecureElementServiceProxy) GetReaders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -131,6 +143,7 @@ func (p *SecureElementServiceProxy) GetReaders(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -214,6 +227,18 @@ func (p *SecureElementServiceProxy) GetReader(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ISecureElementReader
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -222,6 +247,7 @@ func (p *SecureElementServiceProxy) GetReader(
 	if _binder != nil {
 		_result = NewSecureElementReaderProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -327,6 +353,18 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []bool
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -345,6 +383,7 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -392,15 +431,18 @@ func (s *SecureElementServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISecureElementServiceGetReaders:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReaders(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -416,11 +458,14 @@ func (s *SecureElementServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementServiceGetReader:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reader, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISecureElementReader
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetReader(ctx, _arg_reader)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -445,6 +490,8 @@ func (s *SecureElementServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISecureElementServiceIsNfcEventAllowed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reader, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -480,6 +527,7 @@ func (s *SecureElementServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNfcEventAllowed(ctx, _arg_reader, _arg_aid, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {

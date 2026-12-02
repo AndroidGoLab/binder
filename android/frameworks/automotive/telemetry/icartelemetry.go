@@ -133,6 +133,9 @@ func (p *CarTelemetryProxy) Write(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -230,6 +233,9 @@ func (p *CarTelemetryProxy) AddCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -317,6 +323,9 @@ func (p *CarTelemetryProxy) RemoveCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -364,13 +373,15 @@ func (s *CarTelemetryStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICarTelemetryWrite:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_dataList []CarData
 		{
 			_count, _err := _data.ReadInt32()
@@ -383,19 +394,22 @@ func (s *CarTelemetryStub) OnTransaction(
 			if _count >= 0 {
 				_arg_dataList = make([]CarData, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_dataList[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_dataList[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Write(ctx, _arg_dataList)
 		_reply := parcel.New()
 		if _err != nil {
@@ -405,6 +419,8 @@ func (s *CarTelemetryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarTelemetryAddCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config CallbackConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -428,6 +444,7 @@ func (s *CarTelemetryStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddCallback(ctx, _arg_config, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -449,6 +466,8 @@ func (s *CarTelemetryStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICarTelemetryRemoveCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ICarTelemetryCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -460,6 +479,7 @@ func (s *CarTelemetryStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

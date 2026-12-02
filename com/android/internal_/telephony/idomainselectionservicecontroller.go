@@ -324,13 +324,15 @@ func (s *DomainSelectionServiceControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDomainSelectionServiceControllerSelectDomain:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attr androidTelephony.DomainSelectionServiceSelectionAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -354,9 +356,12 @@ func (s *DomainSelectionServiceControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SelectDomain(ctx, _arg_attr, _arg_callback)
 		return nil, _err
 	case TransactionIDomainSelectionServiceControllerUpdateServiceState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -377,9 +382,12 @@ func (s *DomainSelectionServiceControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateServiceState(ctx, _arg_slotId, _arg_subId, _arg_serviceState)
 		return nil, _err
 	case TransactionIDomainSelectionServiceControllerUpdateBarringInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -400,6 +408,7 @@ func (s *DomainSelectionServiceControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateBarringInfo(ctx, _arg_slotId, _arg_subId, _arg_info)
 		return nil, _err
 	default:

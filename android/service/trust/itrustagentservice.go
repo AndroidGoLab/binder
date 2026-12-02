@@ -941,50 +941,73 @@ func (s *TrustAgentServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITrustAgentServiceOnUnlockAttempt:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_successful, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUnlockAttempt(ctx, _arg_successful)
 		return nil, _err
 	case TransactionITrustAgentServiceOnUserRequestedUnlock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dismissKeyguard, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUserRequestedUnlock(ctx, _arg_dismissKeyguard)
 		return nil, _err
 	case TransactionITrustAgentServiceOnUserMayRequestUnlock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnUserMayRequestUnlock(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceOnUnlockLockout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeoutMs, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUnlockLockout(ctx, _arg_timeoutMs)
 		return nil, _err
 	case TransactionITrustAgentServiceOnTrustTimeout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTrustTimeout(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceOnDeviceLocked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceLocked(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceOnDeviceUnlocked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeviceUnlocked(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceOnConfigure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_options []os.PersistableBundle
 		{
 			_count, _err := _data.ReadInt32()
@@ -997,13 +1020,15 @@ func (s *TrustAgentServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_options = make([]os.PersistableBundle, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_options[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_options[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1018,9 +1043,12 @@ func (s *TrustAgentServiceStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnConfigure(ctx, _arg_options, _arg_token)
 		return nil, _err
 	case TransactionITrustAgentServiceSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITrustAgentServiceCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1032,9 +1060,12 @@ func (s *TrustAgentServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITrustAgentServiceOnEscrowTokenAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1059,9 +1090,12 @@ func (s *TrustAgentServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnEscrowTokenAdded(ctx, _arg_token, _arg_handle, _arg_user)
 		return nil, _err
 	case TransactionITrustAgentServiceOnTokenStateReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1070,9 +1104,12 @@ func (s *TrustAgentServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTokenStateReceived(ctx, _arg_handle, _arg_tokenState)
 		return nil, _err
 	case TransactionITrustAgentServiceOnEscrowTokenRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1081,6 +1118,7 @@ func (s *TrustAgentServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnEscrowTokenRemoved(ctx, _arg_handle, _arg_successful)
 		return nil, _err
 	default:

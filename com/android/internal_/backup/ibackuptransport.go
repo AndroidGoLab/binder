@@ -2262,13 +2262,15 @@ func (s *BackupTransportStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBackupTransportName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2282,9 +2284,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Name(ctx, _arg_result)
 		return nil, _err
 	case TransactionIBackupTransportConfigurationIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2298,9 +2303,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ConfigurationIntent(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportCurrentDestinationString:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2314,9 +2322,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CurrentDestinationString(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportDataManagementIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2330,9 +2341,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DataManagementIntent(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportDataManagementIntentLabel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2346,9 +2360,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DataManagementIntentLabel(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportTransportDirName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2362,9 +2379,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TransportDirName(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportRequestBackupTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2378,9 +2398,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestBackupTime(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportInitializeDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITransportStatusCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2392,9 +2415,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InitializeDevice(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportPerformBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packageInfo pm.PackageInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2407,7 +2433,7 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_arg_inFd, _err := _data.ReadParcelFileDescriptor()
+		_arg_inFd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -2425,9 +2451,12 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformBackup(ctx, _arg_packageInfo, _arg_inFd, _arg_flags, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportClearBackupData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_packageInfo pm.PackageInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2451,9 +2480,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearBackupData(ctx, _arg_packageInfo, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportFinishBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITransportStatusCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2465,9 +2497,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FinishBackup(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportGetAvailableRestoreSets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2481,9 +2516,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetAvailableRestoreSets(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportGetCurrentRestoreSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2497,9 +2535,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetCurrentRestoreSet(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportStartRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2516,13 +2557,15 @@ func (s *BackupTransportStub) OnTransaction(
 			if _count >= 0 {
 				_arg_packages = make([]pm.PackageInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_packages[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_packages[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2538,9 +2581,12 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartRestore(ctx, _arg_token, _arg_packages, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportNextRestorePackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2554,10 +2600,13 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NextRestorePackage(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportGetRestoreData:
-		_arg_outFd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_outFd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -2571,9 +2620,12 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetRestoreData(ctx, _arg_outFd, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportFinishRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITransportStatusCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2585,9 +2637,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FinishRestore(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportRequestFullBackupTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2601,9 +2656,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestFullBackupTime(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportPerformFullBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_targetPackage pm.PackageInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2616,7 +2674,7 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_arg_socket, _err := _data.ReadParcelFileDescriptor()
+		_arg_socket, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -2634,9 +2692,12 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformFullBackup(ctx, _arg_targetPackage, _arg_socket, _arg_flags, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportCheckFullBackupSize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_size, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2651,9 +2712,12 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CheckFullBackupSize(ctx, _arg_size, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportSendBackupData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_numBytes, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2668,9 +2732,12 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendBackupData(ctx, _arg_numBytes, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportCancelFullBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITransportStatusCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2682,9 +2749,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelFullBackup(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportIsAppEligibleForBackup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_targetPackage pm.PackageInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2713,9 +2783,12 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.IsAppEligibleForBackup(ctx, _arg_targetPackage, _arg_isFullBackup, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportGetBackupQuota:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2736,10 +2809,13 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetBackupQuota(ctx, _arg_packageName, _arg_isFullBackup, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportGetNextFullRestoreDataChunk:
-		_arg_socket, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_socket, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -2753,9 +2829,12 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetNextFullRestoreDataChunk(ctx, _arg_socket, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportAbortFullRestore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITransportStatusCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2767,9 +2846,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AbortFullRestore(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportGetTransportFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2783,9 +2865,12 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetTransportFlags(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportGetBackupManagerMonitor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_resultFuture infra.AndroidFuture
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2799,6 +2884,7 @@ func (s *BackupTransportStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetBackupManagerMonitor(ctx, _arg_resultFuture)
 		return nil, _err
 	default:

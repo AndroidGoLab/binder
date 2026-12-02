@@ -147,13 +147,15 @@ func (s *HdmiControlStatusChangeListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIHdmiControlStatusChangeListenerOnStatusChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isCecEnabled, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -162,6 +164,7 @@ func (s *HdmiControlStatusChangeListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStatusChange(ctx, _arg_isCecEnabled, _arg_isCecAvailable)
 		return nil, _err
 	default:

@@ -828,13 +828,15 @@ func (s *PredictionServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPredictionServiceOnCreatePredictionSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_context_ prediction.AppPredictionContext
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -860,9 +862,12 @@ func (s *PredictionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCreatePredictionSession(ctx, _arg_context_, _arg_sessionId)
 		return nil, _err
 	case TransactionIPredictionServiceNotifyAppTargetEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId prediction.AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -888,9 +893,12 @@ func (s *PredictionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAppTargetEvent(ctx, _arg_sessionId, _arg_event)
 		return nil, _err
 	case TransactionIPredictionServiceNotifyLaunchLocationShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId prediction.AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -919,9 +927,12 @@ func (s *PredictionServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyLaunchLocationShown(ctx, _arg_sessionId, _arg_launchLocation, _arg_targetIds)
 		return nil, _err
 	case TransactionIPredictionServiceSortAppTargets:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId prediction.AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -957,9 +968,12 @@ func (s *PredictionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SortAppTargets(ctx, _arg_sessionId, _arg_targets, _arg_callback)
 		return nil, _err
 	case TransactionIPredictionServiceRegisterPredictionUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId prediction.AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -983,9 +997,12 @@ func (s *PredictionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionIPredictionServiceUnregisterPredictionUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId prediction.AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1009,9 +1026,12 @@ func (s *PredictionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionIPredictionServiceRequestPredictionUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId prediction.AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1025,9 +1045,12 @@ func (s *PredictionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestPredictionUpdate(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIPredictionServiceOnDestroyPredictionSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId prediction.AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1041,9 +1064,12 @@ func (s *PredictionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDestroyPredictionSession(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIPredictionServiceRequestServiceFeatures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId prediction.AppPredictionSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1067,6 +1093,7 @@ func (s *PredictionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestServiceFeatures(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	default:

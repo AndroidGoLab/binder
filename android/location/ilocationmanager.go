@@ -315,6 +315,18 @@ func (p *LocationManagerProxy) GetLastLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Location
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -325,6 +337,7 @@ func (p *LocationManagerProxy) GetLastLocation(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -438,6 +451,18 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.ICancellationSignal
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -446,6 +471,7 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 	if _binder != nil {
 		_result = os.NewCancellationSignalProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -559,6 +585,9 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -646,6 +675,9 @@ func (p *LocationManagerProxy) UnregisterLocationListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -757,6 +789,9 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -846,6 +881,9 @@ func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -927,6 +965,9 @@ func (p *LocationManagerProxy) InjectLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1022,6 +1063,9 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1119,6 +1163,9 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1226,6 +1273,9 @@ func (p *LocationManagerProxy) RequestGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1315,6 +1365,9 @@ func (p *LocationManagerProxy) RemoveGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1386,11 +1439,24 @@ func (p *LocationManagerProxy) IsGeocodeAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1488,6 +1554,9 @@ func (p *LocationManagerProxy) ReverseGeocode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1585,6 +1654,9 @@ func (p *LocationManagerProxy) ForwardGeocode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1656,6 +1728,18 @@ func (p *LocationManagerProxy) GetGnssCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result GnssCapabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1666,6 +1750,7 @@ func (p *LocationManagerProxy) GetGnssCapabilities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1737,11 +1822,24 @@ func (p *LocationManagerProxy) GetGnssYearOfHardware(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1813,11 +1911,24 @@ func (p *LocationManagerProxy) GetGnssHardwareModelName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1889,6 +2000,18 @@ func (p *LocationManagerProxy) GetGnssAntennaInfos(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []GnssAntennaInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1901,17 +2024,20 @@ func (p *LocationManagerProxy) GetGnssAntennaInfos(
 	if _count >= 0 {
 		_result = make([]GnssAntennaInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2011,6 +2137,9 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2098,6 +2227,9 @@ func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2197,6 +2329,9 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2284,6 +2419,9 @@ func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2393,6 +2531,9 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2480,6 +2621,9 @@ func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2561,6 +2705,9 @@ func (p *LocationManagerProxy) InjectGnssMeasurementCorrections(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2660,6 +2807,9 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2747,6 +2897,9 @@ func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2846,6 +2999,9 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2933,6 +3089,9 @@ func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3020,6 +3179,9 @@ func (p *LocationManagerProxy) AddProviderRequestListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3107,6 +3269,9 @@ func (p *LocationManagerProxy) RemoveProviderRequestListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3178,11 +3343,24 @@ func (p *LocationManagerProxy) GetGnssBatchSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3286,6 +3464,9 @@ func (p *LocationManagerProxy) StartGnssBatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3357,6 +3538,9 @@ func (p *LocationManagerProxy) FlushGnssBatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3428,6 +3612,9 @@ func (p *LocationManagerProxy) StopGnssBatch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3503,11 +3690,24 @@ func (p *LocationManagerProxy) HasProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3579,6 +3779,18 @@ func (p *LocationManagerProxy) GetAllProviders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3597,6 +3809,7 @@ func (p *LocationManagerProxy) GetAllProviders(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3682,6 +3895,18 @@ func (p *LocationManagerProxy) GetProviders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3700,6 +3925,7 @@ func (p *LocationManagerProxy) GetProviders(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3785,11 +4011,24 @@ func (p *LocationManagerProxy) GetBestProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3865,6 +4104,18 @@ func (p *LocationManagerProxy) GetProviderProperties(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result locationProvider.ProviderProperties
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3875,6 +4126,7 @@ func (p *LocationManagerProxy) GetProviderProperties(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3958,11 +4210,24 @@ func (p *LocationManagerProxy) IsProviderPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4038,6 +4303,18 @@ func (p *LocationManagerProxy) GetProviderPackages(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4056,6 +4333,7 @@ func (p *LocationManagerProxy) GetProviderPackages(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4131,6 +4409,9 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4202,11 +4483,24 @@ func (p *LocationManagerProxy) GetExtraLocationControllerPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4282,6 +4576,9 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackageEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4353,11 +4650,24 @@ func (p *LocationManagerProxy) IsExtraLocationControllerPackageEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4437,11 +4747,24 @@ func (p *LocationManagerProxy) IsProviderEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4517,11 +4840,24 @@ func (p *LocationManagerProxy) IsLocationEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4601,6 +4937,9 @@ func (p *LocationManagerProxy) SetLocationEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4676,11 +5015,24 @@ func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4760,6 +5112,9 @@ func (p *LocationManagerProxy) SetAdasGnssLocationEnabledForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4831,11 +5186,24 @@ func (p *LocationManagerProxy) IsAutomotiveGnssSuspended(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4911,6 +5279,9 @@ func (p *LocationManagerProxy) SetAutomotiveGnssSuspended(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5022,6 +5393,9 @@ func (p *LocationManagerProxy) AddTestProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5105,6 +5479,9 @@ func (p *LocationManagerProxy) RemoveTestProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5198,6 +5575,9 @@ func (p *LocationManagerProxy) SetTestProviderLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5285,6 +5665,9 @@ func (p *LocationManagerProxy) SetTestProviderEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5356,6 +5739,18 @@ func (p *LocationManagerProxy) GetGnssTimeMillis(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LocationTime
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5366,6 +5761,7 @@ func (p *LocationManagerProxy) GetGnssTimeMillis(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5464,7 +5860,19 @@ func (p *LocationManagerProxy) SendExtraCommand(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outExtras, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		_outExtras = extras
+	}()
 	if _paramMap == nil {
+		_outExtras = *new(os.Bundle)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -5480,6 +5888,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 2:
+				_outExtras = *new(os.Bundle)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -5494,6 +5903,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outExtras, nil
 }
@@ -5565,6 +5975,18 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5583,6 +6005,7 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5654,6 +6077,18 @@ func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.PackageTagsList
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5664,6 +6099,7 @@ func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5735,6 +6171,18 @@ func (p *LocationManagerProxy) GetAdasAllowlist(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.PackageTagsList
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5745,6 +6193,7 @@ func (p *LocationManagerProxy) GetAdasAllowlist(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5910,13 +6359,15 @@ func (s *LocationManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILocationManagerGetLastLocation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5941,6 +6392,7 @@ func (s *LocationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result Location
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastLocation(ctx, _arg_provider, _arg_request, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5954,6 +6406,8 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetCurrentLocation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5992,6 +6446,7 @@ func (s *LocationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result os.ICancellationSignal
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentLocation(ctx, _arg_provider, _arg_request, _arg_callback, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6016,6 +6471,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRegisterLocationListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6053,6 +6510,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterLocationListener(ctx, _arg_provider, _arg_request, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6074,6 +6532,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerUnregisterLocationListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener ILocationListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6085,6 +6545,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterLocationListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6106,6 +6567,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRegisterLocationPendingIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6141,6 +6604,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterLocationPendingIntent(ctx, _arg_provider, _arg_request, _arg_pendingIntent, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6162,6 +6626,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerUnregisterLocationPendingIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pendingIntent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6175,6 +6641,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterLocationPendingIntent(ctx, _arg_pendingIntent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6196,6 +6663,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerInjectLocation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_location Location
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6209,6 +6678,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InjectLocation(ctx, _arg_location)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6218,6 +6688,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerRequestListenerFlush:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6236,6 +6708,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestListenerFlush(ctx, _arg_provider, _arg_listener, _arg_requestCode)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6257,6 +6730,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRequestPendingIntentFlush:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6277,6 +6752,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestPendingIntentFlush(ctx, _arg_provider, _arg_pendingIntent, _arg_requestCode)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6298,6 +6774,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRequestGeofence:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_geofence Geofence
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6329,6 +6807,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestGeofence(ctx, _arg_geofence, _arg_intent, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6350,6 +6829,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveGeofence:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6363,6 +6844,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveGeofence(ctx, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6384,8 +6866,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerIsGeocodeAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsGeocodeAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6396,6 +6881,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerReverseGeocode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request locationProvider.ReverseGeocodeRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6419,6 +6906,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReverseGeocode(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6440,6 +6928,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerForwardGeocode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request locationProvider.ForwardGeocodeRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6463,6 +6953,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ForwardGeocode(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6484,8 +6975,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetGnssCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result GnssCapabilities
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6499,8 +6993,11 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetGnssYearOfHardware:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssYearOfHardware(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6511,8 +7008,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetGnssHardwareModelName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssHardwareModelName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6523,8 +7023,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetGnssAntennaInfos:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []GnssAntennaInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssAntennaInfos(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6545,6 +7048,8 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerRegisterGnssStatusCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IGnssStatusListener
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6566,6 +7071,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterGnssStatusCallback(ctx, _arg_callback, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6587,6 +7093,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerUnregisterGnssStatusCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IGnssStatusListener
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6598,6 +7106,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterGnssStatusCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6619,6 +7128,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRegisterGnssNmeaCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IGnssNmeaListener
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6640,6 +7151,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterGnssNmeaCallback(ctx, _arg_callback, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6661,6 +7173,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerUnregisterGnssNmeaCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IGnssNmeaListener
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6672,6 +7186,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterGnssNmeaCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6693,6 +7208,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerAddGnssMeasurementsListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request GnssMeasurementRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6726,6 +7243,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddGnssMeasurementsListener(ctx, _arg_request, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6747,6 +7265,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveGnssMeasurementsListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IGnssMeasurementsListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6758,6 +7278,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveGnssMeasurementsListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6779,6 +7300,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerInjectGnssMeasurementCorrections:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_corrections GnssMeasurementCorrections
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6792,6 +7315,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InjectGnssMeasurementCorrections(ctx, _arg_corrections)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6801,6 +7325,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerAddGnssNavigationMessageListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IGnssNavigationMessageListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6822,6 +7348,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddGnssNavigationMessageListener(ctx, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6843,6 +7370,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveGnssNavigationMessageListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IGnssNavigationMessageListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6854,6 +7383,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveGnssNavigationMessageListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6875,6 +7405,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerAddGnssAntennaInfoListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IGnssAntennaInfoListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6896,6 +7428,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddGnssAntennaInfoListener(ctx, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6917,6 +7450,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveGnssAntennaInfoListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IGnssAntennaInfoListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6928,6 +7463,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveGnssAntennaInfoListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6949,6 +7485,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerAddProviderRequestListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener locationProvider.IProviderRequestListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6960,6 +7498,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddProviderRequestListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6981,6 +7520,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveProviderRequestListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener locationProvider.IProviderRequestListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6992,6 +7533,7 @@ func (s *LocationManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveProviderRequestListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7013,8 +7555,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetGnssBatchSize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssBatchSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7025,6 +7570,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionILocationManagerStartGnssBatch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_periodNanos, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -7050,6 +7597,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartGnssBatch(ctx, _arg_periodNanos, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7071,7 +7619,10 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerFlushGnssBatch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FlushGnssBatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7081,7 +7632,10 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerStopGnssBatch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopGnssBatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7091,11 +7645,14 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerHasProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasProvider(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7106,8 +7663,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetAllProviders:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllProviders(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7125,6 +7685,8 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetProviders:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_criteria Criteria
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7142,6 +7704,7 @@ func (s *LocationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProviders(ctx, _arg_criteria, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7159,6 +7722,8 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetBestProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_criteria Criteria
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7176,6 +7741,7 @@ func (s *LocationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBestProvider(ctx, _arg_criteria, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7186,11 +7752,14 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetProviderProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result locationProvider.ProviderProperties
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProviderProperties(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7204,6 +7773,8 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerIsProviderPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7216,6 +7787,7 @@ func (s *LocationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsProviderPackage(ctx, _arg_provider, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7226,11 +7798,14 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetProviderPackages:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProviderPackages(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7248,10 +7823,13 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerSetExtraLocationControllerPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetExtraLocationControllerPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7261,8 +7839,11 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerGetExtraLocationControllerPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtraLocationControllerPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7273,10 +7854,13 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILocationManagerSetExtraLocationControllerPackageEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetExtraLocationControllerPackageEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7286,8 +7870,11 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerIsExtraLocationControllerPackageEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsExtraLocationControllerPackageEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7298,6 +7885,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerIsProviderEnabledForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7306,6 +7895,7 @@ func (s *LocationManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsProviderEnabledForUser(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7316,11 +7906,14 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerIsLocationEnabledForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLocationEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7331,6 +7924,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerSetLocationEnabledForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -7338,6 +7933,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLocationEnabledForUser(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7347,11 +7943,14 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerIsAdasGnssLocationEnabledForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAdasGnssLocationEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7362,6 +7961,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerSetAdasGnssLocationEnabledForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -7369,6 +7970,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAdasGnssLocationEnabledForUser(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7378,8 +7980,11 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerIsAutomotiveGnssSuspended:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAutomotiveGnssSuspended(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7390,10 +7995,13 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerSetAutomotiveGnssSuspended:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_suspended, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAutomotiveGnssSuspended(ctx, _arg_suspended)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7403,6 +8011,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerAddTestProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7445,6 +8055,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddTestProvider(ctx, _arg_name, _arg_properties, _arg_locationTags, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7454,6 +8065,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerRemoveTestProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7465,6 +8078,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveTestProvider(ctx, _arg_provider, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7474,6 +8088,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerSetTestProviderLocation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7497,6 +8113,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestProviderLocation(ctx, _arg_provider, _arg_location, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7506,6 +8123,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerSetTestProviderEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7521,6 +8140,7 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestProviderEnabled(ctx, _arg_provider, _arg_enabled, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7530,8 +8150,11 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerGetGnssTimeMillis:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result LocationTime
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetGnssTimeMillis(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7545,6 +8168,8 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerSendExtraCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7565,6 +8190,7 @@ func (s *LocationManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_arg_extras, _err = s.Impl.SendExtraCommand(ctx, _arg_provider, _arg_command, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7590,8 +8216,11 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetBackgroundThrottlingWhitelist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBackgroundThrottlingWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7609,8 +8238,11 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetIgnoreSettingsAllowlist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.PackageTagsList
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIgnoreSettingsAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7624,8 +8256,11 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetAdasAllowlist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.PackageTagsList
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAdasAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {

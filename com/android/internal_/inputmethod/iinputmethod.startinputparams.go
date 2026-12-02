@@ -56,14 +56,41 @@ func (s *IInputMethodStartInputParams) MarshalParcel(
 
 func (s *IInputMethodStartInputParams) UnmarshalParcel(
 	p *parcel.Parcel,
-) error {
+) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := s
+	_staged := *s
+	s = &_staged
+	defer
+	// Settle the provisional descriptor reads before publishing the decoded fields.
+	//
+	// Example: leave the old value intact if a later field rejects the body.
+	func() {
+		_fdScope.Finish(&_err)
+		if _err == nil {
+			*_original = _staged
+		}
+	}()
 	_endPos, _err := parcel.ReadParcelableHeader(p)
 	if _err != nil {
 		return _err
 	}
+	_previousLimit := p.ReadLimit()
+	p.SetReadLimit(_endPos)
+	defer
+	// Restore the enclosing extent and settle the sized body.
+	//
+	// Example: leave a failed read at its current position for the caller.
+	func() {
+		p.SetReadLimit(_previousLimit)
+		if _err != nil {
+			parcel.SkipToParcelableEnd(p, p.Position())
+			return
+		}
+		parcel.SkipToParcelableEnd(p, _endPos)
+	}()
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -74,7 +101,6 @@ func (s *IInputMethodStartInputParams) UnmarshalParcel(
 	s.StartInputToken = _startInputTokenBinder
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -88,7 +114,6 @@ func (s *IInputMethodStartInputParams) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -100,7 +125,6 @@ func (s *IInputMethodStartInputParams) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -110,7 +134,6 @@ func (s *IInputMethodStartInputParams) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -120,7 +143,6 @@ func (s *IInputMethodStartInputParams) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -131,6 +153,5 @@ func (s *IInputMethodStartInputParams) UnmarshalParcel(
 		return _err
 	}
 
-	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil
 }

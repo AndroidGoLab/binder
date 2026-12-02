@@ -290,6 +290,9 @@ func (p *LockSettingsProxy) SetBoolean(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -373,6 +376,9 @@ func (p *LockSettingsProxy) SetLong(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -456,6 +462,9 @@ func (p *LockSettingsProxy) SetString(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -539,11 +548,24 @@ func (p *LockSettingsProxy) GetBoolean(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -627,11 +649,24 @@ func (p *LockSettingsProxy) GetLong(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -715,11 +750,24 @@ func (p *LockSettingsProxy) GetString(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -815,11 +863,24 @@ func (p *LockSettingsProxy) SetLockCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -895,6 +956,9 @@ func (p *LockSettingsProxy) ResetKeyStore(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -996,6 +1060,18 @@ func (p *LockSettingsProxy) CheckCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result VerifyCredentialResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1006,6 +1082,7 @@ func (p *LockSettingsProxy) CheckCredential(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1095,6 +1172,18 @@ func (p *LockSettingsProxy) VerifyCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result VerifyCredentialResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1105,6 +1194,7 @@ func (p *LockSettingsProxy) VerifyCredential(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1194,6 +1284,18 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result VerifyCredentialResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1204,6 +1306,7 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1287,6 +1390,18 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result VerifyCredentialResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1297,6 +1412,7 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1372,6 +1488,9 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1447,11 +1566,24 @@ func (p *LockSettingsProxy) GetCredentialType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1527,11 +1659,24 @@ func (p *LockSettingsProxy) GetPinLength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1607,11 +1752,24 @@ func (p *LockSettingsProxy) RefreshStoredPinLength(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1697,11 +1855,24 @@ func (p *LockSettingsProxy) GetHashFactor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1791,6 +1962,9 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1866,11 +2040,24 @@ func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1958,6 +2145,9 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2045,6 +2235,9 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2124,6 +2317,9 @@ func (p *LockSettingsProxy) RequireStrongAuth(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2203,6 +2399,9 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2278,6 +2477,9 @@ func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2349,6 +2551,9 @@ func (p *LockSettingsProxy) SystemReady(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2424,6 +2629,9 @@ func (p *LockSettingsProxy) UserPresent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2499,11 +2707,24 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2579,11 +2800,24 @@ func (p *LockSettingsProxy) HasPendingEscrowToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2667,6 +2901,9 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2738,6 +2975,18 @@ func (p *LockSettingsProxy) GetKeyChainSnapshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result recovery.KeyChainSnapshot
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2748,6 +2997,7 @@ func (p *LockSettingsProxy) GetKeyChainSnapshot(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2823,11 +3073,24 @@ func (p *LockSettingsProxy) GenerateKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2907,11 +3170,24 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2991,11 +3267,24 @@ func (p *LockSettingsProxy) ImportKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3079,11 +3368,24 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3159,11 +3461,24 @@ func (p *LockSettingsProxy) GetKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3239,6 +3554,9 @@ func (p *LockSettingsProxy) RemoveKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3328,6 +3646,9 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3403,6 +3724,9 @@ func (p *LockSettingsProxy) SetServerParams(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3482,6 +3806,9 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3553,6 +3880,18 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[any]any
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -3561,7 +3900,9 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
@@ -3570,10 +3911,24 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 				if _err != nil {
 					return _result, _err
 				}
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
+				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3663,6 +4018,9 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3734,6 +4092,18 @@ func (p *LockSettingsProxy) GetRecoverySecretTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3752,6 +4122,7 @@ func (p *LockSettingsProxy) GetRecoverySecretTypes(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3873,11 +4244,24 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3981,6 +4365,18 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result map[any]any
+		_result = _zero_result
+	}()
 
 	{
 		_mapCount, _err := _reply.ReadInt32()
@@ -3989,7 +4385,9 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 		}
 		if _mapCount >= 0 {
 			_result = make(map[any]any, _mapCount)
+			var _mapFDGroups map[string]*parcel.FDDecodeGroup
 			for _mi := int32(0); _mi < _mapCount; _mi++ {
+				_entryMark := _reply.MarkFDDecode()
 				_mk, _err := _reply.ReadString16()
 				if _err != nil {
 					return _result, _err
@@ -3998,10 +4396,24 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 				if _err != nil {
 					return _result, _err
 				}
+				_entryGroup := _reply.GroupFDDecode(_entryMark)
+				if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+					if _err := _oldGroup.Discard(); _err != nil {
+						return _result, _err
+					}
+					delete(_mapFDGroups, _mk)
+				}
+				if _entryGroup != nil {
+					if _mapFDGroups == nil {
+						_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+					}
+					_mapFDGroups[_mk] = _entryGroup
+				}
 				_result[_mk] = _mv
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4077,6 +4489,9 @@ func (p *LockSettingsProxy) CloseSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4148,6 +4563,18 @@ func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result app.RemoteLockscreenValidationSession
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4158,6 +4585,7 @@ func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4233,6 +4661,18 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result app.RemoteLockscreenValidationResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4243,6 +4683,7 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4314,11 +4755,24 @@ func (p *LockSettingsProxy) HasSecureLockScreen(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4394,11 +4848,24 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4474,6 +4941,9 @@ func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4561,11 +5031,24 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4653,11 +5136,24 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4753,11 +5249,24 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4837,11 +5346,24 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4921,11 +5443,24 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5009,11 +5544,24 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5089,6 +5637,9 @@ func (p *LockSettingsProxy) UnlockUserKeyIfUnsecured(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5244,13 +5795,15 @@ func (s *LockSettingsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILockSettingsSetBoolean:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5262,6 +5815,7 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetBoolean(ctx, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5271,6 +5825,8 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsSetLong:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5282,6 +5838,7 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLong(ctx, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5291,6 +5848,8 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsSetString:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5302,6 +5861,7 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetString(ctx, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5311,6 +5871,8 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetBoolean:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5323,6 +5885,7 @@ func (s *LockSettingsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBoolean(ctx, _arg_key, _arg_defaultValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5333,6 +5896,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsGetLong:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5345,6 +5910,7 @@ func (s *LockSettingsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLong(ctx, _arg_key, _arg_defaultValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5355,6 +5921,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionILockSettingsGetString:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5367,6 +5935,7 @@ func (s *LockSettingsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetString(ctx, _arg_key, _arg_defaultValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5377,6 +5946,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILockSettingsSetLockCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_credential LockscreenCredential
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5406,6 +5977,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetLockCredential(ctx, _arg_credential, _arg_savedCredential)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5416,10 +5988,13 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsResetKeyStore:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResetKeyStore(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5429,6 +6004,8 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsCheckCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_credential LockscreenCredential
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5456,6 +6033,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		var _result VerifyCredentialResponse
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckCredential(ctx, _arg_credential, _arg_progressCallback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5481,6 +6059,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsVerifyCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_credential LockscreenCredential
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5501,6 +6081,7 @@ func (s *LockSettingsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result VerifyCredentialResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.VerifyCredential(ctx, _arg_credential, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5514,6 +6095,8 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsVerifyTiedProfileChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_credential LockscreenCredential
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5534,6 +6117,7 @@ func (s *LockSettingsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result VerifyCredentialResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.VerifyTiedProfileChallenge(ctx, _arg_credential, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5547,6 +6131,8 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsVerifyGatekeeperPasswordHandle:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_gatekeeperPasswordHandle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -5559,6 +6145,7 @@ func (s *LockSettingsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result VerifyCredentialResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.VerifyGatekeeperPasswordHandle(ctx, _arg_gatekeeperPasswordHandle, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5572,10 +6159,13 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsRemoveGatekeeperPasswordHandle:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_gatekeeperPasswordHandle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveGatekeeperPasswordHandle(ctx, _arg_gatekeeperPasswordHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5585,11 +6175,14 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetCredentialType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredentialType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5600,11 +6193,14 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionILockSettingsGetPinLength:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPinLength(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5615,11 +6211,14 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionILockSettingsRefreshStoredPinLength:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RefreshStoredPinLength(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5630,6 +6229,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsGetHashFactor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_currentCredential LockscreenCredential
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5647,6 +6248,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHashFactor(ctx, _arg_currentCredential)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5657,6 +6259,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionILockSettingsSetSeparateProfileChallengeEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -5676,6 +6280,7 @@ func (s *LockSettingsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSeparateProfileChallengeEnabled(ctx, _arg_enabled, _arg_managedUserPassword)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5685,11 +6290,14 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetSeparateProfileChallengeEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSeparateProfileChallengeEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5700,6 +6308,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsRegisterStrongAuthTracker:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tracker trust.IStrongAuthTracker
 		{
 			_trackerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5711,6 +6321,7 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterStrongAuthTracker(ctx, _arg_tracker)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5732,6 +6343,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsUnregisterStrongAuthTracker:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tracker trust.IStrongAuthTracker
 		{
 			_trackerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5743,6 +6356,7 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterStrongAuthTracker(ctx, _arg_tracker)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5764,6 +6378,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsRequireStrongAuth:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strongAuthReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5771,6 +6387,7 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequireStrongAuth(ctx, _arg_strongAuthReason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5780,6 +6397,8 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsReportSuccessfulBiometricUnlock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isStrongBiometric, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -5787,6 +6406,7 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportSuccessfulBiometricUnlock(ctx, _arg_isStrongBiometric)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5796,10 +6416,13 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsScheduleNonStrongBiometricIdleTimeout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleNonStrongBiometricIdleTimeout(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5809,7 +6432,10 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsSystemReady:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SystemReady(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5819,10 +6445,13 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsUserPresent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UserPresent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5832,11 +6461,14 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetStrongAuthForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStrongAuthForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5847,11 +6479,14 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionILockSettingsHasPendingEscrowToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasPendingEscrowToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5862,6 +6497,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsInitRecoveryServiceWithSigFile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rootCertificateAlias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5882,6 +6519,7 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 			_arg_recoveryServiceSigFile = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InitRecoveryServiceWithSigFile(ctx, _arg_rootCertificateAlias, _arg_recoveryServiceCertFile, _arg_recoveryServiceSigFile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5891,8 +6529,11 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetKeyChainSnapshot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result recovery.KeyChainSnapshot
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKeyChainSnapshot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5906,11 +6547,14 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsGenerateKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GenerateKey(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5921,6 +6565,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILockSettingsGenerateKeyWithMetadata:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5934,6 +6580,7 @@ func (s *LockSettingsStub) OnTransaction(
 			_arg_metadata = _bytes
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GenerateKeyWithMetadata(ctx, _arg_alias, _arg_metadata)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5944,6 +6591,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILockSettingsImportKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5957,6 +6606,7 @@ func (s *LockSettingsStub) OnTransaction(
 			_arg_keyBytes = _bytes
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ImportKey(ctx, _arg_alias, _arg_keyBytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5967,6 +6617,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILockSettingsImportKeyWithMetadata:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5988,6 +6640,7 @@ func (s *LockSettingsStub) OnTransaction(
 			_arg_metadata = _bytes
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ImportKeyWithMetadata(ctx, _arg_alias, _arg_keyBytes, _arg_metadata)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5998,11 +6651,14 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILockSettingsGetKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetKey(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6013,10 +6669,13 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILockSettingsRemoveKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveKey(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6026,6 +6685,8 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsSetSnapshotCreatedPendingIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6039,6 +6700,7 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSnapshotCreatedPendingIntent(ctx, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6060,6 +6722,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsSetServerParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_serverParams []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -6069,6 +6733,7 @@ func (s *LockSettingsStub) OnTransaction(
 			_arg_serverParams = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetServerParams(ctx, _arg_serverParams)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6078,6 +6743,8 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsSetRecoveryStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_alias, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6086,6 +6753,7 @@ func (s *LockSettingsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRecoveryStatus(ctx, _arg_alias, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6095,8 +6763,11 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetRecoveryStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result map[any]any
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecoveryStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6115,6 +6786,8 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsSetRecoverySecretTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_secretTypes []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -6135,6 +6808,7 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetRecoverySecretTypes(ctx, _arg_secretTypes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6144,8 +6818,11 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetRecoverySecretTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRecoverySecretTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6163,6 +6840,8 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsStartRecoverySessionWithCertPath:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6211,19 +6890,22 @@ func (s *LockSettingsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_secrets = make([]recovery.KeyChainProtectionParams, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_secrets[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_secrets[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartRecoverySessionWithCertPath(ctx, _arg_sessionId, _arg_rootCertificateAlias, _arg_verifierCertPath, _arg_vaultParams, _arg_vaultChallenge, _arg_secrets)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6234,6 +6916,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionILockSettingsRecoverKeyChainSnapshot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6258,19 +6942,22 @@ func (s *LockSettingsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_applicationKeys = make([]recovery.WrappedApplicationKey, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_applicationKeys[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_applicationKeys[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _result map[any]any
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RecoverKeyChainSnapshot(ctx, _arg_sessionId, _arg_recoveryKeyBlob, _arg_applicationKeys)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6289,10 +6976,13 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsCloseSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CloseSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6302,8 +6992,11 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsStartRemoteLockscreenValidation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result app.RemoteLockscreenValidationSession
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartRemoteLockscreenValidation(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6317,6 +7010,8 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsValidateRemoteLockscreen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_encryptedCredential []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -6327,6 +7022,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		var _result app.RemoteLockscreenValidationResult
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ValidateRemoteLockscreen(ctx, _arg_encryptedCredential)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6340,8 +7036,11 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsHasSecureLockScreen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasSecureLockScreen(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6352,11 +7051,14 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsTryUnlockWithCachedUnifiedChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.TryUnlockWithCachedUnifiedChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6367,10 +7069,13 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsRemoveCachedUnifiedChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveCachedUnifiedChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6380,6 +7085,8 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsRegisterWeakEscrowTokenRemovedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IWeakEscrowTokenRemovedListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6392,6 +7099,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterWeakEscrowTokenRemovedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6414,6 +7122,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsUnregisterWeakEscrowTokenRemovedListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IWeakEscrowTokenRemovedListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6426,6 +7136,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UnregisterWeakEscrowTokenRemovedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6448,6 +7159,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsAddWeakEscrowToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -6471,6 +7184,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddWeakEscrowToken(ctx, _arg_token, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6493,6 +7207,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsRemoveWeakEscrowToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -6501,6 +7217,7 @@ func (s *LockSettingsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveWeakEscrowToken(ctx, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6511,6 +7228,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsIsWeakEscrowTokenActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -6519,6 +7238,7 @@ func (s *LockSettingsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsWeakEscrowTokenActive(ctx, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6529,6 +7249,8 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsIsWeakEscrowTokenValid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -6545,6 +7267,7 @@ func (s *LockSettingsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsWeakEscrowTokenValid(ctx, _arg_handle, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6555,10 +7278,13 @@ func (s *LockSettingsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILockSettingsUnlockUserKeyIfUnsecured:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnlockUserKeyIfUnsecured(ctx)
 		_reply := parcel.New()
 		if _err != nil {

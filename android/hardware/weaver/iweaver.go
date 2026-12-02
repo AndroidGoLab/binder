@@ -119,6 +119,18 @@ func (p *WeaverProxy) GetConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WeaverConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -129,6 +141,7 @@ func (p *WeaverProxy) GetConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -216,6 +229,18 @@ func (p *WeaverProxy) Read(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WeaverReadResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -226,6 +251,7 @@ func (p *WeaverProxy) Read(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -325,6 +351,9 @@ func (p *WeaverProxy) Write(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -372,15 +401,18 @@ func (s *WeaverStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWeaverGetConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result WeaverConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -394,6 +426,8 @@ func (s *WeaverStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWeaverRead:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -407,6 +441,7 @@ func (s *WeaverStub) OnTransaction(
 			_arg_key = _bytes
 		}
 		var _result WeaverReadResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Read(ctx, _arg_slotId, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
@@ -420,6 +455,8 @@ func (s *WeaverStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWeaverWrite:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -440,6 +477,7 @@ func (s *WeaverStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Write(ctx, _arg_slotId, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {

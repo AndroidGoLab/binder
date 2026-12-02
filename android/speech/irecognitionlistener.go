@@ -931,13 +931,15 @@ func (s *RecognitionListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRecognitionListenerOnReadyForSpeech:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -951,20 +953,29 @@ func (s *RecognitionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnReadyForSpeech(ctx, _arg_params)
 		return nil, _err
 	case TransactionIRecognitionListenerOnBeginningOfSpeech:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBeginningOfSpeech(ctx)
 		return nil, _err
 	case TransactionIRecognitionListenerOnRmsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_rmsdB, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRmsChanged(ctx, _arg_rmsdB)
 		return nil, _err
 	case TransactionIRecognitionListenerOnBufferReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_buffer []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -974,20 +985,29 @@ func (s *RecognitionListenerStub) OnTransaction(
 			_arg_buffer = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBufferReceived(ctx, _arg_buffer)
 		return nil, _err
 	case TransactionIRecognitionListenerOnEndOfSpeech:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnEndOfSpeech(ctx)
 		return nil, _err
 	case TransactionIRecognitionListenerOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_error_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx, _arg_error_)
 		return nil, _err
 	case TransactionIRecognitionListenerOnResults:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_results os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1001,9 +1021,12 @@ func (s *RecognitionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnResults(ctx, _arg_results)
 		return nil, _err
 	case TransactionIRecognitionListenerOnPartialResults:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_results os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1017,9 +1040,12 @@ func (s *RecognitionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPartialResults(ctx, _arg_results)
 		return nil, _err
 	case TransactionIRecognitionListenerOnSegmentResults:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_results os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1033,13 +1059,19 @@ func (s *RecognitionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSegmentResults(ctx, _arg_results)
 		return nil, _err
 	case TransactionIRecognitionListenerOnEndOfSegmentedSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnEndOfSegmentedSession(ctx)
 		return nil, _err
 	case TransactionIRecognitionListenerOnLanguageDetection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_results os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1053,9 +1085,12 @@ func (s *RecognitionListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnLanguageDetection(ctx, _arg_results)
 		return nil, _err
 	case TransactionIRecognitionListenerOnEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_eventType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1072,6 +1107,7 @@ func (s *RecognitionListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnEvent(ctx, _arg_eventType, _arg_params)
 		return nil, _err
 	default:

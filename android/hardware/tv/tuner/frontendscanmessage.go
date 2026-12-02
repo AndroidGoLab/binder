@@ -346,8 +346,21 @@ func (u *FrontendScanMessage) MarshalParcel(
 
 func (u *FrontendScanMessage) UnmarshalParcel(
 	p *parcel.Parcel,
-) error {
-	var _err error
+) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := u
+	_staged := *u
+	u = &_staged
+	defer
+	// Settle the provisional descriptor reads before publishing the decoded fields.
+	//
+	// Example: leave the old value intact if a later field rejects the body.
+	func() {
+		_fdScope.Finish(&_err)
+		if _err == nil {
+			*_original = _staged
+		}
+	}()
 
 	_tagRaw, _err := p.ReadInt32()
 	if _err != nil {
@@ -480,11 +493,16 @@ func (u *FrontendScanMessage) UnmarshalParcel(
 		if _count5 >= 0 {
 			u.Atsc3PlpInfos = make([]FrontendScanAtsc3PlpInfo, _count5)
 			for _i := int32(0); _i < _count5; _i++ {
-				if _, _err = p.ReadInt32(); _err != nil {
-					return _err
-				}
-				if _err = u.Atsc3PlpInfos[_i].UnmarshalParcel(p); _err != nil {
-					return _err
+				{
+					_present, _err := p.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _present != 0 {
+						if _err = u.Atsc3PlpInfos[_i].UnmarshalParcel(p); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}

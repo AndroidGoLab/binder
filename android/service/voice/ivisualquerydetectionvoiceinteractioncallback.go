@@ -423,20 +423,25 @@ func (s *VisualQueryDetectionVoiceInteractionCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_partialQuery, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnQueryDetected(ctx, _arg_partialQuery)
 		return nil, _err
 	case TransactionIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_partialResult VisualQueryDetectedResult
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -450,17 +455,26 @@ func (s *VisualQueryDetectionVoiceInteractionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnResultDetected(ctx, _arg_partialResult)
 		return nil, _err
 	case TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnQueryFinished(ctx)
 		return nil, _err
 	case TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnQueryRejected(ctx)
 		return nil, _err
 	case TransactionIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_visualQueryDetectionServiceFailure VisualQueryDetectionServiceFailure
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -474,6 +488,7 @@ func (s *VisualQueryDetectionVoiceInteractionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnVisualQueryDetectionServiceFailure(ctx, _arg_visualQueryDetectionServiceFailure)
 		return nil, _err
 	default:

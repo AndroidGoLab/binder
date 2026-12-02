@@ -165,6 +165,18 @@ func (p *NetworkStatsServiceProxy) OpenSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result INetworkStatsSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -173,6 +185,7 @@ func (p *NetworkStatsServiceProxy) OpenSession(
 	if _binder != nil {
 		_result = NewNetworkStatsSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -260,6 +273,18 @@ func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result INetworkStatsSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -268,6 +293,7 @@ func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 	if _binder != nil {
 		_result = NewNetworkStatsSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -343,6 +369,18 @@ func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkStats
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -353,6 +391,7 @@ func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 			return _result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -428,6 +467,18 @@ func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *NetworkStats
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -438,6 +489,7 @@ func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 			return _result, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -509,6 +561,18 @@ func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -527,6 +591,7 @@ func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -610,6 +675,9 @@ func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -739,6 +807,9 @@ func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -810,6 +881,9 @@ func (p *NetworkStatsServiceProxy) ForceUpdate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -908,6 +982,18 @@ func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *DataUsageRequest
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -918,6 +1004,7 @@ func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 			return _result, fmt.Errorf("android.net.DataUsageRequest _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -996,6 +1083,9 @@ func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1075,11 +1165,24 @@ func (p *NetworkStatsServiceProxy) GetUidStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1159,11 +1262,24 @@ func (p *NetworkStatsServiceProxy) GetIfaceStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1239,11 +1355,24 @@ func (p *NetworkStatsServiceProxy) GetTotalStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1335,6 +1464,18 @@ func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result netstatsProvider.INetworkStatsProviderCallback
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1343,6 +1484,7 @@ func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 	if _binder != nil {
 		_result = netstatsProvider.NewNetworkStatsProviderCallbackProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1422,6 +1564,9 @@ func (p *NetworkStatsServiceProxy) NoteUidForeground(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1497,6 +1642,9 @@ func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1580,6 +1728,9 @@ func (p *NetworkStatsServiceProxy) SetStatsProviderWarningAndLimitAsync(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1655,15 +1806,18 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINetworkStatsServiceOpenSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result INetworkStatsSession
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenSession(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1688,6 +1842,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkStatsServiceOpenSessionForUsageStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1696,6 +1852,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result INetworkStatsSession
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenSessionForUsageStats(ctx, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1720,11 +1877,14 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkStatsServiceGetDataLayerSnapshotForUid:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *NetworkStats
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDataLayerSnapshotForUid(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1738,11 +1898,14 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsServiceGetUidStatsForTransport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transport, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *NetworkStats
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUidStatsForTransport(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1756,8 +1919,11 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsServiceGetMobileIfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMobileIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1775,6 +1941,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkStatsServiceIncrementOperationCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1787,6 +1955,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.IncrementOperationCount(ctx, _arg_uid, _arg_tag, _arg_operationCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1796,6 +1965,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkStatsServiceNotifyNetworkStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_defaultNetworks []Network
 		{
 			_count, _err := _data.ReadInt32()
@@ -1808,13 +1979,15 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_defaultNetworks = make([]Network, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_defaultNetworks[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_defaultNetworks[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1850,6 +2023,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 				_arg_underlyingNetworkInfos = []UnderlyingNetworkInfo{}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyNetworkStatus(ctx, _arg_defaultNetworks, _arg_snapshots, _arg_activeIface, _arg_underlyingNetworkInfos)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1859,7 +2033,10 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkStatsServiceForceUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ForceUpdate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1869,6 +2046,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkStatsServiceRegisterUsageCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1894,6 +2073,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		}
 		var _result *DataUsageRequest
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterUsageCallback(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1919,6 +2099,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkStatsServiceUnregisterUsageRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request *DataUsageRequest
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1930,6 +2112,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterUsageRequest(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1939,6 +2122,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkStatsServiceGetUidStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1948,6 +2133,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUidStats(ctx, _arg_uid, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1958,6 +2144,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionINetworkStatsServiceGetIfaceStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1967,6 +2155,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIfaceStats(ctx, _arg_iface, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1977,11 +2166,14 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionINetworkStatsServiceGetTotalStats:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTotalStats(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1992,6 +2184,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionINetworkStatsServiceRegisterNetworkStatsProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tag, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2007,6 +2201,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 			}
 		}
 		var _result netstatsProvider.INetworkStatsProviderCallback
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterNetworkStatsProvider(ctx, _arg_tag, _arg_provider)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2031,6 +2226,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkStatsServiceNoteUidForeground:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2039,6 +2236,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NoteUidForeground(ctx, _arg_uid, _arg_uidForeground)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2048,10 +2246,13 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkStatsServiceAdvisePersistThreshold:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_thresholdBytes, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AdvisePersistThreshold(ctx, _arg_thresholdBytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2061,6 +2262,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkStatsServiceSetStatsProviderWarningAndLimitAsync:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iface, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2073,6 +2276,7 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStatsProviderWarningAndLimitAsync(ctx, _arg_iface, _arg_warning, _arg_limit)
 		_reply := parcel.New()
 		if _err != nil {

@@ -871,13 +871,15 @@ func (s *ImsUtListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsUtListenerUtConfigurationUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ut IImsUt
 		{
 			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -892,9 +894,12 @@ func (s *ImsUtListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UtConfigurationUpdated(ctx, _arg_ut, _arg_id)
 		return nil, _err
 	case TransactionIImsUtListenerUtConfigurationUpdateFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ut IImsUt
 		{
 			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -921,9 +926,12 @@ func (s *ImsUtListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UtConfigurationUpdateFailed(ctx, _arg_ut, _arg_id, _arg_error_)
 		return nil, _err
 	case TransactionIImsUtListenerUtConfigurationQueried:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ut IImsUt
 		{
 			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -950,9 +958,12 @@ func (s *ImsUtListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UtConfigurationQueried(ctx, _arg_ut, _arg_id, _arg_ssInfo)
 		return nil, _err
 	case TransactionIImsUtListenerUtConfigurationQueryFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ut IImsUt
 		{
 			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -979,9 +990,12 @@ func (s *ImsUtListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UtConfigurationQueryFailed(ctx, _arg_ut, _arg_id, _arg_error_)
 		return nil, _err
 	case TransactionIImsUtListenerLineIdentificationSupplementaryServiceResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -998,9 +1012,12 @@ func (s *ImsUtListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.LineIdentificationSupplementaryServiceResponse(ctx, _arg_id, _arg_config)
 		return nil, _err
 	case TransactionIImsUtListenerUtConfigurationCallBarringQueried:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ut IImsUt
 		{
 			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1027,21 +1044,26 @@ func (s *ImsUtListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_cbInfo = make([]ims.ImsSsInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_cbInfo[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_cbInfo[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UtConfigurationCallBarringQueried(ctx, _arg_ut, _arg_id, _arg_cbInfo)
 		return nil, _err
 	case TransactionIImsUtListenerUtConfigurationCallForwardQueried:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ut IImsUt
 		{
 			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1068,21 +1090,26 @@ func (s *ImsUtListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_cfInfo = make([]ims.ImsCallForwardInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_cfInfo[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_cfInfo[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UtConfigurationCallForwardQueried(ctx, _arg_ut, _arg_id, _arg_cfInfo)
 		return nil, _err
 	case TransactionIImsUtListenerUtConfigurationCallWaitingQueried:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ut IImsUt
 		{
 			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1109,21 +1136,26 @@ func (s *ImsUtListenerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_cwInfo = make([]ims.ImsSsInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_cwInfo[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_cwInfo[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UtConfigurationCallWaitingQueried(ctx, _arg_ut, _arg_id, _arg_cwInfo)
 		return nil, _err
 	case TransactionIImsUtListenerOnSupplementaryServiceIndication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ssData ims.ImsSsData
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1137,6 +1169,7 @@ func (s *ImsUtListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSupplementaryServiceIndication(ctx, _arg_ssData)
 		return nil, _err
 	default:

@@ -622,13 +622,15 @@ func (s *RecognitionStatusCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRecognitionStatusCallbackOnKeyphraseDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognitionEvent SoundTriggerKeyphraseRecognitionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -642,9 +644,12 @@ func (s *RecognitionStatusCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnKeyphraseDetected(ctx, _arg_recognitionEvent)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnGenericSoundTriggerDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognitionEvent SoundTriggerGenericRecognitionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -658,36 +663,55 @@ func (s *RecognitionStatusCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGenericSoundTriggerDetected(ctx, _arg_recognitionEvent)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnRecognitionPaused:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionPaused(ctx)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnRecognitionResumed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionResumed(ctx)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnPreempted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPreempted(ctx)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnModuleDied:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnModuleDied(ctx)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnResumeFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnResumeFailed(ctx, _arg_status)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnPauseFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPauseFailed(ctx, _arg_status)
 		return nil, _err
 	default:

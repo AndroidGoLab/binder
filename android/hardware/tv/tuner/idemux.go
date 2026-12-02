@@ -135,6 +135,9 @@ func (p *DemuxProxy) SetFrontendDataSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -236,6 +239,18 @@ func (p *DemuxProxy) OpenFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IFilter
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -244,6 +259,7 @@ func (p *DemuxProxy) OpenFilter(
 	if _binder != nil {
 		_result = NewFilterProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -323,6 +339,18 @@ func (p *DemuxProxy) OpenTimeFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ITimeFilter
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -331,6 +359,7 @@ func (p *DemuxProxy) OpenTimeFilter(
 	if _binder != nil {
 		_result = NewTimeFilterProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -418,11 +447,24 @@ func (p *DemuxProxy) GetAvSyncHwId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -498,11 +540,24 @@ func (p *DemuxProxy) GetAvSyncTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -574,6 +629,9 @@ func (p *DemuxProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -669,6 +727,18 @@ func (p *DemuxProxy) OpenDvr(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDvr
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -677,6 +747,7 @@ func (p *DemuxProxy) OpenDvr(
 	if _binder != nil {
 		_result = NewDvrProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -752,6 +823,9 @@ func (p *DemuxProxy) ConnectCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -823,6 +897,9 @@ func (p *DemuxProxy) DisconnectCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -882,17 +959,20 @@ func (s *DemuxStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDemuxSetFrontendDataSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFrontendDataSource(ctx, _arg_frontendId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -902,6 +982,8 @@ func (s *DemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDemuxOpenFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_type_ DemuxFilterType
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -929,6 +1011,7 @@ func (s *DemuxStub) OnTransaction(
 			}
 		}
 		var _result IFilter
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenFilter(ctx, _arg_type_, _arg_bufferSize, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -953,8 +1036,11 @@ func (s *DemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDemuxOpenTimeFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ITimeFilter
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenTimeFilter(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -979,6 +1065,8 @@ func (s *DemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDemuxGetAvSyncHwId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_filter IFilter
 		{
 			_filterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -991,6 +1079,7 @@ func (s *DemuxStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvSyncHwId(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1013,11 +1102,14 @@ func (s *DemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDemuxGetAvSyncTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_avSyncHwId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAvSyncTime(ctx, _arg_avSyncHwId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1028,7 +1120,10 @@ func (s *DemuxStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDemuxClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1038,6 +1133,8 @@ func (s *DemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDemuxOpenDvr:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadPaddedByte()
 		if _err != nil {
 			return nil, _err
@@ -1058,6 +1155,7 @@ func (s *DemuxStub) OnTransaction(
 			}
 		}
 		var _result IDvr
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenDvr(ctx, _arg_type_, _arg_bufferSize, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1082,10 +1180,13 @@ func (s *DemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDemuxConnectCiCam:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ciCamId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ConnectCiCam(ctx, _arg_ciCamId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1095,7 +1196,10 @@ func (s *DemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDemuxDisconnectCiCam:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DisconnectCiCam(ctx)
 		_reply := parcel.New()
 		if _err != nil {

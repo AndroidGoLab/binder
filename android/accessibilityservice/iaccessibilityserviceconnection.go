@@ -300,6 +300,9 @@ func (p *AccessibilityServiceConnectionProxy) SetServiceInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -375,6 +378,9 @@ func (p *AccessibilityServiceConnectionProxy) SetAttributionTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -492,6 +498,18 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfoByAccessi
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -510,6 +528,7 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfoByAccessi
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -617,6 +636,18 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfosByText(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -635,6 +666,7 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfosByText(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -742,6 +774,18 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfosByViewId
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -760,6 +804,7 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfosByViewId
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -867,6 +912,18 @@ func (p *AccessibilityServiceConnectionProxy) FindFocus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -885,6 +942,7 @@ func (p *AccessibilityServiceConnectionProxy) FindFocus(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -992,6 +1050,18 @@ func (p *AccessibilityServiceConnectionProxy) FocusSearch(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1010,6 +1080,7 @@ func (p *AccessibilityServiceConnectionProxy) FocusSearch(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1127,11 +1198,24 @@ func (p *AccessibilityServiceConnectionProxy) PerformAccessibilityAction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1207,6 +1291,18 @@ func (p *AccessibilityServiceConnectionProxy) GetWindow(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result accessibility.AccessibilityWindowInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1217,6 +1313,7 @@ func (p *AccessibilityServiceConnectionProxy) GetWindow(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1288,6 +1385,18 @@ func (p *AccessibilityServiceConnectionProxy) GetWindows(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result accessibility.AccessibilityWindowInfoWindowListSparseArray
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1298,6 +1407,7 @@ func (p *AccessibilityServiceConnectionProxy) GetWindows(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1377,6 +1487,18 @@ func (p *AccessibilityServiceConnectionProxy) GetServiceInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AccessibilityServiceInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1387,6 +1509,7 @@ func (p *AccessibilityServiceConnectionProxy) GetServiceInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1462,11 +1585,24 @@ func (p *AccessibilityServiceConnectionProxy) PerformGlobalAction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1538,6 +1674,18 @@ func (p *AccessibilityServiceConnectionProxy) GetSystemActions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []accessibility.AccessibilityNodeInfoAccessibilityAction
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1550,17 +1698,20 @@ func (p *AccessibilityServiceConnectionProxy) GetSystemActions(
 	if _count >= 0 {
 		_result = make([]accessibility.AccessibilityNodeInfoAccessibilityAction, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1632,6 +1783,9 @@ func (p *AccessibilityServiceConnectionProxy) DisableSelf(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1775,6 +1929,18 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result MagnificationConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1785,6 +1951,7 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1860,11 +2027,24 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationScale(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1940,11 +2120,24 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationCenterX(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2020,11 +2213,24 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationCenterY(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2100,6 +2306,18 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationRegion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result graphics.Region
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2110,6 +2328,7 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationRegion(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2185,6 +2404,18 @@ func (p *AccessibilityServiceConnectionProxy) GetCurrentMagnificationRegion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result graphics.Region
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2195,6 +2426,7 @@ func (p *AccessibilityServiceConnectionProxy) GetCurrentMagnificationRegion(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2274,11 +2506,24 @@ func (p *AccessibilityServiceConnectionProxy) ResetMagnification(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2358,11 +2603,24 @@ func (p *AccessibilityServiceConnectionProxy) ResetCurrentMagnification(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2452,11 +2710,24 @@ func (p *AccessibilityServiceConnectionProxy) SetMagnificationConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2536,6 +2807,9 @@ func (p *AccessibilityServiceConnectionProxy) SetMagnificationCallbackEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2611,11 +2885,24 @@ func (p *AccessibilityServiceConnectionProxy) SetSoftKeyboardShowMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2687,11 +2974,24 @@ func (p *AccessibilityServiceConnectionProxy) GetSoftKeyboardShowMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2767,6 +3067,9 @@ func (p *AccessibilityServiceConnectionProxy) SetSoftKeyboardCallbackEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2842,11 +3145,24 @@ func (p *AccessibilityServiceConnectionProxy) SwitchToInputMethod(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2926,11 +3242,24 @@ func (p *AccessibilityServiceConnectionProxy) SetInputMethodEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3002,11 +3331,24 @@ func (p *AccessibilityServiceConnectionProxy) IsAccessibilityButtonAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3092,6 +3434,9 @@ func (p *AccessibilityServiceConnectionProxy) SendGesture(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3181,6 +3526,9 @@ func (p *AccessibilityServiceConnectionProxy) DispatchGesture(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3252,11 +3600,24 @@ func (p *AccessibilityServiceConnectionProxy) IsFingerprintGestureDetectionAvail
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3340,12 +3701,25 @@ func (p *AccessibilityServiceConnectionProxy) GetOverlayWindowToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3433,11 +3807,24 @@ func (p *AccessibilityServiceConnectionProxy) GetWindowIdForLeashToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3531,6 +3918,9 @@ func (p *AccessibilityServiceConnectionProxy) TakeScreenshot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3636,6 +4026,9 @@ func (p *AccessibilityServiceConnectionProxy) TakeScreenshotOfWindow(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3721,6 +4114,9 @@ func (p *AccessibilityServiceConnectionProxy) SetGestureDetectionPassthroughRegi
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3806,6 +4202,9 @@ func (p *AccessibilityServiceConnectionProxy) SetTouchExplorationPassthroughRegi
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3885,6 +4284,9 @@ func (p *AccessibilityServiceConnectionProxy) SetFocusAppearance(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3960,6 +4362,9 @@ func (p *AccessibilityServiceConnectionProxy) SetCacheEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4137,6 +4542,9 @@ func (p *AccessibilityServiceConnectionProxy) SetServiceDetectsGesturesEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4212,6 +4620,9 @@ func (p *AccessibilityServiceConnectionProxy) RequestTouchExploration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4291,6 +4702,9 @@ func (p *AccessibilityServiceConnectionProxy) RequestDragging(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4366,6 +4780,9 @@ func (p *AccessibilityServiceConnectionProxy) RequestDelegating(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4441,6 +4858,9 @@ func (p *AccessibilityServiceConnectionProxy) OnDoubleTap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4516,6 +4936,9 @@ func (p *AccessibilityServiceConnectionProxy) OnDoubleTapAndHold(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4591,6 +5014,9 @@ func (p *AccessibilityServiceConnectionProxy) SetAnimationScale(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4694,6 +5120,9 @@ func (p *AccessibilityServiceConnectionProxy) SetInstalledAndEnabledServices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4773,6 +5202,18 @@ func (p *AccessibilityServiceConnectionProxy) GetInstalledAndEnabledServices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []AccessibilityServiceInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4785,17 +5226,20 @@ func (p *AccessibilityServiceConnectionProxy) GetInstalledAndEnabledServices(
 	if _count >= 0 {
 		_result = make([]AccessibilityServiceInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4901,6 +5345,9 @@ func (p *AccessibilityServiceConnectionProxy) AttachAccessibilityOverlayToDispla
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5006,6 +5453,9 @@ func (p *AccessibilityServiceConnectionProxy) AttachAccessibilityOverlayToWindow
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5097,6 +5547,9 @@ func (p *AccessibilityServiceConnectionProxy) ConnectBluetoothBrailleDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5194,6 +5647,9 @@ func (p *AccessibilityServiceConnectionProxy) ConnectUsbBrailleDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5297,6 +5753,9 @@ func (p *AccessibilityServiceConnectionProxy) SetTestBrailleDisplayData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5452,13 +5911,15 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAccessibilityServiceConnectionSetServiceInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info AccessibilityServiceInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5472,6 +5933,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetServiceInfo(ctx, _arg_info)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5493,10 +5955,13 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetAttributionTag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAttributionTag(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5506,6 +5971,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionFindAccessibilityNodeInfoByAccessibilityId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityWindowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5549,6 +6016,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			}
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.FindAccessibilityNodeInfoByAccessibilityId(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_interactionId, _arg_callback, _arg_flags, _arg_threadId, _arg_arguments)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5578,6 +6046,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionFindAccessibilityNodeInfosByText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityWindowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5609,6 +6079,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.FindAccessibilityNodeInfosByText(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_text, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5638,6 +6109,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionFindAccessibilityNodeInfosByViewId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityWindowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5669,6 +6142,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.FindAccessibilityNodeInfosByViewId(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_viewId, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5698,6 +6172,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionFindFocus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityWindowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5729,6 +6205,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.FindFocus(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_focusType, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5758,6 +6235,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionFocusSearch:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityWindowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5789,6 +6268,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.FocusSearch(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_direction, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5818,6 +6298,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionPerformAccessibilityAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityWindowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5861,6 +6343,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PerformAccessibilityAction(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_action, _arg_arguments, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5883,11 +6366,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_windowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result accessibility.AccessibilityWindowInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWindow(ctx, _arg_windowId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5901,8 +6387,11 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetWindows:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result accessibility.AccessibilityWindowInfoWindowListSparseArray
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWindows(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5916,8 +6405,11 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetServiceInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result AccessibilityServiceInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetServiceInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5943,11 +6435,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionPerformGlobalAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_action, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PerformGlobalAction(ctx, _arg_action)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5958,8 +6453,11 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetSystemActions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []accessibility.AccessibilityNodeInfoAccessibilityAction
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemActions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5980,7 +6478,10 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionDisableSelf:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DisableSelf(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5990,6 +6491,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetOnKeyEventResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_handled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -5998,14 +6501,18 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetOnKeyEventResult(ctx, _arg_handled, _arg_sequence)
 		return nil, _err
 	case TransactionIAccessibilityServiceConnectionGetMagnificationConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result MagnificationConfig
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMagnificationConfig(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6019,11 +6526,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetMagnificationScale:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result float32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMagnificationScale(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6034,11 +6544,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetMagnificationCenterX:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result float32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMagnificationCenterX(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6049,11 +6562,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetMagnificationCenterY:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result float32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMagnificationCenterY(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6064,11 +6580,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetMagnificationRegion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result graphics.Region
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMagnificationRegion(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6082,11 +6601,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetCurrentMagnificationRegion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result graphics.Region
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentMagnificationRegion(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6100,6 +6622,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionResetMagnification:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6109,6 +6633,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ResetMagnification(ctx, _arg_displayId, _arg_animate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6119,6 +6644,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionResetCurrentMagnification:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6128,6 +6655,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ResetCurrentMagnification(ctx, _arg_displayId, _arg_animate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6138,6 +6666,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetMagnificationConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6159,6 +6689,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetMagnificationConfig(ctx, _arg_displayId, _arg_config, _arg_animate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6169,6 +6700,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetMagnificationCallbackEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6177,6 +6710,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMagnificationCallbackEnabled(ctx, _arg_displayId, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6186,11 +6720,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetSoftKeyboardShowMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_showMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetSoftKeyboardShowMode(ctx, _arg_showMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6201,8 +6738,11 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetSoftKeyboardShowMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSoftKeyboardShowMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6213,10 +6753,13 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetSoftKeyboardCallbackEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSoftKeyboardCallbackEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6226,11 +6769,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSwitchToInputMethod:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imeId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SwitchToInputMethod(ctx, _arg_imeId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6241,6 +6787,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetInputMethodEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imeId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6250,6 +6798,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetInputMethodEnabled(ctx, _arg_imeId, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6260,8 +6809,11 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionIsAccessibilityButtonAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsAccessibilityButtonAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6272,6 +6824,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSendGesture:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6288,6 +6842,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendGesture(ctx, _arg_sequence, _arg_gestureSteps)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6297,6 +6852,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionDispatchGesture:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6317,6 +6874,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchGesture(ctx, _arg_sequence, _arg_gestureSteps, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6326,8 +6884,11 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionIsFingerprintGestureDetectionAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsFingerprintGestureDetectionAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6338,11 +6899,14 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetOverlayWindowToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result binder.IBinder
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverlayWindowToken(ctx, _arg_displayid)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6367,6 +6931,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetWindowIdForLeashToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6377,6 +6943,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWindowIdForLeashToken(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6399,6 +6966,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionTakeScreenshot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6415,6 +6984,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TakeScreenshot(ctx, _arg_displayId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6436,6 +7006,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionTakeScreenshotOfWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_accessibilityWindowId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6466,6 +7038,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				_arg_callback = accessibility.NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TakeScreenshotOfWindow(ctx, _arg_accessibilityWindowId, _arg_interactionId, _arg_listener, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6487,6 +7060,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetGestureDetectionPassthroughRegion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6503,6 +7078,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetGestureDetectionPassthroughRegion(ctx, _arg_displayId, _arg_region)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6512,6 +7088,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetTouchExplorationPassthroughRegion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6528,6 +7106,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTouchExplorationPassthroughRegion(ctx, _arg_displayId, _arg_region)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6537,6 +7116,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetFocusAppearance:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_strokeWidth, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6545,6 +7126,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetFocusAppearance(ctx, _arg_strokeWidth, _arg_color)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6554,10 +7136,13 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetCacheEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCacheEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6567,6 +7152,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionLogTrace:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timestamp, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -6606,9 +7193,12 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.LogTrace(ctx, _arg_timestamp, _arg_where, _arg_loggingTypes, _arg_callingParams, _arg_processId, _arg_threadId, _arg_serializedCallingStackInBundle)
 		return nil, _err
 	case TransactionIAccessibilityServiceConnectionSetServiceDetectsGesturesEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6617,6 +7207,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetServiceDetectsGesturesEnabled(ctx, _arg_displayId, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6626,10 +7217,13 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionRequestTouchExploration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestTouchExploration(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6639,6 +7233,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionRequestDragging:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6647,6 +7243,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestDragging(ctx, _arg_displayId, _arg_pointerId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6656,10 +7253,13 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionRequestDelegating:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestDelegating(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6669,10 +7269,13 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionOnDoubleTap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDoubleTap(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6682,10 +7285,13 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionOnDoubleTapAndHold:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnDoubleTapAndHold(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6695,10 +7301,13 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetAnimationScale:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_scale, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAnimationScale(ctx, _arg_scale)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6708,6 +7317,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetInstalledAndEnabledServices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_infos []AccessibilityServiceInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -6720,19 +7331,22 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_infos = make([]AccessibilityServiceInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetInstalledAndEnabledServices(ctx, _arg_infos)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6754,8 +7368,11 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetInstalledAndEnabledServices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []AccessibilityServiceInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInstalledAndEnabledServices(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6788,6 +7405,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionAttachAccessibilityOverlayToDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_interactionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6818,6 +7437,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				_arg_callback = accessibility.NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AttachAccessibilityOverlayToDisplay(ctx, _arg_interactionId, _arg_displayId, _arg_sc, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6839,6 +7459,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionAttachAccessibilityOverlayToWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_interactionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6869,6 +7491,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				_arg_callback = accessibility.NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AttachAccessibilityOverlayToWindow(ctx, _arg_interactionId, _arg_accessibilityWindowId, _arg_sc, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6890,6 +7513,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionConnectBluetoothBrailleDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bluetoothAddress, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6904,6 +7529,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				_arg_controller = NewBrailleDisplayControllerProxy(_controllerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ConnectBluetoothBrailleDisplay(ctx, _arg_bluetoothAddress, _arg_controller)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6925,6 +7551,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionConnectUsbBrailleDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_usbDevice usb.UsbDevice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6948,6 +7576,7 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ConnectUsbBrailleDisplay(ctx, _arg_usbDevice, _arg_controller)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6969,6 +7598,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionSetTestBrailleDisplayData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_brailleDisplays []os.Bundle
 		{
 			_count, _err := _data.ReadInt32()
@@ -6981,19 +7612,22 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_brailleDisplays = make([]os.Bundle, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_brailleDisplays[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_brailleDisplays[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestBrailleDisplayData(ctx, _arg_brailleDisplays)
 		_reply := parcel.New()
 		_replyOwned := true

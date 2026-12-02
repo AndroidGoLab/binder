@@ -137,6 +137,18 @@ func (p *ThermalProxy) GetCoolingDevices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []CoolingDevice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -149,17 +161,20 @@ func (p *ThermalProxy) GetCoolingDevices(
 	if _count >= 0 {
 		_result = make([]CoolingDevice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -235,6 +250,18 @@ func (p *ThermalProxy) GetCoolingDevicesWithType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []CoolingDevice
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -247,17 +274,20 @@ func (p *ThermalProxy) GetCoolingDevicesWithType(
 	if _count >= 0 {
 		_result = make([]CoolingDevice, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -329,6 +359,18 @@ func (p *ThermalProxy) GetTemperatures(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Temperature
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -341,17 +383,20 @@ func (p *ThermalProxy) GetTemperatures(
 	if _count >= 0 {
 		_result = make([]Temperature, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -427,6 +472,18 @@ func (p *ThermalProxy) GetTemperaturesWithType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Temperature
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -439,17 +496,20 @@ func (p *ThermalProxy) GetTemperaturesWithType(
 	if _count >= 0 {
 		_result = make([]Temperature, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -521,6 +581,18 @@ func (p *ThermalProxy) GetTemperatureThresholds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []TemperatureThreshold
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -533,17 +605,20 @@ func (p *ThermalProxy) GetTemperatureThresholds(
 	if _count >= 0 {
 		_result = make([]TemperatureThreshold, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -619,6 +694,18 @@ func (p *ThermalProxy) GetTemperatureThresholdsWithType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []TemperatureThreshold
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -631,17 +718,20 @@ func (p *ThermalProxy) GetTemperatureThresholdsWithType(
 	if _count >= 0 {
 		_result = make([]TemperatureThreshold, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -729,6 +819,9 @@ func (p *ThermalProxy) RegisterThermalChangedCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -820,6 +913,9 @@ func (p *ThermalProxy) RegisterThermalChangedCallbackWithType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -907,6 +1003,9 @@ func (p *ThermalProxy) UnregisterThermalChangedCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -998,6 +1097,9 @@ func (p *ThermalProxy) RegisterCoolingDeviceChangedCallbackWithType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1085,6 +1187,9 @@ func (p *ThermalProxy) UnregisterCoolingDeviceChangedCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1148,15 +1253,18 @@ func (s *ThermalStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIThermalGetCoolingDevices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CoolingDevice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCoolingDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1175,12 +1283,15 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalGetCoolingDevicesWithType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := CoolingType(_raw_type_)
 		var _result []CoolingDevice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCoolingDevicesWithType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1199,8 +1310,11 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalGetTemperatures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Temperature
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTemperatures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1219,12 +1333,15 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalGetTemperaturesWithType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := TemperatureType(_raw_type_)
 		var _result []Temperature
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTemperaturesWithType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1243,8 +1360,11 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalGetTemperatureThresholds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []TemperatureThreshold
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTemperatureThresholds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1263,12 +1383,15 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalGetTemperatureThresholdsWithType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := TemperatureType(_raw_type_)
 		var _result []TemperatureThreshold
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTemperatureThresholdsWithType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1287,6 +1410,8 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalRegisterThermalChangedCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IThermalChangedCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1298,6 +1423,7 @@ func (s *ThermalStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterThermalChangedCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1319,6 +1445,8 @@ func (s *ThermalStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIThermalRegisterThermalChangedCallbackWithType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IThermalChangedCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1334,6 +1462,7 @@ func (s *ThermalStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := TemperatureType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterThermalChangedCallbackWithType(ctx, _arg_callback, _arg_type_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1355,6 +1484,8 @@ func (s *ThermalStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIThermalUnregisterThermalChangedCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IThermalChangedCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1366,6 +1497,7 @@ func (s *ThermalStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterThermalChangedCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1387,6 +1519,8 @@ func (s *ThermalStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIThermalRegisterCoolingDeviceChangedCallbackWithType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ICoolingDeviceChangedCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1402,6 +1536,7 @@ func (s *ThermalStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := CoolingType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCoolingDeviceChangedCallbackWithType(ctx, _arg_callback, _arg_type_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1423,6 +1558,8 @@ func (s *ThermalStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIThermalUnregisterCoolingDeviceChangedCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ICoolingDeviceChangedCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1434,6 +1571,7 @@ func (s *ThermalStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCoolingDeviceChangedCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

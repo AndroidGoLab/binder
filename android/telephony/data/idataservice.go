@@ -1261,27 +1261,35 @@ func (s *DataServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDataServiceCreateDataServiceProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CreateDataServiceProvider(ctx, _arg_slotId)
 		return nil, _err
 	case TransactionIDataServiceRemoveDataServiceProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveDataServiceProvider(ctx, _arg_slotId)
 		return nil, _err
 	case TransactionIDataServiceSetupDataCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1366,9 +1374,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetupDataCall(ctx, _arg_slotId, _arg_accessNetwork, _arg_dataProfile, _arg_isRoaming, _arg_allowRoaming, _arg_reason, _arg_linkProperties, _arg_pduSessionId, _arg_sliceInfo, _arg_trafficDescriptor, _arg_matchAllRuleAllowed, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceDeactivateDataCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1391,9 +1402,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeactivateDataCall(ctx, _arg_slotId, _arg_cid, _arg_reason, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceSetInitialAttachApn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1424,9 +1438,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInitialAttachApn(ctx, _arg_slotId, _arg_dataProfile, _arg_isRoaming, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceSetDataProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1443,13 +1460,15 @@ func (s *DataServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_dps = make([]DataProfile, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_dps[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_dps[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1469,9 +1488,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDataProfile(ctx, _arg_slotId, _arg_dps, _arg_isRoaming, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceRequestDataCallList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1486,9 +1508,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestDataCallList(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceRegisterForDataCallListChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1503,9 +1528,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterForDataCallListChanged(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceUnregisterForDataCallListChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1520,9 +1548,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterForDataCallListChanged(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceStartHandover:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1541,9 +1572,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartHandover(ctx, _arg_slotId, _arg_cid, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceCancelHandover:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1562,9 +1596,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelHandover(ctx, _arg_slotId, _arg_cid, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceRegisterForUnthrottleApn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotIndex, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1579,9 +1616,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterForUnthrottleApn(ctx, _arg_slotIndex, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceUnregisterForUnthrottleApn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotIndex, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1596,9 +1636,12 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterForUnthrottleApn(ctx, _arg_slotIndex, _arg_callback)
 		return nil, _err
 	case TransactionIDataServiceRequestNetworkValidation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1617,6 +1660,7 @@ func (s *DataServiceStub) OnTransaction(
 				_arg_callback = telephony.NewIntegerConsumerProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestNetworkValidation(ctx, _arg_slotId, _arg_cid, _arg_callback)
 		return nil, _err
 	default:

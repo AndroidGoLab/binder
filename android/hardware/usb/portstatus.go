@@ -97,14 +97,41 @@ func (s *PortStatus) MarshalParcel(
 
 func (s *PortStatus) UnmarshalParcel(
 	p *parcel.Parcel,
-) error {
+) (_err error) {
+	_fdScope := p.BeginFDDecode()
+	_original := s
+	_staged := *s
+	s = &_staged
+	defer
+	// Settle the provisional descriptor reads before publishing the decoded fields.
+	//
+	// Example: leave the old value intact if a later field rejects the body.
+	func() {
+		_fdScope.Finish(&_err)
+		if _err == nil {
+			*_original = _staged
+		}
+	}()
 	_endPos, _err := parcel.ReadParcelableHeader(p)
 	if _err != nil {
 		return _err
 	}
+	_previousLimit := p.ReadLimit()
+	p.SetReadLimit(_endPos)
+	defer
+	// Restore the enclosing extent and settle the sized body.
+	//
+	// Example: leave a failed read at its current position for the caller.
+	func() {
+		p.SetReadLimit(_previousLimit)
+		if _err != nil {
+			parcel.SkipToParcelableEnd(p, p.Position())
+			return
+		}
+		parcel.SkipToParcelableEnd(p, _endPos)
+	}()
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -114,7 +141,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -125,7 +151,6 @@ func (s *PortStatus) UnmarshalParcel(
 	s.CurrentDataRole = PortDataRole(_currentDataRoleRaw)
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -136,7 +161,6 @@ func (s *PortStatus) UnmarshalParcel(
 	s.CurrentPowerRole = PortPowerRole(_currentPowerRoleRaw)
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -147,7 +171,6 @@ func (s *PortStatus) UnmarshalParcel(
 	s.CurrentMode = PortMode(_currentModeRaw)
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -157,7 +180,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -167,7 +189,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -177,7 +198,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -198,7 +218,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -219,7 +238,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -229,7 +247,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -240,7 +257,6 @@ func (s *PortStatus) UnmarshalParcel(
 	s.ContaminantProtectionStatus = ContaminantProtectionStatus(_contaminantProtectionStatusRaw)
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -250,7 +266,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -261,7 +276,6 @@ func (s *PortStatus) UnmarshalParcel(
 	s.ContaminantDetectionStatus = ContaminantDetectionStatus(_contaminantDetectionStatusRaw)
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -282,7 +296,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -292,7 +305,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -303,7 +315,6 @@ func (s *PortStatus) UnmarshalParcel(
 	s.PowerBrickStatus = PowerBrickStatus(_powerBrickStatusRaw)
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -313,7 +324,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -334,7 +344,6 @@ func (s *PortStatus) UnmarshalParcel(
 	}
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -345,7 +354,6 @@ func (s *PortStatus) UnmarshalParcel(
 	s.PlugOrientation = PlugOrientation(_plugOrientationRaw)
 
 	if p.Position() >= _endPos {
-		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
@@ -357,15 +365,19 @@ func (s *PortStatus) UnmarshalParcel(
 	if _count4 >= 0 {
 		s.SupportedAltModes = make([]AltModeData, _count4)
 		for _i := int32(0); _i < _count4; _i++ {
-			if _, _err = p.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = s.SupportedAltModes[_i].UnmarshalParcel(p); _err != nil {
-				return _err
+			{
+				_present, _err := p.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _present != 0 {
+					if _err = s.SupportedAltModes[_i].UnmarshalParcel(p); _err != nil {
+						return _err
+					}
+				}
 			}
 		}
 	}
 
-	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil
 }

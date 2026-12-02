@@ -1126,6 +1126,18 @@ func (p *WallpaperEngineProxy) MirrorSurfaceControl(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result view.SurfaceControl
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1136,6 +1148,7 @@ func (p *WallpaperEngineProxy) MirrorSurfaceControl(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1339,13 +1352,15 @@ func (s *WallpaperEngineStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIWallpaperEngineSetDesiredSize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1354,9 +1369,12 @@ func (s *WallpaperEngineStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDesiredSize(ctx, _arg_width, _arg_height)
 		return nil, _err
 	case TransactionIWallpaperEngineSetDisplayPadding:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_padding graphics.Rect
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1370,24 +1388,36 @@ func (s *WallpaperEngineStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisplayPadding(ctx, _arg_padding)
 		return nil, _err
 	case TransactionIWallpaperEngineSetVisibility:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVisibility(ctx, _arg_visible)
 		return nil, _err
 	case TransactionIWallpaperEngineOnScreenTurningOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnScreenTurningOn(ctx)
 		return nil, _err
 	case TransactionIWallpaperEngineOnScreenTurnedOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnScreenTurnedOn(ctx)
 		return nil, _err
 	case TransactionIWallpaperEngineSetInAmbientMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_inAmbientDisplay, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1396,9 +1426,12 @@ func (s *WallpaperEngineStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInAmbientMode(ctx, _arg_inAmbientDisplay, _arg_animationDuration)
 		return nil, _err
 	case TransactionIWallpaperEngineDispatchPointer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event view.MotionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1412,9 +1445,12 @@ func (s *WallpaperEngineStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchPointer(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWallpaperEngineDispatchWallpaperCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_action, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1443,24 +1479,36 @@ func (s *WallpaperEngineStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchWallpaperCommand(ctx, _arg_action, _arg_x, _arg_y, _arg_z, _arg_extras)
 		return nil, _err
 	case TransactionIWallpaperEngineRequestWallpaperColors:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestWallpaperColors(ctx)
 		return nil, _err
 	case TransactionIWallpaperEngineDestroy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Destroy(ctx)
 		return nil, _err
 	case TransactionIWallpaperEngineSetZoomOut:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_scale, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetZoomOut(ctx, _arg_scale)
 		return nil, _err
 	case TransactionIWallpaperEngineResizePreview:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_positionInWindow graphics.Rect
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1474,9 +1522,12 @@ func (s *WallpaperEngineStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResizePreview(ctx, _arg_positionInWindow)
 		return nil, _err
 	case TransactionIWallpaperEngineRemoveLocalColorsAreas:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_regions []graphics.RectF
 		{
 			_count, _err := _data.ReadInt32()
@@ -1489,22 +1540,27 @@ func (s *WallpaperEngineStub) OnTransaction(
 			if _count >= 0 {
 				_arg_regions = make([]graphics.RectF, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_regions[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_regions[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveLocalColorsAreas(ctx, _arg_regions)
 		return nil, _err
 	case TransactionIWallpaperEngineAddLocalColorsAreas:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_regions []graphics.RectF
 		{
 			_count, _err := _data.ReadInt32()
@@ -1517,24 +1573,30 @@ func (s *WallpaperEngineStub) OnTransaction(
 			if _count >= 0 {
 				_arg_regions = make([]graphics.RectF, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_regions[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_regions[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddLocalColorsAreas(ctx, _arg_regions)
 		return nil, _err
 	case TransactionIWallpaperEngineMirrorSurfaceControl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result view.SurfaceControl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.MirrorSurfaceControl(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1548,17 +1610,23 @@ func (s *WallpaperEngineStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWallpaperEngineApplyDimming:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dimAmount, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyDimming(ctx, _arg_dimAmount)
 		return nil, _err
 	case TransactionIWallpaperEngineSetWallpaperFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_which, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetWallpaperFlags(ctx, _arg_which)
 		return nil, _err
 	default:

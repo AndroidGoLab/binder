@@ -160,13 +160,15 @@ func (s *LocalWallpaperColorConsumerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILocalWallpaperColorConsumerOnColorsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_area graphics.RectF
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -192,6 +194,7 @@ func (s *LocalWallpaperColorConsumerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnColorsChanged(ctx, _arg_area, _arg_colors)
 		return nil, _err
 	default:

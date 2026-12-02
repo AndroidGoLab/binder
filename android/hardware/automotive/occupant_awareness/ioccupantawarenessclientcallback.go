@@ -222,13 +222,15 @@ func (s *OccupantAwarenessClientCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOccupantAwarenessClientCallbackOnSystemStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_detectionFlags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -238,9 +240,12 @@ func (s *OccupantAwarenessClientCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_status := OccupantAwarenessStatus(_raw_status)
+		_decodeScope.Commit()
 		_err = s.Impl.OnSystemStatusChanged(ctx, _arg_detectionFlags, _arg_status)
 		return nil, _err
 	case TransactionIOccupantAwarenessClientCallbackOnDetectionEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_detections OccupantDetections
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -254,6 +259,7 @@ func (s *OccupantAwarenessClientCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDetectionEvent(ctx, _arg_detections)
 		return nil, _err
 	default:

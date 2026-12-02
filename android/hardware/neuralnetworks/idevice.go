@@ -221,6 +221,18 @@ func (p *DeviceProxy) Allocate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DeviceBuffer
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -231,6 +243,7 @@ func (p *DeviceProxy) Allocate(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -302,6 +315,18 @@ func (p *DeviceProxy) GetCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Capabilities
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -312,6 +337,7 @@ func (p *DeviceProxy) GetCapabilities(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -383,6 +409,18 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NumberOfCacheFiles
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -393,6 +431,7 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -464,6 +503,18 @@ func (p *DeviceProxy) GetSupportedExtensions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Extension
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -476,17 +527,20 @@ func (p *DeviceProxy) GetSupportedExtensions(
 	if _count >= 0 {
 		_result = make([]Extension, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -568,6 +622,18 @@ func (p *DeviceProxy) GetSupportedOperations(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []bool
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -586,6 +652,7 @@ func (p *DeviceProxy) GetSupportedOperations(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -657,12 +724,25 @@ func (p *DeviceProxy) GetType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DeviceType
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = DeviceType(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -734,11 +814,24 @@ func (p *DeviceProxy) GetVersionString(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -888,6 +981,9 @@ func (p *DeviceProxy) PrepareModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1019,6 +1115,9 @@ func (p *DeviceProxy) PrepareModelFromCache(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1126,6 +1225,9 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1187,13 +1289,15 @@ func (s *DeviceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDeviceAllocate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_desc BufferDesc
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1218,13 +1322,15 @@ func (s *DeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_preparedModels = make([]IPreparedModelParcel, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_preparedModels[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_preparedModels[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1242,13 +1348,15 @@ func (s *DeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_inputRoles = make([]BufferRole, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_inputRoles[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_inputRoles[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1266,13 +1374,15 @@ func (s *DeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_outputRoles = make([]BufferRole, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_outputRoles[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_outputRoles[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1280,6 +1390,7 @@ func (s *DeviceStub) OnTransaction(
 		}
 		var _result DeviceBuffer
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Allocate(ctx, _arg_desc, _arg_preparedModels, _arg_inputRoles, _arg_outputRoles)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1305,8 +1416,11 @@ func (s *DeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceGetCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result Capabilities
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1320,8 +1434,11 @@ func (s *DeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceGetNumberOfCacheFilesNeeded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result NumberOfCacheFiles
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNumberOfCacheFilesNeeded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1335,8 +1452,11 @@ func (s *DeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceGetSupportedExtensions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Extension
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedExtensions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1355,6 +1475,8 @@ func (s *DeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceGetSupportedOperations:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_model Model
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1369,6 +1491,7 @@ func (s *DeviceStub) OnTransaction(
 		}
 		var _result []bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedOperations(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1384,8 +1507,11 @@ func (s *DeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceGetType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result DeviceType
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1396,8 +1522,11 @@ func (s *DeviceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIDeviceGetVersionString:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVersionString(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1408,6 +1537,8 @@ func (s *DeviceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDevicePrepareModel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_model Model
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1446,7 +1577,7 @@ func (s *DeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_modelCache = make([]int32, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_arg_modelCache[_i], _err = _data.ReadParcelFileDescriptor()
+					_arg_modelCache[_i], _err = _data.ReadTypedParcelFileDescriptor()
 					if _err != nil {
 						return nil, _err
 					}
@@ -1465,7 +1596,7 @@ func (s *DeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_dataCache = make([]int32, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_arg_dataCache[_i], _err = _data.ReadParcelFileDescriptor()
+					_arg_dataCache[_i], _err = _data.ReadTypedParcelFileDescriptor()
 					if _err != nil {
 						return nil, _err
 					}
@@ -1490,6 +1621,7 @@ func (s *DeviceStub) OnTransaction(
 				_arg_callback = NewPreparedModelCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareModel(ctx, _arg_model, _arg_preference, _arg_priority, _arg_deadlineNs, _arg_modelCache, _arg_dataCache, _arg_token, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1511,6 +1643,8 @@ func (s *DeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePrepareModelFromCache:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deadlineNs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -1527,7 +1661,7 @@ func (s *DeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_modelCache = make([]int32, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_arg_modelCache[_i], _err = _data.ReadParcelFileDescriptor()
+					_arg_modelCache[_i], _err = _data.ReadTypedParcelFileDescriptor()
 					if _err != nil {
 						return nil, _err
 					}
@@ -1546,7 +1680,7 @@ func (s *DeviceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_dataCache = make([]int32, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_arg_dataCache[_i], _err = _data.ReadParcelFileDescriptor()
+					_arg_dataCache[_i], _err = _data.ReadTypedParcelFileDescriptor()
 					if _err != nil {
 						return nil, _err
 					}
@@ -1571,6 +1705,7 @@ func (s *DeviceStub) OnTransaction(
 				_arg_callback = NewPreparedModelCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareModelFromCache(ctx, _arg_deadlineNs, _arg_modelCache, _arg_dataCache, _arg_token, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1592,6 +1727,8 @@ func (s *DeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePrepareModelWithConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_model Model
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1627,6 +1764,7 @@ func (s *DeviceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PrepareModelWithConfig(ctx, _arg_model, _arg_config, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

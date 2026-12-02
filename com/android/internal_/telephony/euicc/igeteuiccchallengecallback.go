@@ -147,13 +147,15 @@ func (s *GetEuiccChallengeCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGetEuiccChallengeCallbackOnComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resultCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -166,6 +168,7 @@ func (s *GetEuiccChallengeCallbackStub) OnTransaction(
 			}
 			_arg_challenge = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnComplete(ctx, _arg_resultCode, _arg_challenge)
 		return nil, _err
 	default:

@@ -1605,13 +1605,15 @@ func (s *InputMethodStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputMethodInitializeInternal:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params IInputMethodInitParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1625,9 +1627,12 @@ func (s *InputMethodStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InitializeInternal(ctx, _arg_params)
 		return nil, _err
 	case TransactionIInputMethodOnCreateInlineSuggestionsRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_requestInfo InlineSuggestionsRequestInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1651,9 +1656,12 @@ func (s *InputMethodStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCreateInlineSuggestionsRequest(ctx, _arg_requestInfo, _arg_cb)
 		return nil, _err
 	case TransactionIInputMethodBindInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_binding viewInputmethod.InputBinding
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1667,13 +1675,19 @@ func (s *InputMethodStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.BindInput(ctx, _arg_binding)
 		return nil, _err
 	case TransactionIInputMethodUnbindInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnbindInput(ctx)
 		return nil, _err
 	case TransactionIInputMethodStartInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params IInputMethodStartInputParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1687,16 +1701,22 @@ func (s *InputMethodStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartInput(ctx, _arg_params)
 		return nil, _err
 	case TransactionIInputMethodOnNavButtonFlagsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_navButtonFlags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNavButtonFlagsChanged(ctx, _arg_navButtonFlags)
 		return nil, _err
 	case TransactionIInputMethodCreateSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_channel view.InputChannel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1720,9 +1740,12 @@ func (s *InputMethodStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateSession(ctx, _arg_channel, _arg_callback)
 		return nil, _err
 	case TransactionIInputMethodSetSessionEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_session IInputMethodSession
 		{
 			_sessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1737,9 +1760,12 @@ func (s *InputMethodStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSessionEnabled(ctx, _arg_session, _arg_enabled)
 		return nil, _err
 	case TransactionIInputMethodShowSoftInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_showInputToken binder.IBinder
 		{
 			_showInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1776,9 +1802,12 @@ func (s *InputMethodStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowSoftInput(ctx, _arg_showInputToken, _arg_statsToken, _arg_flags, _arg_resultReceiver)
 		return nil, _err
 	case TransactionIInputMethodHideSoftInput:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hideInputToken binder.IBinder
 		{
 			_hideInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1815,16 +1844,22 @@ func (s *InputMethodStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HideSoftInput(ctx, _arg_hideInputToken, _arg_statsToken, _arg_flags, _arg_resultReceiver)
 		return nil, _err
 	case TransactionIInputMethodUpdateEditorToolType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_toolType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateEditorToolType(ctx, _arg_toolType)
 		return nil, _err
 	case TransactionIInputMethodChangeInputMethodSubtype:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_subtype viewInputmethod.InputMethodSubtype
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1838,9 +1873,12 @@ func (s *InputMethodStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ChangeInputMethodSubtype(ctx, _arg_subtype)
 		return nil, _err
 	case TransactionIInputMethodCanStartStylusHandwriting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1871,9 +1909,12 @@ func (s *InputMethodStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CanStartStylusHandwriting(ctx, _arg_requestId, _arg_connectionlessCallback, _arg_cursorAnchorInfo, _arg_isConnectionlessForDelegation)
 		return nil, _err
 	case TransactionIInputMethodStartStylusHandwriting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1902,45 +1943,66 @@ func (s *InputMethodStub) OnTransaction(
 			if _count >= 0 {
 				_arg_events = make([]view.MotionEvent, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_events[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_events[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartStylusHandwriting(ctx, _arg_requestId, _arg_channel, _arg_events)
 		return nil, _err
 	case TransactionIInputMethodCommitHandwritingDelegationTextIfAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CommitHandwritingDelegationTextIfAvailable(ctx)
 		return nil, _err
 	case TransactionIInputMethodDiscardHandwritingDelegationText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DiscardHandwritingDelegationText(ctx)
 		return nil, _err
 	case TransactionIInputMethodInitInkWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InitInkWindow(ctx)
 		return nil, _err
 	case TransactionIInputMethodFinishStylusHandwriting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.FinishStylusHandwriting(ctx)
 		return nil, _err
 	case TransactionIInputMethodRemoveStylusHandwritingWindow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveStylusHandwritingWindow(ctx)
 		return nil, _err
 	case TransactionIInputMethodSetStylusWindowIdleTimeoutForTest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeout, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStylusWindowIdleTimeoutForTest(ctx, _arg_timeout)
 		return nil, _err
 	default:

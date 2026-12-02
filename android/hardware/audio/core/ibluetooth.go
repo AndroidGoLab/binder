@@ -120,6 +120,18 @@ func (p *BluetoothProxy) SetScoConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IBluetoothScoConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -130,6 +142,7 @@ func (p *BluetoothProxy) SetScoConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -211,6 +224,18 @@ func (p *BluetoothProxy) SetHfpConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IBluetoothHfpConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -221,6 +246,7 @@ func (p *BluetoothProxy) SetHfpConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -266,13 +292,15 @@ func (s *BluetoothStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothSetScoConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config IBluetoothScoConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -287,6 +315,7 @@ func (s *BluetoothStub) OnTransaction(
 		}
 		var _result IBluetoothScoConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetScoConfig(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -300,6 +329,8 @@ func (s *BluetoothStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBluetoothSetHfpConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_config IBluetoothHfpConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -314,6 +345,7 @@ func (s *BluetoothStub) OnTransaction(
 		}
 		var _result IBluetoothHfpConfig
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetHfpConfig(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {

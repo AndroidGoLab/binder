@@ -122,6 +122,9 @@ func (p *CameraProviderCallbackProxy) CameraDeviceStatusChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -201,6 +204,9 @@ func (p *CameraProviderCallbackProxy) TorchModeStatusChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -284,6 +290,9 @@ func (p *CameraProviderCallbackProxy) PhysicalCameraDeviceStatusChange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -331,13 +340,15 @@ func (s *CameraProviderCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICameraProviderCallbackCameraDeviceStatusChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraDeviceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -347,6 +358,7 @@ func (s *CameraProviderCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_newStatus := common.CameraDeviceStatus(_raw_newStatus)
+		_decodeScope.Commit()
 		_err = s.Impl.CameraDeviceStatusChange(ctx, _arg_cameraDeviceName, _arg_newStatus)
 		_reply := parcel.New()
 		if _err != nil {
@@ -356,6 +368,8 @@ func (s *CameraProviderCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraProviderCallbackTorchModeStatusChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraDeviceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -365,6 +379,7 @@ func (s *CameraProviderCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_newStatus := common.TorchModeStatus(_raw_newStatus)
+		_decodeScope.Commit()
 		_err = s.Impl.TorchModeStatusChange(ctx, _arg_cameraDeviceName, _arg_newStatus)
 		_reply := parcel.New()
 		if _err != nil {
@@ -374,6 +389,8 @@ func (s *CameraProviderCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraProviderCallbackPhysicalCameraDeviceStatusChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraDeviceName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -387,6 +404,7 @@ func (s *CameraProviderCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_newStatus := common.CameraDeviceStatus(_raw_newStatus)
+		_decodeScope.Commit()
 		_err = s.Impl.PhysicalCameraDeviceStatusChange(ctx, _arg_cameraDeviceName, _arg_physicalCameraDeviceName, _arg_newStatus)
 		_reply := parcel.New()
 		if _err != nil {

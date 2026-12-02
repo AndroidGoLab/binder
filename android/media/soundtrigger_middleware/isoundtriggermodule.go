@@ -145,11 +145,24 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -231,11 +244,24 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -311,6 +337,9 @@ func (p *SoundTriggerModuleProxy) UnloadModel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -404,12 +433,25 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -485,6 +527,9 @@ func (p *SoundTriggerModuleProxy) StopRecognition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -560,6 +605,9 @@ func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -643,6 +691,9 @@ func (p *SoundTriggerModuleProxy) SetModelParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -722,11 +773,24 @@ func (p *SoundTriggerModuleProxy) GetModelParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -806,6 +870,18 @@ func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result soundtrigger.ModelParameterRange
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -816,6 +892,7 @@ func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -887,6 +964,9 @@ func (p *SoundTriggerModuleProxy) Detach(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -948,13 +1028,15 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISoundTriggerModuleLoadModel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_model soundtrigger.SoundModel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -969,6 +1051,7 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.LoadModel(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {
@@ -979,6 +1062,8 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISoundTriggerModuleLoadPhraseModel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_model soundtrigger.PhraseSoundModel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -993,6 +1078,7 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.LoadPhraseModel(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1003,10 +1089,13 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISoundTriggerModuleUnloadModel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnloadModel(ctx, _arg_modelHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1016,6 +1105,8 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundTriggerModuleStartRecognition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1033,6 +1124,7 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 			}
 		}
 		var _result binder.IBinder
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartRecognition(ctx, _arg_modelHandle, _arg_config)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1057,10 +1149,13 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerModuleStopRecognition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopRecognition(ctx, _arg_modelHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1070,10 +1165,13 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundTriggerModuleForceRecognitionEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ForceRecognitionEvent(ctx, _arg_modelHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1083,6 +1181,8 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundTriggerModuleSetModelParameter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1096,6 +1196,7 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetModelParameter(ctx, _arg_modelHandle, _arg_modelParam, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1105,6 +1206,8 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundTriggerModuleGetModelParameter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1115,6 +1218,7 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		}
 		_arg_modelParam := soundtrigger.ModelParameter(_raw_modelParam)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetModelParameter(ctx, _arg_modelHandle, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1125,6 +1229,8 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISoundTriggerModuleQueryModelParameterSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1135,6 +1241,7 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		}
 		_arg_modelParam := soundtrigger.ModelParameter(_raw_modelParam)
 		var _result soundtrigger.ModelParameterRange
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryModelParameterSupport(ctx, _arg_modelHandle, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1148,7 +1255,10 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISoundTriggerModuleDetach:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Detach(ctx)
 		_reply := parcel.New()
 		if _err != nil {

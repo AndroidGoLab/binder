@@ -342,6 +342,9 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -424,6 +427,18 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result androidTelecom.PhoneAccountHandle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -434,6 +449,7 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -509,6 +525,18 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result androidTelecom.PhoneAccountHandle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -519,6 +547,7 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -600,6 +629,9 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -686,6 +718,18 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -696,6 +740,7 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -774,6 +819,18 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -784,6 +841,7 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -862,6 +920,18 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -872,6 +942,7 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -951,6 +1022,18 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -961,6 +1044,7 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1036,6 +1120,18 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1046,6 +1142,7 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1131,6 +1228,18 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result androidTelecom.PhoneAccount
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1141,6 +1250,7 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1219,6 +1329,18 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1229,6 +1351,7 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1300,11 +1423,24 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1376,6 +1512,18 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1386,6 +1534,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1457,6 +1606,18 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result pm.ParceledListSlice
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1467,6 +1628,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1546,6 +1708,18 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result androidTelecom.PhoneAccountHandle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1556,6 +1730,7 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1634,6 +1809,18 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result androidTelecom.PhoneAccountHandle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1644,6 +1831,7 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1729,6 +1917,9 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1814,6 +2005,9 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1889,6 +2083,9 @@ func (p *TelecomServiceProxy) ClearAccounts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1981,11 +2178,24 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2074,11 +2284,24 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2167,11 +2390,24 @@ func (p *TelecomServiceProxy) GetLine1Number(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2243,6 +2479,18 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.ComponentName
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2253,6 +2501,7 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2328,11 +2577,24 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2408,11 +2670,24 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2488,11 +2763,24 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2564,6 +2852,18 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result androidTelecom.TelecomAnalytics
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2574,6 +2874,7 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2649,6 +2950,9 @@ func (p *TelecomServiceProxy) SilenceRinger(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2727,11 +3031,24 @@ func (p *TelecomServiceProxy) IsInCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2807,11 +3124,24 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2890,11 +3220,24 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2970,11 +3313,24 @@ func (p *TelecomServiceProxy) IsRinging(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3046,11 +3402,24 @@ func (p *TelecomServiceProxy) GetCallState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3129,11 +3498,24 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3209,11 +3591,24 @@ func (p *TelecomServiceProxy) EndCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3289,6 +3684,9 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3368,6 +3766,9 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3443,6 +3844,9 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3522,11 +3926,24 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3616,11 +4033,24 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3714,6 +4144,18 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result net.Uri
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3724,6 +4166,7 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3802,11 +4245,24 @@ func (p *TelecomServiceProxy) IsTtySupported(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3885,11 +4341,24 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3993,6 +4462,9 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4096,6 +4568,9 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4195,6 +4670,9 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4312,6 +4790,9 @@ func (p *TelecomServiceProxy) StartConference(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4418,6 +4899,9 @@ func (p *TelecomServiceProxy) PlaceCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4503,11 +4987,24 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4583,11 +5080,24 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4659,6 +5169,9 @@ func (p *TelecomServiceProxy) StopBlockSuppression(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4742,6 +5255,18 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.Intent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4752,6 +5277,7 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4835,6 +5361,18 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result content.Intent
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4845,6 +5383,7 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4930,11 +5469,24 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5020,11 +5572,24 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5096,6 +5661,9 @@ func (p *TelecomServiceProxy) WaitOnHandlers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5203,6 +5771,9 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5278,6 +5849,9 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5349,11 +5923,24 @@ func (p *TelecomServiceProxy) IsInEmergencyCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5447,6 +6034,9 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5518,6 +6108,9 @@ func (p *TelecomServiceProxy) CleanupStuckCalls(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5589,11 +6182,24 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5669,11 +6275,24 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5745,6 +6364,9 @@ func (p *TelecomServiceProxy) ResetCarMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5820,6 +6442,9 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5895,6 +6520,9 @@ func (p *TelecomServiceProxy) RequestLogMark(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5970,6 +6598,9 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6045,6 +6676,9 @@ func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6124,6 +6758,9 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6205,6 +6842,9 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6280,6 +6920,9 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6355,6 +6998,9 @@ func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6448,11 +7094,24 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6558,6 +7217,9 @@ func (p *TelecomServiceProxy) AddCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6747,13 +7409,15 @@ func (s *TelecomServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITelecomServiceShowInCallScreen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_showDialpad, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6764,6 +7428,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowInCallScreen(ctx, _arg_showDialpad)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6773,6 +7438,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceGetDefaultOutgoingPhoneAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uriScheme, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6784,6 +7451,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result androidTelecom.PhoneAccountHandle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultOutgoingPhoneAccount(ctx, _arg_uriScheme)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6797,11 +7465,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetUserSelectedOutgoingPhoneAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result androidTelecom.PhoneAccountHandle
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserSelectedOutgoingPhoneAccount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6815,6 +7486,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceSetUserSelectedOutgoingPhoneAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6828,6 +7501,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetUserSelectedOutgoingPhoneAccount(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6837,6 +7511,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceGetCallCapablePhoneAccounts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_includeDisabledAccounts, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6852,6 +7528,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCallCapablePhoneAccounts(ctx, _arg_includeDisabledAccounts, _arg_acrossProfiles)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6865,6 +7542,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetSelfManagedPhoneAccounts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -6873,6 +7552,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result pm.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSelfManagedPhoneAccounts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6886,6 +7566,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetOwnSelfManagedPhoneAccounts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -6894,6 +7576,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result pm.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOwnSelfManagedPhoneAccounts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6907,6 +7590,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetPhoneAccountsSupportingScheme:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uriScheme, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6915,6 +7600,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhoneAccountsSupportingScheme(ctx, _arg_uriScheme)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6928,11 +7614,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetPhoneAccountsForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result pm.ParceledListSlice
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhoneAccountsForPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6946,6 +7635,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetPhoneAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6963,6 +7654,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result androidTelecom.PhoneAccount
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhoneAccount(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6976,6 +7668,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetRegisteredPhoneAccounts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -6984,6 +7678,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result pm.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRegisteredPhoneAccounts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6997,8 +7692,11 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetAllPhoneAccountsCount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPhoneAccountsCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7009,8 +7707,11 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetAllPhoneAccounts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPhoneAccounts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7024,8 +7725,11 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetAllPhoneAccountHandles:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result pm.ParceledListSlice
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllPhoneAccountHandles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7039,6 +7743,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetSimCallManager:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7047,6 +7753,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result androidTelecom.PhoneAccountHandle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSimCallManager(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7060,6 +7767,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetSimCallManagerForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -7068,6 +7777,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result androidTelecom.PhoneAccountHandle
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSimCallManagerForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7081,6 +7791,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceRegisterPhoneAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_metadata androidTelecom.PhoneAccount
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7097,6 +7809,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterPhoneAccount(ctx, _arg_metadata)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7106,6 +7819,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceUnregisterPhoneAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_account androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7122,6 +7837,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterPhoneAccount(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7131,10 +7847,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceClearAccounts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearAccounts(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7144,6 +7863,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceIsVoiceMailNumber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accountHandle androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7167,6 +7888,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsVoiceMailNumber(ctx, _arg_accountHandle, _arg_number)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7177,6 +7899,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetVoiceMailNumber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accountHandle androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7197,6 +7921,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVoiceMailNumber(ctx, _arg_accountHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7207,6 +7932,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetLine1Number:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accountHandle androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7227,6 +7954,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLine1Number(ctx, _arg_accountHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7237,8 +7965,11 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetDefaultPhoneApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result content.ComponentName
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultPhoneApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7252,11 +7983,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceGetDefaultDialerPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultDialerPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7267,11 +8001,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetDefaultDialerPackageForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDefaultDialerPackageForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7282,11 +8019,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetSystemDialerPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemDialerPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7297,8 +8037,11 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionITelecomServiceDumpCallAnalytics:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result androidTelecom.TelecomAnalytics
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DumpCallAnalytics(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7312,10 +8055,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITelecomServiceSilenceRinger:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SilenceRinger(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7325,6 +8071,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceIsInCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -7333,6 +8081,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInCall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7343,11 +8092,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceHasManageOngoingCallsPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasManageOngoingCallsPermission(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7358,6 +8110,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceIsInManagedCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -7366,6 +8120,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInManagedCall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7376,11 +8131,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceIsRinging:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsRinging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7391,8 +8149,11 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetCallState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCallState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7403,6 +8164,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetCallStateUsingPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -7411,6 +8174,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCallStateUsingPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7421,11 +8185,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITelecomServiceEndCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.EndCall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7436,10 +8203,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceAcceptRingingCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AcceptRingingCall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7449,6 +8219,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceAcceptRingingCallWithVideoState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -7456,6 +8228,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcceptRingingCallWithVideoState(ctx, _arg_videoState)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7465,10 +8238,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceCancelMissedCallsNotification:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CancelMissedCallsNotification(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7478,6 +8254,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceHandlePinMmi:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dialString, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7486,6 +8264,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HandlePinMmi(ctx, _arg_dialString)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7496,6 +8275,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceHandlePinMmiForPhoneAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accountHandle androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7516,6 +8297,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HandlePinMmiForPhoneAccount(ctx, _arg_accountHandle, _arg_dialString)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7526,6 +8308,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetAdnUriForPhoneAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accountHandle androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7543,6 +8327,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result net.Uri
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAdnUriForPhoneAccount(ctx, _arg_accountHandle)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7568,6 +8353,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceIsTtySupported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -7576,6 +8363,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsTtySupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7586,6 +8374,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceGetCurrentTtyMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -7594,6 +8384,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCurrentTtyMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7604,6 +8395,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITelecomServiceAddNewIncomingCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_phoneAccount androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7632,6 +8425,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddNewIncomingCall(ctx, _arg_phoneAccount, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7653,6 +8447,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceAddNewIncomingConference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_phoneAccount androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7681,6 +8477,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddNewIncomingConference(ctx, _arg_phoneAccount, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7702,6 +8499,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceAddNewUnknownCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_phoneAccount androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7727,6 +8526,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddNewUnknownCall(ctx, _arg_phoneAccount, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7748,6 +8548,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceStartConference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_participants []net.Uri
 		{
 			_count, _err := _data.ReadInt32()
@@ -7760,13 +8562,15 @@ func (s *TelecomServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_participants = make([]net.Uri, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_participants[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_participants[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -7788,6 +8592,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartConference(ctx, _arg_participants, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7809,6 +8614,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServicePlaceCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_handle net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7840,6 +8647,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PlaceCall(ctx, _arg_handle, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7861,6 +8669,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceEnablePhoneAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accountHandle androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7878,6 +8688,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.EnablePhoneAccount(ctx, _arg_accountHandle, _arg_isEnabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7888,11 +8699,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceSetDefaultDialer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetDefaultDialer(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7903,7 +8717,10 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceStopBlockSuppression:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopBlockSuppression(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7913,11 +8730,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceCreateManageBlockedNumbersIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		var _result content.Intent
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateManageBlockedNumbersIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7943,11 +8763,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceCreateLaunchEmergencyDialerIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_number, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result content.Intent
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateLaunchEmergencyDialerIntent(ctx, _arg_number)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7973,6 +8796,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceIsIncomingCallPermitted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_phoneAccountHandle androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7990,6 +8815,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsIncomingCallPermitted(ctx, _arg_phoneAccountHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8000,6 +8826,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceIsOutgoingCallPermitted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_phoneAccountHandle androidTelecom.PhoneAccountHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8017,6 +8845,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsOutgoingCallPermitted(ctx, _arg_phoneAccountHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8027,7 +8856,10 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceWaitOnHandlers:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.WaitOnHandlers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8037,6 +8869,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceAcceptHandover:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_srcAddr net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8068,6 +8902,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcceptHandover(ctx, _arg_srcAddr, _arg_videoState, _arg_destAcct)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8089,10 +8924,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestEmergencyPhoneAccountPackageNameFilter(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8102,8 +8940,11 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceIsInEmergencyCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInEmergencyCall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8114,6 +8955,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceHandleCallIntent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent content.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8130,6 +8973,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HandleCallIntent(ctx, _arg_intent, _arg_callingPackageProxy)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8151,7 +8995,10 @@ func (s *TelecomServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceCleanupStuckCalls:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CleanupStuckCalls(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8161,8 +9008,11 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceCleanupOrphanPhoneAccounts:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CleanupOrphanPhoneAccounts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8173,11 +9023,14 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITelecomServiceIsNonUiInCallServiceBound:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsNonUiInCallServiceBound(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8188,7 +9041,10 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceResetCarMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResetCarMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8198,10 +9054,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceSetTestDefaultCallRedirectionApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestDefaultCallRedirectionApp(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8211,10 +9070,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceRequestLogMark:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestLogMark(ctx, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8224,10 +9086,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceSetTestPhoneAcctSuggestionComponent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_flattenedComponentName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestPhoneAcctSuggestionComponent(ctx, _arg_flattenedComponentName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8237,10 +9102,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceSetTestDefaultCallScreeningApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestDefaultCallScreeningApp(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8250,6 +9118,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceAddOrRemoveTestCallCompanionApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8258,6 +9128,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddOrRemoveTestCallCompanionApp(ctx, _arg_packageName, _arg_isAdded)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8267,6 +9138,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceSetSystemDialer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_testComponentName content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8280,6 +9153,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSystemDialer(ctx, _arg_testComponentName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8289,10 +9163,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceSetTestDefaultDialer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestDefaultDialer(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8302,10 +9179,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceSetTestCallDiagnosticService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetTestCallDiagnosticService(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8315,6 +9195,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelecomServiceIsInSelfManagedCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -8339,6 +9221,7 @@ func (s *TelecomServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsInSelfManagedCall(ctx, _arg_packageName, _arg_userHandle, _arg_detectForAllUsers)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8349,6 +9232,8 @@ func (s *TelecomServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITelecomServiceAddCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callAttributes androidTelecom.CallAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8378,6 +9263,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddCall(ctx, _arg_callAttributes, _arg_callback, _arg_callId)
 		_reply := parcel.New()
 		_replyOwned := true

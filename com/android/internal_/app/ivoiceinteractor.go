@@ -170,6 +170,18 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IVoiceInteractorRequest
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -178,6 +190,7 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -313,6 +326,18 @@ func (p *VoiceInteractorProxy) StartPickOption(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IVoiceInteractorRequest
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -321,6 +346,7 @@ func (p *VoiceInteractorProxy) StartPickOption(
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -432,6 +458,18 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IVoiceInteractorRequest
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -440,6 +478,7 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -551,6 +590,18 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IVoiceInteractorRequest
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -559,6 +610,7 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -664,6 +716,18 @@ func (p *VoiceInteractorProxy) StartCommand(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IVoiceInteractorRequest
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -672,6 +736,7 @@ func (p *VoiceInteractorProxy) StartCommand(
 	if _binder != nil {
 		_result = NewVoiceInteractorRequestProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -765,6 +830,18 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []bool
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -783,6 +860,7 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -874,6 +952,9 @@ func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -961,6 +1042,9 @@ func (p *VoiceInteractorProxy) SetKillCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1018,13 +1102,15 @@ func (s *VoiceInteractorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVoiceInteractorStartConfirmation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1064,6 +1150,7 @@ func (s *VoiceInteractorStub) OnTransaction(
 		}
 		var _result IVoiceInteractorRequest
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartConfirmation(ctx, _arg_callback, _arg_prompt, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1088,6 +1175,8 @@ func (s *VoiceInteractorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractorStartPickOption:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1125,13 +1214,15 @@ func (s *VoiceInteractorStub) OnTransaction(
 			if _count >= 0 {
 				_arg_options = make([]types.VoiceInteractorPickOptionRequestOption, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_options[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_options[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1151,6 +1242,7 @@ func (s *VoiceInteractorStub) OnTransaction(
 		}
 		var _result IVoiceInteractorRequest
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartPickOption(ctx, _arg_callback, _arg_prompt, _arg_options, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1175,6 +1267,8 @@ func (s *VoiceInteractorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractorStartCompleteVoice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1214,6 +1308,7 @@ func (s *VoiceInteractorStub) OnTransaction(
 		}
 		var _result IVoiceInteractorRequest
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartCompleteVoice(ctx, _arg_callback, _arg_prompt, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1238,6 +1333,8 @@ func (s *VoiceInteractorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractorStartAbortVoice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1277,6 +1374,7 @@ func (s *VoiceInteractorStub) OnTransaction(
 		}
 		var _result IVoiceInteractorRequest
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartAbortVoice(ctx, _arg_callback, _arg_prompt, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1301,6 +1399,8 @@ func (s *VoiceInteractorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractorStartCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1331,6 +1431,7 @@ func (s *VoiceInteractorStub) OnTransaction(
 			}
 		}
 		var _result IVoiceInteractorRequest
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartCommand(ctx, _arg_callback, _arg_command, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1355,6 +1456,8 @@ func (s *VoiceInteractorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractorSupportsCommands:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
@@ -1379,6 +1482,7 @@ func (s *VoiceInteractorStub) OnTransaction(
 		}
 		var _result []bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SupportsCommands(ctx, _arg_commands)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1396,6 +1500,8 @@ func (s *VoiceInteractorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractorNotifyDirectActionsChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1408,6 +1514,7 @@ func (s *VoiceInteractorStub) OnTransaction(
 			}
 			_arg_assistToken = _assistTokenBinder
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyDirectActionsChanged(ctx, _arg_taskId, _arg_assistToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1429,6 +1536,8 @@ func (s *VoiceInteractorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractorSetKillCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.ICancellationSignal
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1440,6 +1549,7 @@ func (s *VoiceInteractorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetKillCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

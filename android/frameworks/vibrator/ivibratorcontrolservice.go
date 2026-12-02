@@ -483,13 +483,15 @@ func (s *VibratorControlServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVibratorControlServiceRegisterVibratorController:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_controller IVibratorController
 		{
 			_controllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -501,9 +503,12 @@ func (s *VibratorControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterVibratorController(ctx, _arg_controller)
 		return nil, _err
 	case TransactionIVibratorControlServiceUnregisterVibratorController:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_controller IVibratorController
 		{
 			_controllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -515,9 +520,12 @@ func (s *VibratorControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterVibratorController(ctx, _arg_controller)
 		return nil, _err
 	case TransactionIVibratorControlServiceSetVibrationParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_params []VibrationParam
 		{
 			_count, _err := _data.ReadInt32()
@@ -530,13 +538,15 @@ func (s *VibratorControlServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_params = make([]VibrationParam, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_params[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_params[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -553,9 +563,12 @@ func (s *VibratorControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetVibrationParams(ctx, _arg_params, _arg_token)
 		return nil, _err
 	case TransactionIVibratorControlServiceClearVibrationParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_typesMask, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -570,9 +583,12 @@ func (s *VibratorControlServiceStub) OnTransaction(
 				_arg_token = NewVibratorControllerProxy(_tokenBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearVibrationParams(ctx, _arg_typesMask, _arg_token)
 		return nil, _err
 	case TransactionIVibratorControlServiceOnRequestVibrationParamsComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_requestToken binder.IBinder
 		{
 			_requestTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -593,19 +609,22 @@ func (s *VibratorControlServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_result = make([]VibrationParam, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_result[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_result[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestVibrationParamsComplete(ctx, _arg_requestToken, _arg_result)
 		return nil, _err
 	default:

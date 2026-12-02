@@ -1353,20 +1353,25 @@ func (s *RadioDataStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioDataAllocatePduSessionId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AllocatePduSessionId(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioDataCancelHandover:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1375,9 +1380,12 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelHandover(ctx, _arg_serial, _arg_callId)
 		return nil, _err
 	case TransactionIRadioDataDeactivateDataCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1391,23 +1399,32 @@ func (s *RadioDataStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_reason := DataRequestReason(_raw_reason)
+		_decodeScope.Commit()
 		_err = s.Impl.DeactivateDataCall(ctx, _arg_serial, _arg_cid, _arg_reason)
 		return nil, _err
 	case TransactionIRadioDataGetDataCallList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetDataCallList(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioDataGetSlicingConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetSlicingConfig(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioDataReleasePduSessionId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1416,13 +1433,19 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleasePduSessionId(ctx, _arg_serial, _arg_id)
 		return nil, _err
 	case TransactionIRadioDataResponseAcknowledgement:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioDataSetDataAllowed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1431,9 +1454,12 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDataAllowed(ctx, _arg_serial, _arg_allow)
 		return nil, _err
 	case TransactionIRadioDataSetDataProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1450,21 +1476,26 @@ func (s *RadioDataStub) OnTransaction(
 			if _count >= 0 {
 				_arg_profiles = make([]DataProfileInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_profiles[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_profiles[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDataProfile(ctx, _arg_serial, _arg_profiles)
 		return nil, _err
 	case TransactionIRadioDataSetDataThrottling:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1478,9 +1509,12 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDataThrottling(ctx, _arg_serial, _arg_dataThrottlingAction, _arg_completionDurationMillis)
 		return nil, _err
 	case TransactionIRadioDataSetInitialAttachApn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1498,9 +1532,12 @@ func (s *RadioDataStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetInitialAttachApn(ctx, _arg_serial, _arg_dataProfileInfo)
 		return nil, _err
 	case TransactionIRadioDataSetResponseFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_radioDataResponse IRadioDataResponse
 		{
 			_radioDataResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1522,9 +1559,12 @@ func (s *RadioDataStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioDataResponse, _arg_radioDataIndication)
 		return nil, _err
 	case TransactionIRadioDataSetupDataCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1567,13 +1607,15 @@ func (s *RadioDataStub) OnTransaction(
 			if _count >= 0 {
 				_arg_addresses = make([]LinkAddress, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_addresses[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_addresses[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1619,9 +1661,12 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetupDataCall(ctx, _arg_serial, _arg_accessNetwork, _arg_dataProfileInfo, _arg_roamingAllowed, _arg_reason, _arg_addresses, _arg_dnses, _arg_pduSessionId, _arg_sliceInfo, _arg_matchAllRuleAllowed)
 		return nil, _err
 	case TransactionIRadioDataStartHandover:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1630,9 +1675,12 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartHandover(ctx, _arg_serial, _arg_callId)
 		return nil, _err
 	case TransactionIRadioDataStartKeepalive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1649,9 +1697,12 @@ func (s *RadioDataStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartKeepalive(ctx, _arg_serial, _arg_keepalive)
 		return nil, _err
 	case TransactionIRadioDataStopKeepalive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1660,6 +1711,7 @@ func (s *RadioDataStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopKeepalive(ctx, _arg_serial, _arg_sessionHandle)
 		return nil, _err
 	default:

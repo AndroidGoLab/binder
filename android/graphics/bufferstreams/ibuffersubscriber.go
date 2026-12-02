@@ -427,13 +427,15 @@ func (s *BufferSubscriberStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBufferSubscriberOnSubscribe:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_subscription IBufferSubscription
 		{
 			_subscriptionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -445,9 +447,12 @@ func (s *BufferSubscriberStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSubscribe(ctx, _arg_subscription)
 		return nil, _err
 	case TransactionIBufferSubscriberOnBufferCacheUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_update BufferCacheUpdate
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -461,9 +466,12 @@ func (s *BufferSubscriberStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBufferCacheUpdate(ctx, _arg_update)
 		return nil, _err
 	case TransactionIBufferSubscriberOnNext:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_frame Frame
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -477,14 +485,21 @@ func (s *BufferSubscriberStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNext(ctx, _arg_frame)
 		return nil, _err
 	case TransactionIBufferSubscriberOnError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnError(ctx)
 		return nil, _err
 	case TransactionIBufferSubscriberOnComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnComplete(ctx)
 		return nil, _err
 	default:

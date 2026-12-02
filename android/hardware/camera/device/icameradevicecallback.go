@@ -136,6 +136,9 @@ func (p *CameraDeviceCallbackProxy) Notify(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -227,6 +230,9 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -322,6 +328,20 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outBuffers, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result BufferRequestStatus
+		_result = _zero_result
+		var _zero_outBuffers []StreamBufferRet
+		_outBuffers = _zero_outBuffers
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -339,11 +359,16 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 		if _outCount0 >= 0 {
 			_outBuffers = make([]StreamBufferRet, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _outBuffers, _err
-				}
-				if _err = _outBuffers[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _outBuffers, _err
+				{
+					_present, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _outBuffers, _err
+					}
+					if _present != 0 {
+						if _err = _outBuffers[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outBuffers, _err
+						}
+					}
 				}
 			}
 		} else {
@@ -363,11 +388,16 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 				if _outCount1 >= 0 {
 					_outBuffers = make([]StreamBufferRet, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _outBuffers, _err
-						}
-						if _err = _outBuffers[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _outBuffers, _err
+						{
+							_present, _err := _reply.ReadInt32()
+							if _err != nil {
+								return _result, _outBuffers, _err
+							}
+							if _present != 0 {
+								if _err = _outBuffers[_i].UnmarshalParcel(_reply); _err != nil {
+									return _result, _outBuffers, _err
+								}
+							}
 						}
 					}
 				} else {
@@ -376,6 +406,7 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outBuffers, nil
 }
@@ -467,6 +498,9 @@ func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -516,13 +550,15 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICameraDeviceCallbackNotify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_msgs []NotifyMsg
 		{
 			_count, _err := _data.ReadInt32()
@@ -535,19 +571,22 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_msgs = make([]NotifyMsg, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_msgs[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_msgs[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Notify(ctx, _arg_msgs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -557,6 +596,8 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceCallbackProcessCaptureResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_results []CaptureResult
 		{
 			_count, _err := _data.ReadInt32()
@@ -569,19 +610,22 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_results = make([]CaptureResult, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_results[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_results[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProcessCaptureResult(ctx, _arg_results)
 		_reply := parcel.New()
 		if _err != nil {
@@ -591,6 +635,8 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceCallbackRequestStreamBuffers:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_bufReqs []BufferRequest
 		{
 			_count, _err := _data.ReadInt32()
@@ -603,13 +649,15 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_bufReqs = make([]BufferRequest, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_bufReqs[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_bufReqs[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -629,6 +677,7 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 		var _result BufferRequestStatus
 		var _arg_buffers []StreamBufferRet
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_buffers, _err = s.Impl.RequestStreamBuffers(ctx, _arg_bufReqs, _arg_buffersLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -648,6 +697,8 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceCallbackReturnStreamBuffers:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_buffers []StreamBuffer
 		{
 			_count, _err := _data.ReadInt32()
@@ -660,19 +711,22 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_buffers = make([]StreamBuffer, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_buffers[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_buffers[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReturnStreamBuffers(ctx, _arg_buffers)
 		_reply := parcel.New()
 		if _err != nil {

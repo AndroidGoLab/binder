@@ -496,13 +496,15 @@ func (s *BluetoothCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBluetoothCallbackOnBluetoothStateChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_prevState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -511,23 +513,32 @@ func (s *BluetoothCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBluetoothStateChange(ctx, _arg_prevState, _arg_newState)
 		return nil, _err
 	case TransactionIBluetoothCallbackOnAdapterNameChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdapterNameChange(ctx, _arg_name)
 		return nil, _err
 	case TransactionIBluetoothCallbackOnAdapterAddressChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_address, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdapterAddressChange(ctx, _arg_address)
 		return nil, _err
 	case TransactionIBluetoothCallbackSetAdapterServiceBinder:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_adapterServiceBinder binder.IBinder
 		{
 			_adapterServiceBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -537,20 +548,27 @@ func (s *BluetoothCallbackStub) OnTransaction(
 			_arg_adapterServiceBinder = _adapterServiceBinderBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetAdapterServiceBinder(ctx, _arg_adapterServiceBinder)
 		return nil, _err
 	case TransactionIBluetoothCallbackOnMediaProfileConnectionChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnMediaProfileConnectionChange(ctx, _arg_connected)
 		return nil, _err
 	case TransactionIBluetoothCallbackOnWatchConnectionChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnWatchConnectionChange(ctx, _arg_connected)
 		return nil, _err
 	default:

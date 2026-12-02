@@ -3591,13 +3591,15 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIConnectionServiceAdapterHandleCreateConnectionComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3638,9 +3640,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HandleCreateConnectionComplete(ctx, _arg_callId, _arg_request, _arg_connection, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterHandleCreateConferenceComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3681,9 +3686,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HandleCreateConferenceComplete(ctx, _arg_callId, _arg_request, _arg_connection, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3700,9 +3708,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetActive(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetRinging:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3719,9 +3730,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRinging(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetDialing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3738,9 +3752,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDialing(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetPulling:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3757,9 +3774,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPulling(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3788,9 +3808,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDisconnected(ctx, _arg_callId, _arg_disconnectCause, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetOnHold:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3807,9 +3830,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetOnHold(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetRingbackRequested:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3830,9 +3856,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRingbackRequested(ctx, _arg_callId, _arg_ringing, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConnectionCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3853,9 +3882,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetConnectionCapabilities(ctx, _arg_callId, _arg_connectionCapabilities, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConnectionProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3876,9 +3908,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetConnectionProperties(ctx, _arg_callId, _arg_connectionProperties, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetIsConferenced:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3899,9 +3934,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetIsConferenced(ctx, _arg_callId, _arg_conferenceCallId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConferenceMergeFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3918,9 +3956,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetConferenceMergeFailed(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterAddConferenceCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3949,9 +3990,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddConferenceCall(ctx, _arg_callId, _arg_conference, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterRemoveCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3968,9 +4012,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveCall(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnPostDialWait:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -3991,9 +4038,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPostDialWait(ctx, _arg_callId, _arg_remaining, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnPostDialChar:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4015,9 +4065,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPostDialChar(ctx, _arg_callId, _arg_nextChar, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterQueryRemoteConnectionServices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback RemoteServiceCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -4044,9 +4097,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.QueryRemoteConnectionServices(ctx, _arg_callback, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetVideoProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4073,9 +4129,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVideoProvider(ctx, _arg_callId, _arg_videoProvider, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetVideoState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4096,9 +4155,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetVideoState(ctx, _arg_callId, _arg_videoState, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetIsVoipAudioMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4119,9 +4181,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetIsVoipAudioMode(ctx, _arg_callId, _arg_isVoip, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetStatusHints:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4150,9 +4215,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStatusHints(ctx, _arg_callId, _arg_statusHints, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4185,9 +4253,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAddress(ctx, _arg_callId, _arg_address, _arg_presentation, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetCallerDisplayName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4212,9 +4283,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallerDisplayName(ctx, _arg_callId, _arg_callerDisplayName, _arg_presentation, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConferenceableConnections:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4250,9 +4324,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetConferenceableConnections(ctx, _arg_callId, _arg_conferenceableCallIds, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterAddExistingConnection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4281,9 +4358,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddExistingConnection(ctx, _arg_callId, _arg_connection, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterPutExtras:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4312,9 +4392,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PutExtras(ctx, _arg_callId, _arg_extras, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterRemoveExtras:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4350,9 +4433,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveExtras(ctx, _arg_callId, _arg_keys, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetAudioRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4377,9 +4463,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAudioRoute(ctx, _arg_callId, _arg_audioRoute, _arg_bluetoothAddress, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterRequestCallEndpointChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4420,9 +4509,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCallEndpointChange(ctx, _arg_callId, _arg_endpoint, _arg_callback, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnConnectionEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4455,9 +4547,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectionEvent(ctx, _arg_callId, _arg_event, _arg_extras, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnRttInitiationSuccess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4474,9 +4569,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRttInitiationSuccess(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnRttInitiationFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4497,9 +4595,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRttInitiationFailure(ctx, _arg_callId, _arg_reason, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnRttSessionRemotelyTerminated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4516,9 +4617,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRttSessionRemotelyTerminated(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnRemoteRttRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4535,9 +4639,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRemoteRttRequest(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnPhoneAccountChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4566,9 +4673,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPhoneAccountChanged(ctx, _arg_callId, _arg_pHandle, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnConnectionServiceFocusReleased:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionInfo Logging.SessionInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4582,9 +4692,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnectionServiceFocusReleased(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterResetConnectionTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callIdi, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4601,9 +4714,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetConnectionTime(ctx, _arg_callIdi, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConferenceState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4624,9 +4740,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetConferenceState(ctx, _arg_callId, _arg_isConference, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetCallDirection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4647,9 +4766,12 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallDirection(ctx, _arg_callId, _arg_direction, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterQueryLocation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4686,6 +4808,7 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.QueryLocation(ctx, _arg_callId, _arg_timeoutMillis, _arg_provider, _arg_callback, _arg_sessionInfo)
 		return nil, _err
 	default:

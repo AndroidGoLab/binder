@@ -152,6 +152,9 @@ func (p *CasProxy) CloseSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -223,11 +226,24 @@ func (p *CasProxy) OpenSessionDefault(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -307,11 +323,24 @@ func (p *CasProxy) OpenSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -407,6 +436,9 @@ func (p *CasProxy) ProcessEcm(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -490,6 +522,9 @@ func (p *CasProxy) ProcessEmm(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -565,6 +600,9 @@ func (p *CasProxy) Provision(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -652,6 +690,9 @@ func (p *CasProxy) RefreshEntitlements(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -723,6 +764,9 @@ func (p *CasProxy) Release(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -814,6 +858,9 @@ func (p *CasProxy) SendEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -917,6 +964,9 @@ func (p *CasProxy) SendSessionEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1000,6 +1050,9 @@ func (p *CasProxy) SetPrivateData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1095,6 +1148,9 @@ func (p *CasProxy) SetSessionPrivateData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1160,13 +1216,15 @@ func (s *CasStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICasCloseSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1176,6 +1234,7 @@ func (s *CasStub) OnTransaction(
 			_arg_sessionId = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CloseSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1185,8 +1244,11 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasOpenSessionDefault:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenSessionDefault(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1201,6 +1263,8 @@ func (s *CasStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICasOpenSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_intent, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1212,6 +1276,7 @@ func (s *CasStub) OnTransaction(
 		}
 		_arg_mode := ScramblingMode(_raw_mode)
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenSession(ctx, _arg_intent, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1226,6 +1291,8 @@ func (s *CasStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICasProcessEcm:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1243,6 +1310,7 @@ func (s *CasStub) OnTransaction(
 			_arg_ecm = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProcessEcm(ctx, _arg_sessionId, _arg_ecm)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1252,6 +1320,8 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasProcessEmm:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_emm []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1261,6 +1331,7 @@ func (s *CasStub) OnTransaction(
 			_arg_emm = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProcessEmm(ctx, _arg_emm)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1270,10 +1341,13 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasProvision:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_provisionString, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Provision(ctx, _arg_provisionString)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1283,6 +1357,8 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasRefreshEntitlements:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_refreshType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1295,6 +1371,7 @@ func (s *CasStub) OnTransaction(
 			}
 			_arg_refreshData = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RefreshEntitlements(ctx, _arg_refreshType, _arg_refreshData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1304,7 +1381,10 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasRelease:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1314,6 +1394,8 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasSendEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_event, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1330,6 +1412,7 @@ func (s *CasStub) OnTransaction(
 			}
 			_arg_eventData = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendEvent(ctx, _arg_event, _arg_arg, _arg_eventData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1339,6 +1422,8 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasSendSessionEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1363,6 +1448,7 @@ func (s *CasStub) OnTransaction(
 			}
 			_arg_eventData = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendSessionEvent(ctx, _arg_sessionId, _arg_event, _arg_arg, _arg_eventData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1372,6 +1458,8 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasSetPrivateData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pvtData []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1381,6 +1469,7 @@ func (s *CasStub) OnTransaction(
 			_arg_pvtData = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetPrivateData(ctx, _arg_pvtData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1390,6 +1479,8 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasSetSessionPrivateData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1407,6 +1498,7 @@ func (s *CasStub) OnTransaction(
 			_arg_pvtData = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSessionPrivateData(ctx, _arg_sessionId, _arg_pvtData)
 		_reply := parcel.New()
 		if _err != nil {

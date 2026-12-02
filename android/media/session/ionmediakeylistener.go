@@ -161,13 +161,15 @@ func (s *OnMediaKeyListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOnMediaKeyListenerOnMediaKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event view.KeyEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -193,6 +195,7 @@ func (s *OnMediaKeyListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnMediaKey(ctx, _arg_event, _arg_result)
 		return nil, _err
 	default:

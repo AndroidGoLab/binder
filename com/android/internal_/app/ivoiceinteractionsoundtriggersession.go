@@ -126,6 +126,18 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result soundtrigger.SoundTriggerModuleProperties
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -136,6 +148,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -245,11 +258,24 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -341,11 +367,24 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -429,11 +468,24 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -513,11 +565,24 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -597,6 +662,18 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result soundtrigger.SoundTriggerModelParamRange
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -607,6 +684,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -678,6 +756,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) Detach(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -733,15 +814,18 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVoiceInteractionSoundTriggerSessionGetDspModuleProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result soundtrigger.SoundTriggerModuleProperties
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDspModuleProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -755,6 +839,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractionSoundTriggerSessionStartRecognition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyphraseId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -790,6 +876,7 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartRecognition(ctx, _arg_keyphraseId, _arg_bcp47Locale, _arg_callback, _arg_recognitionConfig, _arg_runInBatterySaver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -812,6 +899,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionSoundTriggerSessionStopRecognition:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyphraseId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -827,6 +916,7 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StopRecognition(ctx, _arg_keyphraseId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -849,6 +939,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionSoundTriggerSessionSetParameter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyphraseId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -863,6 +955,7 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetParameter(ctx, _arg_keyphraseId, _arg_modelParam, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -873,6 +966,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionSoundTriggerSessionGetParameter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyphraseId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -883,6 +978,7 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		_arg_modelParam := soundtrigger.ModelParams(_raw_modelParam)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetParameter(ctx, _arg_keyphraseId, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
@@ -893,6 +989,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionSoundTriggerSessionQueryParameter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_keyphraseId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -903,6 +1001,7 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		_arg_modelParam := soundtrigger.ModelParams(_raw_modelParam)
 		var _result soundtrigger.SoundTriggerModelParamRange
+		_decodeScope.Commit()
 		_result, _err = s.Impl.QueryParameter(ctx, _arg_keyphraseId, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
@@ -916,7 +1015,10 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractionSoundTriggerSessionDetach:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Detach(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -420,13 +420,15 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIDisplayHashingServiceGenerateDisplayHash:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_salt []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -475,9 +477,12 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GenerateDisplayHash(ctx, _arg_salt, _arg_buffer, _arg_bounds, _arg_hashAlgorithm, _arg_callback)
 		return nil, _err
 	case TransactionIDisplayHashingServiceVerifyDisplayHash:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_salt []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -511,9 +516,12 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.VerifyDisplayHash(ctx, _arg_salt, _arg_displayHash, _arg_callback)
 		return nil, _err
 	case TransactionIDisplayHashingServiceGetDisplayHashAlgorithms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -527,9 +535,12 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetDisplayHashAlgorithms(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIDisplayHashingServiceGetIntervalBetweenRequestsMillis:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -543,6 +554,7 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetIntervalBetweenRequestsMillis(ctx, _arg_callback)
 		return nil, _err
 	default:

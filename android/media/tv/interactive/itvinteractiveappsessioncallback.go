@@ -2377,13 +2377,15 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITvInteractiveAppSessionCallbackOnSessionCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_session ITvInteractiveAppSession
 		{
 			_sessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2395,9 +2397,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionCreated(ctx, _arg_session)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnLayoutSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_left, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2414,9 +2419,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnLayoutSurface(ctx, _arg_left, _arg_top, _arg_right, _arg_bottom)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnBroadcastInfoRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request tv.BroadcastInfoRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2430,16 +2438,22 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBroadcastInfoRequest(ctx, _arg_request)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRemoveBroadcastInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRemoveBroadcastInfo(ctx, _arg_id)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnSessionStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2448,9 +2462,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionStateChanged(ctx, _arg_state, _arg_err)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnBiInteractiveAppCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_biIAppUri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2467,16 +2484,22 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBiInteractiveAppCreated(ctx, _arg_biIAppUri, _arg_biIAppId)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnTeletextAppStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTeletextAppStateChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnAdBufferReady:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_buffer tv.AdBuffer
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2490,9 +2513,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdBufferReady(ctx, _arg_buffer)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnCommandRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2509,9 +2535,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCommandRequest(ctx, _arg_cmdType, _arg_parameters)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnTimeShiftCommandRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmdType, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2528,9 +2557,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTimeShiftCommandRequest(ctx, _arg_cmdType, _arg_parameters)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnSetVideoBounds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_rect graphics.Rect
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2544,45 +2576,75 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetVideoBounds(ctx, _arg_rect)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestCurrentVideoBounds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentVideoBounds(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestCurrentChannelUri:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentChannelUri(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestCurrentChannelLcn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentChannelLcn(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestStreamVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestStreamVolume(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestTrackInfoList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestTrackInfoList(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestCurrentTvInputId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCurrentTvInputId(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestTimeShiftMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestTimeShiftMode(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestAvailableSpeeds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestAvailableSpeeds(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestSelectedTrackInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestSelectedTrackInfo(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestStartRecording:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2599,16 +2661,22 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestStartRecording(ctx, _arg_requestId, _arg_programUri)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestStopRecording:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestStopRecording(ctx, _arg_recordingId)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestScheduleRecording:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2653,9 +2721,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestScheduleRecording(ctx, _arg_requestId, _arg_inputId, _arg_channelUri, _arg_programUri, _arg_params)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestScheduleRecording2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2700,9 +2771,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestScheduleRecording2(ctx, _arg_requestId, _arg_inputId, _arg_channelUri, _arg_start, _arg_duration, _arg_repeat, _arg_params)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnSetTvRecordingInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2719,23 +2793,32 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSetTvRecordingInfo(ctx, _arg_recordingId, _arg_recordingInfo)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestTvRecordingInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestTvRecordingInfo(ctx, _arg_recordingId)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestTvRecordingInfoList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestTvRecordingInfoList(ctx, _arg_type_)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestSigning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2756,9 +2839,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestSigning(ctx, _arg_id, _arg_algorithm, _arg_alias, _arg_data)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestSigning2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2783,9 +2869,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestSigning2(ctx, _arg_id, _arg_algorithm, _arg_host, _arg_port, _arg_data)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestCertificate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_host, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -2794,9 +2883,12 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRequestCertificate(ctx, _arg_host, _arg_port)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnAdRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request tv.AdRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2810,6 +2902,7 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAdRequest(ctx, _arg_request)
 		return nil, _err
 	default:

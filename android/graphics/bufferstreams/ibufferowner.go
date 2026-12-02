@@ -155,22 +155,25 @@ func (s *BufferOwnerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBufferOwnerOnBufferReleased:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bufferId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
-		_raw_releaseFence, _err := _data.ReadParcelFileDescriptor()
+		_raw_releaseFence, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_releaseFence := &_raw_releaseFence
+		_decodeScope.Commit()
 		_err = s.Impl.OnBufferReleased(ctx, _arg_bufferId, _arg_releaseFence)
 		return nil, _err
 	default:

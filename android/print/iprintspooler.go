@@ -1410,17 +1410,22 @@ func (s *PrintSpoolerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPrintSpoolerRemoveObsoletePrintJobs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveObsoletePrintJobs(ctx)
 		return nil, _err
 	case TransactionIPrintSpoolerGetPrintJobInfos:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IPrintSpoolerCallbacks
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1455,9 +1460,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetPrintJobInfos(ctx, _arg_callback, _arg_componentName, _arg_state, _arg_appId, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerGetPrintJobInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1488,9 +1496,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetPrintJobInfo(ctx, _arg_printJobId, _arg_callback, _arg_appId, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerCreatePrintJob:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJob PrintJobInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1504,9 +1515,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreatePrintJob(ctx, _arg_printJob)
 		return nil, _err
 	case TransactionIPrintSpoolerSetPrintJobState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1541,9 +1555,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPrintJobState(ctx, _arg_printJobId, _arg_status, _arg_stateReason, _arg_callback, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerSetProgress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1560,9 +1577,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetProgress(ctx, _arg_printJobId, _arg_progress)
 		return nil, _err
 	case TransactionIPrintSpoolerSetStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1579,9 +1599,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStatus(ctx, _arg_printJobId, _arg_status)
 		return nil, _err
 	case TransactionIPrintSpoolerSetStatusRes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1602,9 +1625,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStatusRes(ctx, _arg_printJobId, _arg_status, _arg_appPackageName)
 		return nil, _err
 	case TransactionIPrintSpoolerOnCustomPrinterIconLoaded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printerId PrinterId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1643,9 +1669,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnCustomPrinterIconLoaded(ctx, _arg_printerId, _arg_icon, _arg_callbacks, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerGetCustomPrinterIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printerId PrinterId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1672,9 +1701,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetCustomPrinterIcon(ctx, _arg_printerId, _arg_callbacks, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerClearCustomPrinterIconCache:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callbacks IPrintSpoolerCallbacks
 		{
 			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1689,9 +1721,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearCustomPrinterIconCache(ctx, _arg_callbacks, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerSetPrintJobTag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1722,10 +1757,13 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPrintJobTag(ctx, _arg_printJobId, _arg_tag, _arg_callback, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintSpoolerWritePrintJobData:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -1741,9 +1779,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.WritePrintJobData(ctx, _arg_fd, _arg_printJobId)
 		return nil, _err
 	case TransactionIPrintSpoolerSetClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IPrintSpoolerClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1755,9 +1796,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetClient(ctx, _arg_client)
 		return nil, _err
 	case TransactionIPrintSpoolerSetPrintJobCancelling:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1774,9 +1818,12 @@ func (s *PrintSpoolerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPrintJobCancelling(ctx, _arg_printJobId, _arg_cancelling)
 		return nil, _err
 	case TransactionIPrintSpoolerPruneApprovedPrintServices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_servicesToKeep []content.ComponentName
 		{
 			_count, _err := _data.ReadInt32()
@@ -1789,19 +1836,22 @@ func (s *PrintSpoolerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_servicesToKeep = make([]content.ComponentName, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_servicesToKeep[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_servicesToKeep[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PruneApprovedPrintServices(ctx, _arg_servicesToKeep)
 		return nil, _err
 	default:

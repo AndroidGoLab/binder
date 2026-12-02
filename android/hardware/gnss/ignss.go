@@ -206,6 +206,9 @@ func (p *GnssProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -277,6 +280,9 @@ func (p *GnssProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -356,6 +362,18 @@ func (p *GnssProxy) GetExtensionPsds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGnssPsds
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -364,6 +382,7 @@ func (p *GnssProxy) GetExtensionPsds(
 	if _binder != nil {
 		_result = NewGnssPsdsProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -443,6 +462,18 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGnssConfiguration
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -451,6 +482,7 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 	if _binder != nil {
 		_result = NewGnssConfigurationProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -530,6 +562,18 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGnssMeasurementInterface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -538,6 +582,7 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 	if _binder != nil {
 		_result = NewGnssMeasurementInterfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -617,6 +662,18 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGnssPowerIndication
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -625,6 +682,7 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 	if _binder != nil {
 		_result = NewGnssPowerIndicationProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -704,6 +762,18 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGnssBatching
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -712,6 +782,7 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 	if _binder != nil {
 		_result = NewGnssBatchingProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -791,6 +862,18 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGnssGeofence
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -799,6 +882,7 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 	if _binder != nil {
 		_result = NewGnssGeofenceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -878,6 +962,18 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGnssNavigationMessageInterface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -886,6 +982,7 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 	if _binder != nil {
 		_result = NewGnssNavigationMessageInterfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -965,6 +1062,18 @@ func (p *GnssProxy) GetExtensionAGnss(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IAGnss
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -973,6 +1082,7 @@ func (p *GnssProxy) GetExtensionAGnss(
 	if _binder != nil {
 		_result = NewAGnssProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1052,6 +1162,18 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IAGnssRil
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1060,6 +1182,7 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 	if _binder != nil {
 		_result = NewAGnssRilProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1139,6 +1262,18 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGnssDebug
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1147,6 +1282,7 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 	if _binder != nil {
 		_result = NewGnssDebugProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1226,6 +1362,18 @@ func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result visibility_control.IGnssVisibilityControl
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1234,6 +1382,7 @@ func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 	if _binder != nil {
 		_result = visibility_control.NewGnssVisibilityControlProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1305,6 +1454,9 @@ func (p *GnssProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1376,6 +1528,9 @@ func (p *GnssProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1459,6 +1614,9 @@ func (p *GnssProxy) InjectTime(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1540,6 +1698,9 @@ func (p *GnssProxy) InjectLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1621,6 +1782,9 @@ func (p *GnssProxy) InjectBestLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1696,6 +1860,9 @@ func (p *GnssProxy) DeleteAidingData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1777,6 +1944,9 @@ func (p *GnssProxy) SetPositionMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1856,6 +2026,18 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IGnssAntennaInfo
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1864,6 +2046,7 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 	if _binder != nil {
 		_result = NewGnssAntennaInfoProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1943,6 +2126,18 @@ func (p *GnssProxy) GetExtensionMeasurementCorrections(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result measurement_corrections.IMeasurementCorrectionsInterface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1951,6 +2146,7 @@ func (p *GnssProxy) GetExtensionMeasurementCorrections(
 	if _binder != nil {
 		_result = measurement_corrections.NewMeasurementCorrectionsInterfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2022,6 +2218,9 @@ func (p *GnssProxy) StartSvStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2093,6 +2292,9 @@ func (p *GnssProxy) StopSvStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2164,6 +2366,9 @@ func (p *GnssProxy) StartNmea(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2235,6 +2440,9 @@ func (p *GnssProxy) StopNmea(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2328,13 +2536,15 @@ func (s *GnssStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGnssSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IGnssCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -2346,6 +2556,7 @@ func (s *GnssStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2367,7 +2578,10 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2377,8 +2591,11 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGetExtensionPsds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssPsds
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionPsds(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2403,8 +2620,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssConfiguration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssConfiguration
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssConfiguration(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2429,8 +2649,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssMeasurement:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssMeasurementInterface
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssMeasurement(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2455,8 +2678,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssPowerIndication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssPowerIndication
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssPowerIndication(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2481,8 +2707,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssBatching:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssBatching
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssBatching(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2507,8 +2736,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssGeofence:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssGeofence
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssGeofence(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2533,8 +2765,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssNavigationMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssNavigationMessageInterface
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssNavigationMessage(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2559,8 +2794,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionAGnss:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IAGnss
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionAGnss(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2585,8 +2823,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionAGnssRil:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IAGnssRil
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionAGnssRil(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2611,8 +2852,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssDebug:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssDebug
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssDebug(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2637,8 +2881,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssVisibilityControl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result visibility_control.IGnssVisibilityControl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssVisibilityControl(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2663,7 +2910,10 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2673,7 +2923,10 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2683,6 +2936,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssInjectTime:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeMs, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -2695,6 +2950,7 @@ func (s *GnssStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InjectTime(ctx, _arg_timeMs, _arg_timeReferenceMs, _arg_uncertaintyMs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2704,6 +2960,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssInjectLocation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_location GnssLocation
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2717,6 +2975,7 @@ func (s *GnssStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InjectLocation(ctx, _arg_location)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2726,6 +2985,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssInjectBestLocation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_location GnssLocation
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2739,6 +3000,7 @@ func (s *GnssStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InjectBestLocation(ctx, _arg_location)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2748,11 +3010,14 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssDeleteAidingData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_aidingDataFlags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_aidingDataFlags := IGnssGnssAidingData(_raw_aidingDataFlags)
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteAidingData(ctx, _arg_aidingDataFlags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2762,6 +3027,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssSetPositionMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_options IGnssPositionModeOptions
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2775,6 +3042,7 @@ func (s *GnssStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetPositionMode(ctx, _arg_options)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2784,8 +3052,11 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssAntennaInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IGnssAntennaInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionGnssAntennaInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2810,8 +3081,11 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionMeasurementCorrections:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result measurement_corrections.IMeasurementCorrectionsInterface
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtensionMeasurementCorrections(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2836,7 +3110,10 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssStartSvStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartSvStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2846,7 +3123,10 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStopSvStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopSvStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2856,7 +3136,10 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStartNmea:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartNmea(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2866,7 +3149,10 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStopNmea:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopNmea(ctx)
 		_reply := parcel.New()
 		if _err != nil {

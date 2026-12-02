@@ -735,41 +735,55 @@ func (s *RadioConfigStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioConfigGetHalDeviceCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetHalDeviceCapabilities(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioConfigGetNumOfLiveModems:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetNumOfLiveModems(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioConfigGetPhoneCapability:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetPhoneCapability(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioConfigGetSimSlotsStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetSimSlotsStatus(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioConfigSetNumOfLiveModems:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -778,9 +792,12 @@ func (s *RadioConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNumOfLiveModems(ctx, _arg_serial, _arg_numOfLiveModems)
 		return nil, _err
 	case TransactionIRadioConfigSetPreferredDataModem:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -789,9 +806,12 @@ func (s *RadioConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPreferredDataModem(ctx, _arg_serial, _arg_modemId)
 		return nil, _err
 	case TransactionIRadioConfigSetResponseFunctions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_radioConfigResponse IRadioConfigResponse
 		{
 			_radioConfigResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -813,9 +833,12 @@ func (s *RadioConfigStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioConfigResponse, _arg_radioConfigIndication)
 		return nil, _err
 	case TransactionIRadioConfigSetSimSlotsMapping:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -832,25 +855,31 @@ func (s *RadioConfigStub) OnTransaction(
 			if _count >= 0 {
 				_arg_slotMap = make([]SlotPortMapping, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_slotMap[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_slotMap[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSimSlotsMapping(ctx, _arg_serial, _arg_slotMap)
 		return nil, _err
 	case TransactionIRadioConfigGetSimultaneousCallingSupport:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_serial, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetSimultaneousCallingSupport(ctx, _arg_serial)
 		return nil, _err
 	default:

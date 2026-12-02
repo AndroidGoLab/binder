@@ -117,6 +117,9 @@ func (p *ApplicationStartInfoCompleteListenerProxy) OnApplicationStartInfoComple
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -160,13 +163,15 @@ func (s *ApplicationStartInfoCompleteListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_applicationStartInfo ApplicationStartInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -180,6 +185,7 @@ func (s *ApplicationStartInfoCompleteListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnApplicationStartInfoComplete(ctx, _arg_applicationStartInfo)
 		_reply := parcel.New()
 		if _err != nil {

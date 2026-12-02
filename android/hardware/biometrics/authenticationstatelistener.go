@@ -437,24 +437,32 @@ func (s *AuthenticationStateListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionAuthenticationStateListenerOnAuthenticationStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationStarted(ctx, _arg_requestReason)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationStopped(ctx)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationSucceeded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -462,9 +470,12 @@ func (s *AuthenticationStateListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationSucceeded(ctx, _arg_requestReason)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestReason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -472,9 +483,12 @@ func (s *AuthenticationStateListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationFailed(ctx, _arg_requestReason)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationAcquired:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_biometricSourceType BiometricSourceType
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -495,6 +509,7 @@ func (s *AuthenticationStateListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAuthenticationAcquired(ctx, _arg_biometricSourceType, _arg_requestReason, _arg_acquiredInfo)
 		return nil, _err
 	default:

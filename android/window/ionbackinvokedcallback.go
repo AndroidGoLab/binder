@@ -354,13 +354,15 @@ func (s *OnBackInvokedCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOnBackInvokedCallbackOnBackStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_backMotionEvent BackMotionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -374,9 +376,12 @@ func (s *OnBackInvokedCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBackStarted(ctx, _arg_backMotionEvent)
 		return nil, _err
 	case TransactionIOnBackInvokedCallbackOnBackProgressed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_backMotionEvent BackMotionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -390,14 +395,21 @@ func (s *OnBackInvokedCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBackProgressed(ctx, _arg_backMotionEvent)
 		return nil, _err
 	case TransactionIOnBackInvokedCallbackOnBackCancelled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBackCancelled(ctx)
 		return nil, _err
 	case TransactionIOnBackInvokedCallbackOnBackInvoked:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnBackInvoked(ctx)
 		return nil, _err
 	default:

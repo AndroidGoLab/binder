@@ -1438,13 +1438,15 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioNetworkIndicationBarringInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1474,21 +1476,26 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 			if _count >= 0 {
 				_arg_barringInfos = make([]BarringInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_barringInfos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_barringInfos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.BarringInfoChanged(ctx, _arg_type_, _arg_cellIdentity, _arg_barringInfos)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationCdmaPrlChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1498,9 +1505,12 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CdmaPrlChanged(ctx, _arg_type_, _arg_version)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationCellInfoList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1518,21 +1528,26 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 			if _count >= 0 {
 				_arg_records = make([]CellInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_records[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_records[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CellInfoList(ctx, _arg_type_, _arg_records)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationCurrentLinkCapacityEstimate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1550,9 +1565,12 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CurrentLinkCapacityEstimate(ctx, _arg_type_, _arg_lce)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationCurrentPhysicalChannelConfigs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1570,21 +1588,26 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 			if _count >= 0 {
 				_arg_configs = make([]PhysicalChannelConfig, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_configs[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_configs[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CurrentPhysicalChannelConfigs(ctx, _arg_type_, _arg_configs)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationCurrentSignalStrength:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1602,17 +1625,23 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CurrentSignalStrength(ctx, _arg_type_, _arg_signalStrength)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationImsNetworkStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.ImsNetworkStateChanged(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationNetworkScanResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1630,17 +1659,23 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NetworkScanResult(ctx, _arg_type_, _arg_result)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationNetworkStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := radio.RadioIndicationType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.NetworkStateChanged(ctx, _arg_type_)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationNitzTimeReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1658,9 +1693,12 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NitzTimeReceived(ctx, _arg_type_, _arg_nitzTime, _arg_receivedTimeMs, _arg_ageMs)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationRegistrationFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1694,9 +1732,12 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegistrationFailed(ctx, _arg_type_, _arg_cellIdentity, _arg_chosenPlmn, _arg_domain, _arg_causeCode, _arg_additionalCauseCode)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationRestrictedStateChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1707,9 +1748,12 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_state := PhoneRestrictedState(_raw_state)
+		_decodeScope.Commit()
 		_err = s.Impl.RestrictedStateChanged(ctx, _arg_type_, _arg_state)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationSuppSvcNotify:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1727,9 +1771,12 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SuppSvcNotify(ctx, _arg_type_, _arg_suppSvc)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationVoiceRadioTechChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1740,9 +1787,12 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_rat := radio.RadioTechnology(_raw_rat)
+		_decodeScope.Commit()
 		_err = s.Impl.VoiceRadioTechChanged(ctx, _arg_type_, _arg_rat)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationEmergencyNetworkScanResult:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1760,9 +1810,12 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EmergencyNetworkScanResult(ctx, _arg_type_, _arg_result)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationCellularIdentifierDisclosed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1780,9 +1833,12 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CellularIdentifierDisclosed(ctx, _arg_type_, _arg_disclosure)
 		return nil, _err
 	case TransactionIRadioNetworkIndicationSecurityAlgorithmsUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1800,6 +1856,7 @@ func (s *RadioNetworkIndicationStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SecurityAlgorithmsUpdated(ctx, _arg_type_, _arg_securityAlgorithmUpdate)
 		return nil, _err
 	default:

@@ -122,6 +122,9 @@ func (p *StorageSessionProxy) CommitChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -193,6 +196,9 @@ func (p *StorageSessionProxy) AbandonChanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -286,6 +292,18 @@ func (p *StorageSessionProxy) OpenFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IFile
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -294,6 +312,7 @@ func (p *StorageSessionProxy) OpenFile(
 	if _binder != nil {
 		_result = NewFileProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -379,6 +398,9 @@ func (p *StorageSessionProxy) DeleteFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -468,6 +490,9 @@ func (p *StorageSessionProxy) RenameFile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -555,6 +580,18 @@ func (p *StorageSessionProxy) OpenDir(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IDir
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -563,6 +600,7 @@ func (p *StorageSessionProxy) OpenDir(
 	if _binder != nil {
 		_result = NewDirProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -616,14 +654,17 @@ func (s *StorageSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIStorageSessionCommitChanges:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CommitChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -633,7 +674,10 @@ func (s *StorageSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageSessionAbandonChanges:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AbandonChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -643,6 +687,8 @@ func (s *StorageSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageSessionOpenFile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_filePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -660,6 +706,7 @@ func (s *StorageSessionStub) OnTransaction(
 			}
 		}
 		var _result IFile
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenFile(ctx, _arg_filePath, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -684,6 +731,8 @@ func (s *StorageSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageSessionDeleteFile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_filePath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -700,6 +749,7 @@ func (s *StorageSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteFile(ctx, _arg_filePath, _arg_options)
 		_reply := parcel.New()
 		if _err != nil {
@@ -709,6 +759,8 @@ func (s *StorageSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageSessionRenameFile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_currentPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -729,6 +781,7 @@ func (s *StorageSessionStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RenameFile(ctx, _arg_currentPath, _arg_destPath, _arg_options)
 		_reply := parcel.New()
 		if _err != nil {
@@ -738,6 +791,8 @@ func (s *StorageSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageSessionOpenDir:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -748,6 +803,7 @@ func (s *StorageSessionStub) OnTransaction(
 		}
 		_arg_readIntegrity := ReadIntegrity(_raw_readIntegrity)
 		var _result IDir
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenDir(ctx, _arg_path, _arg_readIntegrity)
 		_reply := parcel.New()
 		_replyOwned := true

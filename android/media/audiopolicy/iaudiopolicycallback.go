@@ -594,13 +594,15 @@ func (s *AudioPolicyCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAudioPolicyCallbackNotifyAudioFocusGrant:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_afi types.AudioFocusInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -617,9 +619,12 @@ func (s *AudioPolicyCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAudioFocusGrant(ctx, _arg_afi, _arg_requestResult)
 		return nil, _err
 	case TransactionIAudioPolicyCallbackNotifyAudioFocusLoss:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_afi types.AudioFocusInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -636,9 +641,12 @@ func (s *AudioPolicyCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAudioFocusLoss(ctx, _arg_afi, _arg_wasNotified)
 		return nil, _err
 	case TransactionIAudioPolicyCallbackNotifyAudioFocusRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_afi types.AudioFocusInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -655,9 +663,12 @@ func (s *AudioPolicyCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAudioFocusRequest(ctx, _arg_afi, _arg_requestResult)
 		return nil, _err
 	case TransactionIAudioPolicyCallbackNotifyAudioFocusAbandon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_afi types.AudioFocusInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -671,9 +682,12 @@ func (s *AudioPolicyCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyAudioFocusAbandon(ctx, _arg_afi)
 		return nil, _err
 	case TransactionIAudioPolicyCallbackNotifyMixStateUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_regId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -682,17 +696,24 @@ func (s *AudioPolicyCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyMixStateUpdate(ctx, _arg_regId, _arg_state)
 		return nil, _err
 	case TransactionIAudioPolicyCallbackNotifyVolumeAdjust:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_adjustment, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyVolumeAdjust(ctx, _arg_adjustment)
 		return nil, _err
 	case TransactionIAudioPolicyCallbackNotifyUnregistration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyUnregistration(ctx)
 		return nil, _err
 	default:

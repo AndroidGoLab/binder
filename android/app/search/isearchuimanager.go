@@ -158,6 +158,9 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -265,6 +268,9 @@ func (p *SearchUiManagerProxy) Query(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -366,6 +372,9 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -463,6 +472,9 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -560,6 +572,9 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -641,6 +656,9 @@ func (p *SearchUiManagerProxy) DestroySearchSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -694,13 +712,15 @@ func (s *SearchUiManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISearchUiManagerCreateSearchSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_context_ SearchContext
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -734,6 +754,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CreateSearchSession(ctx, _arg_context_, _arg_sessionId, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -755,6 +776,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISearchUiManagerQuery:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -790,6 +813,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Query(ctx, _arg_sessionId, _arg_input, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -811,6 +835,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISearchUiManagerNotifyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -848,6 +874,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyEvent(ctx, _arg_sessionId, _arg_input, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
@@ -857,6 +884,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISearchUiManagerRegisterEmptyQueryResultUpdateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -880,6 +909,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -901,6 +931,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISearchUiManagerUnregisterEmptyQueryResultUpdateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -924,6 +956,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -945,6 +978,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISearchUiManagerDestroySearchSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionId SearchSessionId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -958,6 +993,7 @@ func (s *SearchUiManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DestroySearchSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {

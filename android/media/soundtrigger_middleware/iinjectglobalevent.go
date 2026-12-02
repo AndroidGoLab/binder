@@ -281,17 +281,22 @@ func (s *InjectGlobalEventStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInjectGlobalEventTriggerRestart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerRestart(ctx)
 		return nil, _err
 	case TransactionIInjectGlobalEventSetResourceContention:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isContended, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -306,10 +311,14 @@ func (s *InjectGlobalEventStub) OnTransaction(
 				_arg_callback = NewAcknowledgeEventProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetResourceContention(ctx, _arg_isContended, _arg_callback)
 		return nil, _err
 	case TransactionIInjectGlobalEventTriggerOnResourcesAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerOnResourcesAvailable(ctx)
 		return nil, _err
 	default:

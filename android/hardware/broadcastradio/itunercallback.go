@@ -530,13 +530,15 @@ func (s *TunerCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITunerCallbackOnTuneFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_result, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -554,9 +556,12 @@ func (s *TunerCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTuneFailed(ctx, _arg_result, _arg_selector)
 		return nil, _err
 	case TransactionITunerCallbackOnCurrentProgramInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info ProgramInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -570,9 +575,12 @@ func (s *TunerCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCurrentProgramInfoChanged(ctx, _arg_info)
 		return nil, _err
 	case TransactionITunerCallbackOnProgramListUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_chunk ProgramListChunk
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -586,16 +594,22 @@ func (s *TunerCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnProgramListUpdated(ctx, _arg_chunk)
 		return nil, _err
 	case TransactionITunerCallbackOnAntennaStateChange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_connected, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAntennaStateChange(ctx, _arg_connected)
 		return nil, _err
 	case TransactionITunerCallbackOnConfigFlagUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_flag, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -605,9 +619,12 @@ func (s *TunerCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConfigFlagUpdated(ctx, _arg_flag, _arg_value)
 		return nil, _err
 	case TransactionITunerCallbackOnParametersUpdated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parameters []VendorKeyValue
 		{
 			_count, _err := _data.ReadInt32()
@@ -620,19 +637,22 @@ func (s *TunerCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_parameters = make([]VendorKeyValue, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_parameters[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_parameters[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnParametersUpdated(ctx, _arg_parameters)
 		return nil, _err
 	default:

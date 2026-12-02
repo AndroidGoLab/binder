@@ -290,17 +290,22 @@ func (s *ConditionProviderStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIConditionProviderOnConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx)
 		return nil, _err
 	case TransactionIConditionProviderOnSubscribe:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_conditionId net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -314,9 +319,12 @@ func (s *ConditionProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSubscribe(ctx, _arg_conditionId)
 		return nil, _err
 	case TransactionIConditionProviderOnUnsubscribe:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_conditionId net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -330,6 +338,7 @@ func (s *ConditionProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnUnsubscribe(ctx, _arg_conditionId)
 		return nil, _err
 	default:

@@ -140,6 +140,9 @@ func (p *AGnssRilProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -221,6 +224,9 @@ func (p *AGnssRilProxy) SetRefLocation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -300,6 +306,9 @@ func (p *AGnssRilProxy) SetSetId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -381,6 +390,9 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -468,6 +480,9 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -519,13 +534,15 @@ func (s *AGnssRilStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAGnssRilSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IAGnssRilCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -537,6 +554,7 @@ func (s *AGnssRilStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -558,6 +576,8 @@ func (s *AGnssRilStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAGnssRilSetRefLocation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_agnssReflocation IAGnssRilAGnssRefLocation
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -571,6 +591,7 @@ func (s *AGnssRilStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetRefLocation(ctx, _arg_agnssReflocation)
 		_reply := parcel.New()
 		if _err != nil {
@@ -580,6 +601,8 @@ func (s *AGnssRilStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAGnssRilSetSetId:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -589,6 +612,7 @@ func (s *AGnssRilStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSetId(ctx, _arg_type_, _arg_setid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -598,6 +622,8 @@ func (s *AGnssRilStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAGnssRilUpdateNetworkState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_attributes IAGnssRilNetworkAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -611,6 +637,7 @@ func (s *AGnssRilStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateNetworkState(ctx, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -620,6 +647,8 @@ func (s *AGnssRilStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAGnssRilInjectNiSuplMessageData:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_msgData []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -632,6 +661,7 @@ func (s *AGnssRilStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InjectNiSuplMessageData(ctx, _arg_msgData, _arg_slotIndex)
 		_reply := parcel.New()
 		if _err != nil {

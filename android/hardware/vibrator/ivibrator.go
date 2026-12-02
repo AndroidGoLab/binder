@@ -190,11 +190,24 @@ func (p *VibratorProxy) GetCapabilities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -266,6 +279,9 @@ func (p *VibratorProxy) Off(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -357,6 +373,9 @@ func (p *VibratorProxy) On(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -452,11 +471,24 @@ func (p *VibratorProxy) Perform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -528,6 +560,18 @@ func (p *VibratorProxy) GetSupportedEffects(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Effect
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -547,6 +591,7 @@ func (p *VibratorProxy) GetSupportedEffects(
 			_result[_i] = Effect(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -622,6 +667,9 @@ func (p *VibratorProxy) SetAmplitude(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -697,6 +745,9 @@ func (p *VibratorProxy) SetExternalControl(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -768,11 +819,24 @@ func (p *VibratorProxy) GetCompositionDelayMax(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -844,11 +908,24 @@ func (p *VibratorProxy) GetCompositionSizeMax(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -920,6 +997,18 @@ func (p *VibratorProxy) GetSupportedPrimitives(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []CompositePrimitive
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -939,6 +1028,7 @@ func (p *VibratorProxy) GetSupportedPrimitives(
 			_result[_i] = CompositePrimitive(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1014,11 +1104,24 @@ func (p *VibratorProxy) GetPrimitiveDuration(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1126,6 +1229,9 @@ func (p *VibratorProxy) Compose(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1197,6 +1303,18 @@ func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Effect
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1216,6 +1334,7 @@ func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 			_result[_i] = Effect(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1299,6 +1418,9 @@ func (p *VibratorProxy) AlwaysOnEnable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1374,6 +1496,9 @@ func (p *VibratorProxy) AlwaysOnDisable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1445,11 +1570,24 @@ func (p *VibratorProxy) GetResonantFrequency(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1521,11 +1659,24 @@ func (p *VibratorProxy) GetQFactor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1597,11 +1748,24 @@ func (p *VibratorProxy) GetFrequencyResolution(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1673,11 +1837,24 @@ func (p *VibratorProxy) GetFrequencyMinimum(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result float32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadFloat32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1749,6 +1926,18 @@ func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []float32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1767,6 +1956,7 @@ func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1838,11 +2028,24 @@ func (p *VibratorProxy) GetPwlePrimitiveDurationMax(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1914,11 +2117,24 @@ func (p *VibratorProxy) GetPwleCompositionSizeMax(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1990,6 +2206,18 @@ func (p *VibratorProxy) GetSupportedBraking(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Braking
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2009,6 +2237,7 @@ func (p *VibratorProxy) GetSupportedBraking(
 			_result[_i] = Braking(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2116,6 +2345,9 @@ func (p *VibratorProxy) ComposePwle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2205,15 +2437,18 @@ func (s *VibratorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVibratorGetCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2224,7 +2459,10 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorOff:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Off(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2234,6 +2472,8 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorOn:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeoutMs, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2248,6 +2488,7 @@ func (s *VibratorStub) OnTransaction(
 				_arg_callback = NewVibratorCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.On(ctx, _arg_timeoutMs, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2269,6 +2510,8 @@ func (s *VibratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorPerform:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_effect, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2290,6 +2533,7 @@ func (s *VibratorStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Perform(ctx, _arg_effect, _arg_strength, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2312,8 +2556,11 @@ func (s *VibratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorGetSupportedEffects:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Effect
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedEffects(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2329,10 +2576,13 @@ func (s *VibratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorSetAmplitude:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_amplitude, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAmplitude(ctx, _arg_amplitude)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2342,10 +2592,13 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorSetExternalControl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetExternalControl(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2355,8 +2608,11 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorGetCompositionDelayMax:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCompositionDelayMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2367,8 +2623,11 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetCompositionSizeMax:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCompositionSizeMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2379,8 +2638,11 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetSupportedPrimitives:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CompositePrimitive
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedPrimitives(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2396,12 +2658,15 @@ func (s *VibratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorGetPrimitiveDuration:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_primitive, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_primitive := CompositePrimitive(_raw_primitive)
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrimitiveDuration(ctx, _arg_primitive)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2412,6 +2677,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorCompose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_composite []CompositeEffect
 		{
 			_count, _err := _data.ReadInt32()
@@ -2424,13 +2691,15 @@ func (s *VibratorStub) OnTransaction(
 			if _count >= 0 {
 				_arg_composite = make([]CompositeEffect, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_composite[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_composite[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2447,6 +2716,7 @@ func (s *VibratorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Compose(ctx, _arg_composite, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2468,8 +2738,11 @@ func (s *VibratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorGetSupportedAlwaysOnEffects:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Effect
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedAlwaysOnEffects(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2485,6 +2758,8 @@ func (s *VibratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorAlwaysOnEnable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2499,6 +2774,7 @@ func (s *VibratorStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_strength := EffectStrength(_raw_strength)
+		_decodeScope.Commit()
 		_err = s.Impl.AlwaysOnEnable(ctx, _arg_id, _arg_effect, _arg_strength)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2508,10 +2784,13 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorAlwaysOnDisable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AlwaysOnDisable(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2521,8 +2800,11 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorGetResonantFrequency:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetResonantFrequency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2533,8 +2815,11 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetQFactor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetQFactor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2545,8 +2830,11 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetFrequencyResolution:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFrequencyResolution(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2557,8 +2845,11 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetFrequencyMinimum:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetFrequencyMinimum(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2569,8 +2860,11 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetBandwidthAmplitudeMap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []float32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetBandwidthAmplitudeMap(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2586,8 +2880,11 @@ func (s *VibratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorGetPwlePrimitiveDurationMax:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPwlePrimitiveDurationMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2598,8 +2895,11 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetPwleCompositionSizeMax:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPwleCompositionSizeMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2610,8 +2910,11 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetSupportedBraking:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Braking
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedBraking(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2627,6 +2930,8 @@ func (s *VibratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorComposePwle:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_composite []PrimitivePwle
 		{
 			_count, _err := _data.ReadInt32()
@@ -2639,13 +2944,15 @@ func (s *VibratorStub) OnTransaction(
 			if _count >= 0 {
 				_arg_composite = make([]PrimitivePwle, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_composite[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_composite[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -2662,6 +2969,7 @@ func (s *VibratorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ComposePwle(ctx, _arg_composite, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

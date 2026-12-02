@@ -137,6 +137,9 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -230,6 +233,9 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -275,13 +281,15 @@ func (s *CrossUserContentServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICrossUserContentServiceUpdateContent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -302,6 +310,7 @@ func (s *CrossUserContentServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateContent(ctx, _arg_uri, _arg_key, _arg_value)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -323,6 +332,8 @@ func (s *CrossUserContentServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICrossUserContentServiceNotifyForUriAsUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_uri net.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -339,6 +350,7 @@ func (s *CrossUserContentServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyForUriAsUser(ctx, _arg_uri)
 		_reply := parcel.New()
 		_replyOwned := true

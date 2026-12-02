@@ -176,6 +176,18 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IpSecSpiResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -186,6 +198,7 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -261,6 +274,9 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -352,6 +368,18 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *IpSecUdpEncapResponse
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -362,6 +390,7 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 			return _result, fmt.Errorf("android.net.IpSecUdpEncapResponse _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -437,6 +466,9 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -546,6 +578,18 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IpSecTunnelInterfaceResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -556,6 +600,7 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -642,6 +687,9 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -728,6 +776,9 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -817,6 +868,9 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -896,6 +950,9 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -994,6 +1051,18 @@ func (p *IpSecServiceProxy) CreateTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IpSecTransformResponse
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1004,6 +1073,7 @@ func (p *IpSecServiceProxy) CreateTransform(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1091,6 +1161,9 @@ func (p *IpSecServiceProxy) MigrateTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1166,6 +1239,9 @@ func (p *IpSecServiceProxy) DeleteTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1241,6 +1317,18 @@ func (p *IpSecServiceProxy) GetTransformState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result *IpSecTransformState
+		_result = _zero_result
+	}()
 
 	{
 		_marker, _err := _reply.ReadInt32()
@@ -1251,6 +1339,7 @@ func (p *IpSecServiceProxy) GetTransformState(
 			return _result, fmt.Errorf("android.net.IpSecTransformState _result: %w", parcel.ErrIncompleteResult)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1334,6 +1423,9 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1421,6 +1513,9 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1496,6 +1591,9 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1569,13 +1667,15 @@ func (s *IpSecServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIIpSecServiceAllocateSecurityParameterIndex:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_destinationAddress, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1593,6 +1693,7 @@ func (s *IpSecServiceStub) OnTransaction(
 			_arg_binder_ = _binderBinder
 		}
 		var _result IpSecSpiResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AllocateSecurityParameterIndex(ctx, _arg_destinationAddress, _arg_requestedSpi, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1618,10 +1719,13 @@ func (s *IpSecServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIpSecServiceReleaseSecurityParameterIndex:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSecurityParameterIndex(ctx, _arg_resourceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1631,6 +1735,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceOpenUdpEncapsulationSocket:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_port, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1644,6 +1750,7 @@ func (s *IpSecServiceStub) OnTransaction(
 			_arg_binder_ = _binderBinder
 		}
 		var _result *IpSecUdpEncapResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenUdpEncapsulationSocket(ctx, _arg_port, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1669,10 +1776,13 @@ func (s *IpSecServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIpSecServiceCloseUdpEncapsulationSocket:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CloseUdpEncapsulationSocket(ctx, _arg_resourceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1682,6 +1792,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceCreateTunnelInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_localAddr, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1714,6 +1826,7 @@ func (s *IpSecServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IpSecTunnelInterfaceResponse
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateTunnelInterface(ctx, _arg_localAddr, _arg_remoteAddr, _arg_underlyingNetwork, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1739,6 +1852,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIpSecServiceAddAddressToTunnelInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tunnelResourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1756,6 +1871,7 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddAddressToTunnelInterface(ctx, _arg_tunnelResourceId, _arg_localAddr)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1765,6 +1881,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceRemoveAddressFromTunnelInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tunnelResourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1782,6 +1900,7 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveAddressFromTunnelInterface(ctx, _arg_tunnelResourceId, _arg_localAddr)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1791,6 +1910,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceSetNetworkForTunnelInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tunnelResourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1810,6 +1931,7 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNetworkForTunnelInterface(ctx, _arg_tunnelResourceId, _arg_underlyingNetwork)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1819,6 +1941,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceDeleteTunnelInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1826,6 +1950,7 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteTunnelInterface(ctx, _arg_resourceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1835,6 +1960,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceCreateTransform:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_c *IpSecConfig
 		{
 			_marker, _err := _data.ReadInt32()
@@ -1858,6 +1985,7 @@ func (s *IpSecServiceStub) OnTransaction(
 		}
 		var _result IpSecTransformResponse
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateTransform(ctx, _arg_c, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1883,6 +2011,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIpSecServiceMigrateTransform:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transformId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1898,6 +2028,7 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.MigrateTransform(ctx, _arg_transformId, _arg_newSourceAddress, _arg_newDestinationAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1907,10 +2038,13 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceDeleteTransform:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transformId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeleteTransform(ctx, _arg_transformId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1920,11 +2054,14 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceGetTransformState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_transformId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result *IpSecTransformState
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTransformState(ctx, _arg_transformId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1938,7 +2075,9 @@ func (s *IpSecServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIIpSecServiceApplyTransportModeTransform:
-		_arg_socket, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_socket, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -1950,6 +2089,7 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyTransportModeTransform(ctx, _arg_socket, _arg_direction, _arg_transformId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1959,6 +2099,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceApplyTunnelModeTransform:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_tunnelResourceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1974,6 +2116,7 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyTunnelModeTransform(ctx, _arg_tunnelResourceId, _arg_direction, _arg_transformResourceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1983,10 +2126,13 @@ func (s *IpSecServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpSecServiceRemoveTransportModeTransforms:
-		_arg_socket, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_socket, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveTransportModeTransforms(ctx, _arg_socket)
 		_reply := parcel.New()
 		if _err != nil {

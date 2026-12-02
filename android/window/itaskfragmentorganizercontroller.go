@@ -146,6 +146,9 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -233,6 +236,9 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -330,6 +336,9 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -417,6 +426,9 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -504,11 +516,24 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -614,6 +639,9 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -721,6 +749,9 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -776,13 +807,15 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITaskFragmentOrganizerControllerRegisterOrganizer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer ITaskFragmentOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -797,6 +830,7 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterOrganizer(ctx, _arg_organizer, _arg_isSystemOrganizer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -818,6 +852,8 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerUnregisterOrganizer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer ITaskFragmentOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -829,6 +865,7 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -850,6 +887,8 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerRegisterRemoteAnimations:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer ITaskFragmentOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -873,6 +912,7 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterRemoteAnimations(ctx, _arg_organizer, _arg_definition)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -894,6 +934,8 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerUnregisterRemoteAnimations:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer ITaskFragmentOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -905,6 +947,7 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterRemoteAnimations(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -926,6 +969,8 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerIsActivityEmbedded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityToken binder.IBinder
 		{
 			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -936,6 +981,7 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsActivityEmbedded(ctx, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -958,6 +1004,8 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerOnTransactionHandled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_transactionToken binder.IBinder
 		{
 			_transactionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -986,6 +1034,7 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTransactionHandled(ctx, _arg_transactionToken, _arg_wct, _arg_transitionType, _arg_shouldApplyIndependently)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1007,6 +1056,8 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerApplyTransaction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_wct WindowContainerTransaction
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1039,6 +1090,7 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ApplyTransaction(ctx, _arg_wct, _arg_transitionType, _arg_shouldApplyIndependently, _arg_remoteTransition)
 		_reply := parcel.New()
 		_replyOwned := true

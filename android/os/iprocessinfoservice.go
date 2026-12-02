@@ -132,6 +132,18 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outStates, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outStates []int32
+		_outStates = _zero_outStates
+	}()
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -176,6 +188,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outStates, nil
 }
@@ -273,6 +286,20 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outStates, _outScores, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outStates []int32
+		_outStates = _zero_outStates
+		var _zero_outScores []int32
+		_outScores = _zero_outScores
+	}()
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -354,6 +381,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outStates, _outScores, nil
 }
@@ -399,13 +427,15 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIProcessInfoServiceGetProcessStatesFromPids:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -438,6 +468,7 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 		}
 		var _arg_states []int32
 		var _err error
+		_decodeScope.Commit()
 		_arg_states, _err = s.Impl.GetProcessStatesFromPids(ctx, _arg_pids, _arg_statesLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -455,6 +486,8 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIProcessInfoServiceGetProcessStatesAndOomScoresFromPids:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pids []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -499,6 +532,7 @@ func (s *ProcessInfoServiceStub) OnTransaction(
 		var _arg_states []int32
 		var _arg_scores []int32
 		var _err error
+		_decodeScope.Commit()
 		_arg_states, _arg_scores, _err = s.Impl.GetProcessStatesAndOomScoresFromPids(ctx, _arg_pids, _arg_statesLen, _arg_scoresLen)
 		_reply := parcel.New()
 		if _err != nil {

@@ -140,6 +140,18 @@ func (p *PrintServiceClientProxy) GetPrintJobInfos(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []types.PrintJobInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -152,17 +164,20 @@ func (p *PrintServiceClientProxy) GetPrintJobInfos(
 	if _count >= 0 {
 		_result = make([]types.PrintJobInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -244,6 +259,18 @@ func (p *PrintServiceClientProxy) GetPrintJobInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.PrintJobInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -254,6 +281,7 @@ func (p *PrintServiceClientProxy) GetPrintJobInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -343,11 +371,24 @@ func (p *PrintServiceClientProxy) SetPrintJobState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -433,11 +474,24 @@ func (p *PrintServiceClientProxy) SetPrintJobTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -597,6 +651,9 @@ func (p *PrintServiceClientProxy) SetProgress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -690,6 +747,9 @@ func (p *PrintServiceClientProxy) SetStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -787,6 +847,9 @@ func (p *PrintServiceClientProxy) SetStatusRes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -868,6 +931,9 @@ func (p *PrintServiceClientProxy) OnPrintersAdded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -949,6 +1015,9 @@ func (p *PrintServiceClientProxy) OnPrintersRemoved(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1040,6 +1109,9 @@ func (p *PrintServiceClientProxy) OnCustomPrinterIconLoaded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1103,15 +1175,18 @@ func (s *PrintServiceClientStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPrintServiceClientGetPrintJobInfos:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []types.PrintJobInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrintJobInfos(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1132,6 +1207,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPrintServiceClientGetPrintJobInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId types.PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1146,6 +1223,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 		}
 		var _result types.PrintJobInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPrintJobInfo(ctx, _arg_printJobId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1159,6 +1237,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPrintServiceClientSetPrintJobState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId types.PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1180,6 +1260,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetPrintJobState(ctx, _arg_printJobId, _arg_state, _arg_error_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1190,6 +1271,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPrintServiceClientSetPrintJobTag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId types.PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1207,6 +1290,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetPrintJobTag(ctx, _arg_printJobId, _arg_tag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1217,7 +1301,9 @@ func (s *PrintServiceClientStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPrintServiceClientWritePrintJobData:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -1233,9 +1319,12 @@ func (s *PrintServiceClientStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.WritePrintJobData(ctx, _arg_fd, _arg_printJobId)
 		return nil, _err
 	case TransactionIPrintServiceClientSetProgress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId types.PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1252,6 +1341,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetProgress(ctx, _arg_printJobId, _arg_progress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1261,6 +1351,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPrintServiceClientSetStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId types.PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1277,6 +1369,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStatus(ctx, _arg_printJobId, _arg_status)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1298,6 +1391,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPrintServiceClientSetStatusRes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printJobId types.PrintJobId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1318,6 +1413,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStatusRes(ctx, _arg_printJobId, _arg_status, _arg_appPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1339,6 +1435,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPrintServiceClientOnPrintersAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printers pm.ParceledListSlice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1352,6 +1450,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPrintersAdded(ctx, _arg_printers)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1361,6 +1460,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPrintServiceClientOnPrintersRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printerIds pm.ParceledListSlice
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1374,6 +1475,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPrintersRemoved(ctx, _arg_printerIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1383,6 +1485,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPrintServiceClientOnCustomPrinterIconLoaded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_printerId types.PrinterId
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1408,6 +1512,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCustomPrinterIconLoaded(ctx, _arg_printerId, _arg_icon)
 		_reply := parcel.New()
 		if _err != nil {

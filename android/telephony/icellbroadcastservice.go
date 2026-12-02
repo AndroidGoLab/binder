@@ -372,11 +372,24 @@ func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -426,13 +439,15 @@ func (s *CellBroadcastServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICellBroadcastServiceHandleGsmCellBroadcastSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -445,9 +460,12 @@ func (s *CellBroadcastServiceStub) OnTransaction(
 			}
 			_arg_message = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HandleGsmCellBroadcastSms(ctx, _arg_slotId, _arg_message)
 		return nil, _err
 	case TransactionICellBroadcastServiceHandleCdmaCellBroadcastSms:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -464,9 +482,12 @@ func (s *CellBroadcastServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HandleCdmaCellBroadcastSms(ctx, _arg_slotId, _arg_bearerData, _arg_serviceCategory)
 		return nil, _err
 	case TransactionICellBroadcastServiceHandleCdmaScpMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -483,13 +504,15 @@ func (s *CellBroadcastServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_programData = make([]cdma.CdmaSmsCbProgramData, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_programData[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_programData[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -511,14 +534,18 @@ func (s *CellBroadcastServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HandleCdmaScpMessage(ctx, _arg_slotId, _arg_programData, _arg_originatingAddress, _arg_callback)
 		return nil, _err
 	case TransactionICellBroadcastServiceGetCellBroadcastAreaInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slotIndex, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCellBroadcastAreaInfo(ctx, _arg_slotIndex)
 		_reply := parcel.New()
 		_replyOwned := true

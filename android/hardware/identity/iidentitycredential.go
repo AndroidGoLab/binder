@@ -150,11 +150,24 @@ func (p *IdentityCredentialProxy) DeleteCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -226,11 +239,24 @@ func (p *IdentityCredentialProxy) CreateEphemeralKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -314,6 +340,9 @@ func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -385,11 +414,24 @@ func (p *IdentityCredentialProxy) CreateAuthChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -553,6 +595,9 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -650,6 +695,9 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -733,11 +781,24 @@ func (p *IdentityCredentialProxy) RetrieveEntryValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -817,6 +878,20 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outMac, _outDeviceNameSpaces, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outMac []byte
+		_outMac = _zero_outMac
+		var _zero_outDeviceNameSpaces []byte
+		_outDeviceNameSpaces = _zero_outDeviceNameSpaces
+	}()
 	if _paramMap == nil {
 		_outMac, _err = _reply.ReadByteArray()
 		if _err != nil {
@@ -842,6 +917,7 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outMac, _outDeviceNameSpaces, nil
 }
@@ -917,6 +993,20 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outSigningKeyBlob, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Certificate
+		_result = _zero_result
+		var _zero_outSigningKeyBlob []byte
+		_outSigningKeyBlob = _zero_outSigningKeyBlob
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -943,6 +1033,7 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outSigningKeyBlob, nil
 }
@@ -1034,6 +1125,9 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1115,6 +1209,9 @@ func (p *IdentityCredentialProxy) SetVerificationToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1198,11 +1295,24 @@ func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1286,11 +1396,24 @@ func (p *IdentityCredentialProxy) ProveOwnership(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1370,6 +1493,18 @@ func (p *IdentityCredentialProxy) UpdateCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IWritableIdentityCredential
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1378,6 +1513,7 @@ func (p *IdentityCredentialProxy) UpdateCredential(
 	if _binder != nil {
 		_result = NewWritableIdentityCredentialProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1461,6 +1597,22 @@ func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outMac []byte
+		_outMac = _zero_outMac
+		var _zero_outDeviceNameSpaces []byte
+		_outDeviceNameSpaces = _zero_outDeviceNameSpaces
+		var _zero_outEcdsaSignature []byte
+		_outEcdsaSignature = _zero_outEcdsaSignature
+	}()
 	if _paramMap == nil {
 		_outMac, _err = _reply.ReadByteArray()
 		if _err != nil {
@@ -1495,6 +1647,7 @@ func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, nil
 }
@@ -1566,15 +1719,18 @@ func (s *IdentityCredentialStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIIdentityCredentialDeleteCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteCredential(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1589,8 +1745,11 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialCreateEphemeralKeyPair:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateEphemeralKeyPair(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1605,6 +1764,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialSetReaderEphemeralPublicKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_publicKey []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1614,6 +1775,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 			_arg_publicKey = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetReaderEphemeralPublicKey(ctx, _arg_publicKey)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1623,8 +1785,11 @@ func (s *IdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIdentityCredentialCreateAuthChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateAuthChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1635,6 +1800,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIIdentityCredentialStartRetrieval:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_accessControlProfiles []SecureAccessControlProfile
 		{
 			_count, _err := _data.ReadInt32()
@@ -1647,13 +1814,15 @@ func (s *IdentityCredentialStub) OnTransaction(
 			if _count >= 0 {
 				_arg_accessControlProfiles = make([]SecureAccessControlProfile, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_accessControlProfiles[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_accessControlProfiles[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1723,6 +1892,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartRetrieval(ctx, _arg_accessControlProfiles, _arg_authToken, _arg_itemsRequest, _arg_signingKeyBlob, _arg_sessionTranscript, _arg_readerSignature, _arg_requestCounts)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1732,6 +1902,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIdentityCredentialStartRetrieveEntryValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nameSpace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1763,6 +1935,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartRetrieveEntryValue(ctx, _arg_nameSpace, _arg_name, _arg_entrySize, _arg_accessControlProfileIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1772,6 +1945,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIdentityCredentialRetrieveEntryValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_encryptedContent []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1782,6 +1957,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RetrieveEntryValue(ctx, _arg_encryptedContent)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1796,6 +1972,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialFinishRetrieval:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_macLen int
 		{
 			_outLen, _err := _data.ReadInt32()
@@ -1821,6 +1999,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 		var _arg_mac []byte
 		var _arg_deviceNameSpaces []byte
 		var _err error
+		_decodeScope.Commit()
 		_arg_mac, _arg_deviceNameSpaces, _err = s.Impl.FinishRetrieval(ctx, _arg_macLen, _arg_deviceNameSpacesLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1840,6 +2019,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialGenerateSigningKeyPair:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_signingKeyBlobLen int
 		{
 			_outLen, _err := _data.ReadInt32()
@@ -1854,6 +2035,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 		var _result Certificate
 		var _arg_signingKeyBlob []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_signingKeyBlob, _err = s.Impl.GenerateSigningKeyPair(ctx, _arg_signingKeyBlobLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1872,6 +2054,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialSetRequestedNamespaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_requestNamespaces []RequestNamespace
 		{
 			_count, _err := _data.ReadInt32()
@@ -1884,19 +2068,22 @@ func (s *IdentityCredentialStub) OnTransaction(
 			if _count >= 0 {
 				_arg_requestNamespaces = make([]RequestNamespace, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_requestNamespaces[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_requestNamespaces[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetRequestedNamespaces(ctx, _arg_requestNamespaces)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1906,6 +2093,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIdentityCredentialSetVerificationToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_verificationToken keymaster.VerificationToken
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1919,6 +2108,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetVerificationToken(ctx, _arg_verificationToken)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1928,6 +2118,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIdentityCredentialDeleteCredentialWithChallenge:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_challenge []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1938,6 +2130,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteCredentialWithChallenge(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1952,6 +2145,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialProveOwnership:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_challenge []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -1962,6 +2157,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ProveOwnership(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1976,8 +2172,11 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialUpdateCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IWritableIdentityCredential
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdateCredential(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2002,6 +2201,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIdentityCredentialFinishRetrievalWithSignature:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_macLen int
 		{
 			_outLen, _err := _data.ReadInt32()
@@ -2039,6 +2240,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 		var _arg_deviceNameSpaces []byte
 		var _arg_ecdsaSignature []byte
 		var _err error
+		_decodeScope.Commit()
 		_arg_mac, _arg_deviceNameSpaces, _arg_ecdsaSignature, _err = s.Impl.FinishRetrievalWithSignature(ctx, _arg_macLen, _arg_deviceNameSpacesLen, _arg_ecdsaSignatureLen)
 		_reply := parcel.New()
 		if _err != nil {

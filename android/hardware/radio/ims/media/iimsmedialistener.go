@@ -293,13 +293,15 @@ func (s *ImsMediaListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsMediaListenerOnOpenSessionSuccess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -314,9 +316,12 @@ func (s *ImsMediaListenerStub) OnTransaction(
 				_arg_session = NewImsMediaSessionProxy(_sessionBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnOpenSessionSuccess(ctx, _arg_sessionId, _arg_session)
 		return nil, _err
 	case TransactionIImsMediaListenerOnOpenSessionFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -326,13 +331,17 @@ func (s *ImsMediaListenerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_error_ := RtpError(_raw_error_)
+		_decodeScope.Commit()
 		_err = s.Impl.OnOpenSessionFailure(ctx, _arg_sessionId, _arg_error_)
 		return nil, _err
 	case TransactionIImsMediaListenerOnSessionClosed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionClosed(ctx, _arg_sessionId)
 		return nil, _err
 	default:

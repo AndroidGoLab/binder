@@ -278,6 +278,18 @@ func (p *HdmiControlServiceProxy) GetSupportedTypes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -296,6 +308,7 @@ func (p *HdmiControlServiceProxy) GetSupportedTypes(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -367,6 +380,18 @@ func (p *HdmiControlServiceProxy) GetActiveSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result HdmiDeviceInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -377,6 +402,7 @@ func (p *HdmiControlServiceProxy) GetActiveSource(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -464,6 +490,9 @@ func (p *HdmiControlServiceProxy) OneTouchPlay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -535,6 +564,9 @@ func (p *HdmiControlServiceProxy) ToggleAndFollowTvPower(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -606,11 +638,24 @@ func (p *HdmiControlServiceProxy) ShouldHandleTvPowerKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -698,6 +743,9 @@ func (p *HdmiControlServiceProxy) QueryDisplayStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -785,6 +833,9 @@ func (p *HdmiControlServiceProxy) AddHdmiControlStatusChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -872,6 +923,9 @@ func (p *HdmiControlServiceProxy) RemoveHdmiControlStatusChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -959,6 +1013,9 @@ func (p *HdmiControlServiceProxy) AddHdmiCecVolumeControlFeatureListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1046,6 +1103,9 @@ func (p *HdmiControlServiceProxy) RemoveHdmiCecVolumeControlFeatureListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1133,6 +1193,9 @@ func (p *HdmiControlServiceProxy) AddHotplugEventListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1220,6 +1283,9 @@ func (p *HdmiControlServiceProxy) RemoveHotplugEventListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1307,6 +1373,9 @@ func (p *HdmiControlServiceProxy) AddDeviceEventListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1398,6 +1467,9 @@ func (p *HdmiControlServiceProxy) DeviceSelect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1489,6 +1561,9 @@ func (p *HdmiControlServiceProxy) PortSelect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1572,6 +1647,9 @@ func (p *HdmiControlServiceProxy) SendKeyEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1655,6 +1733,9 @@ func (p *HdmiControlServiceProxy) SendVolumeKeyEvent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1726,6 +1807,18 @@ func (p *HdmiControlServiceProxy) GetPortInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []HdmiPortInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1738,17 +1831,20 @@ func (p *HdmiControlServiceProxy) GetPortInfo(
 	if _count >= 0 {
 		_result = make([]HdmiPortInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1820,11 +1916,24 @@ func (p *HdmiControlServiceProxy) CanChangeSystemAudioMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1896,11 +2005,24 @@ func (p *HdmiControlServiceProxy) GetSystemAudioMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1972,11 +2094,24 @@ func (p *HdmiControlServiceProxy) GetPhysicalAddress(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2068,6 +2203,9 @@ func (p *HdmiControlServiceProxy) SetSystemAudioMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2155,6 +2293,9 @@ func (p *HdmiControlServiceProxy) AddSystemAudioModeChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2242,6 +2383,9 @@ func (p *HdmiControlServiceProxy) RemoveSystemAudioModeChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2317,6 +2461,9 @@ func (p *HdmiControlServiceProxy) SetArcMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2392,6 +2539,9 @@ func (p *HdmiControlServiceProxy) SetProhibitMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2475,6 +2625,9 @@ func (p *HdmiControlServiceProxy) SetSystemAudioVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2550,6 +2703,9 @@ func (p *HdmiControlServiceProxy) SetSystemAudioMute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2637,6 +2793,9 @@ func (p *HdmiControlServiceProxy) SetInputChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2708,6 +2867,18 @@ func (p *HdmiControlServiceProxy) GetInputDevices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []HdmiDeviceInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2720,17 +2891,20 @@ func (p *HdmiControlServiceProxy) GetInputDevices(
 	if _count >= 0 {
 		_result = make([]HdmiDeviceInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2802,6 +2976,18 @@ func (p *HdmiControlServiceProxy) GetDeviceList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []HdmiDeviceInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2814,17 +3000,20 @@ func (p *HdmiControlServiceProxy) GetDeviceList(
 	if _count >= 0 {
 		_result = make([]HdmiDeviceInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2904,6 +3093,9 @@ func (p *HdmiControlServiceProxy) PowerOffRemoteDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2983,6 +3175,9 @@ func (p *HdmiControlServiceProxy) PowerOnRemoteDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3058,6 +3253,9 @@ func (p *HdmiControlServiceProxy) AskRemoteDeviceToBecomeActiveSource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3145,6 +3343,9 @@ func (p *HdmiControlServiceProxy) SendVendorCommand(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3236,6 +3437,9 @@ func (p *HdmiControlServiceProxy) AddVendorCommandListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3315,6 +3519,9 @@ func (p *HdmiControlServiceProxy) SendStandby(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3402,6 +3609,9 @@ func (p *HdmiControlServiceProxy) SetHdmiRecordListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3481,6 +3691,9 @@ func (p *HdmiControlServiceProxy) StartOneTouchRecord(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3556,6 +3769,9 @@ func (p *HdmiControlServiceProxy) StopOneTouchRecord(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3639,6 +3855,9 @@ func (p *HdmiControlServiceProxy) StartTimerRecording(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3722,6 +3941,9 @@ func (p *HdmiControlServiceProxy) ClearTimerRecording(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3809,6 +4031,9 @@ func (p *HdmiControlServiceProxy) SendMhlVendorCommand(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3896,6 +4121,9 @@ func (p *HdmiControlServiceProxy) AddHdmiMhlVendorCommandListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3971,6 +4199,9 @@ func (p *HdmiControlServiceProxy) SetStandbyMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4058,6 +4289,9 @@ func (p *HdmiControlServiceProxy) ReportAudioStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4129,6 +4363,9 @@ func (p *HdmiControlServiceProxy) SetSystemAudioModeOnForAudioOnlySource(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4204,11 +4441,24 @@ func (p *HdmiControlServiceProxy) SetMessageHistorySize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4280,11 +4530,24 @@ func (p *HdmiControlServiceProxy) GetMessageHistorySize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4376,6 +4639,9 @@ func (p *HdmiControlServiceProxy) AddCecSettingChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4467,6 +4733,9 @@ func (p *HdmiControlServiceProxy) RemoveCecSettingChangeListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4538,6 +4807,18 @@ func (p *HdmiControlServiceProxy) GetUserCecSettings(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4556,6 +4837,7 @@ func (p *HdmiControlServiceProxy) GetUserCecSettings(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4631,6 +4913,18 @@ func (p *HdmiControlServiceProxy) GetAllowedCecSettingStringValues(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []string
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4649,6 +4943,7 @@ func (p *HdmiControlServiceProxy) GetAllowedCecSettingStringValues(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4724,6 +5019,18 @@ func (p *HdmiControlServiceProxy) GetAllowedCecSettingIntValues(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4742,6 +5049,7 @@ func (p *HdmiControlServiceProxy) GetAllowedCecSettingIntValues(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4817,11 +5125,24 @@ func (p *HdmiControlServiceProxy) GetCecSettingStringValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4901,6 +5222,9 @@ func (p *HdmiControlServiceProxy) SetCecSettingStringValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4976,11 +5300,24 @@ func (p *HdmiControlServiceProxy) GetCecSettingIntValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5060,6 +5397,9 @@ func (p *HdmiControlServiceProxy) SetCecSettingIntValue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5217,15 +5557,18 @@ func (s *HdmiControlServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIHdmiControlServiceGetSupportedTypes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5243,8 +5586,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetActiveSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result HdmiDeviceInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetActiveSource(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5258,6 +5604,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceOneTouchPlay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IHdmiControlCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5269,6 +5617,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OneTouchPlay(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5290,7 +5639,10 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceToggleAndFollowTvPower:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ToggleAndFollowTvPower(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5300,8 +5652,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceShouldHandleTvPowerKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldHandleTvPowerKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5312,6 +5667,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceQueryDisplayStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IHdmiControlCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5323,6 +5680,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.QueryDisplayStatus(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5344,6 +5702,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceAddHdmiControlStatusChangeListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiControlStatusChangeListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5355,6 +5715,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddHdmiControlStatusChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5376,6 +5737,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceRemoveHdmiControlStatusChangeListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiControlStatusChangeListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5387,6 +5750,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveHdmiControlStatusChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5408,6 +5772,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceAddHdmiCecVolumeControlFeatureListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiCecVolumeControlFeatureListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5419,6 +5785,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddHdmiCecVolumeControlFeatureListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5440,6 +5807,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceRemoveHdmiCecVolumeControlFeatureListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiCecVolumeControlFeatureListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5451,6 +5820,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveHdmiCecVolumeControlFeatureListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5472,6 +5842,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceAddHotplugEventListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiHotplugEventListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5483,6 +5855,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddHotplugEventListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5504,6 +5877,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceRemoveHotplugEventListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiHotplugEventListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5515,6 +5890,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveHotplugEventListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5536,6 +5912,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceAddDeviceEventListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiDeviceEventListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5547,6 +5925,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddDeviceEventListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5568,6 +5947,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceDeviceSelect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5582,6 +5963,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_callback = NewHdmiControlCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeviceSelect(ctx, _arg_deviceId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5603,6 +5985,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServicePortSelect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5617,6 +6001,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_callback = NewHdmiControlCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PortSelect(ctx, _arg_portId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5638,6 +6023,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceSendKeyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5650,6 +6037,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendKeyEvent(ctx, _arg_deviceType, _arg_keyCode, _arg_isPressed)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5659,6 +6047,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSendVolumeKeyEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5671,6 +6061,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendVolumeKeyEvent(ctx, _arg_deviceType, _arg_keyCode, _arg_isPressed)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5680,8 +6071,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetPortInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []HdmiPortInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPortInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5702,8 +6096,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceCanChangeSystemAudioMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CanChangeSystemAudioMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5714,8 +6111,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetSystemAudioMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemAudioMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5726,8 +6126,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetPhysicalAddress:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhysicalAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5738,6 +6141,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetSystemAudioMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -5752,6 +6157,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_callback = NewHdmiControlCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSystemAudioMode(ctx, _arg_enabled, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5773,6 +6179,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceAddSystemAudioModeChangeListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiSystemAudioModeChangeListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5784,6 +6192,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddSystemAudioModeChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5805,6 +6214,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceRemoveSystemAudioModeChangeListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiSystemAudioModeChangeListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5816,6 +6227,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveSystemAudioModeChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5837,10 +6249,13 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetArcMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetArcMode(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5850,10 +6265,13 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetProhibitMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetProhibitMode(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5863,6 +6281,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetSystemAudioVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_oldIndex, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5875,6 +6295,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSystemAudioVolume(ctx, _arg_oldIndex, _arg_newIndex, _arg_maxIndex)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5884,10 +6305,13 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetSystemAudioMute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mute, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSystemAudioMute(ctx, _arg_mute)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5897,6 +6321,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetInputChangeListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiInputChangeListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5908,6 +6334,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetInputChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -5929,8 +6356,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetInputDevices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []HdmiDeviceInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInputDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5951,8 +6381,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetDeviceList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []HdmiDeviceInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5973,6 +6406,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServicePowerOffRemoteDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_logicalAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5981,6 +6416,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PowerOffRemoteDevice(ctx, _arg_logicalAddress, _arg_powerStatus)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5990,6 +6426,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServicePowerOnRemoteDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_logicalAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -5998,6 +6436,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PowerOnRemoteDevice(ctx, _arg_logicalAddress, _arg_powerStatus)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6007,10 +6446,13 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceAskRemoteDeviceToBecomeActiveSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_physicalAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AskRemoteDeviceToBecomeActiveSource(ctx, _arg_physicalAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6020,6 +6462,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSendVendorCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6040,6 +6484,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendVendorCommand(ctx, _arg_deviceType, _arg_targetAddress, _arg_params, _arg_hasVendorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6049,6 +6494,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceAddVendorCommandListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiVendorCommandListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6063,6 +6510,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddVendorCommandListener(ctx, _arg_listener, _arg_vendorId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6084,6 +6532,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceSendStandby:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6092,6 +6542,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendStandby(ctx, _arg_deviceType, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6101,6 +6552,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetHdmiRecordListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IHdmiRecordListener
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6112,6 +6565,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetHdmiRecordListener(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6133,6 +6587,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceStartOneTouchRecord:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recorderAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6145,6 +6601,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 			_arg_recordSource = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartOneTouchRecord(ctx, _arg_recorderAddress, _arg_recordSource)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6154,10 +6611,13 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceStopOneTouchRecord:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recorderAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopOneTouchRecord(ctx, _arg_recorderAddress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6167,6 +6627,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceStartTimerRecording:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recorderAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6183,6 +6645,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 			_arg_recordSource = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartTimerRecording(ctx, _arg_recorderAddress, _arg_sourceType, _arg_recordSource)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6192,6 +6655,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceClearTimerRecording:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_recorderAddress, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6208,6 +6673,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 			_arg_recordSource = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearTimerRecording(ctx, _arg_recorderAddress, _arg_sourceType, _arg_recordSource)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6217,6 +6683,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSendMhlVendorCommand:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_portId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6237,6 +6705,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendMhlVendorCommand(ctx, _arg_portId, _arg_offset, _arg_length, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6246,6 +6715,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceAddHdmiMhlVendorCommandListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHdmiMhlVendorCommandListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6257,6 +6728,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddHdmiMhlVendorCommandListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6278,10 +6750,13 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetStandbyMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_isStandbyModeOn, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStandbyMode(ctx, _arg_isStandbyModeOn)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6291,6 +6766,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceReportAudioStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6307,6 +6784,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReportAudioStatus(ctx, _arg_deviceType, _arg_volume, _arg_maxVolume, _arg_isMute)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6316,7 +6794,10 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetSystemAudioModeOnForAudioOnlySource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSystemAudioModeOnForAudioOnlySource(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6326,11 +6807,14 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetMessageHistorySize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_newSize, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetMessageHistorySize(ctx, _arg_newSize)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6341,8 +6825,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetMessageHistorySize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMessageHistorySize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6353,6 +6840,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceAddCecSettingChangeListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6367,6 +6856,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiCecSettingChangeListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddCecSettingChangeListener(ctx, _arg_name, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6388,6 +6878,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceRemoveCecSettingChangeListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6402,6 +6894,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiCecSettingChangeListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveCecSettingChangeListener(ctx, _arg_name, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6423,8 +6916,11 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetUserCecSettings:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []string
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUserCecSettings(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6442,11 +6938,14 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetAllowedCecSettingStringValues:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllowedCecSettingStringValues(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6464,11 +6963,14 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetAllowedCecSettingIntValues:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllowedCecSettingIntValues(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6486,11 +6988,14 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetCecSettingStringValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCecSettingStringValue(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6501,6 +7006,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetCecSettingStringValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6509,6 +7016,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCecSettingStringValue(ctx, _arg_name, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6518,11 +7026,14 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetCecSettingIntValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCecSettingIntValue(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6533,6 +7044,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetCecSettingIntValue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6541,6 +7054,7 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCecSettingIntValue(ctx, _arg_name, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {

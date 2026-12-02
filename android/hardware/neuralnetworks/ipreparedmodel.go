@@ -149,6 +149,18 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ExecutionResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -159,6 +171,7 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -278,6 +291,18 @@ func (p *PreparedModelProxy) ExecuteFenced(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result FencedExecutionResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -288,6 +313,7 @@ func (p *PreparedModelProxy) ExecuteFenced(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -367,6 +393,18 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IBurst
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -375,6 +413,7 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	if _binder != nil {
 		_result = NewBurstProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -474,6 +513,18 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IExecution
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -482,6 +533,7 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	if _binder != nil {
 		_result = NewExecutionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -577,6 +629,18 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ExecutionResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -587,6 +651,7 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -708,6 +773,18 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result FencedExecutionResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -718,6 +795,7 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -771,13 +849,15 @@ func (s *PreparedModelStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPreparedModelExecuteSynchronously:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request Request
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -803,6 +883,7 @@ func (s *PreparedModelStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ExecutionResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteSynchronously(ctx, _arg_request, _arg_measureTiming, _arg_deadlineNs, _arg_loopTimeoutDurationNs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -816,6 +897,8 @@ func (s *PreparedModelStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreparedModelExecuteFenced:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request Request
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -840,7 +923,7 @@ func (s *PreparedModelStub) OnTransaction(
 			if _count >= 0 {
 				_arg_waitFor = make([]int32, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_arg_waitFor[_i], _err = _data.ReadParcelFileDescriptor()
+					_arg_waitFor[_i], _err = _data.ReadTypedParcelFileDescriptor()
 					if _err != nil {
 						return nil, _err
 					}
@@ -864,6 +947,7 @@ func (s *PreparedModelStub) OnTransaction(
 			return nil, _err
 		}
 		var _result FencedExecutionResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteFenced(ctx, _arg_request, _arg_waitFor, _arg_measureTiming, _arg_deadlineNs, _arg_loopTimeoutDurationNs, _arg_durationNs)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -889,8 +973,11 @@ func (s *PreparedModelStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreparedModelConfigureExecutionBurst:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IBurst
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ConfigureExecutionBurst(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -915,6 +1002,8 @@ func (s *PreparedModelStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreparedModelCreateReusableExecution:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request Request
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -941,6 +1030,7 @@ func (s *PreparedModelStub) OnTransaction(
 		}
 		var _result IExecution
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateReusableExecution(ctx, _arg_request, _arg_config)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -965,6 +1055,8 @@ func (s *PreparedModelStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreparedModelExecuteSynchronouslyWithConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request Request
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -994,6 +1086,7 @@ func (s *PreparedModelStub) OnTransaction(
 			return nil, _err
 		}
 		var _result ExecutionResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteSynchronouslyWithConfig(ctx, _arg_request, _arg_config, _arg_deadlineNs)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1007,6 +1100,8 @@ func (s *PreparedModelStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreparedModelExecuteFencedWithConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request Request
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1031,7 +1126,7 @@ func (s *PreparedModelStub) OnTransaction(
 			if _count >= 0 {
 				_arg_waitFor = make([]int32, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_arg_waitFor[_i], _err = _data.ReadParcelFileDescriptor()
+					_arg_waitFor[_i], _err = _data.ReadTypedParcelFileDescriptor()
 					if _err != nil {
 						return nil, _err
 					}
@@ -1059,6 +1154,7 @@ func (s *PreparedModelStub) OnTransaction(
 			return nil, _err
 		}
 		var _result FencedExecutionResult
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteFencedWithConfig(ctx, _arg_request, _arg_waitFor, _arg_config, _arg_deadlineNs, _arg_durationNs)
 		_reply := parcel.New()
 		_replyOwned := true

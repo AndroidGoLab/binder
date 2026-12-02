@@ -162,6 +162,18 @@ func (p *BroadcastRadioProxy) GetProperties(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result Properties
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -172,6 +184,7 @@ func (p *BroadcastRadioProxy) GetProperties(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -247,6 +260,18 @@ func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result AmFmRegionConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -257,6 +282,7 @@ func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -328,6 +354,18 @@ func (p *BroadcastRadioProxy) GetDabRegionConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []DabTableEntry
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -340,17 +378,20 @@ func (p *BroadcastRadioProxy) GetDabRegionConfig(
 	if _count >= 0 {
 		_result = make([]DabTableEntry, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -438,6 +479,9 @@ func (p *BroadcastRadioProxy) SetTunerCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -509,6 +553,9 @@ func (p *BroadcastRadioProxy) UnsetTunerCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -590,6 +637,9 @@ func (p *BroadcastRadioProxy) Tune(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -669,6 +719,9 @@ func (p *BroadcastRadioProxy) Seek(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -744,6 +797,9 @@ func (p *BroadcastRadioProxy) Step(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -815,6 +871,9 @@ func (p *BroadcastRadioProxy) Cancel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -896,6 +955,9 @@ func (p *BroadcastRadioProxy) StartProgramListUpdates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -967,6 +1029,9 @@ func (p *BroadcastRadioProxy) StopProgramListUpdates(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1042,11 +1107,24 @@ func (p *BroadcastRadioProxy) IsConfigFlagSet(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1126,6 +1204,9 @@ func (p *BroadcastRadioProxy) SetConfigFlag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1217,6 +1298,18 @@ func (p *BroadcastRadioProxy) SetParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []VendorKeyValue
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1229,17 +1322,20 @@ func (p *BroadcastRadioProxy) SetParameters(
 	if _count >= 0 {
 		_result = make([]VendorKeyValue, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1325,6 +1421,18 @@ func (p *BroadcastRadioProxy) GetParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []VendorKeyValue
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1337,17 +1445,20 @@ func (p *BroadcastRadioProxy) GetParameters(
 	if _count >= 0 {
 		_result = make([]VendorKeyValue, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1423,11 +1534,24 @@ func (p *BroadcastRadioProxy) GetImage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1529,6 +1653,18 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ICloseHandle
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1537,6 +1673,7 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 	if _binder != nil {
 		_result = NewCloseHandleProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1612,15 +1749,18 @@ func (s *BroadcastRadioStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIBroadcastRadioGetProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result Properties
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1634,11 +1774,14 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioGetAmFmRegionConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_full, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result AmFmRegionConfig
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAmFmRegionConfig(ctx, _arg_full)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1652,8 +1795,11 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioGetDabRegionConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []DabTableEntry
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDabRegionConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1672,6 +1818,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioSetTunerCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ITunerCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1683,6 +1831,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetTunerCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1704,7 +1853,10 @@ func (s *BroadcastRadioStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBroadcastRadioUnsetTunerCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnsetTunerCallback(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1714,6 +1866,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioTune:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_program ProgramSelector
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1727,6 +1881,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Tune(ctx, _arg_program)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1736,6 +1891,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioSeek:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_directionUp, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -1744,6 +1901,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Seek(ctx, _arg_directionUp, _arg_skipSubChannel)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1753,10 +1911,13 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioStep:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_directionUp, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Step(ctx, _arg_directionUp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1766,7 +1927,10 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioCancel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Cancel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1776,6 +1940,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioStartProgramListUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_filter ProgramFilter
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1789,6 +1955,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartProgramListUpdates(ctx, _arg_filter)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1798,7 +1965,10 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioStopProgramListUpdates:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopProgramListUpdates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1808,12 +1978,15 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioIsConfigFlagSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_flag, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_flag := ConfigFlag(_raw_flag)
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsConfigFlagSet(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1824,6 +1997,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBroadcastRadioSetConfigFlag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_flag, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1833,6 +2008,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetConfigFlag(ctx, _arg_flag, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1842,6 +2018,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioSetParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_parameters []VendorKeyValue
 		{
 			_count, _err := _data.ReadInt32()
@@ -1854,13 +2032,15 @@ func (s *BroadcastRadioStub) OnTransaction(
 			if _count >= 0 {
 				_arg_parameters = make([]VendorKeyValue, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_parameters[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_parameters[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1868,6 +2048,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		var _result []VendorKeyValue
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetParameters(ctx, _arg_parameters)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1886,6 +2067,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioGetParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keys []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -1907,6 +2090,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		var _result []VendorKeyValue
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetParameters(ctx, _arg_keys)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1925,11 +2109,14 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioGetImage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImage(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1944,6 +2131,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioRegisterAnnouncementListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IAnnouncementListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1976,6 +2165,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		var _result ICloseHandle
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterAnnouncementListener(ctx, _arg_listener, _arg_enabled)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -237,13 +237,15 @@ func (s *ResumeOnRebootServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIResumeOnRebootServiceWrapSecret:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_unwrappedBlob []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -268,9 +270,12 @@ func (s *ResumeOnRebootServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.WrapSecret(ctx, _arg_unwrappedBlob, _arg_lifeTimeInMillis, _arg_resultCallback)
 		return nil, _err
 	case TransactionIResumeOnRebootServiceUnwrap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_wrappedBlob []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -292,6 +297,7 @@ func (s *ResumeOnRebootServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Unwrap(ctx, _arg_wrappedBlob, _arg_resultCallback)
 		return nil, _err
 	default:

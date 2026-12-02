@@ -148,6 +148,18 @@ func (p *ComponentProxy) ConfigureVideoTunnel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.NativeHandle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -158,6 +170,7 @@ func (p *ComponentProxy) ConfigureVideoTunnel(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -247,6 +260,18 @@ func (p *ComponentProxy) CreateBlockPool(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IComponentBlockPool
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -257,6 +282,7 @@ func (p *ComponentProxy) CreateBlockPool(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -332,6 +358,9 @@ func (p *ComponentProxy) DestroyBlockPool(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -407,6 +436,9 @@ func (p *ComponentProxy) Drain(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -478,6 +510,18 @@ func (p *ComponentProxy) Flush(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result WorkBundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -488,6 +532,7 @@ func (p *ComponentProxy) Flush(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -567,6 +612,18 @@ func (p *ComponentProxy) GetInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IComponentInterface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -575,6 +632,7 @@ func (p *ComponentProxy) GetInterface(
 	if _binder != nil {
 		_result = NewComponentInterfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -656,6 +714,9 @@ func (p *ComponentProxy) Queue(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -727,6 +788,9 @@ func (p *ComponentProxy) Release(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -798,6 +862,9 @@ func (p *ComponentProxy) Reset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -869,6 +936,9 @@ func (p *ComponentProxy) Start(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -940,6 +1010,9 @@ func (p *ComponentProxy) Stop(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1027,6 +1100,18 @@ func (p *ComponentProxy) ConnectToInputSurface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IInputSurfaceConnection
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1035,6 +1120,7 @@ func (p *ComponentProxy) ConnectToInputSurface(
 	if _binder != nil {
 		_result = NewInputSurfaceConnectionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1114,6 +1200,18 @@ func (p *ComponentProxy) AsInputSink(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IInputSink
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1122,6 +1220,7 @@ func (p *ComponentProxy) AsInputSink(
 	if _binder != nil {
 		_result = NewInputSinkProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1189,18 +1288,21 @@ func (s *ComponentStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIComponentConfigureVideoTunnel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_avSyncHwId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.NativeHandle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ConfigureVideoTunnel(ctx, _arg_avSyncHwId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1214,6 +1316,8 @@ func (s *ComponentStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComponentCreateBlockPool:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_allocator IComponentBlockPoolAllocator
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1228,6 +1332,7 @@ func (s *ComponentStub) OnTransaction(
 		}
 		var _result IComponentBlockPool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateBlockPool(ctx, _arg_allocator)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1253,10 +1358,13 @@ func (s *ComponentStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentDestroyBlockPool:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_blockPoolId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DestroyBlockPool(ctx, _arg_blockPoolId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1266,10 +1374,13 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentDrain:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_withEos, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Drain(ctx, _arg_withEos)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1279,8 +1390,11 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentFlush:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result WorkBundle
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1294,8 +1408,11 @@ func (s *ComponentStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComponentGetInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IComponentInterface
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1320,6 +1437,8 @@ func (s *ComponentStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentQueue:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_workBundle WorkBundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1333,6 +1452,7 @@ func (s *ComponentStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Queue(ctx, _arg_workBundle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1342,7 +1462,10 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentRelease:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1352,7 +1475,10 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1362,7 +1488,10 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1372,7 +1501,10 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentStop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1382,6 +1514,8 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentConnectToInputSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_inputSurface IInputSurface
 		{
 			_inputSurfaceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1394,6 +1528,7 @@ func (s *ComponentStub) OnTransaction(
 		}
 		var _result IInputSurfaceConnection
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ConnectToInputSurface(ctx, _arg_inputSurface)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1418,8 +1553,11 @@ func (s *ComponentStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentAsInputSink:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IInputSink
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AsInputSink(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

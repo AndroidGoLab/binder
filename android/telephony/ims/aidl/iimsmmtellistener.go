@@ -164,6 +164,18 @@ func (p *ImsMmTelListenerProxy) OnIncomingCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IImsCallSessionListener
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -172,6 +184,7 @@ func (p *ImsMmTelListenerProxy) OnIncomingCall(
 	if _binder != nil {
 		_result = NewImsCallSessionListenerProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -263,6 +276,9 @@ func (p *ImsMmTelListenerProxy) OnRejectedCall(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -800,13 +816,15 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsMmTelListenerOnIncomingCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_c internal.IImsCallSession
 		{
 			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -834,6 +852,7 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 			}
 		}
 		var _result IImsCallSessionListener
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnIncomingCall(ctx, _arg_c, _arg_callId, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -858,6 +877,8 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelListenerOnRejectedCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callProfile ims.ImsCallProfile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -883,6 +904,7 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRejectedCall(ctx, _arg_callProfile, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
@@ -892,27 +914,38 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMmTelListenerOnVoiceMessageCountUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_count, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnVoiceMessageCountUpdate(ctx, _arg_count)
 		return nil, _err
 	case TransactionIImsMmTelListenerOnAudioModeIsVoipChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_imsAudioHandler, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnAudioModeIsVoipChanged(ctx, _arg_imsAudioHandler)
 		return nil, _err
 	case TransactionIImsMmTelListenerOnTriggerEpsFallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnTriggerEpsFallback(ctx, _arg_reason)
 		return nil, _err
 	case TransactionIImsMmTelListenerOnStartImsTrafficSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -939,9 +972,12 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 				_arg_callback = NewImsTrafficSessionCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStartImsTrafficSession(ctx, _arg_token, _arg_trafficType, _arg_accessNetworkType, _arg_trafficDirection, _arg_callback)
 		return nil, _err
 	case TransactionIImsMmTelListenerOnModifyImsTrafficSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -950,16 +986,22 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnModifyImsTrafficSession(ctx, _arg_token, _arg_accessNetworkType)
 		return nil, _err
 	case TransactionIImsMmTelListenerOnStopImsTrafficSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_token, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStopImsTrafficSession(ctx, _arg_token)
 		return nil, _err
 	case TransactionIImsMmTelListenerOnMediaQualityStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_status ims.MediaQualityStatus
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -973,6 +1015,7 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnMediaQualityStatusChanged(ctx, _arg_status)
 		return nil, _err
 	default:

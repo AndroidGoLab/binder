@@ -134,11 +134,24 @@ func (p *TvInputHardwareProxy) SetSurface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -214,6 +227,9 @@ func (p *TvInputHardwareProxy) SetStreamVolume(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -305,6 +321,9 @@ func (p *TvInputHardwareProxy) OverrideAudioSink(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -352,13 +371,15 @@ func (s *TvInputHardwareStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITvInputHardwareSetSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_surface view.Surface
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -385,6 +406,7 @@ func (s *TvInputHardwareStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetSurface(ctx, _arg_surface, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
@@ -395,10 +417,13 @@ func (s *TvInputHardwareStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITvInputHardwareSetStreamVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_volume, _err := _data.ReadFloat32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStreamVolume(ctx, _arg_volume)
 		_reply := parcel.New()
 		if _err != nil {
@@ -408,6 +433,8 @@ func (s *TvInputHardwareStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITvInputHardwareOverrideAudioSink:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_audioType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -428,6 +455,7 @@ func (s *TvInputHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OverrideAudioSink(ctx, _arg_audioType, _arg_audioAddress, _arg_samplingRate, _arg_channelMask, _arg_format)
 		_reply := parcel.New()
 		if _err != nil {

@@ -175,11 +175,24 @@ func (p *ContextHubServiceProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -251,6 +264,18 @@ func (p *ContextHubServiceProxy) GetContextHubHandles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -269,6 +294,7 @@ func (p *ContextHubServiceProxy) GetContextHubHandles(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -344,6 +370,18 @@ func (p *ContextHubServiceProxy) GetContextHubInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ContextHubInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -354,6 +392,7 @@ func (p *ContextHubServiceProxy) GetContextHubInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -439,11 +478,24 @@ func (p *ContextHubServiceProxy) LoadNanoApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -519,11 +571,24 @@ func (p *ContextHubServiceProxy) UnloadNanoApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -599,6 +664,18 @@ func (p *ContextHubServiceProxy) GetNanoAppInstanceInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result NanoAppInstanceInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -609,6 +686,7 @@ func (p *ContextHubServiceProxy) GetNanoAppInstanceInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -694,6 +772,18 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -712,6 +802,7 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -801,11 +892,24 @@ func (p *ContextHubServiceProxy) SendMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -905,6 +1009,18 @@ func (p *ContextHubServiceProxy) CreateClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IContextHubClient
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -913,6 +1029,7 @@ func (p *ContextHubServiceProxy) CreateClient(
 	if _binder != nil {
 		_result = NewContextHubClientProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1014,6 +1131,18 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IContextHubClient
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1022,6 +1151,7 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 	if _binder != nil {
 		_result = NewContextHubClientProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1093,6 +1223,18 @@ func (p *ContextHubServiceProxy) GetContextHubs(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []ContextHubInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1105,17 +1247,20 @@ func (p *ContextHubServiceProxy) GetContextHubs(
 	if _count >= 0 {
 		_result = make([]ContextHubInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1217,6 +1362,9 @@ func (p *ContextHubServiceProxy) LoadNanoAppOnHub(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1312,6 +1460,9 @@ func (p *ContextHubServiceProxy) UnloadNanoAppFromHub(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1407,6 +1558,9 @@ func (p *ContextHubServiceProxy) EnableNanoApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1502,6 +1656,9 @@ func (p *ContextHubServiceProxy) DisableNanoApp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1593,6 +1750,9 @@ func (p *ContextHubServiceProxy) QueryNanoApps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1674,6 +1834,18 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int64
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1692,6 +1864,7 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1767,11 +1940,24 @@ func (p *ContextHubServiceProxy) SetTestMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1849,13 +2035,15 @@ func (s *ContextHubServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIContextHubServiceRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IContextHubCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1868,6 +2056,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1890,8 +2079,11 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubHandles:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContextHubHandles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1909,11 +2101,14 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ContextHubInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContextHubInfo(ctx, _arg_contextHubHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1927,6 +2122,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubServiceLoadNanoApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1944,6 +2141,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.LoadNanoApp(ctx, _arg_contextHubHandle, _arg_nanoApp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1954,11 +2152,14 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIContextHubServiceUnloadNanoApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UnloadNanoApp(ctx, _arg_nanoAppHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1969,11 +2170,14 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIContextHubServiceGetNanoAppInstanceInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_nanoAppHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result NanoAppInstanceInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNanoAppInstanceInfo(ctx, _arg_nanoAppHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1987,6 +2191,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubServiceFindNanoAppOnHub:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2004,6 +2210,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 			}
 		}
 		var _result []int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.FindNanoAppOnHub(ctx, _arg_contextHubHandle, _arg_filter)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2021,6 +2228,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubServiceSendMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2042,6 +2251,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SendMessage(ctx, _arg_contextHubHandle, _arg_nanoAppHandle, _arg_msg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2052,6 +2262,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIContextHubServiceCreateClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2074,6 +2286,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IContextHubClient
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateClient(ctx, _arg_contextHubId, _arg_client, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2098,6 +2311,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceCreatePendingIntentClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2122,6 +2337,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result IContextHubClient
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreatePendingIntentClient(ctx, _arg_contextHubId, _arg_pendingIntent, _arg_nanoAppId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2146,8 +2362,11 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []ContextHubInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContextHubs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2168,6 +2387,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubServiceLoadNanoAppOnHub:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2194,6 +2415,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.LoadNanoAppOnHub(ctx, _arg_contextHubId, _arg_transactionCallback, _arg_nanoAppBinary)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2215,6 +2437,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceUnloadNanoAppFromHub:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2233,6 +2457,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnloadNanoAppFromHub(ctx, _arg_contextHubId, _arg_transactionCallback, _arg_nanoAppId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2254,6 +2479,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceEnableNanoApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2272,6 +2499,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EnableNanoApp(ctx, _arg_contextHubId, _arg_transactionCallback, _arg_nanoAppId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2293,6 +2521,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceDisableNanoApp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2311,6 +2541,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableNanoApp(ctx, _arg_contextHubId, _arg_transactionCallback, _arg_nanoAppId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2332,6 +2563,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceQueryNanoApps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -2346,6 +2579,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 				_arg_transactionCallback = NewContextHubTransactionCallbackProxy(_transactionCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.QueryNanoApps(ctx, _arg_contextHubId, _arg_transactionCallback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -2367,6 +2601,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetPreloadedNanoAppIds:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hubInfo ContextHubInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -2381,6 +2617,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		var _result []int64
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreloadedNanoAppIds(ctx, _arg_hubInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2398,11 +2635,14 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubServiceSetTestMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetTestMode(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {

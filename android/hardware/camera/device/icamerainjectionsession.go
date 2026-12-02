@@ -130,6 +130,9 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -209,6 +212,18 @@ func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ICameraDeviceSession
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -217,6 +232,7 @@ func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 	if _binder != nil {
 		_result = NewCameraDeviceSessionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -262,13 +278,15 @@ func (s *CameraInjectionSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICameraInjectionSessionConfigureInjectionStreams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_requestedConfiguration StreamConfiguration
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -294,6 +312,7 @@ func (s *CameraInjectionSessionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ConfigureInjectionStreams(ctx, _arg_requestedConfiguration, _arg_characteristics)
 		_reply := parcel.New()
 		if _err != nil {
@@ -303,8 +322,11 @@ func (s *CameraInjectionSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraInjectionSessionGetCameraDeviceSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result ICameraDeviceSession
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraDeviceSession(ctx)
 		_reply := parcel.New()
 		_replyOwned := true

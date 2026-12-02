@@ -138,6 +138,9 @@ func (p *ThreadChipProxy) Open(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -209,6 +212,9 @@ func (p *ThreadChipProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -280,6 +286,9 @@ func (p *ThreadChipProxy) HardwareReset(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -363,6 +372,9 @@ func (p *ThreadChipProxy) SendSpinelFrame(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -412,13 +424,15 @@ func (s *ThreadChipStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIThreadChipOpen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IThreadChipCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -430,6 +444,7 @@ func (s *ThreadChipStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Open(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -451,7 +466,10 @@ func (s *ThreadChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIThreadChipClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -461,7 +479,10 @@ func (s *ThreadChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIThreadChipHardwareReset:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.HardwareReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -471,6 +492,8 @@ func (s *ThreadChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIThreadChipSendSpinelFrame:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_frame []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -480,6 +503,7 @@ func (s *ThreadChipStub) OnTransaction(
 			_arg_frame = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendSpinelFrame(ctx, _arg_frame)
 		_reply := parcel.New()
 		if _err != nil {

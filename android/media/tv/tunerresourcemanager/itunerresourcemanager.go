@@ -233,6 +233,18 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _outClientId, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_outClientId []int32
+		_outClientId = _zero_outClientId
+	}()
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -277,6 +289,7 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _outClientId, nil
 }
@@ -352,6 +365,9 @@ func (p *TunerResourceManagerProxy) UnregisterClientProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -435,11 +451,24 @@ func (p *TunerResourceManagerProxy) UpdateClientPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -515,11 +544,24 @@ func (p *TunerResourceManagerProxy) HasUnusedFrontend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -599,11 +641,24 @@ func (p *TunerResourceManagerProxy) IsLowestPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -699,6 +754,9 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -778,6 +836,9 @@ func (p *TunerResourceManagerProxy) UpdateCasInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -873,6 +934,9 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -962,6 +1026,9 @@ func (p *TunerResourceManagerProxy) SetLnbInfoList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1047,6 +1114,20 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outFrontendHandle, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+		var _zero_outFrontendHandle []int32
+		_outFrontendHandle = _zero_outFrontendHandle
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
@@ -1096,6 +1177,7 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outFrontendHandle, nil
 }
@@ -1175,11 +1257,24 @@ func (p *TunerResourceManagerProxy) SetMaxNumberOfFrontends(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1255,11 +1350,24 @@ func (p *TunerResourceManagerProxy) GetMaxNumberOfFrontends(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1339,6 +1447,9 @@ func (p *TunerResourceManagerProxy) ShareFrontend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1422,11 +1533,24 @@ func (p *TunerResourceManagerProxy) TransferOwner(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1512,6 +1636,20 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outDemuxHandle, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+		var _zero_outDemuxHandle []int32
+		_outDemuxHandle = _zero_outDemuxHandle
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
@@ -1561,6 +1699,7 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outDemuxHandle, nil
 }
@@ -1646,6 +1785,20 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outDescramblerHandle, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+		var _zero_outDescramblerHandle []int32
+		_outDescramblerHandle = _zero_outDescramblerHandle
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
@@ -1695,6 +1848,7 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outDescramblerHandle, nil
 }
@@ -1780,6 +1934,20 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outCasSessionHandle, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+		var _zero_outCasSessionHandle []int32
+		_outCasSessionHandle = _zero_outCasSessionHandle
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
@@ -1829,6 +1997,7 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outCasSessionHandle, nil
 }
@@ -1914,6 +2083,20 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outCiCamHandle, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+		var _zero_outCiCamHandle []int32
+		_outCiCamHandle = _zero_outCiCamHandle
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
@@ -1963,6 +2146,7 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outCiCamHandle, nil
 }
@@ -2048,6 +2232,20 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outLnbHandle, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+		var _zero_outLnbHandle []int32
+		_outLnbHandle = _zero_outLnbHandle
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
@@ -2097,6 +2295,7 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outLnbHandle, nil
 }
@@ -2176,6 +2375,9 @@ func (p *TunerResourceManagerProxy) ReleaseFrontend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2255,6 +2457,9 @@ func (p *TunerResourceManagerProxy) ReleaseDemux(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2334,6 +2539,9 @@ func (p *TunerResourceManagerProxy) ReleaseDescrambler(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2413,6 +2621,9 @@ func (p *TunerResourceManagerProxy) ReleaseCasSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2492,6 +2703,9 @@ func (p *TunerResourceManagerProxy) ReleaseCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2571,6 +2785,9 @@ func (p *TunerResourceManagerProxy) ReleaseLnb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2662,11 +2879,24 @@ func (p *TunerResourceManagerProxy) IsHigherPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2742,6 +2972,9 @@ func (p *TunerResourceManagerProxy) StoreResourceMap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2817,6 +3050,9 @@ func (p *TunerResourceManagerProxy) ClearResourceMap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2892,6 +3128,9 @@ func (p *TunerResourceManagerProxy) RestoreResourceMap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2971,11 +3210,24 @@ func (p *TunerResourceManagerProxy) AcquireLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3051,11 +3303,24 @@ func (p *TunerResourceManagerProxy) ReleaseLock(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3135,11 +3400,24 @@ func (p *TunerResourceManagerProxy) GetClientPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3219,11 +3497,24 @@ func (p *TunerResourceManagerProxy) GetConfigPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3331,13 +3622,15 @@ func (s *TunerResourceManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITunerResourceManagerRegisterClientProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_profile ResourceClientProfile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3373,6 +3666,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		var _arg_clientId []int32
 		var _err error
+		_decodeScope.Commit()
 		_arg_clientId, _err = s.Impl.RegisterClientProfile(ctx, _arg_profile, _arg_listener, _arg_clientIdLen)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3402,10 +3696,13 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerResourceManagerUnregisterClientProfile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterClientProfile(ctx, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3415,6 +3712,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerUpdateClientPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3428,6 +3727,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdateClientPriority(ctx, _arg_clientId, _arg_priority, _arg_niceValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3438,11 +3738,14 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerHasUnusedFrontend:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.HasUnusedFrontend(ctx, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3453,6 +3756,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerIsLowestPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3462,6 +3767,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsLowestPriority(ctx, _arg_clientId, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3472,6 +3778,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerSetFrontendInfoList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_infos []TunerFrontendInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -3484,19 +3792,22 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_infos = make([]TunerFrontendInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetFrontendInfoList(ctx, _arg_infos)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3506,6 +3817,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerUpdateCasInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_casSystemId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3514,6 +3827,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCasInfo(ctx, _arg_casSystemId, _arg_maxSessionNum)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3523,6 +3837,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerSetDemuxInfoList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_infos []TunerDemuxInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -3535,19 +3851,22 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_infos = make([]TunerDemuxInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_infos[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetDemuxInfoList(ctx, _arg_infos)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3557,6 +3876,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerSetLnbInfoList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_lnbIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -3577,6 +3898,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetLnbInfoList(ctx, _arg_lnbIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3586,6 +3908,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerRequestFrontend:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request TunerFrontendRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3612,6 +3936,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		var _result bool
 		var _arg_frontendHandle []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_frontendHandle, _err = s.Impl.RequestFrontend(ctx, _arg_request, _arg_frontendHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3630,6 +3955,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerResourceManagerSetMaxNumberOfFrontends:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3639,6 +3966,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetMaxNumberOfFrontends(ctx, _arg_frontendType, _arg_maxNum)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3649,11 +3977,14 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerGetMaxNumberOfFrontends:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMaxNumberOfFrontends(ctx, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3664,6 +3995,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerShareFrontend:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_selfClientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3672,6 +4005,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShareFrontend(ctx, _arg_selfClientId, _arg_targetClientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3681,6 +4015,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerTransferOwner:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3694,6 +4030,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.TransferOwner(ctx, _arg_resourceType, _arg_currentOwnerId, _arg_newOwnerId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3704,6 +4041,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerRequestDemux:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request TunerDemuxRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3730,6 +4069,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		var _result bool
 		var _arg_demuxHandle []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_demuxHandle, _err = s.Impl.RequestDemux(ctx, _arg_request, _arg_demuxHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3748,6 +4088,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerResourceManagerRequestDescrambler:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request TunerDescramblerRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3774,6 +4116,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		var _result bool
 		var _arg_descramblerHandle []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_descramblerHandle, _err = s.Impl.RequestDescrambler(ctx, _arg_request, _arg_descramblerHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3792,6 +4135,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerResourceManagerRequestCasSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request CasSessionRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3818,6 +4163,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		var _result bool
 		var _arg_casSessionHandle []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_casSessionHandle, _err = s.Impl.RequestCasSession(ctx, _arg_request, _arg_casSessionHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3836,6 +4182,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerResourceManagerRequestCiCam:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request TunerCiCamRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3862,6 +4210,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		var _result bool
 		var _arg_ciCamHandle []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_ciCamHandle, _err = s.Impl.RequestCiCam(ctx, _arg_request, _arg_ciCamHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3880,6 +4229,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerResourceManagerRequestLnb:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request TunerLnbRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -3906,6 +4257,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		var _result bool
 		var _arg_lnbHandle []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_lnbHandle, _err = s.Impl.RequestLnb(ctx, _arg_request, _arg_lnbHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3924,6 +4276,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseFrontend:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_frontendHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3932,6 +4286,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseFrontend(ctx, _arg_frontendHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3941,6 +4296,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseDemux:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_demuxHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3949,6 +4306,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseDemux(ctx, _arg_demuxHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3958,6 +4316,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseDescrambler:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_descramblerHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3966,6 +4326,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseDescrambler(ctx, _arg_descramblerHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3975,6 +4336,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseCasSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_casSessionHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3983,6 +4346,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseCasSession(ctx, _arg_casSessionHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3992,6 +4356,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseCiCam:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ciCamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4000,6 +4366,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseCiCam(ctx, _arg_ciCamHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4009,6 +4376,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseLnb:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_lnbHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4017,6 +4386,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseLnb(ctx, _arg_lnbHandle, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4026,6 +4396,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerIsHigherPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_challengerProfile ResourceClientProfile
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -4052,6 +4424,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHigherPriority(ctx, _arg_challengerProfile, _arg_holderProfile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4062,10 +4435,13 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerStoreResourceMap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StoreResourceMap(ctx, _arg_resourceType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4075,10 +4451,13 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerClearResourceMap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearResourceMap(ctx, _arg_resourceType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4088,10 +4467,13 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerRestoreResourceMap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_resourceType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RestoreResourceMap(ctx, _arg_resourceType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4101,6 +4483,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerResourceManagerAcquireLock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4110,6 +4494,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AcquireLock(ctx, _arg_clientId, _arg_clientThreadId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4120,11 +4505,14 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerReleaseLock:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clientId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ReleaseLock(ctx, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4135,6 +4523,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerGetClientPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_useCase, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4144,6 +4534,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetClientPriority(ctx, _arg_useCase, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4154,6 +4545,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITunerResourceManagerGetConfigPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_useCase, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4163,6 +4556,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigPriority(ctx, _arg_useCase, _arg_isForeground)
 		_reply := parcel.New()
 		if _err != nil {

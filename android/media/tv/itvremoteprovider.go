@@ -220,13 +220,15 @@ func (s *TvRemoteProviderStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionITvRemoteProviderSetRemoteServiceInputSink:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tvServiceInput ITvRemoteServiceInput
 		{
 			_tvServiceInputBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -238,9 +240,12 @@ func (s *TvRemoteProviderStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetRemoteServiceInputSink(ctx, _arg_tvServiceInput)
 		return nil, _err
 	case TransactionITvRemoteProviderOnInputBridgeConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -250,6 +255,7 @@ func (s *TvRemoteProviderStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnInputBridgeConnected(ctx, _arg_token)
 		return nil, _err
 	default:

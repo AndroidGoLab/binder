@@ -146,6 +146,18 @@ func (p *NfcAdapterExtrasProxy) Open(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.Bundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -156,6 +168,7 @@ func (p *NfcAdapterExtrasProxy) Open(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -247,6 +260,18 @@ func (p *NfcAdapterExtrasProxy) Close(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.Bundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -257,6 +282,7 @@ func (p *NfcAdapterExtrasProxy) Close(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -344,6 +370,18 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.Bundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -354,6 +392,7 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -429,11 +468,24 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -513,6 +565,9 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -592,6 +647,9 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -667,11 +725,24 @@ func (p *NfcAdapterExtrasProxy) GetDriverName(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -727,13 +798,15 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionINfcAdapterExtrasOpen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -747,6 +820,7 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 			_arg_b = _bBinder
 		}
 		var _result os.Bundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Open(ctx, _arg_pkg, _arg_b)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -772,6 +846,8 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterExtrasClose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -785,6 +861,7 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 			_arg_b = _bBinder
 		}
 		var _result os.Bundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Close(ctx, _arg_pkg, _arg_b)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -810,6 +887,8 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterExtrasTransceive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -823,6 +902,7 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 			_arg_data_in = _bytes
 		}
 		var _result os.Bundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Transceive(ctx, _arg_pkg, _arg_data_in)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -848,11 +928,14 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterExtrasGetCardEmulationRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCardEmulationRoute(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -863,6 +946,8 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINfcAdapterExtrasSetCardEmulationRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -871,6 +956,7 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCardEmulationRoute(ctx, _arg_pkg, _arg_route)
 		_reply := parcel.New()
 		if _err != nil {
@@ -880,6 +966,8 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcAdapterExtrasAuthenticate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -892,6 +980,7 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 			}
 			_arg_token = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Authenticate(ctx, _arg_pkg, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
@@ -901,11 +990,14 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcAdapterExtrasGetDriverName:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDriverName(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {

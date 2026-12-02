@@ -375,13 +375,15 @@ func (s *QuickAccessWalletServiceCallbacksStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response GetWalletCardsResponse
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -395,9 +397,12 @@ func (s *QuickAccessWalletServiceCallbacksStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGetWalletCardsSuccess(ctx, _arg_response)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_error_ GetWalletCardsError
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -411,9 +416,12 @@ func (s *QuickAccessWalletServiceCallbacksStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGetWalletCardsFailure(ctx, _arg_error_)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceCallbacksOnWalletServiceEvent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event WalletServiceEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -427,9 +435,12 @@ func (s *QuickAccessWalletServiceCallbacksStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnWalletServiceEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pendingIntent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -443,6 +454,7 @@ func (s *QuickAccessWalletServiceCallbacksStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnTargetActivityPendingIntentReceived(ctx, _arg_pendingIntent)
 		return nil, _err
 	default:

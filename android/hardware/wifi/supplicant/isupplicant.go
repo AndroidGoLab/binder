@@ -162,6 +162,18 @@ func (p *SupplicantProxy) AddP2pInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ISupplicantP2pIface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -170,6 +182,7 @@ func (p *SupplicantProxy) AddP2pInterface(
 	if _binder != nil {
 		_result = NewSupplicantP2pIfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -253,6 +266,18 @@ func (p *SupplicantProxy) AddStaInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ISupplicantStaIface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -261,6 +286,7 @@ func (p *SupplicantProxy) AddStaInterface(
 	if _binder != nil {
 		_result = NewSupplicantStaIfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -332,12 +358,25 @@ func (p *SupplicantProxy) GetDebugLevel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DebugLevel
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = DebugLevel(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -421,6 +460,18 @@ func (p *SupplicantProxy) GetP2pInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ISupplicantP2pIface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -429,6 +480,7 @@ func (p *SupplicantProxy) GetP2pInterface(
 	if _binder != nil {
 		_result = NewSupplicantP2pIfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -512,6 +564,18 @@ func (p *SupplicantProxy) GetStaInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ISupplicantStaIface
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -520,6 +584,7 @@ func (p *SupplicantProxy) GetStaInterface(
 	if _binder != nil {
 		_result = NewSupplicantStaIfaceProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -591,11 +656,24 @@ func (p *SupplicantProxy) IsDebugShowKeysEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -667,11 +745,24 @@ func (p *SupplicantProxy) IsDebugShowTimestampEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -743,6 +834,18 @@ func (p *SupplicantProxy) ListInterfaces(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []IfaceInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -755,17 +858,20 @@ func (p *SupplicantProxy) ListInterfaces(
 	if _count >= 0 {
 		_result = make([]IfaceInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -853,6 +959,9 @@ func (p *SupplicantProxy) RegisterCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -934,6 +1043,9 @@ func (p *SupplicantProxy) RemoveInterface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1009,6 +1121,9 @@ func (p *SupplicantProxy) SetConcurrencyPriority(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1092,6 +1207,9 @@ func (p *SupplicantProxy) SetDebugParams(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1239,6 +1357,9 @@ func (p *SupplicantProxy) RegisterNonStandardCertCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1308,18 +1429,21 @@ func (s *SupplicantStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISupplicantAddP2pInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISupplicantP2pIface
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddP2pInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1344,11 +1468,14 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantAddStaInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISupplicantStaIface
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AddStaInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1373,8 +1500,11 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantGetDebugLevel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result DebugLevel
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDebugLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1385,11 +1515,14 @@ func (s *SupplicantStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantGetP2pInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISupplicantP2pIface
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetP2pInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1414,11 +1547,14 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantGetStaInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ifName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result ISupplicantStaIface
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStaInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1443,8 +1579,11 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantIsDebugShowKeysEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDebugShowKeysEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1455,8 +1594,11 @@ func (s *SupplicantStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantIsDebugShowTimestampEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsDebugShowTimestampEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1467,8 +1609,11 @@ func (s *SupplicantStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantListInterfaces:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []IfaceInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ListInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1487,6 +1632,8 @@ func (s *SupplicantStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantRegisterCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback ISupplicantCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1498,6 +1645,7 @@ func (s *SupplicantStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1519,6 +1667,8 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantRemoveInterface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ifaceInfo IfaceInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1532,6 +1682,7 @@ func (s *SupplicantStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveInterface(ctx, _arg_ifaceInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1541,11 +1692,14 @@ func (s *SupplicantStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantSetConcurrencyPriority:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_type_ := IfaceType(_raw_type_)
+		_decodeScope.Commit()
 		_err = s.Impl.SetConcurrencyPriority(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1555,6 +1709,8 @@ func (s *SupplicantStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantSetDebugParams:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_level, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1568,6 +1724,7 @@ func (s *SupplicantStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetDebugParams(ctx, _arg_level, _arg_showTimestamp, _arg_showKeys)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1577,10 +1734,15 @@ func (s *SupplicantStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantTerminate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Terminate(ctx)
 		return nil, _err
 	case TransactionISupplicantRegisterNonStandardCertCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback INonStandardCertCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1592,6 +1754,7 @@ func (s *SupplicantStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterNonStandardCertCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true

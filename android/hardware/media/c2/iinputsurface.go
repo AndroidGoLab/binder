@@ -114,6 +114,18 @@ func (p *InputSurfaceProxy) GetSurface(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result view.Surface
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -124,6 +136,7 @@ func (p *InputSurfaceProxy) GetSurface(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -203,6 +216,18 @@ func (p *InputSurfaceProxy) GetConfigurable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IConfigurable
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -211,6 +236,7 @@ func (p *InputSurfaceProxy) GetConfigurable(
 	if _binder != nil {
 		_result = NewConfigurableProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -298,6 +324,18 @@ func (p *InputSurfaceProxy) Connect(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IInputSurfaceConnection
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -306,6 +344,7 @@ func (p *InputSurfaceProxy) Connect(
 	if _binder != nil {
 		_result = NewInputSurfaceConnectionProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -353,15 +392,18 @@ func (s *InputSurfaceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputSurfaceGetSurface:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result view.Surface
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -375,8 +417,11 @@ func (s *InputSurfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputSurfaceGetConfigurable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IConfigurable
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetConfigurable(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -401,6 +446,8 @@ func (s *InputSurfaceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputSurfaceConnect:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sink IInputSink
 		{
 			_sinkBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -413,6 +460,7 @@ func (s *InputSurfaceStub) OnTransaction(
 		}
 		var _result IInputSurfaceConnection
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Connect(ctx, _arg_sink)
 		_reply := parcel.New()
 		_replyOwned := true

@@ -142,6 +142,9 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -221,6 +224,18 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.LocaleList
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -231,6 +246,7 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -302,6 +318,18 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.LocaleList
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -312,6 +340,7 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -401,6 +430,9 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -480,6 +512,18 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result LocaleConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -490,6 +534,7 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -541,13 +586,15 @@ func (s *LocaleManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionILocaleManagerSetApplicationLocales:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -571,6 +618,7 @@ func (s *LocaleManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetApplicationLocales(ctx, _arg_packageName, _arg_locales, _arg_fromDelegate)
 		_reply := parcel.New()
 		if _err != nil {
@@ -580,6 +628,8 @@ func (s *LocaleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocaleManagerGetApplicationLocales:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -588,6 +638,7 @@ func (s *LocaleManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result os.LocaleList
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetApplicationLocales(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -601,8 +652,11 @@ func (s *LocaleManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocaleManagerGetSystemLocales:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result os.LocaleList
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSystemLocales(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -616,6 +670,8 @@ func (s *LocaleManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocaleManagerSetOverrideLocaleConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -635,6 +691,7 @@ func (s *LocaleManagerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetOverrideLocaleConfig(ctx, _arg_packageName, _arg_localeConfig)
 		_reply := parcel.New()
 		if _err != nil {
@@ -644,6 +701,8 @@ func (s *LocaleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocaleManagerGetOverrideLocaleConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -652,6 +711,7 @@ func (s *LocaleManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result LocaleConfig
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOverrideLocaleConfig(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {

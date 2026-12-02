@@ -133,6 +133,18 @@ func (p *OptionsServiceProxy) GetVersion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -143,6 +155,7 @@ func (p *OptionsServiceProxy) GetVersion(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -245,6 +258,19 @@ func (p *OptionsServiceProxy) AddListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outOptionsServiceListenerHdl, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+		_outOptionsServiceListenerHdl = optionsServiceListenerHdl
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -256,6 +282,7 @@ func (p *OptionsServiceProxy) AddListener(
 		}
 	}
 	if _paramMap == nil {
+		_outOptionsServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -271,6 +298,7 @@ func (p *OptionsServiceProxy) AddListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 2:
+				_outOptionsServiceListenerHdl = *new(common.UceLong)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -285,6 +313,7 @@ func (p *OptionsServiceProxy) AddListener(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outOptionsServiceListenerHdl, nil
 }
@@ -370,6 +399,18 @@ func (p *OptionsServiceProxy) RemoveListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -380,6 +421,7 @@ func (p *OptionsServiceProxy) RemoveListener(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -469,6 +511,18 @@ func (p *OptionsServiceProxy) SetMyInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -479,6 +533,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -558,6 +613,18 @@ func (p *OptionsServiceProxy) GetMyInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -568,6 +635,7 @@ func (p *OptionsServiceProxy) GetMyInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -651,6 +719,18 @@ func (p *OptionsServiceProxy) GetContactCap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -661,6 +741,7 @@ func (p *OptionsServiceProxy) GetContactCap(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -758,6 +839,18 @@ func (p *OptionsServiceProxy) GetContactListCap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -768,6 +861,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -869,6 +963,18 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -879,6 +985,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -936,18 +1043,21 @@ func (s *OptionsServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIOptionsServiceGetVersion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVersion(ctx, _arg_optionsServiceHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -961,6 +1071,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOptionsServiceAddListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -988,6 +1100,7 @@ func (s *OptionsServiceStub) OnTransaction(
 			}
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _arg_optionsServiceListenerHdl, _err = s.Impl.AddListener(ctx, _arg_optionsServiceHandle, _arg_optionsListener, _arg_optionsServiceListenerHdl)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1017,6 +1130,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIOptionsServiceRemoveListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1034,6 +1149,7 @@ func (s *OptionsServiceStub) OnTransaction(
 			}
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveListener(ctx, _arg_optionsServiceHandle, _arg_optionsServiceListenerHdl)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1047,6 +1163,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOptionsServiceSetMyInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1068,6 +1186,7 @@ func (s *OptionsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetMyInfo(ctx, _arg_optionsServiceHandle, _arg_capInfo, _arg_reqUserData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1081,6 +1200,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOptionsServiceGetMyInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1090,6 +1211,7 @@ func (s *OptionsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetMyInfo(ctx, _arg_optionsServiceHandle, _arg_reqUserdata)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1103,6 +1225,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOptionsServiceGetContactCap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1116,6 +1240,7 @@ func (s *OptionsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContactCap(ctx, _arg_optionsServiceHandle, _arg_remoteURI, _arg_reqUserData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1129,6 +1254,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOptionsServiceGetContactListCap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1157,6 +1284,7 @@ func (s *OptionsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContactListCap(ctx, _arg_optionsServiceHandle, _arg_remoteURIList, _arg_reqUserData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1170,6 +1298,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOptionsServiceResponseIncomingOptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1203,6 +1333,7 @@ func (s *OptionsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ResponseIncomingOptions(ctx, _arg_optionsServiceHandle, _arg_tId, _arg_sipResponseCode, _arg_reasonPhrase, _arg_capInfo, _arg_bContactInBL)
 		_reply := parcel.New()
 		if _err != nil {

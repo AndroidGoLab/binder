@@ -776,13 +776,15 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMediaRoute2ProviderServiceSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IMediaRoute2ProviderServiceCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -794,9 +796,12 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceUpdateDiscoveryPreference:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_discoveryPreference RouteDiscoveryPreference
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -810,9 +815,12 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateDiscoveryPreference(ctx, _arg_discoveryPreference)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceSetRouteVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -825,9 +833,12 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetRouteVolume(ctx, _arg_requestId, _arg_routeId, _arg_volume)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceRequestCreateSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -853,9 +864,12 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestCreateSession(ctx, _arg_requestId, _arg_packageName, _arg_routeId, _arg_sessionHints)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceSelectRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -868,9 +882,12 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SelectRoute(ctx, _arg_requestId, _arg_sessionId, _arg_routeId)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceDeselectRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -883,9 +900,12 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DeselectRoute(ctx, _arg_requestId, _arg_sessionId, _arg_routeId)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceTransferToRoute:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -898,9 +918,12 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TransferToRoute(ctx, _arg_requestId, _arg_sessionId, _arg_routeId)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceSetSessionVolume:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -913,9 +936,12 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSessionVolume(ctx, _arg_requestId, _arg_sessionId, _arg_volume)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceReleaseSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -924,6 +950,7 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseSession(ctx, _arg_requestId, _arg_sessionId)
 		return nil, _err
 	default:

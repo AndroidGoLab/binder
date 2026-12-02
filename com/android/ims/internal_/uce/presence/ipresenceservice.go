@@ -133,6 +133,18 @@ func (p *PresenceServiceProxy) GetVersion(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -143,6 +155,7 @@ func (p *PresenceServiceProxy) GetVersion(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -245,6 +258,19 @@ func (p *PresenceServiceProxy) AddListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outPresenceServiceListenerHdl, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+		_outPresenceServiceListenerHdl = presenceServiceListenerHdl
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -256,6 +282,7 @@ func (p *PresenceServiceProxy) AddListener(
 		}
 	}
 	if _paramMap == nil {
+		_outPresenceServiceListenerHdl = *new(common.UceLong)
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -271,6 +298,7 @@ func (p *PresenceServiceProxy) AddListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 2:
+				_outPresenceServiceListenerHdl = *new(common.UceLong)
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
@@ -285,6 +313,7 @@ func (p *PresenceServiceProxy) AddListener(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outPresenceServiceListenerHdl, nil
 }
@@ -370,6 +399,18 @@ func (p *PresenceServiceProxy) RemoveListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -380,6 +421,7 @@ func (p *PresenceServiceProxy) RemoveListener(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -459,6 +501,18 @@ func (p *PresenceServiceProxy) ReenableService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -469,6 +523,7 @@ func (p *PresenceServiceProxy) ReenableService(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -558,6 +613,18 @@ func (p *PresenceServiceProxy) PublishMyCap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -568,6 +635,7 @@ func (p *PresenceServiceProxy) PublishMyCap(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -651,6 +719,18 @@ func (p *PresenceServiceProxy) GetContactCap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -661,6 +741,7 @@ func (p *PresenceServiceProxy) GetContactCap(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -758,6 +839,18 @@ func (p *PresenceServiceProxy) GetContactListCap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -768,6 +861,7 @@ func (p *PresenceServiceProxy) GetContactListCap(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -861,6 +955,18 @@ func (p *PresenceServiceProxy) SetNewFeatureTag(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result common.StatusCode
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -871,6 +977,7 @@ func (p *PresenceServiceProxy) SetNewFeatureTag(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -928,18 +1035,21 @@ func (s *PresenceServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPresenceServiceGetVersion:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetVersion(ctx, _arg_presenceServiceHdl)
 		_reply := parcel.New()
 		if _err != nil {
@@ -953,6 +1063,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPresenceServiceAddListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -980,6 +1092,7 @@ func (s *PresenceServiceStub) OnTransaction(
 			}
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _arg_presenceServiceListenerHdl, _err = s.Impl.AddListener(ctx, _arg_presenceServiceHdl, _arg_presenceServiceListener, _arg_presenceServiceListenerHdl)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1009,6 +1122,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPresenceServiceRemoveListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1026,6 +1141,7 @@ func (s *PresenceServiceStub) OnTransaction(
 			}
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveListener(ctx, _arg_presenceServiceHdl, _arg_presenceServiceListenerHdl)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1039,6 +1155,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPresenceServiceReenableService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1048,6 +1166,7 @@ func (s *PresenceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ReenableService(ctx, _arg_presenceServiceHdl, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1061,6 +1180,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPresenceServicePublishMyCap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1082,6 +1203,7 @@ func (s *PresenceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PublishMyCap(ctx, _arg_presenceServiceHdl, _arg_myCapInfo, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1095,6 +1217,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPresenceServiceGetContactCap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1108,6 +1232,7 @@ func (s *PresenceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContactCap(ctx, _arg_presenceServiceHdl, _arg_remoteUri, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1121,6 +1246,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPresenceServiceGetContactListCap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1149,6 +1276,7 @@ func (s *PresenceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetContactListCap(ctx, _arg_presenceServiceHdl, _arg_remoteUriList, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1162,6 +1290,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPresenceServiceSetNewFeatureTag:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1187,6 +1317,7 @@ func (s *PresenceServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result common.StatusCode
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetNewFeatureTag(ctx, _arg_presenceServiceHdl, _arg_featureTag, _arg_serviceInfo, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {

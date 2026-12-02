@@ -250,13 +250,15 @@ func (s *InputSensorEventListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIInputSensorEventListenerOnInputSensorChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -292,9 +294,12 @@ func (s *InputSensorEventListenerStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInputSensorChanged(ctx, _arg_deviceId, _arg_sensorId, _arg_accuracy, _arg_timestamp, _arg_values)
 		return nil, _err
 	case TransactionIInputSensorEventListenerOnInputSensorAccuracyChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -307,6 +312,7 @@ func (s *InputSensorEventListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInputSensorAccuracyChanged(ctx, _arg_deviceId, _arg_sensorId, _arg_accuracy)
 		return nil, _err
 	default:

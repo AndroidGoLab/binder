@@ -125,6 +125,18 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result RpcHardwareInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -135,6 +147,7 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -211,6 +224,20 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outMacedPublicKey, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+		var _zero_outMacedPublicKey MacedPublicKey
+		_outMacedPublicKey = _zero_outMacedPublicKey
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
@@ -246,6 +273,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outMacedPublicKey, nil
 }
@@ -367,6 +395,22 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outDeviceInfo, _outProtectedData, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+		var _zero_outDeviceInfo DeviceInfo
+		_outDeviceInfo = _zero_outDeviceInfo
+		var _zero_outProtectedData ProtectedData
+		_outProtectedData = _zero_outProtectedData
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
@@ -425,6 +469,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outDeviceInfo, _outProtectedData, nil
 }
@@ -528,11 +573,24 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -582,15 +640,18 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRemotelyProvisionedComponentGetHardwareInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result RpcHardwareInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHardwareInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -604,12 +665,15 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_testMode, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
 		var _arg_macedPublicKey MacedPublicKey
+		_decodeScope.Commit()
 		_result, _arg_macedPublicKey, _err = s.Impl.GenerateEcdsaP256KeyPair(ctx, _arg_testMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -628,6 +692,8 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRemotelyProvisionedComponentGenerateCertificateRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_testMode, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -644,13 +710,15 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 			if _count >= 0 {
 				_arg_keysToSign = make([]MacedPublicKey, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_keysToSign[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_keysToSign[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -675,6 +743,7 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 		var _result []byte
 		var _arg_deviceInfo DeviceInfo
 		var _arg_protectedData ProtectedData
+		_decodeScope.Commit()
 		_result, _arg_deviceInfo, _arg_protectedData, _err = s.Impl.GenerateCertificateRequest(ctx, _arg_testMode, _arg_keysToSign, _arg_endpointEncryptionCertChain, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
@@ -697,6 +766,8 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRemotelyProvisionedComponentGenerateCertificateRequestV2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_keysToSign []MacedPublicKey
 		{
 			_count, _err := _data.ReadInt32()
@@ -709,13 +780,15 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 			if _count >= 0 {
 				_arg_keysToSign = make([]MacedPublicKey, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_keysToSign[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_keysToSign[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -731,6 +804,7 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 		}
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GenerateCertificateRequestV2(ctx, _arg_keysToSign, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {

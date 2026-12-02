@@ -135,6 +135,9 @@ func (p *AGnssProxy) SetCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -206,6 +209,9 @@ func (p *AGnssProxy) DataConnClosed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -277,6 +283,9 @@ func (p *AGnssProxy) DataConnFailed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -360,6 +369,9 @@ func (p *AGnssProxy) SetServer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -443,6 +455,9 @@ func (p *AGnssProxy) DataConnOpen(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -494,13 +509,15 @@ func (s *AGnssStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAGnssSetCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IAGnssCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -512,6 +529,7 @@ func (s *AGnssStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -533,7 +551,10 @@ func (s *AGnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAGnssDataConnClosed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DataConnClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -543,7 +564,10 @@ func (s *AGnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAGnssDataConnFailed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DataConnFailed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -553,6 +577,8 @@ func (s *AGnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAGnssSetServer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_type_, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -566,6 +592,7 @@ func (s *AGnssStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetServer(ctx, _arg_type_, _arg_hostname, _arg_port)
 		_reply := parcel.New()
 		if _err != nil {
@@ -575,6 +602,8 @@ func (s *AGnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAGnssDataConnOpen:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_networkHandle, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
@@ -588,6 +617,7 @@ func (s *AGnssStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_apnIpType := IAGnssApnIpType(_raw_apnIpType)
+		_decodeScope.Commit()
 		_err = s.Impl.DataConnOpen(ctx, _arg_networkHandle, _arg_apn, _arg_apnIpType)
 		_reply := parcel.New()
 		if _err != nil {

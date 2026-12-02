@@ -180,6 +180,9 @@ func (p *PreviewExtenderImplProxy) OnInit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -267,6 +270,9 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -338,6 +344,18 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CaptureStageImpl
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -348,6 +366,7 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -419,6 +438,18 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CaptureStageImpl
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -429,6 +460,7 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -500,6 +532,18 @@ func (p *PreviewExtenderImplProxy) OnDisableSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CaptureStageImpl
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -510,6 +554,7 @@ func (p *PreviewExtenderImplProxy) OnDisableSession(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -595,6 +640,9 @@ func (p *PreviewExtenderImplProxy) Init(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -680,11 +728,24 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -756,6 +817,18 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CaptureStageImpl
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -766,6 +839,7 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -837,11 +911,24 @@ func (p *PreviewExtenderImplProxy) GetSessionType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -913,11 +1000,24 @@ func (p *PreviewExtenderImplProxy) GetProcessorType(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -997,6 +1097,18 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IPreviewImageProcessorImpl
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1005,6 +1117,7 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 	if _binder != nil {
 		_result = NewPreviewImageProcessorImplProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1084,6 +1197,18 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IRequestUpdateProcessorImpl
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1092,6 +1217,7 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 	if _binder != nil {
 		_result = NewRequestUpdateProcessorImplProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1163,6 +1289,18 @@ func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SizeList
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1175,17 +1313,20 @@ func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 	if _count >= 0 {
 		_result = make([]SizeList, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1253,13 +1394,15 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPreviewExtenderImplOnInit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1284,6 +1427,7 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnInit(ctx, _arg_token, _arg_cameraId, _arg_cameraCharacteristics)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1305,6 +1449,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnDeInit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1314,6 +1460,7 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDeInit(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1335,8 +1482,11 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnPresetSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnPresetSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1350,8 +1500,11 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnEnableSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnEnableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1365,8 +1518,11 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnDisableSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OnDisableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1380,6 +1536,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplInit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1396,6 +1554,7 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Init(ctx, _arg_cameraId, _arg_chars)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1405,6 +1564,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplIsExtensionAvailable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1422,6 +1583,7 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 			}
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsExtensionAvailable(ctx, _arg_cameraId, _arg_chars)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1432,8 +1594,11 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetCaptureStage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CaptureStageImpl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCaptureStage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1447,8 +1612,11 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetSessionType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSessionType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1459,8 +1627,11 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetProcessorType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProcessorType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1471,8 +1642,11 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetPreviewImageProcessor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IPreviewImageProcessorImpl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreviewImageProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1497,8 +1671,11 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetRequestUpdateProcessor:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result IRequestUpdateProcessorImpl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRequestUpdateProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1523,8 +1700,11 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetSupportedResolutions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []SizeList
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSupportedResolutions(ctx)
 		_reply := parcel.New()
 		if _err != nil {

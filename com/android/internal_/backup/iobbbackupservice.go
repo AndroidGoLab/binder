@@ -265,18 +265,20 @@ func (s *ObbBackupServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIObbBackupServiceBackupObbs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_arg_data, _err := _data.ReadParcelFileDescriptor()
+		_arg_data, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -294,14 +296,17 @@ func (s *ObbBackupServiceStub) OnTransaction(
 				_arg_callbackBinder = appBackup.NewBackupManagerProxy(_callbackBinderBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.BackupObbs(ctx, _arg_packageName, _arg_data, _arg_token, _arg_callbackBinder)
 		return nil, _err
 	case TransactionIObbBackupServiceRestoreObbFile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkgName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_arg_data, _err := _data.ReadParcelFileDescriptor()
+		_arg_data, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -339,6 +344,7 @@ func (s *ObbBackupServiceStub) OnTransaction(
 				_arg_callbackBinder = appBackup.NewBackupManagerProxy(_callbackBinderBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RestoreObbFile(ctx, _arg_pkgName, _arg_data, _arg_fileSize, _arg_type_, _arg_path, _arg_mode, _arg_mtime, _arg_token, _arg_callbackBinder)
 		return nil, _err
 	default:

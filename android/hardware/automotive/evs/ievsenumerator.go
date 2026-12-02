@@ -162,6 +162,9 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -249,6 +252,9 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -336,6 +342,9 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -407,6 +416,18 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []CameraDesc
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -419,17 +440,20 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 	if _count >= 0 {
 		_result = make([]CameraDesc, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -501,11 +525,24 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -577,12 +614,25 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayState
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = DisplayState(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -664,6 +714,18 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Stream
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -676,17 +738,20 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 	if _count >= 0 {
 		_result = make([]Stream, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -758,6 +823,18 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []UltrasonicsArrayDesc
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -770,17 +847,20 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 	if _count >= 0 {
 		_result = make([]UltrasonicsArrayDesc, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -852,11 +932,24 @@ func (p *EvsEnumeratorProxy) IsHardware(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -950,6 +1043,18 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IEvsCamera
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -958,6 +1063,7 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 	if _binder != nil {
 		_result = NewEvsCameraProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1041,6 +1147,18 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IEvsDisplay
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1049,6 +1167,7 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 	if _binder != nil {
 		_result = NewEvsDisplayProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1132,6 +1251,18 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result IEvsUltrasonicsArray
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -1140,6 +1271,7 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	if _binder != nil {
 		_result = NewEvsUltrasonicsArrayProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1227,6 +1359,9 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1302,12 +1437,25 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result DisplayState
+		_result = _zero_result
+	}()
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
 	_result = DisplayState(_raw)
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1377,13 +1525,15 @@ func (s *EvsEnumeratorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEvsEnumeratorCloseCamera:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_carCamera IEvsCamera
 		{
 			_carCameraBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1395,6 +1545,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CloseCamera(ctx, _arg_carCamera)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1416,6 +1567,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorCloseDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display IEvsDisplay
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1427,6 +1580,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CloseDisplay(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1448,6 +1602,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorCloseUltrasonicsArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_evsUltrasonicsArray IEvsUltrasonicsArray
 		{
 			_evsUltrasonicsArrayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1459,6 +1615,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CloseUltrasonicsArray(ctx, _arg_evsUltrasonicsArray)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1480,8 +1637,11 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetCameraList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CameraDesc
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1500,8 +1660,11 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayIdList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []byte
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayIdList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1516,8 +1679,11 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result DisplayState
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1528,6 +1694,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetStreamList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_description CameraDesc
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1542,6 +1710,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		var _result []Stream
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStreamList(ctx, _arg_description)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1560,8 +1729,11 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetUltrasonicsArrayList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []UltrasonicsArrayDesc
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUltrasonicsArrayList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1580,8 +1752,11 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorIsHardware:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsHardware(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1592,6 +1767,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIEvsEnumeratorOpenCamera:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1609,6 +1786,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			}
 		}
 		var _result IEvsCamera
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenCamera(ctx, _arg_cameraId, _arg_streamCfg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1633,11 +1811,14 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorOpenDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IEvsDisplay
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenDisplay(ctx, _arg_id)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1662,11 +1843,14 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorOpenUltrasonicsArray:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_ultrasonicsArrayId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result IEvsUltrasonicsArray
+		_decodeScope.Commit()
 		_result, _err = s.Impl.OpenUltrasonicsArray(ctx, _arg_ultrasonicsArrayId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1691,6 +1875,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorRegisterStatusCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IEvsEnumeratorStatusCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1702,6 +1888,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterStatusCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1723,11 +1910,14 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayStateById:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result DisplayState
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisplayStateById(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {

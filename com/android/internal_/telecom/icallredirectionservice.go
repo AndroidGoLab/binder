@@ -238,13 +238,15 @@ func (s *CallRedirectionServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICallRedirectionServicePlaceCall:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_adapter ICallRedirectionAdapter
 		{
 			_adapterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -283,10 +285,14 @@ func (s *CallRedirectionServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PlaceCall(ctx, _arg_adapter, _arg_handle, _arg_initialPhoneAccount, _arg_allowInteractiveResponse)
 		return nil, _err
 	case TransactionICallRedirectionServiceNotifyTimeout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyTimeout(ctx)
 		return nil, _err
 	default:

@@ -234,13 +234,15 @@ func (s *GlobalDragListenerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGlobalDragListenerOnCrossWindowDrop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_taskInfo types.ActivityManagerRunningTaskInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -254,9 +256,12 @@ func (s *GlobalDragListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnCrossWindowDrop(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionIGlobalDragListenerOnUnhandledDrop:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_event viewTypes.DragEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -280,6 +285,7 @@ func (s *GlobalDragListenerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnUnhandledDrop(ctx, _arg_event, _arg_callback)
 		return nil, _err
 	default:

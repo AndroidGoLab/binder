@@ -5528,13 +5528,15 @@ func (s *ApplicationThreadStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIApplicationThreadScheduleReceiver:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent content.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -5615,9 +5617,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleReceiver(ctx, _arg_intent, _arg_info, _arg_compatInfo, _arg_resultCode, _arg_data, _arg_extras, _arg_ordered, _arg_assumeDelivered, _arg_sendingUser, _arg_processState, _arg_sentFromUid, _arg_sentFromPackage)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleReceiverList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info []ReceiverInfo
 		{
 			_count, _err := _data.ReadInt32()
@@ -5630,22 +5635,27 @@ func (s *ApplicationThreadStub) OnTransaction(
 			if _count >= 0 {
 				_arg_info = make([]ReceiverInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_info[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_info[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleReceiverList(ctx, _arg_info)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleCreateService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5682,9 +5692,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleCreateService(ctx, _arg_token, _arg_info, _arg_compatInfo, _arg_processState)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleStopService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5694,9 +5707,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleStopService(ctx, _arg_token)
 		return nil, _err
 	case TransactionIApplicationThreadBindApplication:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5845,7 +5861,9 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 			if _mapCount >= 0 {
 				_arg_services = make(map[any]any, _mapCount)
+				var _mapFDGroups map[string]*parcel.FDDecodeGroup
 				for _mi := int32(0); _mi < _mapCount; _mi++ {
+					_entryMark := _data.MarkFDDecode()
 					_mk, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
@@ -5853,6 +5871,19 @@ func (s *ApplicationThreadStub) OnTransaction(
 					_mv, _err := _data.ReadString16()
 					if _err != nil {
 						return nil, _err
+					}
+					_entryGroup := _data.GroupFDDecode(_entryMark)
+					if _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {
+						if _err := _oldGroup.Discard(); _err != nil {
+							return nil, _err
+						}
+						delete(_mapFDGroups, _mk)
+					}
+					if _entryGroup != nil {
+						if _mapFDGroups == nil {
+							_mapFDGroups = make(map[string]*parcel.FDDecodeGroup)
+						}
+						_mapFDGroups[_mk] = _entryGroup
 					}
 					_arg_services[_mk] = _mv
 				}
@@ -5937,9 +5968,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.BindApplication(ctx, _arg_packageName, _arg_info, _arg_sdkSandboxClientAppVolumeUuid, _arg_sdkSandboxClientAppPackage, _arg_isSdkInSandbox, _arg_providerList, _arg_testName, _arg_profilerInfo, _arg_testArguments, _arg_testWatcher, _arg_uiAutomationConnection, _arg_debugMode, _arg_enableBinderTracking, _arg_trackAllocation, _arg_restrictedBackupMode, _arg_persistent, _arg_config, _arg_compatInfo, _arg_services, _arg_coreSettings, _arg_buildSerial, _arg_autofillOptions, _arg_contentCaptureOptions, _arg_disabledCompatChanges, _arg_serializedSystemFontMap, _arg_startRequestedElapsedTime, _arg_startRequestedUptime)
 		return nil, _err
 	case TransactionIApplicationThreadRunIsolatedEntryPoint:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_entryPoint, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -5963,13 +5997,19 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RunIsolatedEntryPoint(ctx, _arg_entryPoint, _arg_entryPointArgs)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleExit:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleExit(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleServiceArgs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -5991,17 +6031,26 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleServiceArgs(ctx, _arg_token, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadUpdateTimeZone:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateTimeZone(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadProcessInBackground:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ProcessInBackground(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleBindService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6034,9 +6083,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleBindService(ctx, _arg_token, _arg_intent, _arg_rebind, _arg_processState, _arg_bindSeq)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleUnbindService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6058,10 +6110,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleUnbindService(ctx, _arg_token, _arg_intent)
 		return nil, _err
 	case TransactionIApplicationThreadDumpService:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6092,9 +6147,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpService(ctx, _arg_fd, _arg_servicetoken, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleRegisteredReceiver:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_receiver content.IIntentReceiver
 		{
 			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6165,13 +6223,19 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleRegisteredReceiver(ctx, _arg_receiver, _arg_intent, _arg_resultCode, _arg_data, _arg_extras, _arg_ordered, _arg_sticky, _arg_assumeDelivered, _arg_sendingUser, _arg_processState, _arg_sentFromUid, _arg_sentFromPackage)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleLowMemory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleLowMemory(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadProfilerControl:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_start, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6192,16 +6256,22 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ProfilerControl(ctx, _arg_start, _arg_profilerInfo, _arg_profileType)
 		return nil, _err
 	case TransactionIApplicationThreadSetSchedulingGroup:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_group, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetSchedulingGroup(ctx, _arg_group)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleCreateBackupAgent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_app types.ApplicationInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6225,9 +6295,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleCreateBackupAgent(ctx, _arg_app, _arg_backupMode, _arg_operationType)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleDestroyBackupAgent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_app types.ApplicationInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6244,9 +6317,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleDestroyBackupAgent(ctx, _arg_app)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleOnNewSceneTransitionInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6268,13 +6344,19 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleOnNewSceneTransitionInfo(ctx, _arg_token, _arg_info)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleSuicide:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleSuicide(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadDispatchPackageBroadcast:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_cmd, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6298,9 +6380,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DispatchPackageBroadcast(ctx, _arg_cmd, _arg_packages)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleCrash:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_msg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6321,9 +6406,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleCrash(ctx, _arg_msg, _arg_typeId, _arg_extras)
 		return nil, _err
 	case TransactionIApplicationThreadDumpHeap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_managed, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6340,7 +6428,7 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6356,10 +6444,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpHeap(ctx, _arg_managed, _arg_mallocInfo, _arg_runGc, _arg_path, _arg_fd, _arg_finishCallback)
 		return nil, _err
 	case TransactionIApplicationThreadDumpActivity:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6394,10 +6485,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpActivity(ctx, _arg_fd, _arg_servicetoken, _arg_prefix, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadDumpResources:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6413,17 +6507,26 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpResources(ctx, _arg_fd, _arg_finishCallback)
 		return nil, _err
 	case TransactionIApplicationThreadClearDnsCache:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearDnsCache(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadUpdateHttpProxy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateHttpProxy(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadSetCoreSettings:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_coreSettings os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6437,9 +6540,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetCoreSettings(ctx, _arg_coreSettings)
 		return nil, _err
 	case TransactionIApplicationThreadUpdatePackageCompatibilityInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6456,17 +6562,23 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdatePackageCompatibilityInfo(ctx, _arg_pkg, _arg_info)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleTrimMemory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_level, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleTrimMemory(ctx, _arg_level)
 		return nil, _err
 	case TransactionIApplicationThreadDumpMemInfo:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6525,10 +6637,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpMemInfo(ctx, _arg_fd, _arg_mem, _arg_checkin, _arg_dumpInfo, _arg_dumpDalvik, _arg_dumpSummaryOnly, _arg_dumpUnreachable, _arg_dumpAllocatorLogs, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadDumpMemInfoProto:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6579,10 +6694,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpMemInfoProto(ctx, _arg_fd, _arg_mem, _arg_dumpInfo, _arg_dumpDalvik, _arg_dumpSummaryOnly, _arg_dumpUnreachable, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadDumpGfxInfo:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6605,10 +6723,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpGfxInfo(ctx, _arg_fd, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadDumpCacheInfo:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6631,10 +6752,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpCacheInfo(ctx, _arg_fd, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadDumpProvider:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6665,10 +6789,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpProvider(ctx, _arg_fd, _arg_servicetoken, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadDumpDbInfo:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -6691,9 +6818,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DumpDbInfo(ctx, _arg_fd, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadUnstableProviderDied:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_provider binder.IBinder
 		{
 			_providerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6703,9 +6833,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			_arg_provider = _providerBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnstableProviderDied(ctx, _arg_provider)
 		return nil, _err
 	case TransactionIApplicationThreadRequestAssistContextExtras:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityToken binder.IBinder
 		{
 			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6734,9 +6867,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestAssistContextExtras(ctx, _arg_activityToken, _arg_requestToken, _arg_requestType, _arg_sessionId, _arg_flags)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleTranslucentConversionComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6749,16 +6885,22 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleTranslucentConversionComplete(ctx, _arg_token, _arg_timeout)
 		return nil, _err
 	case TransactionIApplicationThreadSetProcessState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetProcessState(ctx, _arg_state)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleInstallProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_provider types.ProviderInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6772,16 +6914,22 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleInstallProvider(ctx, _arg_provider)
 		return nil, _err
 	case TransactionIApplicationThreadUpdateTimePrefs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_timeFormatPreference, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateTimePrefs(ctx, _arg_timeFormatPreference)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleEnterAnimationComplete:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6791,9 +6939,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleEnterAnimationComplete(ctx, _arg_token)
 		return nil, _err
 	case TransactionIApplicationThreadNotifyCleartextNetwork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_firstPacket []byte
 		{
 			_bytes, _err := _data.ReadByteArray()
@@ -6803,20 +6954,29 @@ func (s *ApplicationThreadStub) OnTransaction(
 			_arg_firstPacket = _bytes
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyCleartextNetwork(ctx, _arg_firstPacket)
 		return nil, _err
 	case TransactionIApplicationThreadStartBinderTracking:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartBinderTracking(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadStopBinderTrackingAndDump:
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopBinderTrackingAndDump(ctx, _arg_fd)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleLocalVoiceInteractionStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6836,27 +6996,39 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleLocalVoiceInteractionStarted(ctx, _arg_token, _arg_voiceInteractor)
 		return nil, _err
 	case TransactionIApplicationThreadHandleTrustStorageUpdate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.HandleTrustStorageUpdate(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadAttachAgent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AttachAgent(ctx, _arg_path)
 		return nil, _err
 	case TransactionIApplicationThreadAttachStartupAgents:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_dataDir, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AttachStartupAgents(ctx, _arg_dataDir)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleApplicationInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ai types.ApplicationInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6870,16 +7042,22 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleApplicationInfoChanged(ctx, _arg_ai)
 		return nil, _err
 	case TransactionIApplicationThreadSetNetworkBlockSeq:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_procStateSeq, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNetworkBlockSeq(ctx, _arg_procStateSeq)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleTransaction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_transaction servertransaction.ClientTransaction
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -6893,9 +7071,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleTransaction(ctx, _arg_transaction)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleTaskFragmentTransaction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_organizer window.ITaskFragmentOrganizer
 		{
 			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6919,9 +7100,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleTaskFragmentTransaction(ctx, _arg_organizer, _arg_transaction)
 		return nil, _err
 	case TransactionIApplicationThreadRequestDirectActions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityToken binder.IBinder
 		{
 			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6965,9 +7149,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestDirectActions(ctx, _arg_activityToken, _arg_intractor, _arg_cancellationCallback, _arg_callback)
 		return nil, _err
 	case TransactionIApplicationThreadPerformDirectAction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityToken binder.IBinder
 		{
 			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7016,9 +7203,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.PerformDirectAction(ctx, _arg_activityToken, _arg_actionId, _arg_arguments, _arg_cancellationCallback, _arg_resultCallback)
 		return nil, _err
 	case TransactionIApplicationThreadNotifyContentProviderPublishStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_holder ContentProviderHolder
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7042,9 +7232,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyContentProviderPublishStatus(ctx, _arg_holder, _arg_authorities, _arg_published)
 		return nil, _err
 	case TransactionIApplicationThreadInstrumentWithoutRestart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_instrumentationName content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7102,9 +7295,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.InstrumentWithoutRestart(ctx, _arg_instrumentationName, _arg_instrumentationArgs, _arg_instrumentationWatcher, _arg_instrumentationUiConnection, _arg_targetInfo)
 		return nil, _err
 	case TransactionIApplicationThreadUpdateUiTranslationState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_activityToken binder.IBinder
 		{
 			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7153,13 +7349,15 @@ func (s *ApplicationThreadStub) OnTransaction(
 			if _count >= 0 {
 				_arg_viewIds = make([]autofill.AutofillId, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_viewIds[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_viewIds[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -7177,9 +7375,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateUiTranslationState(ctx, _arg_activityToken, _arg_state, _arg_sourceSpec, _arg_targetSpec, _arg_viewIds, _arg_uiTranslationSpec)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleTimeoutService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7192,9 +7393,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleTimeoutService(ctx, _arg_token, _arg_startId)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleTimeoutServiceForType:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7211,9 +7415,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ScheduleTimeoutServiceForType(ctx, _arg_token, _arg_startId, _arg_fgsType)
 		return nil, _err
 	case TransactionIApplicationThreadSchedulePing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pong os.RemoteCallback
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7227,6 +7434,7 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SchedulePing(ctx, _arg_pong)
 		return nil, _err
 	default:

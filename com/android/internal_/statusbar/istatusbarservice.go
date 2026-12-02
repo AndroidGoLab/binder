@@ -333,6 +333,9 @@ func (p *StatusBarServiceProxy) ExpandNotificationsPanel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -404,6 +407,9 @@ func (p *StatusBarServiceProxy) CollapsePanels(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -475,6 +481,9 @@ func (p *StatusBarServiceProxy) TogglePanel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -570,6 +579,9 @@ func (p *StatusBarServiceProxy) Disable(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -669,6 +681,9 @@ func (p *StatusBarServiceProxy) DisableForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -764,6 +779,9 @@ func (p *StatusBarServiceProxy) Disable2(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -863,6 +881,9 @@ func (p *StatusBarServiceProxy) Disable2ForUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -954,6 +975,18 @@ func (p *StatusBarServiceProxy) GetDisableFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -972,6 +1005,7 @@ func (p *StatusBarServiceProxy) GetDisableFlags(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1063,6 +1097,9 @@ func (p *StatusBarServiceProxy) SetIcon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1142,6 +1179,9 @@ func (p *StatusBarServiceProxy) SetIconVisibility(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1217,6 +1257,9 @@ func (p *StatusBarServiceProxy) RemoveIcon(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1320,6 +1363,9 @@ func (p *StatusBarServiceProxy) SetImeWindowStatus(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1395,6 +1441,9 @@ func (p *StatusBarServiceProxy) ExpandSettingsPanel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1482,6 +1531,18 @@ func (p *StatusBarServiceProxy) RegisterStatusBar(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result RegisterStatusBarResult
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1492,6 +1553,7 @@ func (p *StatusBarServiceProxy) RegisterStatusBar(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1571,6 +1633,9 @@ func (p *StatusBarServiceProxy) OnPanelRevealed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1642,6 +1707,9 @@ func (p *StatusBarServiceProxy) OnPanelHidden(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1787,6 +1855,9 @@ func (p *StatusBarServiceProxy) OnNotificationClick(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1890,6 +1961,9 @@ func (p *StatusBarServiceProxy) OnNotificationActionClick(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1989,6 +2063,9 @@ func (p *StatusBarServiceProxy) OnNotificationError(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2064,6 +2141,9 @@ func (p *StatusBarServiceProxy) OnClearAllNotifications(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2165,6 +2245,9 @@ func (p *StatusBarServiceProxy) OnNotificationClear(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2284,6 +2367,9 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2371,6 +2457,9 @@ func (p *StatusBarServiceProxy) OnNotificationExpansionChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2446,6 +2535,9 @@ func (p *StatusBarServiceProxy) OnNotificationDirectReplied(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2537,6 +2629,9 @@ func (p *StatusBarServiceProxy) OnNotificationSmartSuggestionsAdded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2636,6 +2731,9 @@ func (p *StatusBarServiceProxy) OnNotificationSmartReplySent(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2711,6 +2809,9 @@ func (p *StatusBarServiceProxy) OnNotificationSettingsViewed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2794,6 +2895,9 @@ func (p *StatusBarServiceProxy) OnNotificationBubbleChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2873,6 +2977,9 @@ func (p *StatusBarServiceProxy) OnBubbleMetadataFlagChanged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2948,6 +3055,9 @@ func (p *StatusBarServiceProxy) HideCurrentInputMethodForBubbles(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3055,6 +3165,9 @@ func (p *StatusBarServiceProxy) GrantInlineReplyUriPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3212,6 +3325,9 @@ func (p *StatusBarServiceProxy) OnNotificationFeedbackReceived(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3283,6 +3399,9 @@ func (p *StatusBarServiceProxy) OnGlobalActionsShown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3354,6 +3473,9 @@ func (p *StatusBarServiceProxy) OnGlobalActionsHidden(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3425,6 +3547,9 @@ func (p *StatusBarServiceProxy) Shutdown(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3500,6 +3625,9 @@ func (p *StatusBarServiceProxy) Reboot(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3571,6 +3699,9 @@ func (p *StatusBarServiceProxy) Restart(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3652,6 +3783,9 @@ func (p *StatusBarServiceProxy) AddTile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3733,6 +3867,9 @@ func (p *StatusBarServiceProxy) RemTile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3814,6 +3951,9 @@ func (p *StatusBarServiceProxy) ClickTile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3895,6 +4035,9 @@ func (p *StatusBarServiceProxy) HandleSystemKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3966,11 +4109,24 @@ func (p *StatusBarServiceProxy) GetLastSystemKey(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4046,6 +4202,9 @@ func (p *StatusBarServiceProxy) ShowPinningEnterExitToast(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4117,6 +4276,9 @@ func (p *StatusBarServiceProxy) ShowPinningEscapeToast(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4255,6 +4417,9 @@ func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4330,6 +4495,9 @@ func (p *StatusBarServiceProxy) OnBiometricAuthenticated(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4409,6 +4577,9 @@ func (p *StatusBarServiceProxy) OnBiometricHelp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4492,6 +4663,9 @@ func (p *StatusBarServiceProxy) OnBiometricError(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4567,6 +4741,9 @@ func (p *StatusBarServiceProxy) HideAuthenticationDialog(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4654,6 +4831,9 @@ func (p *StatusBarServiceProxy) SetBiometicContextListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4741,6 +4921,9 @@ func (p *StatusBarServiceProxy) SetUdfpsRefreshRateCallback(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4812,6 +4995,9 @@ func (p *StatusBarServiceProxy) ShowInattentiveSleepWarning(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4887,6 +5073,9 @@ func (p *StatusBarServiceProxy) DismissInattentiveSleepWarning(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4958,6 +5147,9 @@ func (p *StatusBarServiceProxy) StartTracing(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5029,6 +5221,9 @@ func (p *StatusBarServiceProxy) StopTracing(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5100,11 +5295,24 @@ func (p *StatusBarServiceProxy) IsTracing(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5180,6 +5388,9 @@ func (p *StatusBarServiceProxy) SuppressAmbientDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5265,6 +5476,9 @@ func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5380,6 +5594,9 @@ func (p *StatusBarServiceProxy) RequestAddTile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5455,6 +5672,9 @@ func (p *StatusBarServiceProxy) CancelRequestAddTile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5530,6 +5750,9 @@ func (p *StatusBarServiceProxy) SetNavBarMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5601,11 +5824,24 @@ func (p *StatusBarServiceProxy) GetNavBarMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5697,6 +5933,9 @@ func (p *StatusBarServiceProxy) RegisterSessionListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5788,6 +6027,9 @@ func (p *StatusBarServiceProxy) UnregisterSessionListener(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5873,6 +6115,9 @@ func (p *StatusBarServiceProxy) OnSessionStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5958,6 +6203,9 @@ func (p *StatusBarServiceProxy) OnSessionEnded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6059,6 +6307,9 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferSenderDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6166,6 +6417,9 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferReceiverDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6253,6 +6507,9 @@ func (p *StatusBarServiceProxy) RegisterNearbyMediaDevicesProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6340,6 +6597,9 @@ func (p *StatusBarServiceProxy) UnregisterNearbyMediaDevicesProvider(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6415,6 +6675,9 @@ func (p *StatusBarServiceProxy) ShowRearDisplayDialog(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6602,14 +6865,17 @@ func (s *StatusBarServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIStatusBarServiceExpandNotificationsPanel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ExpandNotificationsPanel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6619,7 +6885,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceCollapsePanels:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CollapsePanels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6629,7 +6898,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceTogglePanel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TogglePanel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6639,6 +6911,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceDisable:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_what, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6655,6 +6929,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Disable(ctx, _arg_what, _arg_token, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6676,6 +6951,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceDisableForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_what, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6695,6 +6972,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DisableForUser(ctx, _arg_what, _arg_token, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6716,6 +6994,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceDisable2:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_what, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6732,6 +7012,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Disable2(ctx, _arg_what, _arg_token, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6753,6 +7034,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceDisable2ForUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_what, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6772,6 +7055,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Disable2ForUser(ctx, _arg_what, _arg_token, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6793,6 +7077,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceGetDisableFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6806,6 +7092,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		}
 		var _result []int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDisableFlags(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6835,6 +7122,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceSetIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6855,6 +7144,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetIcon(ctx, _arg_slot, _arg_iconPackage, _arg_iconId, _arg_iconLevel, _arg_contentDescription)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6864,6 +7154,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceSetIconVisibility:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6872,6 +7164,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetIconVisibility(ctx, _arg_slot, _arg_visible)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6881,10 +7174,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceRemoveIcon:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_slot, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveIcon(ctx, _arg_slot)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6894,6 +7190,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceSetImeWindowStatus:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6918,6 +7216,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetImeWindowStatus(ctx, _arg_displayId, _arg_token, _arg_vis, _arg_backDisposition, _arg_showImeSwitcher)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6939,10 +7238,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceExpandSettingsPanel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subPanel, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ExpandSettingsPanel(ctx, _arg_subPanel)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6952,6 +7254,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceRegisterStatusBar:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callbacks IStatusBar
 		{
 			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6964,6 +7268,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		}
 		var _result RegisterStatusBarResult
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterStatusBar(ctx, _arg_callbacks)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6989,6 +7294,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceOnPanelRevealed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_clearNotificationEffects, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -6997,6 +7304,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnPanelRevealed(ctx, _arg_clearNotificationEffects, _arg_numItems)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7006,7 +7314,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnPanelHidden:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPanelHidden(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7016,10 +7327,15 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceClearNotificationEffects:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearNotificationEffects(ctx)
 		return nil, _err
 	case TransactionIStatusBarServiceOnNotificationClick:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7036,6 +7352,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationClick(ctx, _arg_key, _arg_nv)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7045,6 +7362,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationActionClick:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7081,6 +7400,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationActionClick(ctx, _arg_key, _arg_actionIndex, _arg_action, _arg_nv, _arg_generatedByAssistant)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7090,6 +7410,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7117,6 +7439,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationError(ctx, _arg_pkg, _arg_tag, _arg_id, _arg_uid, _arg_initialPid, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7126,10 +7449,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnClearAllNotifications:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnClearAllNotifications(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7139,6 +7465,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationClear:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7170,6 +7498,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationClear(ctx, _arg_pkg, _arg_key, _arg_dismissalSurface, _arg_dismissalSentiment, _arg_nv)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7179,6 +7508,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationVisibilityChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_newlyVisibleKeys []NotificationVisibility
 		{
 			_count, _err := _data.ReadInt32()
@@ -7191,13 +7522,15 @@ func (s *StatusBarServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_newlyVisibleKeys = make([]NotificationVisibility, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_newlyVisibleKeys[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_newlyVisibleKeys[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -7215,19 +7548,22 @@ func (s *StatusBarServiceStub) OnTransaction(
 			if _count >= 0 {
 				_arg_noLongerVisibleKeys = make([]NotificationVisibility, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_noLongerVisibleKeys[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_noLongerVisibleKeys[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationVisibilityChanged(ctx, _arg_newlyVisibleKeys, _arg_noLongerVisibleKeys)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7237,6 +7573,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationExpansionChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7253,6 +7591,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationExpansionChanged(ctx, _arg_key, _arg_userAction, _arg_expanded, _arg_notificationLocation)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7262,10 +7601,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationDirectReplied:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationDirectReplied(ctx, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7275,6 +7617,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationSmartSuggestionsAdded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7295,6 +7639,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationSmartSuggestionsAdded(ctx, _arg_key, _arg_smartReplyCount, _arg_smartActionCount, _arg_generatedByAsssistant, _arg_editBeforeSending)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7304,6 +7649,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationSmartReplySent:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7324,6 +7671,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationSmartReplySent(ctx, _arg_key, _arg_replyIndex, _arg_reply, _arg_notificationLocation, _arg_modifiedBeforeSending)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7345,10 +7693,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationSettingsViewed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationSettingsViewed(ctx, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7358,6 +7709,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnNotificationBubbleChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7370,6 +7723,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationBubbleChanged(ctx, _arg_key, _arg_isBubble, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7379,6 +7733,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnBubbleMetadataFlagChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7387,6 +7743,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBubbleMetadataFlagChanged(ctx, _arg_key, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7396,10 +7753,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceHideCurrentInputMethodForBubbles:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HideCurrentInputMethodForBubbles(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7409,6 +7769,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceGrantInlineReplyUriPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7441,6 +7803,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GrantInlineReplyUriPermission(ctx, _arg_key, _arg_uri, _arg_user, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7462,13 +7825,18 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceClearInlineReplyUriPermissions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearInlineReplyUriPermissions(ctx, _arg_key)
 		return nil, _err
 	case TransactionIStatusBarServiceOnNotificationFeedbackReceived:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7485,6 +7853,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnNotificationFeedbackReceived(ctx, _arg_key, _arg_feedback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7506,7 +7875,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceOnGlobalActionsShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGlobalActionsShown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7516,7 +7888,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnGlobalActionsHidden:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGlobalActionsHidden(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7526,7 +7901,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceShutdown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Shutdown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7536,10 +7914,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceReboot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_safeMode, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Reboot(ctx, _arg_safeMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7549,7 +7930,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceRestart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Restart(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7559,6 +7943,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceAddTile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7572,6 +7958,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddTile(ctx, _arg_tile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7581,6 +7968,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceRemTile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7594,6 +7983,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemTile(ctx, _arg_tile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7603,6 +7993,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceClickTile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_tile content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7616,6 +8008,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClickTile(ctx, _arg_tile)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7625,6 +8018,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceHandleSystemKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_key view.KeyEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7638,6 +8033,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.HandleSystemKey(ctx, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7647,8 +8043,11 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceGetLastSystemKey:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLastSystemKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7659,10 +8058,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIStatusBarServiceShowPinningEnterExitToast:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_entering, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowPinningEnterExitToast(ctx, _arg_entering)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7672,7 +8074,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceShowPinningEscapeToast:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ShowPinningEscapeToast(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7682,6 +8087,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceShowAuthenticationDialog:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_promptInfo biometrics.PromptInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7745,6 +8152,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowAuthenticationDialog(ctx, _arg_promptInfo, _arg_sysuiReceiver, _arg_sensorIds, _arg_credentialAllowed, _arg_requireConfirmation, _arg_operationId, _arg_requestId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7766,10 +8174,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceOnBiometricAuthenticated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBiometricAuthenticated(ctx, _arg_modality)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7779,6 +8190,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnBiometricHelp:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7787,6 +8200,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBiometricHelp(ctx, _arg_modality, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7796,6 +8210,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnBiometricError:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modality, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7808,6 +8224,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnBiometricError(ctx, _arg_modality, _arg_error_, _arg_vendorCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7817,10 +8234,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceHideAuthenticationDialog:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_requestId, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HideAuthenticationDialog(ctx, _arg_requestId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7830,6 +8250,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceSetBiometicContextListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener biometrics.IBiometricContextListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7841,6 +8263,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetBiometicContextListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7862,6 +8285,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceSetUdfpsRefreshRateCallback:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback fingerprint.IUdfpsRefreshRateRequestCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7873,6 +8298,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetUdfpsRefreshRateCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7894,7 +8320,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceShowInattentiveSleepWarning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ShowInattentiveSleepWarning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7904,10 +8333,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceDismissInattentiveSleepWarning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_animated, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.DismissInattentiveSleepWarning(ctx, _arg_animated)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7917,7 +8349,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceStartTracing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartTracing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7927,7 +8362,10 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceStopTracing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopTracing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7937,8 +8375,11 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceIsTracing:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsTracing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7949,10 +8390,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIStatusBarServiceSuppressAmbientDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_suppress, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SuppressAmbientDisplay(ctx, _arg_suppress)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7962,6 +8406,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceRequestTileServiceListeningState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_componentName content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7978,6 +8424,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RequestTileServiceListeningState(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7987,6 +8434,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceRequestAddTile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_componentName content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -8028,6 +8477,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 				_arg_callback = NewAddTileResultCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RequestAddTile(ctx, _arg_componentName, _arg_label, _arg_icon, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8049,10 +8499,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceCancelRequestAddTile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CancelRequestAddTile(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8062,10 +8515,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceSetNavBarMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_navBarMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNavBarMode(ctx, _arg_navBarMode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8075,8 +8531,11 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceGetNavBarMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNavBarMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8087,6 +8546,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIStatusBarServiceRegisterSessionListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionFlags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8101,6 +8562,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 				_arg_listener = NewSessionListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterSessionListener(ctx, _arg_sessionFlags, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8122,6 +8584,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceUnregisterSessionListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionFlags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8136,6 +8600,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 				_arg_listener = NewSessionListenerProxy(_listenerBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterSessionListener(ctx, _arg_sessionFlags, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8157,6 +8622,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceOnSessionStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8173,6 +8640,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionStarted(ctx, _arg_sessionType, _arg_instanceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8182,6 +8650,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnSessionEnded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionType, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8198,6 +8668,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnSessionEnded(ctx, _arg_sessionType, _arg_instanceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8207,6 +8678,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceUpdateMediaTapToTransferSenderDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8233,6 +8706,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 				_arg_undoCallback = NewUndoMediaTransferCallbackProxy(_undoCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateMediaTapToTransferSenderDisplay(ctx, _arg_displayState, _arg_routeInfo, _arg_undoCallback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8254,6 +8728,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceUpdateMediaTapToTransferReceiverDisplay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_displayState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8286,6 +8762,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateMediaTapToTransferReceiverDisplay(ctx, _arg_displayState, _arg_routeInfo, _arg_appIcon, _arg_appName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8307,6 +8784,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceRegisterNearbyMediaDevicesProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_provider media.INearbyMediaDevicesProvider
 		{
 			_providerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8318,6 +8797,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterNearbyMediaDevicesProvider(ctx, _arg_provider)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8339,6 +8819,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceUnregisterNearbyMediaDevicesProvider:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_provider media.INearbyMediaDevicesProvider
 		{
 			_providerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8350,6 +8832,7 @@ func (s *StatusBarServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterNearbyMediaDevicesProvider(ctx, _arg_provider)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8371,10 +8854,13 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceShowRearDisplayDialog:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_currentBaseState, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ShowRearDisplayDialog(ctx, _arg_currentBaseState)
 		_reply := parcel.New()
 		if _err != nil {

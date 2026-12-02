@@ -850,13 +850,15 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIVoiceInteractionSessionShow:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_sessionArgs os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -883,13 +885,19 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 				_arg_showCallback = app.NewVoiceInteractionSessionShowCallbackProxy(_showCallbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Show(ctx, _arg_sessionArgs, _arg_flags, _arg_showCallback)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionHide:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Hide(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionHandleAssist:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -946,17 +954,23 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.HandleAssist(ctx, _arg_taskId, _arg_activityId, _arg_assistData, _arg_structure, _arg_content, _arg_index, _arg_count)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionHandleScreenshot:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_screenshot graphics.Bitmap
 		if _err := fmt.Errorf("android.graphics.Bitmap _arg_screenshot: %w", parcel.ErrIncompleteCodec); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.HandleScreenshot(ctx, _arg_screenshot)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionTaskStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent androidContent.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -973,9 +987,12 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TaskStarted(ctx, _arg_intent, _arg_taskId)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionTaskFinished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_intent androidContent.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -992,21 +1009,33 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.TaskFinished(ctx, _arg_intent, _arg_taskId)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionCloseSystemDialogs:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.CloseSystemDialogs(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionOnLockscreenShown:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnLockscreenShown(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionDestroy:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Destroy(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionNotifyVisibleActivityInfoChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_visibleActivityInfo VisibleActivityInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1023,6 +1052,7 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.NotifyVisibleActivityInfoChanged(ctx, _arg_visibleActivityInfo, _arg_type_)
 		return nil, _err
 	default:

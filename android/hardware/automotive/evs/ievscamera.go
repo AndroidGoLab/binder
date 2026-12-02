@@ -178,6 +178,9 @@ func (p *EvsCameraProxy) DoneWithFrame(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -265,6 +268,9 @@ func (p *EvsCameraProxy) ForcePrimaryClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -336,6 +342,18 @@ func (p *EvsCameraProxy) GetCameraInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CameraDesc
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -346,6 +364,7 @@ func (p *EvsCameraProxy) GetCameraInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -421,11 +440,24 @@ func (p *EvsCameraProxy) GetExtendedInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []byte
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -501,6 +533,18 @@ func (p *EvsCameraProxy) GetIntParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -519,6 +563,7 @@ func (p *EvsCameraProxy) GetIntParameter(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -594,6 +639,18 @@ func (p *EvsCameraProxy) GetIntParameterRange(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result ParameterRange
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -604,6 +661,7 @@ func (p *EvsCameraProxy) GetIntParameterRange(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -675,6 +733,18 @@ func (p *EvsCameraProxy) GetParameterList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []CameraParam
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -694,6 +764,7 @@ func (p *EvsCameraProxy) GetParameterList(
 			_result[_i] = CameraParam(_raw)
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -769,6 +840,18 @@ func (p *EvsCameraProxy) GetPhysicalCameraInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result CameraDesc
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -779,6 +862,7 @@ func (p *EvsCameraProxy) GetPhysicalCameraInfo(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -870,11 +954,24 @@ func (p *EvsCameraProxy) ImportExternalBuffers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -946,6 +1043,9 @@ func (p *EvsCameraProxy) PauseVideoStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1017,6 +1117,9 @@ func (p *EvsCameraProxy) ResumeVideoStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1104,6 +1207,9 @@ func (p *EvsCameraProxy) SetExtendedInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1183,6 +1289,18 @@ func (p *EvsCameraProxy) SetIntParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []int32
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1201,6 +1319,7 @@ func (p *EvsCameraProxy) SetIntParameter(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1272,6 +1391,9 @@ func (p *EvsCameraProxy) SetPrimaryClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1347,6 +1469,9 @@ func (p *EvsCameraProxy) SetMaxFramesInFlight(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1434,6 +1559,9 @@ func (p *EvsCameraProxy) StartVideoStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1505,6 +1633,9 @@ func (p *EvsCameraProxy) StopVideoStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1576,6 +1707,9 @@ func (p *EvsCameraProxy) UnsetPrimaryClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1653,13 +1787,15 @@ func (s *EvsCameraStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIEvsCameraDoneWithFrame:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_buffer []BufferDesc
 		{
 			_count, _err := _data.ReadInt32()
@@ -1672,19 +1808,22 @@ func (s *EvsCameraStub) OnTransaction(
 			if _count >= 0 {
 				_arg_buffer = make([]BufferDesc, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_buffer[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_buffer[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.DoneWithFrame(ctx, _arg_buffer)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1694,6 +1833,8 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraForcePrimaryClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_display IEvsDisplay
 		{
 			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1705,6 +1846,7 @@ func (s *EvsCameraStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ForcePrimaryClient(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1726,8 +1868,11 @@ func (s *EvsCameraStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsCameraGetCameraInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result CameraDesc
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCameraInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1741,11 +1886,14 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraGetExtendedInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_opaqueIdentifier, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []byte
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetExtendedInfo(ctx, _arg_opaqueIdentifier)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1760,12 +1908,15 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraGetIntParameter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_id := CameraParam(_raw_id)
 		var _result []int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIntParameter(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1781,12 +1932,15 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraGetIntParameterRange:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_arg_id := CameraParam(_raw_id)
 		var _result ParameterRange
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIntParameterRange(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1800,8 +1954,11 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraGetParameterList:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []CameraParam
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetParameterList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1817,11 +1974,14 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraGetPhysicalCameraInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_deviceId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result CameraDesc
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPhysicalCameraInfo(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1835,6 +1995,8 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraImportExternalBuffers:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_buffers []BufferDesc
 		{
 			_count, _err := _data.ReadInt32()
@@ -1847,13 +2009,15 @@ func (s *EvsCameraStub) OnTransaction(
 			if _count >= 0 {
 				_arg_buffers = make([]BufferDesc, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_buffers[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_buffers[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1861,6 +2025,7 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ImportExternalBuffers(ctx, _arg_buffers)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1871,7 +2036,10 @@ func (s *EvsCameraStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIEvsCameraPauseVideoStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.PauseVideoStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1881,7 +2049,10 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraResumeVideoStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResumeVideoStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1891,6 +2062,8 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraSetExtendedInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_opaqueIdentifier, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1903,6 +2076,7 @@ func (s *EvsCameraStub) OnTransaction(
 			}
 			_arg_opaqueValue = _bytes
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetExtendedInfo(ctx, _arg_opaqueIdentifier, _arg_opaqueValue)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1912,6 +2086,8 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraSetIntParameter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_raw_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1922,6 +2098,7 @@ func (s *EvsCameraStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetIntParameter(ctx, _arg_id, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1937,7 +2114,10 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraSetPrimaryClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetPrimaryClient(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1947,10 +2127,13 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraSetMaxFramesInFlight:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_bufferCount, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMaxFramesInFlight(ctx, _arg_bufferCount)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1960,6 +2143,8 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraStartVideoStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_receiver IEvsCameraStream
 		{
 			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1971,6 +2156,7 @@ func (s *EvsCameraStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartVideoStream(ctx, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1992,7 +2178,10 @@ func (s *EvsCameraStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsCameraStopVideoStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopVideoStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -2002,7 +2191,10 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraUnsetPrimaryClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnsetPrimaryClient(ctx)
 		_reply := parcel.New()
 		if _err != nil {

@@ -1024,13 +1024,15 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIHotwordRecognitionStatusCallbackOnKeyphraseDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognitionEvent soundtrigger.SoundTriggerKeyphraseRecognitionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1056,9 +1058,12 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnKeyphraseDetected(ctx, _arg_recognitionEvent, _arg_result)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result types.HotwordDetectedResult
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1072,9 +1077,12 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnKeyphraseDetectedFromExternalSource(ctx, _arg_result)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognitionEvent soundtrigger.SoundTriggerGenericRecognitionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1088,9 +1096,12 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnGenericSoundTriggerDetected(ctx, _arg_recognitionEvent)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnRejected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_result types.HotwordRejectedResult
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1104,9 +1115,12 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRejected(ctx, _arg_result)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_hotwordDetectionServiceFailure types.HotwordDetectionServiceFailure
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1120,9 +1134,12 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnHotwordDetectionServiceFailure(ctx, _arg_hotwordDetectionServiceFailure)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_visualQueryDetectionServiceFailure types.VisualQueryDetectionServiceFailure
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1136,9 +1153,12 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnVisualQueryDetectionServiceFailure(ctx, _arg_visualQueryDetectionServiceFailure)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnSoundTriggerFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_soundTriggerFailure types.SoundTriggerFailure
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1152,35 +1172,53 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSoundTriggerFailure(ctx, _arg_soundTriggerFailure)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnUnknownFailure:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_errorMessage, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnUnknownFailure(ctx, _arg_errorMessage)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnRecognitionPaused:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionPaused(ctx)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnRecognitionResumed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionResumed(ctx)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnStatusReported:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnStatusReported(ctx, _arg_status)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnProcessRestarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnProcessRestarted(ctx)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnOpenFile:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_filename, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1197,6 +1235,7 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnOpenFile(ctx, _arg_filename, _arg_future)
 		return nil, _err
 	default:

@@ -296,11 +296,24 @@ func (p *AppOpsServiceProxy) CheckOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -400,6 +413,18 @@ func (p *AppOpsServiceProxy) NoteOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.SyncNotedAppOp
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -410,6 +435,7 @@ func (p *AppOpsServiceProxy) NoteOperation(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -537,6 +563,18 @@ func (p *AppOpsServiceProxy) StartOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.SyncNotedAppOp
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -547,6 +585,7 @@ func (p *AppOpsServiceProxy) StartOperation(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -650,6 +689,9 @@ func (p *AppOpsServiceProxy) FinishOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -745,6 +787,9 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -832,6 +877,9 @@ func (p *AppOpsServiceProxy) StopWatchingMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -907,11 +955,24 @@ func (p *AppOpsServiceProxy) PermissionToOpCode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -999,11 +1060,24 @@ func (p *AppOpsServiceProxy) CheckAudioOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1079,11 +1153,24 @@ func (p *AppOpsServiceProxy) ShouldCollectNotes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1159,6 +1246,9 @@ func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1258,6 +1348,9 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1367,6 +1460,18 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.SyncNotedAppOp
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1377,6 +1482,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1510,6 +1616,18 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.SyncNotedAppOp
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1520,6 +1638,7 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1625,6 +1744,9 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1704,11 +1826,24 @@ func (p *AppOpsServiceProxy) CheckPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1780,6 +1915,18 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.RuntimeAppOpAccessMessage
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1790,6 +1937,7 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1879,6 +2027,18 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result MessageSamplingConfig
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1889,6 +2049,7 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1986,6 +2147,18 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []types.AppOpsManagerPackageOps
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1998,17 +2171,20 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 	if _count >= 0 {
 		_result = make([]types.AppOpsManagerPackageOps, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2114,6 +2290,18 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []types.AppOpsManagerPackageOps
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2126,17 +2314,20 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 	if _count >= 0 {
 		_result = make([]types.AppOpsManagerPackageOps, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2276,6 +2467,9 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2415,6 +2609,9 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2490,6 +2687,9 @@ func (p *AppOpsServiceProxy) OffsetHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2573,6 +2773,9 @@ func (p *AppOpsServiceProxy) SetHistoryParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2654,6 +2857,9 @@ func (p *AppOpsServiceProxy) AddHistoricalOps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2725,6 +2931,9 @@ func (p *AppOpsServiceProxy) ResetHistoryParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2800,6 +3009,9 @@ func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2871,6 +3083,9 @@ func (p *AppOpsServiceProxy) ClearHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2946,6 +3161,9 @@ func (p *AppOpsServiceProxy) RebootHistory(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3047,6 +3265,18 @@ func (p *AppOpsServiceProxy) GetUidOps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []types.AppOpsManagerPackageOps
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -3059,17 +3289,20 @@ func (p *AppOpsServiceProxy) GetUidOps(
 	if _count >= 0 {
 		_result = make([]types.AppOpsManagerPackageOps, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3153,6 +3386,9 @@ func (p *AppOpsServiceProxy) SetUidMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3240,6 +3476,9 @@ func (p *AppOpsServiceProxy) SetMode(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3319,6 +3558,9 @@ func (p *AppOpsServiceProxy) ResetAllModes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3424,6 +3666,9 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3525,6 +3770,9 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3634,6 +3882,9 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3709,6 +3960,9 @@ func (p *AppOpsServiceProxy) RemoveUser(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3814,6 +4068,9 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3901,6 +4158,9 @@ func (p *AppOpsServiceProxy) StopWatchingActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3984,11 +4244,24 @@ func (p *AppOpsServiceProxy) IsOperationActive(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4080,11 +4353,24 @@ func (p *AppOpsServiceProxy) IsProxying(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4190,6 +4476,9 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4277,6 +4566,9 @@ func (p *AppOpsServiceProxy) StopWatchingStarted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4382,6 +4674,9 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4469,6 +4764,9 @@ func (p *AppOpsServiceProxy) StopWatchingNoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4560,6 +4858,9 @@ func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4651,6 +4952,9 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4726,6 +5030,18 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []types.AsyncNotedAppOp
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -4738,17 +5054,20 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 	if _count >= 0 {
 		_result = make([]types.AsyncNotedAppOp, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4836,11 +5155,24 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -4912,6 +5244,9 @@ func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -4999,6 +5334,9 @@ func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5108,6 +5446,18 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.SyncNotedAppOp
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5118,6 +5468,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5251,6 +5602,18 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.SyncNotedAppOp
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5261,6 +5624,7 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5366,6 +5730,9 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -5457,11 +5824,24 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5549,11 +5929,24 @@ func (p *AppOpsServiceProxy) CheckOperationForDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5657,6 +6050,18 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.SyncNotedAppOp
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5667,6 +6072,7 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5798,6 +6204,18 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result types.SyncNotedAppOp
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5808,6 +6226,7 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -5915,6 +6334,9 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -6016,6 +6438,18 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []types.AppOpsManagerPackageOps
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -6028,17 +6462,20 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 	if _count >= 0 {
 		_result = make([]types.AppOpsManagerPackageOps, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -6198,13 +6635,15 @@ func (s *AppOpsServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAppOpsServiceCheckOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6218,6 +6657,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckOperation(ctx, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6228,6 +6668,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceNoteOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6256,6 +6698,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
+		_decodeScope.Commit()
 		_result, _err = s.Impl.NoteOperation(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6269,6 +6712,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppOpsServiceStartOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6317,6 +6762,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartOperation(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_attributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6342,6 +6788,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceFinishOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6365,6 +6813,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishOperation(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6386,6 +6835,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStartWatchingMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_op, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6404,6 +6855,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartWatchingMode(ctx, _arg_op, _arg_packageName, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6425,6 +6877,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStopWatchingMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IAppOpsCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6436,6 +6890,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopWatchingMode(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6457,11 +6912,14 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServicePermissionToOpCode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_permission, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PermissionToOpCode(ctx, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6472,6 +6930,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckAudioOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6489,6 +6949,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckAudioOperation(ctx, _arg_code, _arg_usage, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6499,11 +6960,14 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceShouldCollectNotes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_opCode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ShouldCollectNotes(ctx, _arg_opCode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6514,10 +6978,13 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceSetCameraAudioRestriction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetCameraAudioRestriction(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6527,6 +6994,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceStartWatchingModeWithFlags:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_op, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6549,6 +7018,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartWatchingModeWithFlags(ctx, _arg_op, _arg_packageName, _arg_flags, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6570,6 +7040,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceNoteProxyOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6603,6 +7075,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
+		_decodeScope.Commit()
 		_result, _err = s.Impl.NoteProxyOperation(ctx, _arg_code, _arg_attributionSource, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6628,6 +7101,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStartProxyOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6685,6 +7160,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartProxyOperation(ctx, _arg_clientId, _arg_code, _arg_attributionSource, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation, _arg_proxyAttributionFlags, _arg_proxiedAttributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6710,6 +7186,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceFinishProxyOperation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -6738,6 +7216,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishProxyOperation(ctx, _arg_clientId, _arg_code, _arg_attributionSource, _arg_skipProxyOperation)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6759,6 +7238,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6768,6 +7249,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckPackage(ctx, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6778,8 +7260,11 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceCollectRuntimeAppOpAccessMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result types.RuntimeAppOpAccessMessage
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CollectRuntimeAppOpAccessMessage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6793,6 +7278,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -6814,6 +7301,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result MessageSamplingConfig
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ReportRuntimeAppOpAccessMessageAndGetConfig(ctx, _arg_packageName, _arg_appOp, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
@@ -6827,6 +7315,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppOpsServiceGetPackagesForOps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ops []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -6848,6 +7338,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		var _result []types.AppOpsManagerPackageOps
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackagesForOps(ctx, _arg_ops)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6880,6 +7371,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceGetOpsForPackage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -6908,6 +7401,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _result []types.AppOpsManagerPackageOps
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetOpsForPackage(ctx, _arg_uid, _arg_packageName, _arg_ops)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -6940,6 +7434,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceGetHistoricalOps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7002,6 +7498,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetHistoricalOps(ctx, _arg_uid, _arg_packageName, _arg_ops, _arg_historyFlags, _arg_filter, _arg_beginTimeMillis, _arg_endTimeMillis, _arg_flags, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7023,6 +7520,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceGetHistoricalOpsFromDiskRaw:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7085,6 +7584,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetHistoricalOpsFromDiskRaw(ctx, _arg_uid, _arg_packageName, _arg_ops, _arg_historyFlags, _arg_filter, _arg_beginTimeMillis, _arg_endTimeMillis, _arg_flags, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7106,10 +7606,13 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceOffsetHistory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_duration, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OffsetHistory(ctx, _arg_duration)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7119,6 +7622,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceSetHistoryParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7131,6 +7636,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetHistoryParameters(ctx, _arg_mode, _arg_baseSnapshotInterval, _arg_compressionStep)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7140,6 +7646,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceAddHistoricalOps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ops types.AppOpsManagerHistoricalOps
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7153,6 +7661,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddHistoricalOps(ctx, _arg_ops)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7162,7 +7671,10 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceResetHistoryParameters:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ResetHistoryParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7172,10 +7684,13 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceResetPackageOpsNoHistory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetPackageOpsNoHistory(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7185,7 +7700,10 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceClearHistory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ClearHistory(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7195,10 +7713,13 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceRebootHistory:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_offlineDurationMillis, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.RebootHistory(ctx, _arg_offlineDurationMillis)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7208,6 +7729,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceGetUidOps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_uid, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7232,6 +7755,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _result []types.AppOpsManagerPackageOps
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetUidOps(ctx, _arg_uid, _arg_ops)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7264,6 +7788,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceSetUidMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7276,6 +7802,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUidMode(ctx, _arg_code, _arg_uid, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7285,6 +7812,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceSetMode:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7301,6 +7830,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetMode(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7310,6 +7840,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceResetAllModes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reqUserId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7318,6 +7850,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ResetAllModes(ctx, _arg_reqUserId, _arg_reqPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7327,6 +7860,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceSetAudioRestriction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7362,6 +7897,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetAudioRestriction(ctx, _arg_code, _arg_usage, _arg_uid, _arg_mode, _arg_exceptionPackages)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7371,6 +7907,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceSetUserRestrictions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_restrictions os.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -7395,6 +7933,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetUserRestrictions(ctx, _arg_restrictions, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7416,6 +7955,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceSetUserRestriction:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7447,6 +7988,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetUserRestriction(ctx, _arg_code, _arg_restricted, _arg_token, _arg_excludedPackageTags)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7468,10 +8010,13 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceRemoveUser:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RemoveUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7481,6 +8026,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceStartWatchingActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ops []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -7511,6 +8058,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartWatchingActive(ctx, _arg_ops, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7532,6 +8080,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStopWatchingActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IAppOpsActiveCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7543,6 +8093,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopWatchingActive(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7564,6 +8115,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceIsOperationActive:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7577,6 +8130,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsOperationActive(ctx, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7587,6 +8141,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceIsProxying:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_op, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7608,6 +8164,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsProxying(ctx, _arg_op, _arg_proxyPackageName, _arg_proxyAttributionTag, _arg_proxiedUid, _arg_proxiedPackageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7618,6 +8175,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceStartWatchingStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ops []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -7648,6 +8207,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartWatchingStarted(ctx, _arg_ops, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7669,6 +8229,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStopWatchingStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IAppOpsStartedCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7680,6 +8242,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopWatchingStarted(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7701,6 +8264,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStartWatchingNoted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ops []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -7731,6 +8296,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartWatchingNoted(ctx, _arg_ops, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7752,6 +8318,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStopWatchingNoted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback IAppOpsNotedCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -7763,6 +8331,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopWatchingNoted(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7784,6 +8353,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStartWatchingAsyncNoted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7798,6 +8369,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsAsyncNotedCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartWatchingAsyncNoted(ctx, _arg_packageName, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7819,6 +8391,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStopWatchingAsyncNoted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7833,6 +8407,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsAsyncNotedCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopWatchingAsyncNoted(ctx, _arg_packageName, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7854,11 +8429,14 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceExtractAsyncOps:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []types.AsyncNotedAppOp
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExtractAsyncOps(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7879,6 +8457,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckOperationRaw:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7895,6 +8475,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckOperationRaw(ctx, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7905,7 +8486,10 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceReloadNonHistoricalState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ReloadNonHistoricalState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7915,6 +8499,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceCollectNoteOpCallsForValidation:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_stackTrace, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -7931,6 +8517,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.CollectNoteOpCallsForValidation(ctx, _arg_stackTrace, _arg_op, _arg_packageName, _arg_version)
 		_reply := parcel.New()
 		if _err != nil {
@@ -7940,6 +8527,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceNoteProxyOperationWithState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -7973,6 +8562,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
+		_decodeScope.Commit()
 		_result, _err = s.Impl.NoteProxyOperationWithState(ctx, _arg_code, _arg_attributionSourceStateState, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -7998,6 +8588,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceStartProxyOperationWithState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8055,6 +8647,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartProxyOperationWithState(ctx, _arg_clientId, _arg_code, _arg_attributionSourceStateState, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation, _arg_proxyAttributionFlags, _arg_proxiedAttributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8080,6 +8673,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceFinishProxyOperationWithState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8108,6 +8703,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishProxyOperationWithState(ctx, _arg_clientId, _arg_code, _arg_attributionSourceStateState, _arg_skipProxyOperation)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8129,6 +8725,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckOperationRawForDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8149,6 +8747,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckOperationRawForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8159,6 +8758,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceCheckOperationForDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8176,6 +8777,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckOperationForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8186,6 +8788,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceNoteOperationForDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_code, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -8218,6 +8822,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
+		_decodeScope.Commit()
 		_result, _err = s.Impl.NoteOperationForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage)
 		_reply := parcel.New()
 		if _err != nil {
@@ -8231,6 +8836,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppOpsServiceStartOperationForDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8283,6 +8890,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result types.SyncNotedAppOp
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartOperationForDevice(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_attributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8308,6 +8916,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceFinishOperationForDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_clientId binder.IBinder
 		{
 			_clientIdBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -8335,6 +8945,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishOperationForDevice(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -8356,6 +8967,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppOpsServiceGetPackagesForOpsForDevice:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_ops []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -8380,6 +8993,7 @@ func (s *AppOpsServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []types.AppOpsManagerPackageOps
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPackagesForOpsForDevice(ctx, _arg_ops, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true

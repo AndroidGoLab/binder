@@ -1365,13 +1365,15 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAccountAuthenticatorAddAccount:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1421,9 +1423,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AddAccount(ctx, _arg_response, _arg_accountType, _arg_authTokenType, _arg_requiredFeatures, _arg_options)
 		return nil, _err
 	case TransactionIAccountAuthenticatorConfirmCredentials:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1459,9 +1464,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.ConfirmCredentials(ctx, _arg_response, _arg_account, _arg_options)
 		return nil, _err
 	case TransactionIAccountAuthenticatorGetAuthToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1500,9 +1508,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetAuthToken(ctx, _arg_response, _arg_account, _arg_authTokenType, _arg_options)
 		return nil, _err
 	case TransactionIAccountAuthenticatorGetAuthTokenLabel:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1517,9 +1528,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.GetAuthTokenLabel(ctx, _arg_response, _arg_authTokenType)
 		return nil, _err
 	case TransactionIAccountAuthenticatorUpdateCredentials:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1558,9 +1572,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCredentials(ctx, _arg_response, _arg_account, _arg_authTokenType, _arg_options)
 		return nil, _err
 	case TransactionIAccountAuthenticatorEditProperties:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1575,9 +1592,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.EditProperties(ctx, _arg_response, _arg_accountType)
 		return nil, _err
 	case TransactionIAccountAuthenticatorHasFeatures:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1620,9 +1640,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.HasFeatures(ctx, _arg_response, _arg_account, _arg_features)
 		return nil, _err
 	case TransactionIAccountAuthenticatorGetAccountRemovalAllowed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1646,9 +1669,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetAccountRemovalAllowed(ctx, _arg_response, _arg_account)
 		return nil, _err
 	case TransactionIAccountAuthenticatorGetAccountCredentialsForCloning:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1672,9 +1698,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.GetAccountCredentialsForCloning(ctx, _arg_response, _arg_account)
 		return nil, _err
 	case TransactionIAccountAuthenticatorAddAccountFromCredentials:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1710,9 +1739,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.AddAccountFromCredentials(ctx, _arg_response, _arg_account, _arg_accountCredentials)
 		return nil, _err
 	case TransactionIAccountAuthenticatorStartAddAccountSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1762,9 +1794,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartAddAccountSession(ctx, _arg_response, _arg_accountType, _arg_authTokenType, _arg_requiredFeatures, _arg_options)
 		return nil, _err
 	case TransactionIAccountAuthenticatorStartUpdateCredentialsSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1803,9 +1838,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StartUpdateCredentialsSession(ctx, _arg_response, _arg_account, _arg_authTokenType, _arg_options)
 		return nil, _err
 	case TransactionIAccountAuthenticatorFinishSession:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1832,9 +1870,12 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.FinishSession(ctx, _arg_response, _arg_accountType, _arg_sessionBundle)
 		return nil, _err
 	case TransactionIAccountAuthenticatorIsCredentialsUpdateSuggested:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_response IAccountAuthenticatorResponse
 		{
 			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1861,6 +1902,7 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.IsCredentialsUpdateSuggested(ctx, _arg_response, _arg_account, _arg_statusToken)
 		return nil, _err
 	default:

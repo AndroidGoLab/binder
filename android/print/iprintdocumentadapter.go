@@ -559,13 +559,15 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPrintDocumentAdapterSetObserver:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_observer IPrintDocumentAdapterObserver
 		{
 			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -577,13 +579,19 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetObserver(ctx, _arg_observer)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterStart:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Start(ctx)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterLayout:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_oldAttributes PrintAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -634,9 +642,12 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Layout(ctx, _arg_oldAttributes, _arg_newAttributes, _arg_callback, _arg_metadata, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterWrite:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_pages []PageRange
 		{
 			_count, _err := _data.ReadInt32()
@@ -649,19 +660,21 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 			if _count >= 0 {
 				_arg_pages = make([]PageRange, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_pages[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_pages[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
-		_arg_fd, _err := _data.ReadParcelFileDescriptor()
+		_arg_fd, _err := _data.ReadTypedParcelFileDescriptor()
 		if _err != nil {
 			return nil, _err
 		}
@@ -679,17 +692,24 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Write(ctx, _arg_pages, _arg_fd, _arg_callback, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterFinish:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Finish(ctx)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterKill:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Kill(ctx, _arg_reason)
 		return nil, _err
 	default:

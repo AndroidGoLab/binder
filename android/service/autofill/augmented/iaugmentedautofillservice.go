@@ -413,13 +413,15 @@ func (s *AugmentedAutofillServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAugmentedAutofillServiceOnConnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_debug, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -428,13 +430,19 @@ func (s *AugmentedAutofillServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnConnected(ctx, _arg_debug, _arg_verbose)
 		return nil, _err
 	case TransactionIAugmentedAutofillServiceOnDisconnected:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionIAugmentedAutofillServiceOnFillRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -513,10 +521,14 @@ func (s *AugmentedAutofillServiceStub) OnTransaction(
 				_arg_callback = NewFillCallbackProxy(_callbackBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnFillRequest(ctx, _arg_sessionId, _arg_autofillManagerClient, _arg_taskId, _arg_activityComponent, _arg_focusedId, _arg_focusedValue, _arg_requestTime, _arg_inlineSuggestionsRequest, _arg_callback)
 		return nil, _err
 	case TransactionIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnDestroyAllFillWindowsRequest(ctx)
 		return nil, _err
 	default:

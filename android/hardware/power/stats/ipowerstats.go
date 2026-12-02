@@ -122,6 +122,18 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []PowerEntity
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -134,17 +146,20 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 	if _count >= 0 {
 		_result = make([]PowerEntity, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -230,6 +245,18 @@ func (p *PowerStatsProxy) GetStateResidency(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []StateResidencyResult
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -242,17 +269,20 @@ func (p *PowerStatsProxy) GetStateResidency(
 	if _count >= 0 {
 		_result = make([]StateResidencyResult, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -324,6 +354,18 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []EnergyConsumer
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -336,17 +378,20 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	if _count >= 0 {
 		_result = make([]EnergyConsumer, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -432,6 +477,18 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []EnergyConsumerResult
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -444,17 +501,20 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 	if _count >= 0 {
 		_result = make([]EnergyConsumerResult, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -526,6 +586,18 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []Channel
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -538,17 +610,20 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	if _count >= 0 {
 		_result = make([]Channel, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -634,6 +709,18 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []EnergyMeasurement
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -646,17 +733,20 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 	if _count >= 0 {
 		_result = make([]EnergyMeasurement, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -710,15 +800,18 @@ func (s *PowerStatsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPowerStatsGetPowerEntityInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []PowerEntity
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPowerEntityInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -737,6 +830,8 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetStateResidency:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_powerEntityIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -758,6 +853,7 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		var _result []StateResidencyResult
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetStateResidency(ctx, _arg_powerEntityIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -776,8 +872,11 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetEnergyConsumerInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []EnergyConsumer
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnergyConsumerInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -796,6 +895,8 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetEnergyConsumed:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_energyConsumerIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -817,6 +918,7 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		var _result []EnergyConsumerResult
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnergyConsumed(ctx, _arg_energyConsumerIds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -835,8 +937,11 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetEnergyMeterInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result []Channel
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetEnergyMeterInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -855,6 +960,8 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsReadEnergyMeter:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_channelIds []int32
 		{
 			_count, _err := _data.ReadInt32()
@@ -876,6 +983,7 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		var _result []EnergyMeasurement
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ReadEnergyMeter(ctx, _arg_channelIds)
 		_reply := parcel.New()
 		if _err != nil {

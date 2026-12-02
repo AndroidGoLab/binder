@@ -279,12 +279,25 @@ func (p *ShellTransitionsProxy) GetShellApplyToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result binder.IBinder
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
 	_result = _binder
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -424,6 +437,18 @@ func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result view.SurfaceControl
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -434,6 +459,7 @@ func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -485,13 +511,15 @@ func (s *ShellTransitionsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIShellTransitionsRegisterRemote:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_filter window.TransitionFilter
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -517,9 +545,12 @@ func (s *ShellTransitionsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterRemote(ctx, _arg_filter, _arg_remoteTransition)
 		return nil, _err
 	case TransactionIShellTransitionsUnregisterRemote:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_remoteTransition window.RemoteTransition
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -533,11 +564,15 @@ func (s *ShellTransitionsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterRemote(ctx, _arg_remoteTransition)
 		return nil, _err
 	case TransactionIShellTransitionsGetShellApplyToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result binder.IBinder
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetShellApplyToken(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -562,6 +597,8 @@ func (s *ShellTransitionsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIShellTransitionsSetHomeTransitionListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IHomeTransitionListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -573,11 +610,15 @@ func (s *ShellTransitionsStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetHomeTransitionListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIShellTransitionsGetHomeTaskOverlayContainer:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result view.SurfaceControl
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHomeTaskOverlayContainer(ctx)
 		_reply := parcel.New()
 		if _err != nil {

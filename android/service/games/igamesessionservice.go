@@ -178,13 +178,15 @@ func (s *GameSessionServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIGameSessionServiceCreate:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_gameSessionController IGameSessionController
 		{
 			_gameSessionControllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -232,6 +234,7 @@ func (s *GameSessionServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.Create(ctx, _arg_gameSessionController, _arg_createGameSessionRequest, _arg_gameSessionViewHostConfiguration, _arg_createGameSessionResultFuture)
 		return nil, _err
 	default:

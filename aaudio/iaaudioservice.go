@@ -153,6 +153,9 @@ func (p *AAudioServiceProxy) RegisterClient(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -243,6 +246,20 @@ func (p *AAudioServiceProxy) OpenStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outParamsOut, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outParamsOut StreamParameters
+		_outParamsOut = _zero_outParamsOut
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -278,6 +295,7 @@ func (p *AAudioServiceProxy) OpenStream(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outParamsOut, nil
 }
@@ -353,11 +371,24 @@ func (p *AAudioServiceProxy) CloseStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -434,6 +465,20 @@ func (p *AAudioServiceProxy) GetStreamDescription(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outEndpoint, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outEndpoint Endpoint
+		_outEndpoint = _zero_outEndpoint
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -469,6 +514,7 @@ func (p *AAudioServiceProxy) GetStreamDescription(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outEndpoint, nil
 }
@@ -544,11 +590,24 @@ func (p *AAudioServiceProxy) StartStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -624,11 +683,24 @@ func (p *AAudioServiceProxy) PauseStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -704,11 +776,24 @@ func (p *AAudioServiceProxy) StopStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -784,11 +869,24 @@ func (p *AAudioServiceProxy) FlushStream(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -872,11 +970,24 @@ func (p *AAudioServiceProxy) RegisterAudioThread(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -956,11 +1067,24 @@ func (p *AAudioServiceProxy) UnregisterAudioThread(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1037,6 +1161,20 @@ func (p *AAudioServiceProxy) ExitStandby(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outEndpoint, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+		var _zero_outEndpoint Endpoint
+		_outEndpoint = _zero_outEndpoint
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
@@ -1072,6 +1210,7 @@ func (p *AAudioServiceProxy) ExitStandby(
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, _outEndpoint, nil
 }
@@ -1135,13 +1274,15 @@ func (s *AAudioServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIAAudioServiceRegisterClient:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_client IAAudioClient
 		{
 			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1153,6 +1294,7 @@ func (s *AAudioServiceStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterClient(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1174,6 +1316,8 @@ func (s *AAudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAAudioServiceOpenStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request StreamRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1189,6 +1333,7 @@ func (s *AAudioServiceStub) OnTransaction(
 		var _result int32
 		var _arg_paramsOut StreamParameters
 		var _err error
+		_decodeScope.Commit()
 		_result, _arg_paramsOut, _err = s.Impl.OpenStream(ctx, _arg_request)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1215,11 +1360,14 @@ func (s *AAudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAAudioServiceCloseStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CloseStream(ctx, _arg_streamHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1230,12 +1378,15 @@ func (s *AAudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAAudioServiceGetStreamDescription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _arg_endpoint Endpoint
+		_decodeScope.Commit()
 		_result, _arg_endpoint, _err = s.Impl.GetStreamDescription(ctx, _arg_streamHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1250,11 +1401,14 @@ func (s *AAudioServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAAudioServiceStartStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartStream(ctx, _arg_streamHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1265,11 +1419,14 @@ func (s *AAudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAAudioServicePauseStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.PauseStream(ctx, _arg_streamHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1280,11 +1437,14 @@ func (s *AAudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAAudioServiceStopStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StopStream(ctx, _arg_streamHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1295,11 +1455,14 @@ func (s *AAudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAAudioServiceFlushStream:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.FlushStream(ctx, _arg_streamHandle)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1310,6 +1473,8 @@ func (s *AAudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAAudioServiceRegisterAudioThread:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1323,6 +1488,7 @@ func (s *AAudioServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterAudioThread(ctx, _arg_streamHandle, _arg_clientThreadId, _arg_periodNanoseconds)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1333,6 +1499,8 @@ func (s *AAudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAAudioServiceUnregisterAudioThread:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1342,6 +1510,7 @@ func (s *AAudioServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UnregisterAudioThread(ctx, _arg_streamHandle, _arg_clientThreadId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1352,12 +1521,15 @@ func (s *AAudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAAudioServiceExitStandby:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_streamHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
 		var _arg_endpoint Endpoint
+		_decodeScope.Commit()
 		_result, _arg_endpoint, _err = s.Impl.ExitStandby(ctx, _arg_streamHandle)
 		_reply := parcel.New()
 		if _err != nil {

@@ -220,6 +220,18 @@ func (p *SmsProxy) GetAllMessagesFromIccEfForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []SmsRawData
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -232,17 +244,20 @@ func (p *SmsProxy) GetAllMessagesFromIccEfForSubscriber(
 	if _count >= 0 {
 		_result = make([]SmsRawData, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -334,11 +349,24 @@ func (p *SmsProxy) UpdateMessageOnIccEfForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -430,11 +458,24 @@ func (p *SmsProxy) CopyMessageToIccEfForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -562,6 +603,9 @@ func (p *SmsProxy) SendDataForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -693,6 +737,9 @@ func (p *SmsProxy) SendTextForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -832,6 +879,9 @@ func (p *SmsProxy) SendTextForSubscriberWithOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -933,6 +983,9 @@ func (p *SmsProxy) InjectSmsPduForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1106,6 +1159,9 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1287,6 +1343,9 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1370,11 +1429,24 @@ func (p *SmsProxy) EnableCellBroadcastForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1458,11 +1530,24 @@ func (p *SmsProxy) DisableCellBroadcastForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1550,11 +1635,24 @@ func (p *SmsProxy) EnableCellBroadcastRangeForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1642,11 +1740,24 @@ func (p *SmsProxy) DisableCellBroadcastRangeForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1722,11 +1833,24 @@ func (p *SmsProxy) GetPremiumSmsPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1806,11 +1930,24 @@ func (p *SmsProxy) GetPremiumSmsPermissionForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1890,6 +2027,9 @@ func (p *SmsProxy) SetPremiumSmsPermission(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1973,6 +2113,9 @@ func (p *SmsProxy) SetPremiumSmsPermissionForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2048,11 +2191,24 @@ func (p *SmsProxy) IsImsSmsSupportedForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2128,11 +2284,24 @@ func (p *SmsProxy) IsSmsSimPickActivityNeeded(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2204,11 +2373,24 @@ func (p *SmsProxy) GetPreferredSmsSubscription(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2284,11 +2466,24 @@ func (p *SmsProxy) GetImsSmsFormatForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2360,11 +2555,24 @@ func (p *SmsProxy) IsSMSPromptEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2490,6 +2698,9 @@ func (p *SmsProxy) SendStoredText(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2643,6 +2854,9 @@ func (p *SmsProxy) SendStoredMultipartText(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -2726,6 +2940,18 @@ func (p *SmsProxy) GetCarrierConfigValuesForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result osTypes.Bundle
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -2736,6 +2962,7 @@ func (p *SmsProxy) GetCarrierConfigValuesForSubscriber(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2833,11 +3060,24 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -2939,11 +3179,24 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3023,6 +3276,9 @@ func (p *SmsProxy) SetStorageMonitorMemoryStatusOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3098,6 +3354,9 @@ func (p *SmsProxy) ClearStorageMonitorMemoryStatusOverride(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -3189,11 +3448,24 @@ func (p *SmsProxy) CheckSmsShortCodeDestination(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3273,11 +3545,24 @@ func (p *SmsProxy) GetSmscAddressFromIccEfForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3361,11 +3646,24 @@ func (p *SmsProxy) SetSmscAddressOnIccEfForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3441,11 +3739,24 @@ func (p *SmsProxy) GetSmsCapacityOnIccForSubscriber(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3521,11 +3832,24 @@ func (p *SmsProxy) ResetAllCellBroadcastRanges(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3601,11 +3925,24 @@ func (p *SmsProxy) GetWapMessageSize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int64
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -3717,13 +4054,15 @@ func (s *SmsStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISmsGetAllMessagesFromIccEfForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3733,6 +4072,7 @@ func (s *SmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []SmsRawData
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetAllMessagesFromIccEfForSubscriber(ctx, _arg_subId, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3753,6 +4093,8 @@ func (s *SmsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISmsUpdateMessageOnIccEfForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3778,6 +4120,7 @@ func (s *SmsStub) OnTransaction(
 			_arg_pdu = _bytes
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.UpdateMessageOnIccEfForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_messageIndex, _arg_newStatus, _arg_pdu)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3788,6 +4131,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsCopyMessageToIccEfForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3817,6 +4162,7 @@ func (s *SmsStub) OnTransaction(
 			_arg_smsc = _bytes
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CopyMessageToIccEfForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_status, _arg_pdu, _arg_smsc)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3827,6 +4173,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsSendDataForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3883,6 +4231,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendDataForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_callingattributionTag, _arg_destAddr, _arg_scAddr, _arg_destPort, _arg_data, _arg_sentIntent, _arg_deliveryIntent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3904,6 +4253,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendTextForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3960,6 +4311,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendTextForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_destAddr, _arg_scAddr, _arg_text, _arg_sentIntent, _arg_deliveryIntent, _arg_persistMessageForNonDefaultSmsApp, _arg_messageId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -3981,6 +4333,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendTextForSubscriberWithOptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4045,6 +4399,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendTextForSubscriberWithOptions(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_destAddr, _arg_scAddr, _arg_text, _arg_sentIntent, _arg_deliveryIntent, _arg_persistMessageForNonDefaultSmsApp, _arg_priority, _arg_expectMore, _arg_validityPeriod)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4066,6 +4421,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsInjectSmsPduForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4094,6 +4451,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.InjectSmsPduForSubscriber(ctx, _arg_subId, _arg_pdu, _arg_format, _arg_receivedIntent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4115,6 +4473,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendMultipartTextForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4166,13 +4526,15 @@ func (s *SmsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_sentIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_sentIntents[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_sentIntents[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4190,13 +4552,15 @@ func (s *SmsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_deliveryIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_deliveryIntents[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_deliveryIntents[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4210,6 +4574,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendMultipartTextForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_destinationAddress, _arg_scAddress, _arg_parts, _arg_sentIntents, _arg_deliveryIntents, _arg_persistMessageForNonDefaultSmsApp, _arg_messageId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4231,6 +4596,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendMultipartTextForSubscriberWithOptions:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4282,13 +4649,15 @@ func (s *SmsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_sentIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_sentIntents[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_sentIntents[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4306,13 +4675,15 @@ func (s *SmsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_deliveryIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_deliveryIntents[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_deliveryIntents[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4334,6 +4705,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendMultipartTextForSubscriberWithOptions(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_destinationAddress, _arg_scAddress, _arg_parts, _arg_sentIntents, _arg_deliveryIntents, _arg_persistMessageForNonDefaultSmsApp, _arg_priority, _arg_expectMore, _arg_validityPeriod)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4355,6 +4727,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsEnableCellBroadcastForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4368,6 +4742,7 @@ func (s *SmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableCellBroadcastForSubscriber(ctx, _arg_subId, _arg_messageIdentifier, _arg_ranType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4378,6 +4753,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsDisableCellBroadcastForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4391,6 +4768,7 @@ func (s *SmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DisableCellBroadcastForSubscriber(ctx, _arg_subId, _arg_messageIdentifier, _arg_ranType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4401,6 +4779,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsEnableCellBroadcastRangeForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4418,6 +4798,7 @@ func (s *SmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.EnableCellBroadcastRangeForSubscriber(ctx, _arg_subId, _arg_startMessageId, _arg_endMessageId, _arg_ranType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4428,6 +4809,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsDisableCellBroadcastRangeForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4445,6 +4828,7 @@ func (s *SmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DisableCellBroadcastRangeForSubscriber(ctx, _arg_subId, _arg_startMessageId, _arg_endMessageId, _arg_ranType)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4455,11 +4839,14 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsGetPremiumSmsPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPremiumSmsPermission(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4470,6 +4857,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISmsGetPremiumSmsPermissionForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4479,6 +4868,7 @@ func (s *SmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPremiumSmsPermissionForSubscriber(ctx, _arg_subId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4489,6 +4879,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISmsSetPremiumSmsPermission:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4497,6 +4889,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPremiumSmsPermission(ctx, _arg_packageName, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4506,6 +4899,8 @@ func (s *SmsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISmsSetPremiumSmsPermissionForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4518,6 +4913,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetPremiumSmsPermissionForSubscriber(ctx, _arg_subId, _arg_packageName, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4527,11 +4923,14 @@ func (s *SmsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISmsIsImsSmsSupportedForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsImsSmsSupportedForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4542,11 +4941,14 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsIsSmsSimPickActivityNeeded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSmsSimPickActivityNeeded(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4557,8 +4959,11 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsGetPreferredSmsSubscription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPreferredSmsSubscription(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4569,11 +4974,14 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISmsGetImsSmsFormatForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetImsSmsFormatForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4584,8 +4992,11 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISmsIsSMSPromptEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsSMSPromptEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4596,6 +5007,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsSendStoredText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4648,6 +5061,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendStoredText(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_messageUri, _arg_scAddress, _arg_sentIntent, _arg_deliveryIntent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4669,6 +5083,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendStoredMultipartText:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4709,13 +5125,15 @@ func (s *SmsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_sentIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_sentIntents[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_sentIntents[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -4733,18 +5151,21 @@ func (s *SmsStub) OnTransaction(
 			if _count >= 0 {
 				_arg_deliveryIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_deliveryIntents[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_deliveryIntents[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SendStoredMultipartText(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributeTag, _arg_messageUri, _arg_scAddress, _arg_sentIntents, _arg_deliveryIntents)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4766,11 +5187,14 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsGetCarrierConfigValuesForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result osTypes.Bundle
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCarrierConfigValuesForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4796,6 +5220,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsCreateAppSpecificSmsToken:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4817,6 +5243,7 @@ func (s *SmsStub) OnTransaction(
 			}
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateAppSpecificSmsToken(ctx, _arg_subId, _arg_callingPkg, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4839,6 +5266,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsCreateAppSpecificSmsTokenWithPackageInfo:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4864,6 +5293,7 @@ func (s *SmsStub) OnTransaction(
 			}
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateAppSpecificSmsTokenWithPackageInfo(ctx, _arg_subId, _arg_callingPkg, _arg_prefixes, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -4886,6 +5316,8 @@ func (s *SmsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSetStorageMonitorMemoryStatusOverride:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4894,6 +5326,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetStorageMonitorMemoryStatusOverride(ctx, _arg_subId, _arg_isStorageAvailable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4903,10 +5336,13 @@ func (s *SmsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISmsClearStorageMonitorMemoryStatusOverride:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ClearStorageMonitorMemoryStatusOverride(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4916,6 +5352,8 @@ func (s *SmsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISmsCheckSmsShortCodeDestination:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4936,6 +5374,7 @@ func (s *SmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CheckSmsShortCodeDestination(ctx, _arg_subId, _arg_callingApk, _arg_destAddress, _arg_countryIso)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4946,6 +5385,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISmsGetSmscAddressFromIccEfForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -4954,6 +5395,7 @@ func (s *SmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSmscAddressFromIccEfForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4964,6 +5406,8 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISmsSetSmscAddressOnIccEfForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_smsc, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -4976,6 +5420,7 @@ func (s *SmsStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.SetSmscAddressOnIccEfForSubscriber(ctx, _arg_smsc, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -4986,11 +5431,14 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsGetSmsCapacityOnIccForSubscriber:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSmsCapacityOnIccForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5001,11 +5449,14 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISmsResetAllCellBroadcastRanges:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ResetAllCellBroadcastRanges(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -5016,11 +5467,14 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsGetWapMessageSize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_locationUrl, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result int64
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetWapMessageSize(ctx, _arg_locationUrl)
 		_reply := parcel.New()
 		if _err != nil {

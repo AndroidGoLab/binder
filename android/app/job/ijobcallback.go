@@ -147,6 +147,9 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -230,6 +233,9 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -309,6 +315,9 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -388,6 +397,9 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -471,6 +483,18 @@ func (p *JobCallbackProxy) DequeueWork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result JobWorkItem
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -481,6 +505,7 @@ func (p *JobCallbackProxy) DequeueWork(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -560,11 +585,24 @@ func (p *JobCallbackProxy) CompleteWork(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -644,6 +682,9 @@ func (p *JobCallbackProxy) JobFinished(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -745,6 +786,9 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -846,6 +890,9 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -947,6 +994,9 @@ func (p *JobCallbackProxy) SetNotification(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1008,13 +1058,15 @@ func (s *JobCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1027,6 +1079,7 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeGetTransferredDownloadBytesMessage(ctx, _arg_jobId, _arg_workId, _arg_transferredBytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1036,6 +1089,8 @@ func (s *JobCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobCallbackAcknowledgeGetTransferredUploadBytesMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1048,6 +1103,7 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeGetTransferredUploadBytesMessage(ctx, _arg_jobId, _arg_workId, _arg_transferredBytes)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1057,6 +1113,8 @@ func (s *JobCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobCallbackAcknowledgeStartMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1065,6 +1123,7 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeStartMessage(ctx, _arg_jobId, _arg_ongoing)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1074,6 +1133,8 @@ func (s *JobCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobCallbackAcknowledgeStopMessage:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1082,6 +1143,7 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AcknowledgeStopMessage(ctx, _arg_jobId, _arg_reschedule)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1091,11 +1153,14 @@ func (s *JobCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobCallbackDequeueWork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result JobWorkItem
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DequeueWork(ctx, _arg_jobId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1121,6 +1186,8 @@ func (s *JobCallbackStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobCallbackCompleteWork:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1130,6 +1197,7 @@ func (s *JobCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CompleteWork(ctx, _arg_jobId, _arg_workId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1140,6 +1208,8 @@ func (s *JobCallbackStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIJobCallbackJobFinished:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1148,6 +1218,7 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.JobFinished(ctx, _arg_jobId, _arg_reschedule)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1157,6 +1228,8 @@ func (s *JobCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobCallbackUpdateEstimatedNetworkBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1181,6 +1254,7 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateEstimatedNetworkBytes(ctx, _arg_jobId, _arg_item, _arg_downloadBytes, _arg_uploadBytes)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1202,6 +1276,8 @@ func (s *JobCallbackStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobCallbackUpdateTransferredNetworkBytes:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1226,6 +1302,7 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateTransferredNetworkBytes(ctx, _arg_jobId, _arg_item, _arg_transferredDownloadBytes, _arg_transferredUploadBytes)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1247,6 +1324,8 @@ func (s *JobCallbackStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobCallbackSetNotification:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_jobId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1271,6 +1350,7 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetNotification(ctx, _arg_jobId, _arg_notificationId, _arg_notification, _arg_jobEndNotificationPolicy)
 		_reply := parcel.New()
 		_replyOwned := true

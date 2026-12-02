@@ -954,13 +954,15 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionISoundTriggerInjectionRegisterGlobalEventInjection:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_globalInjection IInjectGlobalEvent
 		{
 			_globalInjectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -972,9 +974,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterGlobalEventInjection(ctx, _arg_globalInjection)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnRestarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_globalSession IInjectGlobalEvent
 		{
 			_globalSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -986,9 +991,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRestarted(ctx, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnFrameworkDetached:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_globalSession IInjectGlobalEvent
 		{
 			_globalSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1000,9 +1008,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnFrameworkDetached(ctx, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnClientAttached:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1022,9 +1033,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnClientAttached(ctx, _arg_token, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnClientDetached:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_token binder.IBinder
 		{
 			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1034,9 +1048,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			_arg_token = _tokenBinder
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnClientDetached(ctx, _arg_token)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnSoundModelLoaded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_model soundtrigger.SoundModel
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1061,13 +1078,15 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_phrases = make([]soundtrigger.Phrase, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_nonNull, _err := _data.ReadInt32()
-					if _err != nil {
-						return nil, _err
-					}
-					if _nonNull != 0 {
-						if _err = _arg_phrases[_i].UnmarshalParcel(_data); _err != nil {
+					{
+						_present, _err := _data.ReadInt32()
+						if _err != nil {
 							return nil, _err
+						}
+						if _present != 0 {
+							if _err = _arg_phrases[_i].UnmarshalParcel(_data); _err != nil {
+								return nil, _err
+							}
 						}
 					}
 				}
@@ -1094,9 +1113,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSoundModelLoaded(ctx, _arg_model, _arg_phrases, _arg_modelInjection, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnParamSet:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_modelParam, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1115,9 +1137,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 				_arg_modelSession = NewInjectModelEventProxy(_modelSessionBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnParamSet(ctx, _arg_modelParam, _arg_value, _arg_modelSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnRecognitionStarted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_audioSessionToken, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -1154,9 +1179,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 				_arg_modelSession = NewInjectModelEventProxy(_modelSessionBinder)
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionStarted(ctx, _arg_audioSessionToken, _arg_config, _arg_recognitionInjection, _arg_modelSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnRecognitionStopped:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_recognitionSession IInjectRecognitionEvent
 		{
 			_recognitionSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1168,9 +1196,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnRecognitionStopped(ctx, _arg_recognitionSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnSoundModelUnloaded:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_modelSession IInjectModelEvent
 		{
 			_modelSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -1182,10 +1213,14 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnSoundModelUnloaded(ctx, _arg_modelSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnPreempted:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.OnPreempted(ctx)
 		return nil, _err
 	default:

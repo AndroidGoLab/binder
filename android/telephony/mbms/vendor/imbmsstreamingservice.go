@@ -144,11 +144,24 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -242,11 +255,24 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -342,11 +368,24 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -434,6 +473,18 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result net.Uri
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -444,6 +495,7 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -523,6 +575,9 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -598,6 +653,9 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -651,13 +709,15 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIMbmsStreamingServiceInitialize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_callback mbms.IMbmsStreamingSessionCallback
 		{
 			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -673,6 +733,7 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.Initialize(ctx, _arg_callback, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -695,6 +756,8 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsStreamingServiceRequestUpdateStreamingServices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -719,6 +782,7 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestUpdateStreamingServices(ctx, _arg_subId, _arg_serviceClasses)
 		_reply := parcel.New()
 		if _err != nil {
@@ -729,6 +793,8 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIMbmsStreamingServiceStartStreaming:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -748,6 +814,7 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 			}
 		}
 		var _result int32
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartStreaming(ctx, _arg_subId, _arg_serviceId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -770,6 +837,8 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsStreamingServiceGetPlaybackUri:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -779,6 +848,7 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _result net.Uri
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetPlaybackUri(ctx, _arg_subId, _arg_serviceId)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -804,6 +874,8 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsStreamingServiceStopStreaming:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -812,6 +884,7 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopStreaming(ctx, _arg_subId, _arg_serviceId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -821,10 +894,13 @@ func (s *MbmsStreamingServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMbmsStreamingServiceDispose:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.Dispose(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {

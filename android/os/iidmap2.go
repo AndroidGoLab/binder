@@ -142,11 +142,24 @@ func (p *Idmap2Proxy) GetIdmapPath(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -226,11 +239,24 @@ func (p *Idmap2Proxy) RemoveIdmap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -326,11 +352,24 @@ func (p *Idmap2Proxy) VerifyIdmap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -426,11 +465,24 @@ func (p *Idmap2Proxy) CreateIdmap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -512,6 +564,18 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result FabricatedOverlayInfo
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -522,6 +586,7 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -597,11 +662,24 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -673,11 +751,24 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result int32
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -753,6 +844,9 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -828,6 +922,18 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []FabricatedOverlayInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -840,17 +946,20 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	if _count >= 0 {
 		_result = make([]FabricatedOverlayInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -926,11 +1035,24 @@ func (p *Idmap2Proxy) DumpIdmap(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result string
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadString16()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -992,13 +1114,15 @@ func (s *Idmap2Stub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIIdmap2GetIdmapPath:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_overlayApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1007,6 +1131,7 @@ func (s *Idmap2Stub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetIdmapPath(ctx, _arg_overlayApkPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1017,6 +1142,8 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIIdmap2RemoveIdmap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_overlayApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1025,6 +1152,7 @@ func (s *Idmap2Stub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.RemoveIdmap(ctx, _arg_overlayApkPath)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1035,6 +1163,8 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIdmap2VerifyIdmap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_targetApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1059,6 +1189,7 @@ func (s *Idmap2Stub) OnTransaction(
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.VerifyIdmap(ctx, _arg_targetApkPath, _arg_overlayApkPath, _arg_overlayName, _arg_fulfilledPolicies, _arg_enforceOverlayable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1069,6 +1200,8 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIdmap2CreateIdmap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_targetApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
@@ -1093,6 +1226,7 @@ func (s *Idmap2Stub) OnTransaction(
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateIdmap(ctx, _arg_targetApkPath, _arg_overlayApkPath, _arg_overlayName, _arg_fulfilledPolicies, _arg_enforceOverlayable)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1103,6 +1237,8 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIIdmap2CreateFabricatedOverlay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_overlay FabricatedOverlayInternal
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1117,6 +1253,7 @@ func (s *Idmap2Stub) OnTransaction(
 		}
 		var _result FabricatedOverlayInfo
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateFabricatedOverlay(ctx, _arg_overlay)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1130,11 +1267,14 @@ func (s *Idmap2Stub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdmap2DeleteFabricatedOverlay:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_path, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result bool
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DeleteFabricatedOverlay(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1145,8 +1285,11 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIdmap2AcquireFabricatedOverlayIterator:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result int32
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.AcquireFabricatedOverlayIterator(ctx)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1157,10 +1300,13 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIdmap2ReleaseFabricatedOverlayIterator:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iteratorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ReleaseFabricatedOverlayIterator(ctx, _arg_iteratorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1170,11 +1316,14 @@ func (s *Idmap2Stub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIdmap2NextFabricatedOverlayInfos:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iteratorId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []FabricatedOverlayInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.NextFabricatedOverlayInfos(ctx, _arg_iteratorId)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1195,11 +1344,14 @@ func (s *Idmap2Stub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdmap2DumpIdmap:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_overlayApkPath, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result string
+		_decodeScope.Commit()
 		_result, _err = s.Impl.DumpIdmap(ctx, _arg_overlayApkPath)
 		_reply := parcel.New()
 		if _err != nil {

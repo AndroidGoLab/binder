@@ -365,13 +365,15 @@ func (s *ImsServiceFeatureCallbackStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIImsServiceFeatureCallbackImsFeatureCreated:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_feature ims.ImsFeatureContainer
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -388,16 +390,22 @@ func (s *ImsServiceFeatureCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ImsFeatureCreated(ctx, _arg_feature, _arg_subId)
 		return nil, _err
 	case TransactionIImsServiceFeatureCallbackImsFeatureRemoved:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ImsFeatureRemoved(ctx, _arg_reason)
 		return nil, _err
 	case TransactionIImsServiceFeatureCallbackImsStatusChanged:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_status, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -406,13 +414,17 @@ func (s *ImsServiceFeatureCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.ImsStatusChanged(ctx, _arg_status, _arg_subId)
 		return nil, _err
 	case TransactionIImsServiceFeatureCallbackUpdateCapabilities:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_capabilities, _err := _data.ReadInt64()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateCapabilities(ctx, _arg_capabilities)
 		return nil, _err
 	default:

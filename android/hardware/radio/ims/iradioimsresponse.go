@@ -618,13 +618,15 @@ func (s *RadioImsResponseStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIRadioImsResponseSetSrvccCallInfoResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info radio.RadioResponseInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -638,9 +640,12 @@ func (s *RadioImsResponseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetSrvccCallInfoResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseUpdateImsRegistrationInfoResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info radio.RadioResponseInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -654,9 +659,12 @@ func (s *RadioImsResponseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateImsRegistrationInfoResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseStartImsTrafficResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info radio.RadioResponseInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -683,9 +691,12 @@ func (s *RadioImsResponseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StartImsTrafficResponse(ctx, _arg_info, _arg_failureInfo)
 		return nil, _err
 	case TransactionIRadioImsResponseStopImsTrafficResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info radio.RadioResponseInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -699,9 +710,12 @@ func (s *RadioImsResponseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.StopImsTrafficResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseTriggerEpsFallbackResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info radio.RadioResponseInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -715,9 +729,12 @@ func (s *RadioImsResponseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.TriggerEpsFallbackResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseSendAnbrQueryResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info radio.RadioResponseInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -731,9 +748,12 @@ func (s *RadioImsResponseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SendAnbrQueryResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseUpdateImsCallStatusResponse:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_info radio.RadioResponseInfo
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -747,6 +767,7 @@ func (s *RadioImsResponseStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UpdateImsCallStatusResponse(ctx, _arg_info)
 		return nil, _err
 	default:

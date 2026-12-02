@@ -177,6 +177,18 @@ func (p *PipProxy) StartSwipePipToHome(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result graphics.Rect
+		_result = _zero_result
+	}()
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -187,6 +199,7 @@ func (p *PipProxy) StartSwipePipToHome(
 			return _result, _err
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -760,13 +773,15 @@ func (s *PipStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionIPipStartSwipePipToHome:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_componentName content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -820,6 +835,7 @@ func (s *PipStub) OnTransaction(
 			}
 		}
 		var _result graphics.Rect
+		_decodeScope.Commit()
 		_result, _err = s.Impl.StartSwipePipToHome(ctx, _arg_componentName, _arg_activityInfo, _arg_pictureInPictureParams, _arg_launcherRotation, _arg_hotseatKeepClearArea)
 		_reply := parcel.New()
 		if _err != nil {
@@ -833,6 +849,8 @@ func (s *PipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPipStopSwipePipToHome:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -897,9 +915,12 @@ func (s *PipStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.StopSwipePipToHome(ctx, _arg_taskId, _arg_componentName, _arg_destinationBounds, _arg_overlay, _arg_appBounds, _arg_sourceRectHint)
 		return nil, _err
 	case TransactionIPipAbortSwipePipToHome:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -916,9 +937,12 @@ func (s *PipStub) OnTransaction(
 				}
 			}
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.AbortSwipePipToHome(ctx, _arg_taskId, _arg_componentName)
 		return nil, _err
 	case TransactionIPipSetPipAnimationListener:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_listener IPipAnimationListener
 		{
 			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
@@ -930,9 +954,12 @@ func (s *PipStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetPipAnimationListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIPipSetShelfHeight:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -941,13 +968,19 @@ func (s *PipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetShelfHeight(ctx, _arg_visible, _arg_shelfHeight)
 		return nil, _err
 	case TransactionIPipSetPipAnimationTypeToAlpha:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetPipAnimationTypeToAlpha(ctx)
 		return nil, _err
 	case TransactionIPipSetLauncherKeepClearAreaHeight:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_visible, _err := _data.ReadBool()
 		if _err != nil {
 			return nil, _err
@@ -956,13 +989,17 @@ func (s *PipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLauncherKeepClearAreaHeight(ctx, _arg_visible, _arg_height)
 		return nil, _err
 	case TransactionIPipSetLauncherAppIconSize:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_iconSizePx, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
+		_decodeScope.Commit()
 		_err = s.Impl.SetLauncherAppIconSize(ctx, _arg_iconSizePx)
 		return nil, _err
 	default:

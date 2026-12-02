@@ -172,6 +172,18 @@ func (p *CredentialManagerProxy) ExecuteGetCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.ICancellationSignal
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -180,6 +192,7 @@ func (p *CredentialManagerProxy) ExecuteGetCredential(
 	if _binder != nil {
 		_result = os.NewCancellationSignalProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -289,6 +302,18 @@ func (p *CredentialManagerProxy) ExecutePrepareGetCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.ICancellationSignal
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -297,6 +322,7 @@ func (p *CredentialManagerProxy) ExecutePrepareGetCredential(
 	if _binder != nil {
 		_result = os.NewCancellationSignalProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -398,6 +424,18 @@ func (p *CredentialManagerProxy) ExecuteCreateCredential(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.ICancellationSignal
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -406,6 +444,7 @@ func (p *CredentialManagerProxy) ExecuteCreateCredential(
 	if _binder != nil {
 		_result = os.NewCancellationSignalProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -515,6 +554,18 @@ func (p *CredentialManagerProxy) GetCandidateCredentials(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.ICancellationSignal
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -523,6 +574,7 @@ func (p *CredentialManagerProxy) GetCandidateCredentials(
 	if _binder != nil {
 		_result = os.NewCancellationSignalProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -624,6 +676,18 @@ func (p *CredentialManagerProxy) ClearCredentialState(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result os.ICancellationSignal
+		_result = _zero_result
+	}()
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
@@ -632,6 +696,7 @@ func (p *CredentialManagerProxy) ClearCredentialState(
 	if _binder != nil {
 		_result = os.NewCancellationSignalProxy(_binder)
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -759,6 +824,9 @@ func (p *CredentialManagerProxy) SetEnabledProviders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -844,6 +912,9 @@ func (p *CredentialManagerProxy) RegisterCredentialDescription(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -929,6 +1000,9 @@ func (p *CredentialManagerProxy) UnregisterCredentialDescription(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	_decodeScope.Commit()
 
 	return nil
 }
@@ -1014,11 +1088,24 @@ func (p *CredentialManagerProxy) IsEnabledCredentialProviderService(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1106,6 +1193,18 @@ func (p *CredentialManagerProxy) GetCredentialProviderServices(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []CredentialProviderInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1118,17 +1217,20 @@ func (p *CredentialManagerProxy) GetCredentialProviderServices(
 	if _count >= 0 {
 		_result = make([]CredentialProviderInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1212,6 +1314,18 @@ func (p *CredentialManagerProxy) GetCredentialProviderServicesForTesting(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result []CredentialProviderInfo
+		_result = _zero_result
+	}()
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -1224,17 +1338,20 @@ func (p *CredentialManagerProxy) GetCredentialProviderServicesForTesting(
 	if _count >= 0 {
 		_result = make([]CredentialProviderInfo, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+			{
+				_present, _err := _reply.ReadInt32()
+				if _err != nil {
 					return _result, _err
+				}
+				if _present != 0 {
+					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+						return _result, _err
+					}
 				}
 			}
 		}
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1306,11 +1423,24 @@ func (p *CredentialManagerProxy) IsServiceEnabled(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+	_decodeScope := _reply.BeginTypedFDDecode()
+	defer _decodeScope.Finish(&_err)
+	defer // Remove provisional values when reply decoding fails.
+	//
+	// Example: preserve the caller's inout arguments after a later field fails.
+	func() {
+		if _err == nil {
+			return
+		}
+		var _zero_result bool
+		_result = _zero_result
+	}()
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
 		return _result, _err
 	}
+	_decodeScope.Commit()
 
 	return _result, nil
 }
@@ -1376,13 +1506,15 @@ func (s *CredentialManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
 	_data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _decodeErr error) {
 	if _, _err := _data.ReadInterfaceToken(); _err != nil {
 		return nil, _err
 	}
 
 	switch code {
 	case TransactionICredentialManagerExecuteGetCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request GetCredentialRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1410,6 +1542,7 @@ func (s *CredentialManagerStub) OnTransaction(
 		}
 		var _result os.ICancellationSignal
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteGetCredential(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1434,6 +1567,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICredentialManagerExecutePrepareGetCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request GetCredentialRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1471,6 +1606,7 @@ func (s *CredentialManagerStub) OnTransaction(
 		}
 		var _result os.ICancellationSignal
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecutePrepareGetCredential(ctx, _arg_request, _arg_prepareGetCredentialCallback, _arg_getCredentialCallback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1495,6 +1631,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICredentialManagerExecuteCreateCredential:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request CreateCredentialRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1522,6 +1660,7 @@ func (s *CredentialManagerStub) OnTransaction(
 		}
 		var _result os.ICancellationSignal
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ExecuteCreateCredential(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1546,6 +1685,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICredentialManagerGetCandidateCredentials:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request GetCredentialRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1581,6 +1722,7 @@ func (s *CredentialManagerStub) OnTransaction(
 		}
 		var _result os.ICancellationSignal
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCandidateCredentials(ctx, _arg_request, _arg_callback, _arg_clientCallback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1605,6 +1747,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICredentialManagerClearCredentialState:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request ClearCredentialStateRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1632,6 +1776,7 @@ func (s *CredentialManagerStub) OnTransaction(
 		}
 		var _result os.ICancellationSignal
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.ClearCredentialState(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1656,6 +1801,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICredentialManagerSetEnabledProviders:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_primaryProviders []string
 		{
 			_count, _err := _data.ReadInt32()
@@ -1708,6 +1855,7 @@ func (s *CredentialManagerStub) OnTransaction(
 			}
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.SetEnabledProviders(ctx, _arg_primaryProviders, _arg_providers, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1729,6 +1877,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICredentialManagerRegisterCredentialDescription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request RegisterCredentialDescriptionRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1745,6 +1895,7 @@ func (s *CredentialManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.RegisterCredentialDescription(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1754,6 +1905,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICredentialManagerUnregisterCredentialDescription:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_request UnregisterCredentialDescriptionRequest
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1770,6 +1923,7 @@ func (s *CredentialManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _err error
+		_decodeScope.Commit()
 		_err = s.Impl.UnregisterCredentialDescription(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1779,6 +1933,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICredentialManagerIsEnabledCredentialProviderService:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _arg_componentName content.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1796,6 +1952,7 @@ func (s *CredentialManagerStub) OnTransaction(
 		}
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsEnabledCredentialProviderService(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1806,6 +1963,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionICredentialManagerGetCredentialProviderServices:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -1814,6 +1973,7 @@ func (s *CredentialManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _result []CredentialProviderInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredentialProviderServices(ctx, _arg_providerFilter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1846,11 +2006,14 @@ func (s *CredentialManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICredentialManagerGetCredentialProviderServicesForTesting:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		_arg_providerFilter, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		var _result []CredentialProviderInfo
+		_decodeScope.Commit()
 		_result, _err = s.Impl.GetCredentialProviderServicesForTesting(ctx, _arg_providerFilter)
 		_reply := parcel.New()
 		_replyOwned := true
@@ -1883,8 +2046,11 @@ func (s *CredentialManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICredentialManagerIsServiceEnabled:
+		_decodeScope := _data.BeginTypedFDDecode()
+		defer _decodeScope.Finish(&_decodeErr)
 		var _result bool
 		var _err error
+		_decodeScope.Commit()
 		_result, _err = s.Impl.IsServiceEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
