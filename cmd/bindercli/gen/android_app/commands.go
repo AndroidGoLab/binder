@@ -30665,10 +30665,14 @@ func newCmdAndroidAppIAssistDataReceiver_OnHandleAssistScreenshot() *cobra.Comma
 		Use:   "on-handle-assist-screenshot",
 		Short: "Call OnHandleAssistScreenshot(screenshot Bitmap)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if explicitNull, err := cmd.Flags().GetBool("screenshot-null"); err != nil {
-				return err
-			} else if !explicitNull {
-				return fmt.Errorf("--screenshot-null is required: %w", parcel.ErrIncompleteCodec)
+			{
+				explicitNull, err := cmd.Flags().GetBool("screenshot-null")
+				if err != nil {
+					return err
+				}
+				if !explicitNull {
+					return fmt.Errorf("--screenshot-null is required: %w", parcel.ErrIncompleteCodec)
+				}
 			}
 			ctx := cmd.Context()
 
