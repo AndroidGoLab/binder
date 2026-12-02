@@ -59,6 +59,9 @@ func FromReceivedBytes(
 //
 // Example: take one descriptor item from a received HIDL native handle.
 func (p *Parcel) TakeReceivedFileDescriptor(offset int) (int32, error) {
+	if err := p.checkImmediateFDRead(); err != nil {
+		return AbsentFileDescriptor, err
+	}
 	r, ok := p.receivedFDs[offset]
 	if !ok || r.state != fdReceiptUnread {
 		return 0, fmt.Errorf("parcel: no unclaimed received file descriptor at offset %d", offset)
@@ -78,7 +81,7 @@ func (p *Parcel) Close() error {
 		if receipt.state != fdReceiptUnread {
 			continue
 		}
-		if err := p.disposeFDReceipt(offset); err != nil {
+		if err := p.disposeFDReceipt(offset, fdReceiptUnread, receipt.kind); err != nil {
 			errs = append(errs, err)
 		}
 	}
@@ -123,6 +126,9 @@ func (p *Parcel) WriteFileDescriptor(
 //
 // Example: decode an incoming Binder descriptor for the caller to close.
 func (p *Parcel) ReadFileDescriptor() (int32, error) {
+	if err := p.checkImmediateFDRead(); err != nil {
+		return AbsentFileDescriptor, err
+	}
 	return p.readFileDescriptor(fdReadImmediate)
 }
 
@@ -149,6 +155,9 @@ func (p *Parcel) readFileDescriptor(mode fdReadMode) (int32, error) {
 		return 0, fmt.Errorf("parcel: invalid file descriptor: %d", fd)
 	}
 	if p.receivedFDs == nil {
+		if p.fdDecode.depth != 0 {
+			p.fdDecode.borrowed++
+		}
 		return fd, nil
 	}
 	r, ok := p.receivedFDs[offset]
@@ -164,7 +173,7 @@ func (p *Parcel) readFileDescriptor(mode fdReadMode) (int32, error) {
 	r.state = fdReceiptDelivered
 	if mode == fdReadProvisional {
 		r.state = fdReceiptReserved
-		p.fdDecode.actions = append(p.fdDecode.actions, fdDecodeAction{offset: offset})
+		p.fdDecode.actions = append(p.fdDecode.actions, fdDecodeAction{kind: fdDecodeReceipt, offset: offset})
 	}
 	p.receivedFDs[offset] = r
 	return fd, nil
@@ -232,6 +241,9 @@ func (p *Parcel) WriteParcelFileDescriptor(
 //
 // Example: read a descriptor supplied by a remote service.
 func (p *Parcel) ReadParcelFileDescriptor() (int32, error) {
+	if err := p.checkImmediateFDRead(); err != nil {
+		return AbsentFileDescriptor, err
+	}
 	return p.readParcelFileDescriptor(fdReadImmediate)
 }
 
@@ -259,7 +271,7 @@ func (p *Parcel) readParcelFileDescriptor(mode fdReadMode) (_fd int32, _err erro
 
 	primaryOffset := p.Position()
 	primaryAction := len(p.fdDecode.actions)
-	_, ownsPrimary := p.receivedFDs[primaryOffset]
+	primary, ownsPrimary := p.receivedFDs[primaryOffset]
 	fd, err := p.readFileDescriptor(mode)
 	if err != nil {
 		return AbsentFileDescriptor, err
@@ -275,7 +287,7 @@ func (p *Parcel) readParcelFileDescriptor(mode fdReadMode) (_fd int32, _err erro
 			_err = errors.Join(_err, p.rollbackFDActionsSince(primaryAction))
 			return
 		}
-		_err = errors.Join(_err, p.disposeFDReceipt(primaryOffset))
+		_err = errors.Join(_err, p.disposeFDReceipt(primaryOffset, fdReceiptDelivered, primary.kind))
 	}()
 
 	if hasComm == 0 {
@@ -284,7 +296,7 @@ func (p *Parcel) readParcelFileDescriptor(mode fdReadMode) (_fd int32, _err erro
 	// Received communication channels are not returned to the caller.
 	// Borrowed parcels retain their existing descriptor ownership semantics.
 	commOffset := p.Position()
-	_, ownsComm := p.receivedFDs[commOffset]
+	comm, ownsComm := p.receivedFDs[commOffset]
 	commMode := mode
 	if mode == fdReadProvisional {
 		commMode = fdReadStrict
@@ -296,7 +308,7 @@ func (p *Parcel) readParcelFileDescriptor(mode fdReadMode) (_fd int32, _err erro
 	if !ownsComm {
 		return fd, nil
 	}
-	if err := p.disposeFDReceipt(commOffset); err != nil {
+	if err := p.disposeFDReceipt(commOffset, fdReceiptDelivered, comm.kind); err != nil {
 		return AbsentFileDescriptor, fmt.Errorf("parcel: closing ParcelFileDescriptor comm FD: %w", err)
 	}
 

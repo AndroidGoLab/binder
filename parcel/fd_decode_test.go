@@ -51,7 +51,7 @@ func TestFDDecodeReceiptCommitAndAbort(t *testing.T) {
 		got, err := p.ReadTypedFileDescriptor()
 		require.NoError(t, err)
 		require.Equal(t, read, got)
-		child.Finish(&result)
+		child.Commit()
 		p.SetPosition(0)
 		_, err = p.ReadFileDescriptor()
 		require.Error(t, err)
@@ -59,7 +59,9 @@ func TestFDDecodeReceiptCommitAndAbort(t *testing.T) {
 		_, err = p.ReadTypedFileDescriptor()
 		require.Error(t, err)
 		requireDecodeFD(t, read, true)
-		if !commit {
+		if commit {
+			root.Commit()
+		} else {
 			result = errors.New("later failure")
 		}
 		root.Finish(&result)

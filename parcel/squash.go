@@ -18,8 +18,9 @@ type parcelSquash struct {
 //
 // Example: refuse a back-reference after the underlying descriptor is disposed.
 type squashedValue struct {
-	value Parcelable
-	group *FDDecodeGroup
+	value    Parcelable
+	group    *FDDecodeGroup
+	borrowed bool
 }
 
 // EnableSquashing begins an identity-preserving write scope and returns its previous state.
@@ -109,10 +110,10 @@ func ReadSquashed[T any, PT interface {
 		if offset < 4 || offset%4 != 0 || !ok {
 			return nil, fmt.Errorf("parcel: invalid squash read offset %d at %d", offset, body-4)
 		}
-		if _, err := entry.group.Share(p); err != nil {
-			delete(p.squash.read, priorBody)
+		if err := entry.retainFDs(p); err != nil {
 			return nil, fmt.Errorf("parcel: squash offset %d: %w", offset, err)
 		}
+		scope.Commit()
 		return prior, nil
 	}
 	if destination == nil {
@@ -125,6 +126,30 @@ func ReadSquashed[T any, PT interface {
 	if p.squash.read == nil {
 		p.squash.read = make(map[int]squashedValue)
 	}
-	p.squash.read[body] = squashedValue{value: destination, group: p.GroupFDDecode(mark)}
+	p.squash.read[body] = squashedValue{
+		value:    destination,
+		group:    p.GroupFDDecode(mark),
+		borrowed: p.fdDecode.borrowed != mark.borrowed,
+	}
+	scope.Commit()
 	return destination, nil
+}
+
+// retainFDs joins provisional aliases, preserves published ones without a new owner,
+// and refuses disposed or insufficiently proven identities.
+//
+// Example: a later standalone read can alias an already delivered received value.
+func (s squashedValue) retainFDs(p *Parcel) error {
+	if s.borrowed && p.requiresFDCustody() {
+		return fmt.Errorf("borrowed descriptor cannot establish received provenance")
+	}
+	if s.group != nil && s.group.body.state != fdGroupPublished {
+		if _, err := s.group.Share(p); err != nil {
+			return err
+		}
+	}
+	if s.borrowed {
+		p.fdDecode.borrowed++
+	}
+	return nil
 }

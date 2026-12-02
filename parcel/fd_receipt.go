@@ -84,8 +84,15 @@ func (p *Parcel) strictFDReadMode(mode fdReadMode) fdReadMode {
 // disposeFDReceipt settles custody before an attempted close.
 //
 // Example: neither Recycle nor another scope may close the same FD twice.
-func (p *Parcel) disposeFDReceipt(offset int) error {
-	r := p.receivedFDs[offset]
+func (p *Parcel) disposeFDReceipt(
+	offset int,
+	expected fdReceiptState,
+	kind fdReceiptKind,
+) error {
+	r, ok := p.receivedFDs[offset]
+	if !ok || r.state != expected || r.kind != kind {
+		return fmt.Errorf("parcel: no expected descriptor receipt to dispose at offset %d", offset)
+	}
 	r.state = fdReceiptDisposed
 	p.receivedFDs[offset] = r
 	if err := closeFileDescriptor(r.fd); err != nil {
@@ -94,11 +101,40 @@ func (p *Parcel) disposeFDReceipt(offset int) error {
 	return nil
 }
 
+// publishFDReceipt delivers only the exact flat reservation in the journal.
+//
+// Example: commit must not settle an unread or offset-only receipt.
+func (p *Parcel) publishFDReceipt(offset int) {
+	r, ok := p.receivedFDs[offset]
+	if !ok || r.state != fdReceiptReserved || r.kind != fdReceiptFlat {
+		panic("parcel: invalid descriptor receipt at publication")
+	}
+	r.state = fdReceiptDelivered
+	p.receivedFDs[offset] = r
+}
+
+// requiresFDCustody identifies an active scope in which immediate reads would escape ownership.
+//
+// Example: keep a registry decoder from taking an FD out of the parent transaction.
+func (p *Parcel) requiresFDCustody() bool {
+	return p.fdDecode.depth != 0 && (p.fdDecode.strict != 0 || p.receivedFDs != nil)
+}
+
+// checkImmediateFDRead refuses to read or duplicate before touching the cursor.
+//
+// Example: a registered callback uses a typed receipt, not a legacy transfer.
+func (p *Parcel) checkImmediateFDRead() error {
+	if p.requiresFDCustody() || p.fdDecode.semanticScope != 0 {
+		return fmt.Errorf("parcel: immediate FD read requires explicit semantic ownership during decode")
+	}
+	return nil
+}
+
 // ReadTypedFileDescriptor reads a flat FD under the active typed decode scope.
 //
 // Example: reserve a generated argument until just before invoking the implementation.
 func (p *Parcel) ReadTypedFileDescriptor() (int32, error) {
-	if p.fdDecode.depth == 0 {
+	if p.fdDecode.depth == 0 || p.fdDecode.semanticScope != 0 {
 		return AbsentFileDescriptor, fmt.Errorf("parcel: typed FD read requires a decode scope")
 	}
 	fd, err := p.readFileDescriptor(p.strictFDReadMode(fdReadProvisional))
@@ -112,48 +148,29 @@ func (p *Parcel) ReadTypedFileDescriptor() (int32, error) {
 //
 // Example: return the absent sentinel on a decoded null without reserving any receipt.
 func (p *Parcel) ReadTypedParcelFileDescriptor() (int32, error) {
-	if p.fdDecode.depth == 0 {
+	if p.fdDecode.depth == 0 || p.fdDecode.semanticScope != 0 {
 		return AbsentFileDescriptor, fmt.Errorf("parcel: typed PFD read requires a decode scope")
 	}
 	return p.readParcelFileDescriptor(p.strictFDReadMode(fdReadProvisional))
 }
 
-// TakeOwnedFileDescriptor immediately hands one FD to a semantic owner.
-// Typed RPC requires exact received provenance; trusted standalone borrowing duplicates.
+// TakeOwnedFileDescriptor is a standalone immediate read with owned output.
 //
-// Example: an owned fence closes its FD if native construction fails before enrollment.
+// Example: explicitly duplicate a trusted borrowed FD outside a decode scope.
 func (p *Parcel) TakeOwnedFileDescriptor() (int32, error) {
-	if p.fdDecode.strict == 0 {
-		return p.ReadOwnedFileDescriptor()
-	}
-	fd, err := p.readFileDescriptor(fdReadStrict)
-	if err != nil {
-		return AbsentFileDescriptor, err
-	}
-	return fd, nil
+	return p.ReadOwnedFileDescriptor()
 }
 
-// TakeParcelFileDescriptor immediately hands a PFD to a semantic owner.
+// TakeParcelFileDescriptor is a standalone immediate PFD read.
 //
-// Example: an owned handwritten parcelable enrolls only its completed value.
+// Example: read a nullable PFD outside a decode scope.
 func (p *Parcel) TakeParcelFileDescriptor() (int32, error) {
-	mode := fdReadImmediate
-	if p.fdDecode.strict != 0 {
-		mode = fdReadStrict
-	}
-	return p.readParcelFileDescriptor(mode)
+	return p.ReadParcelFileDescriptor()
 }
 
-// TakeFileDescriptorWithOwnership transfers exact typed receipts or preserves standalone borrowing.
+// TakeFileDescriptorWithOwnership is a standalone immediate read reporting ownership.
 //
-// Example: a buffer owner closes transferred FDs but leaves standalone borrowed FDs alone.
+// Example: distinguish trusted borrowed data from a transferred standalone FD.
 func (p *Parcel) TakeFileDescriptorWithOwnership() (int32, bool, error) {
-	if p.fdDecode.strict == 0 {
-		return p.ReadFileDescriptorWithOwnership()
-	}
-	fd, err := p.readFileDescriptor(fdReadStrict)
-	if err != nil {
-		return AbsentFileDescriptor, false, err
-	}
-	return fd, true, nil
+	return p.ReadFileDescriptorWithOwnership()
 }

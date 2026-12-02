@@ -20,16 +20,42 @@ type FDDecodeRelease interface {
 //
 // Example: a standalone composite commits only after its complete frame parses.
 type fdDecodeJournal struct {
-	epoch   uint64
-	depth   int
-	strict  int
-	actions []fdDecodeAction
+	epoch         uint64
+	nextScope     uint64
+	activeScope   uint64
+	semanticScope uint64
+	semanticTaken uint64
+	borrowed      uint64
+	depth         int
+	strict        int
+	actions       []fdDecodeAction
 }
+
+// fdDecodeActionKind distinguishes an exact receipt, a retained group or a semantic owner.
+//
+// Example: a zero action cannot silently settle a receipt at offset zero.
+type fdDecodeActionKind uint8
+
+const (
+	// fdDecodeReceipt settles the reserved receipt at the recorded offset.
+	//
+	// Example: publish one exact flat descriptor after commit.
+	fdDecodeReceipt fdDecodeActionKind = iota + 1
+	// fdDecodeRetainedGroup settles one holder of a shared group.
+	//
+	// Example: drop one overwritten map value without closing a retained alias.
+	fdDecodeRetainedGroup
+	// fdDecodeSemanticOwner settles a completed stable owner on rollback.
+	//
+	// Example: release a rejected capture result and its bound resources.
+	fdDecodeSemanticOwner
+)
 
 // fdDecodeAction keeps one flat receipt, semantic owner, or retained child.
 //
 // Example: close the receipt only if no published owner receives it.
 type fdDecodeAction struct {
+	kind    fdDecodeActionKind
 	offset  int
 	release FDDecodeRelease
 	group   *FDDecodeGroup
@@ -41,7 +67,8 @@ type fdDecodeAction struct {
 type FDDecodeScope struct {
 	parcel *Parcel
 	mark   FDDecodeMark
-	depth  int
+	id     uint64
+	parent uint64
 	strict bool
 }
 
@@ -63,30 +90,31 @@ func (p *Parcel) beginFDDecode(strict bool) FDDecodeScope {
 	d := &p.fdDecode
 	if d.depth == 0 {
 		d.epoch++
+		d.borrowed = 0
 	}
 	d.depth++
+	parent := d.activeScope
+	d.nextScope++
+	d.activeScope = d.nextScope
 	if strict {
 		d.strict++
 	}
-	return FDDecodeScope{parcel: p, mark: p.MarkFDDecode(), depth: d.depth, strict: strict}
+	return FDDecodeScope{parcel: p, mark: p.MarkFDDecode(), id: d.activeScope, parent: parent, strict: strict}
 }
 
-// Finish rolls back a failed scope, joining close errors, or commits on success.
-// A successful child retains its claims in the root without publishing them.
+// Finish aborts a still-open scope and joins cleanup errors to the supplied error.
+// Normal success requires an explicit Commit; Finish never publishes.
 //
 // Example: defer scope.Finish(&err) with a named return error.
 func (s *FDDecodeScope) Finish(err *error) {
 	if s.parcel == nil {
 		return
 	}
-	if *err == nil {
-		s.Commit()
-		return
-	}
 	p := s.leave()
 	if p == nil {
 		return
 	}
+	p.fdDecode.borrowed = s.mark.borrowed
 	if rollbackErr := p.rollbackFDActionsSince(s.mark.index); rollbackErr != nil {
 		*err = errors.Join(*err, rollbackErr)
 	}
@@ -108,12 +136,10 @@ func (s *FDDecodeScope) Commit() {
 func (s *FDDecodeScope) leave() *Parcel {
 	p := s.parcel
 	s.parcel = nil
-	if p == nil || p.fdDecode.epoch != s.mark.epoch {
+	if p == nil || p.fdDecode.epoch != s.mark.epoch || p.fdDecode.activeScope != s.id {
 		return nil
 	}
-	if p.fdDecode.depth != s.depth {
-		panic("parcel: FD scopes must finish in stack order")
-	}
+	p.fdDecode.activeScope = s.parent
 	p.fdDecode.depth--
 	if s.strict {
 		p.fdDecode.strict--
@@ -125,16 +151,17 @@ func (s *FDDecodeScope) leave() *Parcel {
 //
 // Example: mark a candidate decoded under an existing map key.
 type FDDecodeMark struct {
-	parcel *Parcel
-	epoch  uint64
-	index  int
+	parcel   *Parcel
+	epoch    uint64
+	index    int
+	borrowed uint64
 }
 
 // MarkFDDecode returns a mark to be grouped after a successful child decode.
 //
 // Example: call before decoding a replaceable value.
 func (p *Parcel) MarkFDDecode() FDDecodeMark {
-	return FDDecodeMark{parcel: p, epoch: p.fdDecode.epoch, index: len(p.fdDecode.actions)}
+	return FDDecodeMark{parcel: p, epoch: p.fdDecode.epoch, index: len(p.fdDecode.actions), borrowed: p.fdDecode.borrowed}
 }
 
 // FDDecodeGroup is one retained holder of a shared, provisionally decoded resource group.
@@ -147,11 +174,32 @@ type FDDecodeGroup struct {
 	discarded bool
 }
 
+// fdDecodeGroupState distinguishes provisional holders from published and disposed values.
+//
+// Example: an already published squash alias creates no second rollback owner.
+type fdDecodeGroupState uint8
+
+const (
+	// fdGroupProvisional is retained in the active decode graph.
+	//
+	// Example: share a group while its original root is still assembling a value.
+	fdGroupProvisional fdDecodeGroupState = iota
+	// fdGroupPublished belongs to the published value rather than the journal.
+	//
+	// Example: decode a later squash alias without taking another descriptor.
+	fdGroupPublished
+	// fdGroupDisposed no longer owns a usable value.
+	//
+	// Example: reject a squash alias to a failed composite.
+	fdGroupDisposed
+)
+
 // fdDecodeGroupBody owns child actions while at least one root holder retains it.
 //
 // Example: discarding one duplicate alias does not free another live alias's FD.
 type fdDecodeGroupBody struct {
 	refs    int
+	state   fdDecodeGroupState
 	actions []fdDecodeAction
 }
 
@@ -167,7 +215,7 @@ func (p *Parcel) GroupFDDecode(mark FDDecodeMark) *FDDecodeGroup {
 	suffix := d.actions[mark.index:]
 	active := suffix[:0]
 	for _, action := range suffix {
-		if action.group == nil || !action.group.discarded {
+		if action.kind != fdDecodeRetainedGroup || !action.group.discarded {
 			active = append(active, action)
 		}
 	}
@@ -186,7 +234,7 @@ func (p *Parcel) GroupFDDecode(mark FDDecodeMark) *FDDecodeGroup {
 func (p *Parcel) retainFDGroup(body *fdDecodeGroupBody) *FDDecodeGroup {
 	body.refs++
 	group := &FDDecodeGroup{parcel: p, epoch: p.fdDecode.epoch, body: body}
-	p.fdDecode.actions = append(p.fdDecode.actions, fdDecodeAction{group: group})
+	p.fdDecode.actions = append(p.fdDecode.actions, fdDecodeAction{kind: fdDecodeRetainedGroup, group: group})
 	return group
 }
 
@@ -198,7 +246,7 @@ func (g *FDDecodeGroup) Share(p *Parcel) (*FDDecodeGroup, error) {
 	if g == nil {
 		return nil, nil
 	}
-	if g.parcel != p || g.epoch != p.fdDecode.epoch || p.fdDecode.depth == 0 || g.body.refs == 0 {
+	if g.parcel != p || g.epoch != p.fdDecode.epoch || p.fdDecode.depth == 0 || g.body.state != fdGroupProvisional {
 		return nil, fmt.Errorf("parcel: FD decode group is no longer live")
 	}
 	return p.retainFDGroup(g.body), nil
@@ -219,7 +267,7 @@ func (g *FDDecodeGroup) Discard() error {
 //
 // Example: root abort releases the last retained reference exactly once.
 func (g *FDDecodeGroup) release() error {
-	if g.discarded || g.body.refs == 0 {
+	if g.discarded || g.body.state != fdGroupProvisional {
 		return nil
 	}
 	g.discarded = true
@@ -227,6 +275,7 @@ func (g *FDDecodeGroup) release() error {
 	if g.body.refs != 0 {
 		return nil
 	}
+	g.body.state = fdGroupDisposed
 	actions := g.body.actions
 	g.body.actions = nil
 	return g.parcel.rollbackFDActions(actions)
@@ -237,15 +286,15 @@ func (g *FDDecodeGroup) release() error {
 // Example: repeated references do not require multiple FD ownership handoffs.
 func (p *Parcel) publishFDActionList(actions []fdDecodeAction) {
 	for _, a := range actions {
-		switch {
-		case a.group != nil:
+		switch a.kind {
+		case fdDecodeRetainedGroup:
 			p.publishFDGroup(a.group)
-		case a.release != nil:
+		case fdDecodeSemanticOwner:
 			continue
+		case fdDecodeReceipt:
+			p.publishFDReceipt(a.offset)
 		default:
-			r := p.receivedFDs[a.offset]
-			r.state = fdReceiptDelivered
-			p.receivedFDs[a.offset] = r
+			panic("parcel: invalid FD decode action")
 		}
 	}
 }
@@ -254,9 +303,10 @@ func (p *Parcel) publishFDActionList(actions []fdDecodeAction) {
 //
 // Example: multiple retained aliases share one ownership handoff at root commit.
 func (p *Parcel) publishFDGroup(group *FDDecodeGroup) {
-	if group.discarded || group.body.refs == 0 {
+	if group.discarded || group.body.state != fdGroupProvisional {
 		return
 	}
+	group.body.state = fdGroupPublished
 	group.body.refs = 0
 	children := group.body.actions
 	group.body.actions = nil
@@ -285,13 +335,15 @@ func (p *Parcel) rollbackFDActions(actions []fdDecodeAction) error {
 	for i := len(actions) - 1; i >= 0; i-- {
 		a := actions[i]
 		var err error
-		switch {
-		case a.group != nil:
+		switch a.kind {
+		case fdDecodeRetainedGroup:
 			err = a.group.release()
-		case a.release != nil:
+		case fdDecodeSemanticOwner:
 			err = a.release.ReleaseFDDecode()
+		case fdDecodeReceipt:
+			err = p.disposeFDReceipt(a.offset, fdReceiptReserved, fdReceiptFlat)
 		default:
-			err = p.disposeFDReceipt(a.offset)
+			panic("parcel: invalid FD decode action")
 		}
 		if err != nil {
 			errs = append(errs, err)
@@ -305,9 +357,9 @@ func (p *Parcel) rollbackFDActions(actions []fdDecodeAction) error {
 //
 // Example: register a native capture result as a single acquisition, not its child FDs.
 func (p *Parcel) EnrollFDDecodeRelease(owner FDDecodeRelease) bool {
-	if p.fdDecode.depth == 0 {
+	if p.fdDecode.depth == 0 || !validFDDecodeOwner(owner) {
 		return false
 	}
-	p.fdDecode.actions = append(p.fdDecode.actions, fdDecodeAction{release: owner})
+	p.fdDecode.actions = append(p.fdDecode.actions, fdDecodeAction{kind: fdDecodeSemanticOwner, release: owner})
 	return true
 }

@@ -132,7 +132,7 @@ func (p *Parcel) SetPosition(
 // Example: release a request parcel after a transaction.
 func (p *Parcel) Recycle() error {
 	err := errors.Join(p.rollbackFDActionsSince(0), p.Close())
-	p.fdDecode = fdDecodeJournal{epoch: p.fdDecode.epoch + 1}
+	p.fdDecode = fdDecodeJournal{epoch: p.fdDecode.epoch + 1, nextScope: p.fdDecode.nextScope}
 	for _, lease := range p.binderLeases {
 		lease.release()
 	}
