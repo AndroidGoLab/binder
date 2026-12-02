@@ -13,8 +13,17 @@ import (
 type mapReadSite uint8
 
 const (
+	// mapReadRequest preserves the stub's direct scalar wire reads.
+	//
+	// Example: decode a map argument before dispatch.
 	mapReadRequest mapReadSite = iota
+	// mapReadReply permits proxy construction for Binder references.
+	//
+	// Example: resolve an interface-valued result entry.
 	mapReadReply
+	// mapReadField preserves direct scalar reads in a parcelable body.
+	//
+	// Example: decode a descriptor field under the enclosing body scope.
 	mapReadField
 )
 
@@ -26,6 +35,31 @@ type mapCodecKey struct {
 	site mapReadSite
 }
 
+// mapReadShape retains each entry's AIDL spec and resolved wire codec.
+//
+// Example: reuse the same codecs for a named adapter or the inert fallback.
+type mapReadShape struct {
+	keyType, valType *parser.TypeSpecifier
+	keyInfo, valInfo MarshalInfo
+}
+
+// resolveMapReadShape resolves entry codecs in wire order before choosing a reader.
+//
+// Example: reserve both entry import aliases before emitting an owning map adapter.
+func resolveMapReadShape(
+	ts *parser.TypeSpecifier,
+	opts GenOptions,
+	typeRef *TypeRefResolver,
+) mapReadShape {
+	key, value := mapKeyTypeSpec(ts), mapValTypeSpec(ts)
+	return mapReadShape{
+		keyType: key,
+		valType: value,
+		keyInfo: marshalForTypeWithCycleCheck(key, opts, typeRef),
+		valInfo: marshalForTypeWithCycleCheck(value, opts, typeRef),
+	}
+}
+
 // emitOwningMapRead uses Parcel's typed map operation for a supported owning shape.
 // The caller emits count and null framing; a false result leaves the inert or opaque path unchanged.
 //
@@ -33,6 +67,7 @@ type mapCodecKey struct {
 func emitOwningMapRead(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
+	shape mapReadShape,
 	site mapReadSite,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
@@ -42,12 +77,11 @@ func emitOwningMapRead(
 	indent string,
 	errReturn string,
 ) bool {
-	key, value := mapKeyTypeSpec(ts), mapValTypeSpec(ts)
+	key, value := shape.keyType, shape.valType
 	if !decodeTypeMayOwnFD(key) && !decodeTypeMayOwnFD(value) {
 		return false
 	}
-	keyInfo := marshalForTypeWithCycleCheck(key, opts, typeRef)
-	valueInfo := marshalForTypeWithCycleCheck(value, opts, typeRef)
+	keyInfo, valueInfo := shape.keyInfo, shape.valInfo
 	if keyInfo.ReadExpr == "" && !isCollectionMapElement(key) ||
 		valueInfo.ReadExpr == "" && !isCollectionMapElement(value) {
 		return false
@@ -106,6 +140,9 @@ func emitMapEntryReader(
 	f.P("// Example: a rejected entry leaves its descriptor with the enclosing decode.")
 	f.P("func (%s) %s(p *parcel.Parcel) (%s, error) {", codec, method, result)
 	f.P("\tvar _zero %s", result)
+	// errReturn exits a generated entry reader without publishing a partial field.
+	//
+	// Example: return a zero descriptor value and the read error.
 	const errReturn = "return _zero, _err"
 	if isCollectionMapElement(ts) {
 		writeMapReadArrayElem(f, ts, "_value", "\t", opts, typeRef, "p", errReturn)

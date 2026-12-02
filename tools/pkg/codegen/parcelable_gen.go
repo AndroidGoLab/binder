@@ -612,7 +612,7 @@ func writeUnmarshalParcel(
 		// reach _endPos so the remaining fields keep their Go zero values.
 		f.P("")
 		f.P("\tif p.Position() >= _endPos {")
-		emitCompositeFDCommit(f, "\t\t", ownsFD)
+		emitCompositePublication(f, "\t\t", ownsFD, ownsFD)
 		f.P("\t\treturn nil")
 		f.P("\t}")
 
@@ -715,7 +715,7 @@ func writeUnmarshalParcel(
 
 	f.P("")
 	f.P("\tp.SetPosition(_endPos)")
-	emitCompositeFDCommit(f, "\t", ownsFD)
+	emitCompositePublication(f, "\t", ownsFD, ownsFD)
 	f.P("\treturn nil")
 	f.P("}")
 	f.P("")
@@ -737,25 +737,30 @@ func emitCompositeFDDecode(
 // emitCompositeStage isolates a receiver's changes until explicit publication.
 //
 // Example: preserve a Java point when its second coordinate cannot be decoded.
-func emitCompositeStage(f *GoFile, receiver string) {
+func emitCompositeStage(
+	f *GoFile,
+	receiver string,
+) {
 	f.P("\t_original := %s", receiver)
 	f.P("\t_staged := *%s", receiver)
 	f.P("\t%s = &_staged", receiver)
 }
 
-// emitCompositeFDCommit settles an owning body before updating its receiver.
+// emitCompositePublication settles custody, if active, before publishing a staged receiver.
 //
 // Example: publish fields decoded before a legitimate older-version end marker.
-func emitCompositeFDCommit(
+func emitCompositePublication(
 	f *GoFile,
 	indent string,
+	staged bool,
 	ownsFD bool,
 ) {
-	if !ownsFD {
-		return
+	if ownsFD {
+		f.P("%s_fdScope.Commit()", indent)
 	}
-	f.P("%s_fdScope.Commit()", indent)
-	f.P("%s*_original = _staged", indent)
+	if staged {
+		f.P("%s*_original = _staged", indent)
+	}
 }
 
 // fieldsMayOwnFD selects a scope unless every decoded field has an inert type.
@@ -1037,13 +1042,7 @@ func readMapFieldFromParcel(
 	typeRef *TypeRefResolver,
 ) {
 	goType := resolveTypeRef(typeRef, ts)
-	keyType := mapKeyTypeSpec(ts)
-	valType := mapValTypeSpec(ts)
-	keyInfo := marshalForTypeWithCycleCheck(keyType, opts, typeRef)
-	valInfo := marshalForTypeWithCycleCheck(valType, opts, typeRef)
-
-	keyReadExpr := scopedFDReadExpr(keyType, strings.ReplaceAll(keyInfo.ReadExpr, "_reply", parcelVar), parcelVar)
-	valReadExpr := scopedFDReadExpr(valType, strings.ReplaceAll(valInfo.ReadExpr, "_reply", parcelVar), parcelVar)
+	shape := resolveMapReadShape(ts, opts, typeRef)
 
 	// Use unique variable names per map to avoid redeclaration.
 	countVar := fmt.Sprintf("_mapCount%d", mapIdx)
@@ -1055,11 +1054,15 @@ func readMapFieldFromParcel(
 	f.P("\t\treturn _err")
 	f.P("\t}")
 	f.P("\tif %s >= 0 {", countVar)
-	if emitOwningMapRead(f, ts, mapReadField, opts, typeRef, parcelVar, fieldAccess, countVar, "\t\t", "return _err") {
+	if emitOwningMapRead(f, ts, shape, mapReadField, opts, typeRef, parcelVar, fieldAccess, countVar, "\t\t", "return _err") {
 		f.P("\t}")
 		return
 	}
 	f.P("\t\t%s = make(%s, %s)", fieldAccess, goType, countVar)
+	keyType, valType := shape.keyType, shape.valType
+	keyInfo, valInfo := shape.keyInfo, shape.valInfo
+	keyReadExpr := scopedFDReadExpr(keyType, strings.ReplaceAll(keyInfo.ReadExpr, "_reply", parcelVar), parcelVar)
+	valReadExpr := scopedFDReadExpr(valType, strings.ReplaceAll(valInfo.ReadExpr, "_reply", parcelVar), parcelVar)
 
 	// Map values (or keys) can be List<T> or T[] types, which have no
 	// single ReadExpr and require inline array deserialization.
@@ -1592,17 +1595,12 @@ func writeJavaWireUnmarshalParcel(
 		wireFields = wireFields[1:]
 	}
 	ownsFD := javaFieldsMayOwnFD(wireFields)
-	if ownsFD {
+	staged := len(wireFields) != 0
+	switch {
+	case ownsFD:
 		emitCompositeFDDecode(f, "s")
-	} else if len(wireFields) != 0 {
+	case staged:
 		emitCompositeStage(f, "s")
-	}
-	publish := func(indent string) {
-		if ownsFD {
-			emitCompositeFDCommit(f, indent, true)
-		} else if len(wireFields) != 0 {
-			f.P("%s*_original = _staged", indent)
-		}
 	}
 
 	bailedOut := false
@@ -1868,7 +1866,7 @@ fieldLoop:
 					if elem.GoType != "" {
 						identity = elem.GoType
 					}
-					publish("\t\t\t\t\t")
+					emitCompositePublication(f, "\t\t\t\t\t", staged, ownsFD)
 					f.P("\t\t\t\t\treturn nil // non-null %s: cannot skip", identity)
 					f.P("\t\t\t\t}")
 					f.P("\t\t\t}")
@@ -1962,7 +1960,7 @@ fieldLoop:
 				f.P("\t\t\treturn _arrErr")
 				f.P("\t\t}")
 				f.P("\t\tif _arrLen > 0 {")
-				publish("\t\t\t")
+				emitCompositePublication(f, "\t\t\t", staged, ownsFD)
 				f.P("\t\t\treturn nil // non-empty typed_array %s: cannot skip", wf.Name)
 				f.P("\t\t}")
 				f.P("\t}")
@@ -2009,7 +2007,7 @@ fieldLoop:
 				f.P("\t\t\treturn _opaqueErr")
 				f.P("\t\t}")
 				f.P("\t\tif _opaqueFlag != 0 {")
-				publish("\t\t\t")
+				emitCompositePublication(f, "\t\t\t", staged, ownsFD)
 				f.P("\t\t\treturn nil // non-null %s: cannot skip unknown-size typed object", wf.Name)
 				f.P("\t\t}")
 				f.P("\t}")
@@ -2028,7 +2026,7 @@ fieldLoop:
 				// TODO: Intent.UnmarshalParcel stops here at SourceBounds
 				// because Rect is not modeled, returning a partial Intent
 				// with no error.
-				publish("\t")
+				emitCompositePublication(f, "\t", staged, ownsFD)
 				f.P("\treturn nil // opaque %s: cannot skip without known wire format", wf.Name)
 				bailedOut = true
 				break fieldLoop
@@ -2093,7 +2091,7 @@ fieldLoop:
 	// Omit trailing return nil when the loop ended with an opaque bail-out
 	// return, since the bail-out already returns.
 	if !bailedOut || bailedInGate {
-		publish("\t")
+		emitCompositePublication(f, "\t", staged, ownsFD)
 		f.P("\treturn nil")
 	}
 	f.P("}")

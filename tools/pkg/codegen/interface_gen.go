@@ -1089,13 +1089,7 @@ func writeStubReadMapParam(
 	typeRef *TypeRefResolver,
 ) {
 	goType := resolveTypeRef(typeRef, ts)
-	keyType := mapKeyTypeSpec(ts)
-	valType := mapValTypeSpec(ts)
-	keyInfo := marshalForTypeWithCycleCheck(keyType, opts, typeRef)
-	valInfo := marshalForTypeWithCycleCheck(valType, opts, typeRef)
-
-	keyReadExpr := scopedFDReadExpr(keyType, stubDataReadExpr(keyInfo.ReadExpr), "_data")
-	valReadExpr := scopedFDReadExpr(valType, stubDataReadExpr(valInfo.ReadExpr), "_data")
+	shape := resolveMapReadShape(ts, opts, typeRef)
 
 	f.P("\t\tvar %s %s", varName, goType)
 	f.P("\t\t{")
@@ -1104,12 +1098,16 @@ func writeStubReadMapParam(
 	f.P("\t\t\t\treturn nil, _err")
 	f.P("\t\t\t}")
 	f.P("\t\t\tif _mapCount >= 0 {")
-	if emitOwningMapRead(f, ts, mapReadRequest, opts, typeRef, "_data", varName, "_mapCount", "\t\t\t\t", "return nil, _err") {
+	if emitOwningMapRead(f, ts, shape, mapReadRequest, opts, typeRef, "_data", varName, "_mapCount", "\t\t\t\t", "return nil, _err") {
 		f.P("\t\t\t}")
 		f.P("\t\t}")
 		return
 	}
 	f.P("\t\t\t\t%s = make(%s, _mapCount)", varName, goType)
+	keyType, valType := shape.keyType, shape.valType
+	keyInfo, valInfo := shape.keyInfo, shape.valInfo
+	keyReadExpr := scopedFDReadExpr(keyType, stubDataReadExpr(keyInfo.ReadExpr), "_data")
+	valReadExpr := scopedFDReadExpr(valType, stubDataReadExpr(valInfo.ReadExpr), "_data")
 
 	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
 	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
@@ -2683,13 +2681,7 @@ func readMapFromReply(
 	errReturn string,
 ) {
 	goType := resolveTypeRef(typeRef, ts)
-	keyType := mapKeyTypeSpec(ts)
-	valType := mapValTypeSpec(ts)
-	keyInfo := marshalForTypeWithCycleCheck(keyType, opts, typeRef)
-	valInfo := marshalForTypeWithCycleCheck(valType, opts, typeRef)
-
-	keyReadExpr := scopedFDReadExpr(keyType, strings.ReplaceAll(keyInfo.ReadExpr, "_reply", parcelVar), parcelVar)
-	valReadExpr := scopedFDReadExpr(valType, strings.ReplaceAll(valInfo.ReadExpr, "_reply", parcelVar), parcelVar)
+	shape := resolveMapReadShape(ts, opts, typeRef)
 
 	// Use a block scope so _mapCount doesn't collide when multiple
 	// Map out-params are read in the same method body.
@@ -2700,12 +2692,16 @@ func readMapFromReply(
 	f.P("%s\t}", indent)
 
 	f.P("%s\tif _mapCount >= 0 {", indent)
-	if emitOwningMapRead(f, ts, mapReadReply, opts, typeRef, parcelVar, destVar, "_mapCount", indent+"\t\t", errReturn) {
+	if emitOwningMapRead(f, ts, shape, mapReadReply, opts, typeRef, parcelVar, destVar, "_mapCount", indent+"\t\t", errReturn) {
 		f.P("%s\t}", indent)
 		f.P("%s}", indent)
 		return
 	}
 	f.P("%s\t\t%s = make(%s, _mapCount)", indent, destVar, goType)
+	keyType, valType := shape.keyType, shape.valType
+	keyInfo, valInfo := shape.keyInfo, shape.valInfo
+	keyReadExpr := scopedFDReadExpr(keyType, strings.ReplaceAll(keyInfo.ReadExpr, "_reply", parcelVar), parcelVar)
+	valReadExpr := scopedFDReadExpr(valType, strings.ReplaceAll(valInfo.ReadExpr, "_reply", parcelVar), parcelVar)
 
 	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
 	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"

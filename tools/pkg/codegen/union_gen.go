@@ -384,7 +384,7 @@ func writeUnionUnmarshalParcel(
 	f.P("\t\treturn fmt.Errorf(\"unknown union tag %%d for %s\", u.Tag)", structName)
 	f.P("\t}")
 	f.P("")
-	emitCompositeFDCommit(f, "\t", ownsFD)
+	emitCompositePublication(f, "\t", ownsFD, ownsFD)
 	f.P("\treturn nil")
 	f.P("}")
 	f.P("")
