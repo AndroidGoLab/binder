@@ -514,13 +514,7 @@ func writeArrayFieldToParcel(
 		writeExpr := fmt.Sprintf(elemInfo.WriteExpr, "_item")
 		writeExpr = strings.ReplaceAll(writeExpr, "_data", parcelVar)
 		if strings.Contains(elemInfo.WriteExpr, ".MarshalParcel") {
-			writeExpr = fmt.Sprintf("_item.MarshalParcel(ctx, %s)", parcelVar)
-			// NDK AIDL wire format: int32(1) non-null indicator before each
-			// parcelable element, matching writeTypedObject semantics.
-			f.P("\t\t\t%s.WriteInt32(1)", parcelVar)
-			f.P("\t\t\tif _err := %s; _err != nil {", writeExpr)
-			f.P("\t\t\t\treturn _err")
-			f.P("\t\t\t}")
+			emitAggregateTypedWrite(f, "\t\t\t", parcelVar, "_item", resolveTypeRef(typeRef, elemType), writeExpr, "return _err")
 		} else if elemInfo.IsIBinder {
 			f.P("\t\t\tif _err := binder.WriteBinderToParcel(ctx, %s, _item, nil); _err != nil { return _err }", parcelVar)
 		} else if elemInfo.IsInterface {
@@ -577,11 +571,23 @@ func writeUnmarshalParcel(
 ) {
 	f.P("func (s *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")
-	f.P(") error {")
+	f.P(") (_err error) {")
+	emitCompositeFDDecode(f, "s")
 	f.P("\t_endPos, _err := parcel.ReadParcelableHeader(p)")
 	f.P("\tif _err != nil {")
 	f.P("\t\treturn _err")
 	f.P("\t}")
+	f.P("\t_previousLimit := p.ReadLimit()")
+	f.P("\tp.SetReadLimit(_endPos)")
+	f.P("\tdefer")
+	f.P("\t// Restore the enclosing extent and settle the sized body.")
+	f.P("\t//")
+	f.P("\t// Example: leave a failed read at its current position for the caller.")
+	f.P("\tfunc() {")
+	f.P("\t\tp.SetReadLimit(_previousLimit)")
+	f.P("\t\tif _err != nil { parcel.SkipToParcelableEnd(p, p.Position()); return }")
+	f.P("\t\tparcel.SkipToParcelableEnd(p, _endPos)")
+	f.P("\t}()")
 
 	arrayIdx := 0
 	mapIdx := 0
@@ -596,7 +602,6 @@ func writeUnmarshalParcel(
 		// reach _endPos so the remaining fields keep their Go zero values.
 		f.P("")
 		f.P("\tif p.Position() >= _endPos {")
-		f.P("\t\tparcel.SkipToParcelableEnd(p, _endPos)")
 		f.P("\t\treturn nil")
 		f.P("\t}")
 
@@ -631,7 +636,7 @@ func writeUnmarshalParcel(
 		goType := resolveTypeRef(typeRef, field.Type)
 		fieldIsRecursivePtr := recFields.needsPointer(structName, goType)
 
-		readExpr := strings.ReplaceAll(info.ReadExpr, "_reply", "p")
+		readExpr := scopedFDReadExpr(fieldType, strings.ReplaceAll(info.ReadExpr, "_reply", "p"), "p")
 
 		switch {
 		case strings.Contains(info.ReadExpr, ".UnmarshalParcel"):
@@ -698,10 +703,123 @@ func writeUnmarshalParcel(
 	}
 
 	f.P("")
-	f.P("\tparcel.SkipToParcelableEnd(p, _endPos)")
 	f.P("\treturn nil")
 	f.P("}")
 	f.P("")
+}
+
+// emitCompositeFDDecode gives an owning body one provisional decode scope and a
+// private receiver value. The preimage keeps omitted or unaffected fields.
+//
+// Example: publish a handwritten delegate's newly decoded value only on success.
+func emitCompositeFDDecode(
+	f *GoFile,
+	receiver string,
+) {
+	f.P("\t_fdScope := p.BeginFDDecode()")
+	f.P("\t_original := %s", receiver)
+	f.P("\t_staged := *%s", receiver)
+	f.P("\t%s = &_staged", receiver)
+	f.P("\tdefer")
+	f.P("\t// Settle the provisional descriptor reads before publishing the decoded fields.")
+	f.P("\t//")
+	f.P("\t// Example: leave the old value intact if a later field rejects the body.")
+	f.P("\tfunc() { _fdScope.Finish(&_err); if _err == nil { *_original = _staged } }()")
+}
+
+// scopedFDReadExpr selects the canonical typed descriptor reader in a decode scope.
+//
+// Example: use the same receipt reader for a scalar field and a map value.
+func scopedFDReadExpr(
+	ts *parser.TypeSpecifier,
+	fallback string,
+	parcelVar string,
+) string {
+	if read := typedFDCodec(ts).readExpr(parcelVar); read != "" {
+		return read
+	}
+	return fallback
+}
+
+// emitMapFDGroupStorage declares lazy ownership storage alongside a decoded map.
+//
+// Example: allocate no ownership map when none of the entries acquires an FD.
+func emitMapFDGroupStorage(
+	f *GoFile,
+	indent string,
+	keyGoType string,
+) {
+	f.P("%svar _mapFDGroups map[%s]*parcel.FDDecodeGroup", indent, keyGoType)
+}
+
+// emitMapFDReplacement settles the previous entry and retains only acquisitions
+// attributable to the successfully decoded candidate.
+//
+// Example: closing a superseded map value does not close the replacement.
+func emitMapFDReplacement(
+	f *GoFile,
+	indent string,
+	keyGoType string,
+	parcelVar string,
+	errReturn string,
+) {
+	f.P("%s_entryGroup := %s.GroupFDDecode(_entryMark)", indent, parcelVar)
+	f.P("%sif _oldGroup := _mapFDGroups[_mk]; _oldGroup != nil {", indent)
+	f.P("%s\tif _err := _oldGroup.Discard(); _err != nil { %s }", indent, errReturn)
+	f.P("%s\tdelete(_mapFDGroups, _mk)", indent)
+	f.P("%s}", indent)
+	f.P("%sif _entryGroup != nil {", indent)
+	f.P("%s\tif _mapFDGroups == nil { _mapFDGroups = make(map[%s]*parcel.FDDecodeGroup) }", indent, keyGoType)
+	f.P("%s\t_mapFDGroups[_mk] = _entryGroup", indent)
+	f.P("%s}", indent)
+}
+
+// emitAggregateTypedElement reads only a present typed element and allocates
+// a fresh child when its representation is a pointer.
+//
+// Example: leave a null typed list entry nil without decoding a body.
+func emitAggregateTypedElement(
+	f *GoFile,
+	indent string,
+	parcelVar string,
+	dest string,
+	goType string,
+	errReturn string,
+) {
+	f.P("%s{", indent)
+	f.P("%s\t_present, _err := %s.ReadInt32()", indent, parcelVar)
+	f.P("%s\tif _err != nil { %s }", indent, errReturn)
+	f.P("%s\tif _present != 0 {", indent)
+	if child, pointer := strings.CutPrefix(goType, "*"); pointer {
+		f.P("%s\t\t%s = new(%s)", indent, dest, child)
+	}
+	f.P("%s\t\tif _err = %s.UnmarshalParcel(%s); _err != nil { %s }", indent, dest, parcelVar, errReturn)
+	f.P("%s\t}", indent)
+	f.P("%s}", indent)
+}
+
+// emitAggregateTypedWrite writes the typed presence marker and a present body.
+//
+// Example: encode a nil nullable list entry without invoking its marshaler.
+func emitAggregateTypedWrite(
+	f *GoFile,
+	indent string,
+	parcelVar string,
+	element string,
+	goType string,
+	expr string,
+	errReturn string,
+) {
+	pointer := strings.HasPrefix(goType, "*")
+	if pointer {
+		f.P("%sif %s == nil { %s.WriteInt32(0) } else {", indent, element, parcelVar)
+		indent += "\t"
+	}
+	f.P("%s%s.WriteInt32(1)", indent, parcelVar)
+	f.P("%sif _err := %s; _err != nil { %s }", indent, expr, errReturn)
+	if pointer {
+		f.P("%s}", indent[:len(indent)-1])
+	}
 }
 
 // readArrayFieldFromParcel writes array deserialization code for a parcelable field.
@@ -774,7 +892,7 @@ func readArrayFieldFromParcel(
 	f.P("\t\t%s = make(%s, %s)", fieldAccess, goType, countVar)
 	f.P("\t\tfor _i := int32(0); _i < %s; _i++ {", countVar)
 
-	elemReadExpr := strings.ReplaceAll(elemInfo.ReadExpr, "_reply", parcelVar)
+	elemReadExpr := scopedFDReadExpr(elemType, strings.ReplaceAll(elemInfo.ReadExpr, "_reply", parcelVar), parcelVar)
 
 	if elemReadExpr == "" {
 		// Opaque/unresolvable element type: skip deserialization.
@@ -785,14 +903,7 @@ func readArrayFieldFromParcel(
 
 	switch {
 	case strings.Contains(elemInfo.ReadExpr, ".UnmarshalParcel"):
-		// NDK AIDL wire format: int32 non-null indicator before each
-		// parcelable element, matching readTypedObject semantics.
-		f.P("\t\t\tif _, _err = %s.ReadInt32(); _err != nil {", parcelVar)
-		f.P("\t\t\t\treturn _err")
-		f.P("\t\t\t}")
-		f.P("\t\t\tif _err = %s[_i].UnmarshalParcel(%s); _err != nil {", fieldAccess, parcelVar)
-		f.P("\t\t\t\treturn _err")
-		f.P("\t\t\t}")
+		emitAggregateTypedElement(f, "\t\t\t", parcelVar, fieldAccess+"[_i]", strings.TrimPrefix(goType, "[]"), "return _err")
 	case elemInfo.IsInterface:
 		proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
 		f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(%s, nil, binder.CallerIdentity{})", parcelVar)
@@ -860,7 +971,7 @@ func writeMapFieldToParcel(
 			keyVar := mapRangeVarWithAssertion("_k", keyType, ts, 0, typeRef)
 			writeKeyExpr := fmt.Sprintf(keyInfo.WriteExpr, keyVar)
 			writeKeyExpr = strings.ReplaceAll(writeKeyExpr, "_data", parcelVar)
-			writeMapFieldElemExpr(f, keyInfo, writeKeyExpr, "\t\t\t", parcelVar)
+			writeMapFieldElemExpr(f, keyInfo, writeKeyExpr, "\t\t\t", parcelVar, keyVar, resolveTypeRef(typeRef, keyType))
 		}
 
 		if valIsList {
@@ -869,7 +980,7 @@ func writeMapFieldToParcel(
 			valVar := mapRangeVarWithAssertion("_v", valType, ts, 1, typeRef)
 			writeValExpr := fmt.Sprintf(valInfo.WriteExpr, valVar)
 			writeValExpr = strings.ReplaceAll(writeValExpr, "_data", parcelVar)
-			writeMapFieldElemExpr(f, valInfo, writeValExpr, "\t\t\t", parcelVar)
+			writeMapFieldElemExpr(f, valInfo, writeValExpr, "\t\t\t", parcelVar, valVar, resolveTypeRef(typeRef, valType))
 		}
 
 		f.P("\t\t}")
@@ -886,14 +997,11 @@ func writeMapFieldElemExpr(
 	writeExpr string,
 	indent string,
 	parcelVar string,
+	elemVar string,
+	elemGoType string,
 ) {
 	if strings.Contains(info.WriteExpr, ".MarshalParcel") {
-		// NDK AIDL wire format: int32(1) non-null indicator before each
-		// parcelable element, matching writeTypedObject semantics.
-		f.P("%s%s.WriteInt32(1)", indent, parcelVar)
-		f.P("%sif _err := %s; _err != nil {", indent, writeExpr)
-		f.P("%s\treturn _err", indent)
-		f.P("%s}", indent)
+		emitAggregateTypedWrite(f, indent, parcelVar, elemVar, elemGoType, writeExpr, "return _err")
 	} else {
 		f.P("%s%s", indent, writeExpr)
 	}
@@ -916,8 +1024,8 @@ func readMapFieldFromParcel(
 	keyInfo := marshalForTypeWithCycleCheck(keyType, opts, typeRef)
 	valInfo := marshalForTypeWithCycleCheck(valType, opts, typeRef)
 
-	keyReadExpr := strings.ReplaceAll(keyInfo.ReadExpr, "_reply", parcelVar)
-	valReadExpr := strings.ReplaceAll(valInfo.ReadExpr, "_reply", parcelVar)
+	keyReadExpr := scopedFDReadExpr(keyType, strings.ReplaceAll(keyInfo.ReadExpr, "_reply", parcelVar), parcelVar)
+	valReadExpr := scopedFDReadExpr(valType, strings.ReplaceAll(valInfo.ReadExpr, "_reply", parcelVar), parcelVar)
 
 	// Use unique variable names per map to avoid redeclaration.
 	countVar := fmt.Sprintf("_mapCount%d", mapIdx)
@@ -937,7 +1045,10 @@ func readMapFieldFromParcel(
 	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
+		keyGoType := resolveTypeRef(typeRef, keyType)
+		emitMapFDGroupStorage(f, "\t\t", keyGoType)
 		f.P("\t\tfor _mi := int32(0); _mi < %s; _mi++ {", countVar)
+		f.P("\t\t\t_entryMark := %s.MarkFDDecode()", parcelVar)
 
 		if keyIsList {
 			writeMapReadArrayElem(f, keyType, "_mk", "\t\t\t", opts, typeRef, parcelVar, "return _err")
@@ -951,6 +1062,7 @@ func readMapFieldFromParcel(
 			readMapFieldElem(f, valInfo, valReadExpr, valType, "_mv", "\t\t\t", "v", typeRef, parcelVar)
 		}
 
+		emitMapFDReplacement(f, "\t\t\t", keyGoType, parcelVar, "return _err")
 		f.P("\t\t\t%s[_mk] = _mv", fieldAccess)
 		f.P("\t\t}")
 	}
@@ -980,12 +1092,7 @@ func readMapFieldElem(
 		// not (T, error), so it cannot use the default assignment pattern.
 		goType := resolveTypeRef(typeRef, ts)
 		f.P("%svar %s %s", indent, varName, goType)
-		f.P("%sif _, _err := %s.ReadInt32(); _err != nil {", indent, parcelVar)
-		f.P("%s\treturn _err", indent)
-		f.P("%s}", indent)
-		f.P("%sif _err := %s.UnmarshalParcel(%s); _err != nil {", indent, varName, parcelVar)
-		f.P("%s\treturn _err", indent)
-		f.P("%s}", indent)
+		emitAggregateTypedElement(f, indent, parcelVar, varName, goType, "return _err")
 	case info.NeedsCast:
 		goType := resolveTypeRef(typeRef, ts)
 		rawVar := fmt.Sprintf("_raw%s", strings.ToUpper(rawPrefix[:1])+rawPrefix[1:])
@@ -1430,58 +1537,6 @@ func writeJavaWireMarshalParcel(
 	f.P("")
 }
 
-// computeReachableWireFields returns the prefix of wireFields that will
-// actually be emitted before the first unconditional opaque bail-out.
-// This mirrors the control flow in writeJavaWireUnmarshalParcel so that
-// _err is only declared when a reachable field needs it.
-func computeReachableWireFields(
-	wireFields []parser.JavaWireField,
-	typeRef *TypeRefResolver,
-) []parser.JavaWireField {
-	for i, wf := range wireFields {
-		// delegate with resolved GoType: handled inline, no bail-out.
-		if wf.WriteMethod == "delegate" && wf.GoType != "" {
-			continue
-		}
-		// typed_object with resolved GoType: handled inline, no bail-out.
-		if wf.WriteMethod == "typed_object" && wf.GoType != "" {
-			continue
-		}
-		// char_sequence/string_list with valid name: struct field, no bail-out.
-		if wf.WriteMethod == "char_sequence" && isValidGoFieldName(wf.Name) {
-			continue
-		}
-		if wf.WriteMethod == "string_list" && isValidGoFieldName(wf.Name) {
-			continue
-		}
-		// repeated with elements: array-of-structs, no bail-out.
-		if wf.WriteMethod == "repeated" && len(wf.Elements) > 0 {
-			continue
-		}
-		// Known primitive method: no bail-out.
-		if _, ok := javaWireMethodMap[wf.WriteMethod]; ok {
-			continue
-		}
-		// Handled opaque-skip cases (no unconditional return).
-		switch wf.WriteMethod {
-		case "component_name", "string_array", "int_array", "long_array",
-			"bundle", "persistable_bundle", "write_list", "binder", "typed_array", "array_set",
-			"char_sequence", "string_list", "string8_array", "string16_set", "styled_char_sequence", "base_bundle":
-			continue
-		case "nullable_uuid128", "sparse_int32_arrays", "nullable_parcelled_bool", "string16_entries",
-			"typed_list", "named_parcelable", "named_parcelable_list", "value_parcelable_list", "flagged_string8_array":
-			continue
-		case "typed_object":
-			// Conditional return (only when non-null); field after is reachable.
-			continue
-		default:
-			// Unconditional bail-out: stop here.
-			return wireFields[:i]
-		}
-	}
-	return wireFields
-}
-
 // writeJavaWireUnmarshalParcel generates an UnmarshalParcel method that
 // follows the Java writeToParcel() wire format, including conditional fields
 // and opaque field skipping.
@@ -1501,7 +1556,7 @@ func writeJavaWireUnmarshalParcel(
 	}
 	f.P("func (s *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")
-	f.P(") error {")
+	f.P(") (_err error) {")
 	if len(wireFields) != 0 && wireFields[0].WriteMethod == "squash_marker" {
 		f.P("\t_value, _err := parcel.ReadSquashed(p, s, squashReader%s{})", structName)
 		f.P("\tif _err == nil && _value != s { *s = *_value }")
@@ -1526,27 +1581,10 @@ func writeJavaWireUnmarshalParcel(
 		f.P("func (squashReader%s) ReadUnsquashed(", structName)
 		f.P("\ts *%s,", structName)
 		f.P("\tp *parcel.Parcel,")
-		f.P(") error {")
+		f.P(") (_err error) {")
 		wireFields = wireFields[1:]
 	}
-
-	// Determine which fields will actually be emitted before the first
-	// opaque bail-out (unconditional return). A field bails out when its
-	// write method is unrecognised AND isn't handled by a specific switch
-	// case or a prior delegate/typed_object guard.
-	reachableFields := computeReachableWireFields(wireFields, typeRef)
-
-	// Only declare _err if at least one reachable field uses it.
-	hasPrimitiveField := false
-	for _, wf := range reachableFields {
-		if _, ok := javaWireMethodMap[wf.WriteMethod]; ok {
-			hasPrimitiveField = true
-			break
-		}
-	}
-	if hasPrimitiveField {
-		f.P("\tvar _err error")
-	}
+	emitCompositeFDDecode(f, "s")
 
 	bailedOut := false
 	gate := featureGate{f: f, structName: structName}

@@ -870,8 +870,9 @@ func TestGenerateParcelable_WithParcelableArrayField(t *testing.T) {
 	assert.Contains(t, srcStr, "p.WriteInt32(1)")
 	assert.Contains(t, srcStr, "_item.MarshalParcel(ctx, p)")
 
-	// Unmarshal must read the non-null indicator before each element.
-	assert.Contains(t, srcStr, "if _, _err = p.ReadInt32(); _err != nil")
+	// A zero typed marker must suppress the nested body read.
+	assert.Contains(t, srcStr, "_present, _err := p.ReadInt32()")
+	assert.Contains(t, srcStr, "if _present != 0 {")
 	assert.Contains(t, srcStr, "s.Items[_i].UnmarshalParcel(p)")
 
 	// Primitive arrays must NOT have non-null indicators.
@@ -908,7 +909,7 @@ func TestGenerateInterface_ParcelableArrayParam(t *testing.T) {
 
 	// Proxy unmarshal (return value): read non-null indicator before each element,
 	// with API 36+ typed-list-element-header support.
-	assert.Contains(t, srcStr, "_nonNull, _err := _reply.ReadInt32()")
+	assert.Contains(t, srcStr, "_present, _err := _reply.ReadInt32()")
 	assert.Contains(t, srcStr, "_result[_i].UnmarshalParcel(_reply)")
 }
 

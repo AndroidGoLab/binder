@@ -257,10 +257,10 @@ func writeUnionUnmarshalParcel(
 	tagGoType := structName + "Tag"
 	f.P("func (u *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")
-	f.P(") error {")
+	f.P(") (_err error) {")
+	emitCompositeFDDecode(f, "u")
 	// C++ AIDL unions do NOT have a parcelable size prefix.
 	// They read only: [tag: int32][variant data].
-	f.P("\tvar _err error")
 	f.P("")
 	if tagBacking != "" {
 		// Read int32 from the wire and convert to the named Tag type.
@@ -316,7 +316,7 @@ func writeUnionUnmarshalParcel(
 		isRecPtr := recFields.needsPointer(structName, goType)
 		isNullableParc := isNullableParcelableField(field, opts, typeRef)
 
-		readExpr := replaceParcelVar(info.ReadExpr, "_reply", "p")
+		readExpr := scopedFDReadExpr(fieldType, replaceParcelVar(info.ReadExpr, "_reply", "p"), "p")
 
 		switch {
 		case isUnmarshalParcelRead(info.ReadExpr):

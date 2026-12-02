@@ -658,10 +658,7 @@ func writeStubWriteOutArray(
 		writeExpr = strings.ReplaceAll(writeExpr, "_data", "_reply")
 		switch {
 		case strings.Contains(elemInfo.WriteExpr, ".MarshalParcel"):
-			f.P("\t\t\t\t_reply.WriteInt32(1)")
-			f.P("\t\t\t\tif _err := %s; _err != nil {", writeExpr)
-			f.P("\t\t\t\t\treturn nil, _err")
-			f.P("\t\t\t\t}")
+			emitAggregateTypedWrite(f, "\t\t\t\t", "_reply", "_item", resolveTypeRef(typeRef, elemType), writeExpr, "return nil, _err")
 		case elemInfo.IsInterface:
 			f.P("\t\t\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_item), s.Transport); _err != nil { return nil, _err }")
 		case elemInfo.IsIBinder:
@@ -694,19 +691,26 @@ func writeStubWriteOutMap(
 	f.P("\t\t} else {")
 	f.P("\t\t\t_reply.WriteInt32(int32(len(%s)))", varName)
 
-	if keyInfo.WriteExpr != "" && valInfo.WriteExpr != "" {
+	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
+	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
+	if (keyInfo.WriteExpr != "" || keyIsList) && (valInfo.WriteExpr != "" || valIsList) {
 		f.P("\t\t\tfor _k, _v := range %s {", varName)
 
 		keyVar := mapRangeVarWithAssertion("_k", keyType, ts, 0, typeRef)
 		valVar := mapRangeVarWithAssertion("_v", valType, ts, 1, typeRef)
-		writeKeyExpr := fmt.Sprintf(keyInfo.WriteExpr, keyVar)
-		writeKeyExpr = strings.ReplaceAll(writeKeyExpr, "_data", "_reply")
-		writeValExpr := fmt.Sprintf(valInfo.WriteExpr, valVar)
-		writeValExpr = strings.ReplaceAll(writeValExpr, "_data", "_reply")
-
 		stubErrReturn := "return nil, _err"
-		writeMapElemExpr(f, keyInfo, writeKeyExpr, stubErrReturn, "\t\t\t\t", "_reply", "s.Transport", keyVar)
-		writeMapElemExpr(f, valInfo, writeValExpr, stubErrReturn, "\t\t\t\t", "_reply", "s.Transport", valVar)
+		if keyIsList {
+			writeMapWriteArrayElem(f, keyType, keyVar, "\t\t\t\t", opts, typeRef, "_reply", stubErrReturn)
+		} else {
+			writeKeyExpr := strings.ReplaceAll(fmt.Sprintf(keyInfo.WriteExpr, keyVar), "_data", "_reply")
+			writeMapElemExpr(f, keyInfo, writeKeyExpr, stubErrReturn, "\t\t\t\t", "_reply", "s.Transport", keyVar, resolveTypeRef(typeRef, keyType))
+		}
+		if valIsList {
+			writeMapWriteArrayElem(f, valType, valVar, "\t\t\t\t", opts, typeRef, "_reply", stubErrReturn)
+		} else {
+			writeValExpr := strings.ReplaceAll(fmt.Sprintf(valInfo.WriteExpr, valVar), "_data", "_reply")
+			writeMapElemExpr(f, valInfo, writeValExpr, stubErrReturn, "\t\t\t\t", "_reply", "s.Transport", valVar, resolveTypeRef(typeRef, valType))
+		}
 
 		f.P("\t\t\t}")
 	}
@@ -919,7 +923,7 @@ func writeStubReadArrayParam(
 	}
 
 	elemInfo := marshalForTypeWithCycleCheck(elemType, opts, typeRef)
-	elemReadExpr := stubDataReadExpr(elemInfo.ReadExpr)
+	elemReadExpr := scopedFDReadExpr(elemType, stubDataReadExpr(elemInfo.ReadExpr), "_data")
 
 	f.P("\t\tvar %s %s", varName, goType)
 	f.P("\t\t{")
@@ -939,7 +943,7 @@ func writeStubReadArrayParam(
 		switch {
 		case strings.Contains(elemInfo.ReadExpr, ".UnmarshalParcel"):
 			// Java writeTypedArray/writeTypedList write zero and no body for a null element.
-			emitReadTypedElement(f, "\t\t\t\t\t", "_data", varName+"[_i]", "nil, ")
+			emitAggregateTypedElement(f, "\t\t\t\t\t", "_data", varName+"[_i]", strings.TrimPrefix(goType, "[]"), "return nil, _err")
 		case elemInfo.IsInterface:
 			proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
 			f.P("\t\t\t\t\t_binder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})")
@@ -974,27 +978,6 @@ func writeStubReadArrayParam(
 	f.P("\t\t}")
 }
 
-// emitReadTypedElement reads a Java typed-object marker and decodes only a present body.
-//
-// Example: a null array member leaves its destination index at zero value.
-func emitReadTypedElement(
-	f *GoFile,
-	indent string,
-	parcelVar string,
-	element string,
-	errorPrefix string,
-) {
-	f.P("%s_nonNull, _err := %s.ReadInt32()", indent, parcelVar)
-	f.P("%sif _err != nil {", indent)
-	f.P("%s\treturn %s_err", indent, errorPrefix)
-	f.P("%s}", indent)
-	f.P("%sif _nonNull != 0 {", indent)
-	f.P("%s\tif _err = %s.UnmarshalParcel(%s); _err != nil {", indent, element, parcelVar)
-	f.P("%s\t\treturn %s_err", indent, errorPrefix)
-	f.P("%s\t}", indent)
-	f.P("%s}", indent)
-}
-
 // writeStubReadMapParam generates code to read a Map parameter from the
 // data parcel into a local variable inside a stub OnTransaction case.
 func writeStubReadMapParam(
@@ -1010,8 +993,8 @@ func writeStubReadMapParam(
 	keyInfo := marshalForTypeWithCycleCheck(keyType, opts, typeRef)
 	valInfo := marshalForTypeWithCycleCheck(valType, opts, typeRef)
 
-	keyReadExpr := stubDataReadExpr(keyInfo.ReadExpr)
-	valReadExpr := stubDataReadExpr(valInfo.ReadExpr)
+	keyReadExpr := scopedFDReadExpr(keyType, stubDataReadExpr(keyInfo.ReadExpr), "_data")
+	valReadExpr := scopedFDReadExpr(valType, stubDataReadExpr(valInfo.ReadExpr), "_data")
 
 	f.P("\t\tvar %s %s", varName, goType)
 	f.P("\t\t{")
@@ -1026,7 +1009,10 @@ func writeStubReadMapParam(
 	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
+		keyGoType := resolveTypeRef(typeRef, keyType)
+		emitMapFDGroupStorage(f, "\t\t\t\t", keyGoType)
 		f.P("\t\t\t\tfor _mi := int32(0); _mi < _mapCount; _mi++ {")
+		f.P("\t\t\t\t\t_entryMark := _data.MarkFDDecode()")
 
 		if keyIsList {
 			writeMapReadArrayElem(f, keyType, "_mk", "\t\t\t\t\t", opts, typeRef, "_data", "return nil, _err")
@@ -1040,6 +1026,7 @@ func writeStubReadMapParam(
 			writeStubMapReadElem(f, valInfo, valReadExpr, valType, "_mv", "\t\t\t\t\t", typeRef, "v")
 		}
 
+		emitMapFDReplacement(f, "\t\t\t\t\t", keyGoType, "_data", "return nil, _err")
 		f.P("\t\t\t\t\t%s[_mk] = _mv", varName)
 		f.P("\t\t\t\t}")
 	}
@@ -1068,12 +1055,7 @@ func writeStubMapReadElem(
 	case strings.Contains(info.ReadExpr, ".UnmarshalParcel"):
 		goType := resolveTypeRef(typeRef, ts)
 		f.P("%svar %s %s", indent, varName, goType)
-		f.P("%sif _, _err = _data.ReadInt32(); _err != nil {", indent)
-		f.P("%s\treturn nil, _err", indent)
-		f.P("%s}", indent)
-		f.P("%sif _err = %s.UnmarshalParcel(_data); _err != nil {", indent, varName)
-		f.P("%s\treturn nil, _err", indent)
-		f.P("%s}", indent)
+		emitAggregateTypedElement(f, indent, "_data", varName, goType, "return nil, _err")
 	case info.NeedsCast:
 		goType := resolveTypeRef(typeRef, ts)
 		rawVar := fmt.Sprintf("_raw%s", strings.ToUpper(rawPrefix[:1])+rawPrefix[1:])
@@ -1120,10 +1102,7 @@ func writeStubWriteReturn(
 			writeExpr = strings.ReplaceAll(writeExpr, "_data", "_reply")
 			switch {
 			case strings.Contains(elemInfo.WriteExpr, ".MarshalParcel"):
-				f.P("\t\t\t\t_reply.WriteInt32(1)")
-				f.P("\t\t\t\tif _err := %s; _err != nil {", writeExpr)
-				f.P("\t\t\t\t\treturn nil, _err")
-				f.P("\t\t\t\t}")
+				emitAggregateTypedWrite(f, "\t\t\t\t", "_reply", "_item", resolveTypeRef(typeRef, elemType), writeExpr, "return nil, _err")
 			case elemInfo.IsInterface:
 				f.P("\t\t\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_item), s.Transport); _err != nil { return nil, _err }")
 			case elemInfo.IsIBinder:
@@ -1164,7 +1143,7 @@ func writeStubWriteReturn(
 			} else {
 				writeKeyExpr := fmt.Sprintf(keyInfo.WriteExpr, keyVar)
 				writeKeyExpr = strings.ReplaceAll(writeKeyExpr, "_data", "_reply")
-				writeMapElemExpr(f, keyInfo, writeKeyExpr, stubErrReturn, "\t\t\t\t", "_reply", "s.Transport", keyVar)
+				writeMapElemExpr(f, keyInfo, writeKeyExpr, stubErrReturn, "\t\t\t\t", "_reply", "s.Transport", keyVar, resolveTypeRef(typeRef, keyType))
 			}
 
 			if valIsList {
@@ -1172,7 +1151,7 @@ func writeStubWriteReturn(
 			} else {
 				writeValExpr := fmt.Sprintf(valInfo.WriteExpr, valVar)
 				writeValExpr = strings.ReplaceAll(writeValExpr, "_data", "_reply")
-				writeMapElemExpr(f, valInfo, writeValExpr, stubErrReturn, "\t\t\t\t", "_reply", "s.Transport", valVar)
+				writeMapElemExpr(f, valInfo, writeValExpr, stubErrReturn, "\t\t\t\t", "_reply", "s.Transport", valVar, resolveTypeRef(typeRef, valType))
 			}
 
 			f.P("\t\t\t}")
@@ -1899,10 +1878,7 @@ func writeArrayToParcelWithIndent(
 		writeExpr := fmt.Sprintf(elemInfo.WriteExpr, "_item")
 		switch {
 		case strings.Contains(elemInfo.WriteExpr, ".MarshalParcel"):
-			f.P("%s\t\t_data.WriteInt32(1)", indent)
-			f.P("%s\t\tif _err := %s; _err != nil {", indent, writeExpr)
-			f.P("%s\t\t\t%s", indent, results.errReturn())
-			f.P("%s\t\t}", indent)
+			emitAggregateTypedWrite(f, indent+"\t\t", "_data", "_item", resolveTypeRef(typeRef, elemType), writeExpr, results.errReturn())
 		case elemInfo.IsInterface:
 			f.P("%s\t\tif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(_item), p.Remote.Transport()); _err != nil {", indent)
 			f.P("%s\t\t\t%s", indent, results.errReturn())
@@ -2149,7 +2125,7 @@ func readArrayFromReply(
 	f.P("\t\t_result = make(%s, _count)", goType)
 	f.P("\t\tfor _i := int32(0); _i < _count; _i++ {")
 
-	elemReadExpr := elemInfo.ReadExpr
+	elemReadExpr := scopedFDReadExpr(elemType, elemInfo.ReadExpr, "_reply")
 
 	if elemReadExpr == "" {
 		// Opaque/unresolvable element type: skip each element's parcelable
@@ -2174,7 +2150,7 @@ func readArrayFromReply(
 	case strings.Contains(elemReadExpr, ".UnmarshalParcel"):
 		// Parcel.writeTypedObject writes a presence marker followed directly
 		// by the parcelable, without a list-specific size envelope.
-		emitReadTypedElement(f, "\t\t\t", "_reply", "_result[_i]", string(results))
+		emitAggregateTypedElement(f, "\t\t\t", "_reply", "_result[_i]", strings.TrimPrefix(goType, "[]"), results.errReturn())
 	case elemInfo.IsInterface:
 		proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
 		f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
@@ -2354,20 +2330,13 @@ func readOutParamArray(
 	f.P("\tif %s >= 0 {", countVar)
 	f.P("\t\t%s = make(%s, %s)", varName, goType, countVar)
 
-	elemReadExpr := elemInfo.ReadExpr
+	elemReadExpr := scopedFDReadExpr(elemType, elemInfo.ReadExpr, "_reply")
 	if elemReadExpr != "" {
 		innerErrReturn := strings.Replace(errReturn, "\t\t", "\t\t\t\t", 1)
 		f.P("\t\tfor _i := int32(0); _i < %s; _i++ {", countVar)
 		switch {
 		case strings.Contains(elemReadExpr, ".UnmarshalParcel"):
-			// NDK AIDL wire format: int32 non-null indicator before each
-			// parcelable element, matching readTypedObject semantics.
-			f.P("\t\t\tif _, _err = _reply.ReadInt32(); _err != nil {")
-			f.P("\t\t\t%s", innerErrReturn)
-			f.P("\t\t\t}")
-			f.P("\t\t\tif _err = %s[_i].UnmarshalParcel(_reply); _err != nil {", varName)
-			f.P("\t\t\t%s", innerErrReturn)
-			f.P("\t\t\t}")
+			emitAggregateTypedElement(f, "\t\t\t", "_reply", varName+"[_i]", strings.TrimPrefix(goType, "[]"), results.errReturn())
 		case elemInfo.IsInterface:
 			proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
 			f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
@@ -2447,7 +2416,9 @@ func writeMapToParcel(
 	f.P("%s} else {", indent)
 	f.P("%s\t%s.WriteInt32(int32(len(%s)))", indent, parcelVar, varName)
 
-	if keyInfo.WriteExpr != "" && valInfo.WriteExpr != "" {
+	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
+	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
+	if (keyInfo.WriteExpr != "" || keyIsList) && (valInfo.WriteExpr != "" || valIsList) {
 		f.P("%s\tfor _k, _v := range %s {", indent, varName)
 
 		// When the map Go type has any for key or value,
@@ -2455,14 +2426,19 @@ func writeMapToParcel(
 		// to match what the write expressions expect.
 		keyVar := mapRangeVarWithAssertion("_k", keyType, ts, 0, typeRef)
 		valVar := mapRangeVarWithAssertion("_v", valType, ts, 1, typeRef)
-		writeKeyExpr := fmt.Sprintf(keyInfo.WriteExpr, keyVar)
-		writeKeyExpr = strings.ReplaceAll(writeKeyExpr, "_data", parcelVar)
-		writeValExpr := fmt.Sprintf(valInfo.WriteExpr, valVar)
-		writeValExpr = strings.ReplaceAll(writeValExpr, "_data", parcelVar)
-
 		errReturn := results.errReturn()
-		writeMapElemExpr(f, keyInfo, writeKeyExpr, errReturn, indent+"\t\t", parcelVar, transportExpr, keyVar)
-		writeMapElemExpr(f, valInfo, writeValExpr, errReturn, indent+"\t\t", parcelVar, transportExpr, valVar)
+		if keyIsList {
+			writeMapWriteArrayElem(f, keyType, keyVar, indent+"\t\t", opts, typeRef, parcelVar, errReturn)
+		} else {
+			writeKeyExpr := strings.ReplaceAll(fmt.Sprintf(keyInfo.WriteExpr, keyVar), "_data", parcelVar)
+			writeMapElemExpr(f, keyInfo, writeKeyExpr, errReturn, indent+"\t\t", parcelVar, transportExpr, keyVar, resolveTypeRef(typeRef, keyType))
+		}
+		if valIsList {
+			writeMapWriteArrayElem(f, valType, valVar, indent+"\t\t", opts, typeRef, parcelVar, errReturn)
+		} else {
+			writeValExpr := strings.ReplaceAll(fmt.Sprintf(valInfo.WriteExpr, valVar), "_data", parcelVar)
+			writeMapElemExpr(f, valInfo, writeValExpr, errReturn, indent+"\t\t", parcelVar, transportExpr, valVar, resolveTypeRef(typeRef, valType))
+		}
 
 		f.P("%s\t}", indent)
 	}
@@ -2484,15 +2460,11 @@ func writeMapElemExpr(
 	parcelVar string,
 	transportExpr string,
 	elemVar string,
+	elemGoType string,
 ) {
 	switch {
 	case strings.Contains(info.WriteExpr, ".MarshalParcel"):
-		// NDK AIDL wire format: int32(1) non-null indicator before each
-		// parcelable element, matching writeTypedObject semantics.
-		f.P("%s%s.WriteInt32(1)", indent, parcelVar)
-		f.P("%sif _err := %s; _err != nil {", indent, writeExpr)
-		f.P("%s\t%s", indent, errReturn)
-		f.P("%s}", indent)
+		emitAggregateTypedWrite(f, indent, parcelVar, elemVar, elemGoType, writeExpr, errReturn)
 	case info.IsInterface:
 		// Interface elements must use WriteBinderToParcel to handle
 		// both remote proxies and local stubs transparently.
@@ -2525,8 +2497,8 @@ func readMapFromReply(
 	keyInfo := marshalForTypeWithCycleCheck(keyType, opts, typeRef)
 	valInfo := marshalForTypeWithCycleCheck(valType, opts, typeRef)
 
-	keyReadExpr := strings.ReplaceAll(keyInfo.ReadExpr, "_reply", parcelVar)
-	valReadExpr := strings.ReplaceAll(valInfo.ReadExpr, "_reply", parcelVar)
+	keyReadExpr := scopedFDReadExpr(keyType, strings.ReplaceAll(keyInfo.ReadExpr, "_reply", parcelVar), parcelVar)
+	valReadExpr := scopedFDReadExpr(valType, strings.ReplaceAll(valInfo.ReadExpr, "_reply", parcelVar), parcelVar)
 
 	// Use a block scope so _mapCount doesn't collide when multiple
 	// Map out-params are read in the same method body.
@@ -2543,7 +2515,10 @@ func readMapFromReply(
 	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
+		keyGoType := resolveTypeRef(typeRef, keyType)
+		emitMapFDGroupStorage(f, indent+"\t\t", keyGoType)
 		f.P("%s\t\tfor _mi := int32(0); _mi < _mapCount; _mi++ {", indent)
+		f.P("%s\t\t\t_entryMark := %s.MarkFDDecode()", indent, parcelVar)
 
 		if keyIsList {
 			writeMapReadArrayElem(f, keyType, "_mk", indent+"\t\t\t", opts, typeRef, parcelVar, errReturn)
@@ -2557,6 +2532,7 @@ func readMapFromReply(
 			writeMapReadElem(f, valInfo, valReadExpr, valType, "_mv", indent+"\t\t\t", typeRef, parcelVar, "v", errReturn)
 		}
 
+		emitMapFDReplacement(f, indent+"\t\t\t", keyGoType, parcelVar, errReturn)
 		f.P("%s\t\t\t%s[_mk] = _mv", indent, destVar)
 		f.P("%s\t\t}", indent)
 	}
@@ -2582,18 +2558,20 @@ func writeMapWriteArrayElem(
 	errReturn string,
 ) {
 	elemType := elementTypeSpec(ts)
+	if typeIdentityName(elemType) == "byte" {
+		writeByteArrayValue(f, ts, opts, parcelVar, varName, indent)
+		return
+	}
 	elemInfo := marshalForTypeWithCycleCheck(elemType, opts, typeRef)
 
-	f.P("%s%s.WriteInt32(int32(len(%s)))", indent, parcelVar, varName)
+	writeArrayLengthOpen(f, ts, opts, parcelVar, varName, indent)
+	indent += "\t"
 	if elemInfo.WriteExpr != "" {
 		f.P("%sfor _, _arrItem := range %s {", indent, varName)
 		switch {
 		case strings.Contains(elemInfo.WriteExpr, ".MarshalParcel"):
-			f.P("%s\t%s.WriteInt32(1)", indent, parcelVar)
-			writeExpr := strings.ReplaceAll(elemInfo.WriteExpr, "_data", parcelVar)
-			f.P("%s\tif _err := %s; _err != nil {", indent, fmt.Sprintf(writeExpr, "_arrItem"))
-			f.P("%s\t\t%s", indent, errReturn)
-			f.P("%s\t}", indent)
+			writeExpr := strings.ReplaceAll(fmt.Sprintf(elemInfo.WriteExpr, "_arrItem"), "_data", parcelVar)
+			emitAggregateTypedWrite(f, indent+"\t", parcelVar, "_arrItem", resolveTypeRef(typeRef, elemType), writeExpr, errReturn)
 		case elemInfo.IsInterface:
 			f.P("%s\tif _err := binder.WriteBinderToParcel(ctx, %s, binder.InterfaceBinder(_arrItem), nil); _err != nil { %s }", indent, parcelVar, errReturn)
 		case elemInfo.IsIBinder:
@@ -2604,6 +2582,7 @@ func writeMapWriteArrayElem(
 		}
 		f.P("%s}", indent)
 	}
+	f.P("%s}", indent[:len(indent)-1])
 }
 
 func writeMapReadArrayElem(
@@ -2618,8 +2597,13 @@ func writeMapReadArrayElem(
 ) {
 	goType := resolveTypeRef(typeRef, ts)
 	elemType := elementTypeSpec(ts)
+	if typeIdentityName(elemType) == "byte" {
+		f.P("%s%s, _err := %s.ReadByteArray()", indent, varName, parcelVar)
+		f.P("%sif _err != nil { %s }", indent, errReturn)
+		return
+	}
 	elemInfo := marshalForTypeWithCycleCheck(elemType, opts, typeRef)
-	elemReadExpr := strings.ReplaceAll(elemInfo.ReadExpr, "_reply", parcelVar)
+	elemReadExpr := scopedFDReadExpr(elemType, strings.ReplaceAll(elemInfo.ReadExpr, "_reply", parcelVar), parcelVar)
 
 	f.P("%svar %s %s", indent, varName, goType)
 	f.P("%s{", indent)
@@ -2635,12 +2619,7 @@ func writeMapReadArrayElem(
 
 		switch {
 		case strings.Contains(elemInfo.ReadExpr, ".UnmarshalParcel"):
-			f.P("%s\t\t\tif _, _err = %s.ReadInt32(); _err != nil {", indent, parcelVar)
-			f.P("%s\t\t\t\t%s", indent, errReturn)
-			f.P("%s\t\t\t}", indent)
-			f.P("%s\t\t\tif _err = %s[_ai].UnmarshalParcel(%s); _err != nil {", indent, varName, parcelVar)
-			f.P("%s\t\t\t\t%s", indent, errReturn)
-			f.P("%s\t\t\t}", indent)
+			emitAggregateTypedElement(f, indent+"\t\t\t", parcelVar, varName+"[_ai]", strings.TrimPrefix(goType, "[]"), errReturn)
 		case elemInfo.IsInterface:
 			constructor := interfaceProxyConstructor(typeRef, elemType)
 			f.P("%s\t\t\t_binder, _err := binder.ReadBinderFromParcel(%s, nil, binder.CallerIdentity{})", indent, parcelVar)
@@ -2694,12 +2673,7 @@ func writeMapReadElem(
 		// unmarshal in-place. UnmarshalParcel returns only error, not (T, error).
 		goType := resolveTypeRef(typeRef, ts)
 		f.P("%svar %s %s", indent, varName, goType)
-		f.P("%sif _, _err = %s.ReadInt32(); _err != nil {", indent, parcelVar)
-		f.P("%s\t%s", indent, errReturn)
-		f.P("%s}", indent)
-		f.P("%sif _err = %s.UnmarshalParcel(%s); _err != nil {", indent, varName, parcelVar)
-		f.P("%s\t%s", indent, errReturn)
-		f.P("%s}", indent)
+		emitAggregateTypedElement(f, indent, parcelVar, varName, goType, errReturn)
 	case info.IsInterface:
 		goType := resolveTypeRef(typeRef, ts)
 		constructor := interfaceProxyConstructor(typeRef, ts)
