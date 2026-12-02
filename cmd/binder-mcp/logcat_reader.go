@@ -151,6 +151,11 @@ type logcatPayloadWarning string
 // Example: a missing tag delimiter does not disclose packet contents.
 func (w logcatPayloadWarning) Error() string { return string(w) }
 
+// Unwrap reports that a payload warning has no underlying I/O error.
+//
+// Example: a malformed text body does not wrap a socket read failure.
+func (logcatPayloadWarning) Unwrap() error { return nil }
+
 // decodeLogcatEntry validates the envelope, then decodes bounded Android text.
 //
 // Example: a missing message NUL can be recovered after the tag delimiter.
