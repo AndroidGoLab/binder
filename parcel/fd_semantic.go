@@ -53,23 +53,28 @@ func (p *Parcel) DecodeFDSemanticOwner(owner FDSemanticOwner) error {
 	d.nextScope++
 	d.semanticScope = d.nextScope
 	reader := SemanticFDReader{parcel: p, identity: d.semanticScope}
+	completed := false
 	defer
-	// Invalidate this capability even if the decoder panics.
+	// Invalidate the capability and restore failed decode accounting, including on panic.
 	//
 	// Example: a saved reader cannot detach more descriptors after returning to a registry.
 	func() {
-		if d.semanticScope == reader.identity {
-			d.semanticScope = parent
+		if d.semanticScope != reader.identity {
+			return
+		}
+		d.semanticScope = parent
+		if !completed {
+			d.semanticTaken = before
+			d.borrowed = borrowed
 		}
 	}()
 	if err := owner.DecodeFDs(p, reader); err != nil {
-		d.semanticTaken = before
-		d.borrowed = borrowed
 		return err
 	}
 	if parent == 0 && d.semanticTaken != before {
 		p.EnrollFDDecodeRelease(owner)
 	}
+	completed = true
 	return nil
 }
 

@@ -166,3 +166,50 @@ func TestFDCustodySquashDoesNotPromoteBorrowedValue(t *testing.T) {
 	require.NoError(t, wire.Recycle())
 	requireDecodeFD(t, fd, true)
 }
+
+type custodyPanickingOwner struct{}
+
+func (*custodyPanickingOwner) ReleaseFDDecode() error { return nil }
+func (*custodyPanickingOwner) DecodeFDs(_ *Parcel, fds SemanticFDReader) error {
+	fd, err := fds.TakeOwnedFileDescriptor()
+	if err != nil {
+		return err
+	}
+	if err := closeFileDescriptor(fd); err != nil {
+		return err
+	}
+	panic("child decode")
+}
+
+type custodyRecoveringOwner struct {
+	t        *testing.T
+	released bool
+}
+
+func (o *custodyRecoveringOwner) ReleaseFDDecode() error {
+	o.released = true
+	return nil
+}
+
+func (o *custodyRecoveringOwner) DecodeFDs(p *Parcel, _ SemanticFDReader) error {
+	require.PanicsWithValue(o.t, "child decode", func() {
+		require.NoError(o.t, p.DecodeFDSemanticOwner(&custodyPanickingOwner{}))
+	})
+	return nil
+}
+
+func TestFDCustodyRecoveredChildPanicDoesNotEnrollParent(t *testing.T) {
+	fd, _ := fdDecodePipe(t)
+	wire := New()
+	wire.WriteFileDescriptor(fd)
+	p := FromReceivedBytes(wire.Data(), wire.Objects())
+	scope := p.BeginTypedFDDecode()
+	parent := &custodyRecoveringOwner{t: t}
+	err := p.DecodeFDSemanticOwner(parent)
+	require.NoError(t, err)
+	requireDecodeFD(t, fd, false)
+	scope.Finish(&err)
+	require.NoError(t, err)
+	require.False(t, parent.released)
+	require.NoError(t, p.Recycle())
+}
