@@ -324,9 +324,9 @@ func (p *VoiceInteractionSessionProxy) HandleAssist(
 	return _err
 }
 
-// HandleScreenshot invokes handleScreenshot on the Binder endpoint without a service reply.
+// HandleScreenshot returns parcel.ErrIncompleteCodec without dispatching because the Bitmap input has no supported encoding.
 //
-// Example: submit the request and handle any submission error without expecting a reply.
+// Example: passing either a present Bitmap or an explicit null fails before resolving the method.
 func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 	ctx context.Context,
 	screenshot graphics.Bitmap,
@@ -789,6 +789,9 @@ func (*VoiceInteractionSessionStub) ResolveMethod(
 	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
+// OnTransaction reads the request envelope and dispatches supported calls.
+//
+// Example: reject an unsupported Bitmap input before invoking the implementation.
 func (s *VoiceInteractionSessionStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,

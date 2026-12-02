@@ -217,9 +217,9 @@ func (p *PackageInstallerProxy) CreateSession(
 	return _result, nil
 }
 
-// UpdateSessionAppIcon invokes updateSessionAppIcon on the Binder endpoint and processes its reply.
+// UpdateSessionAppIcon returns parcel.ErrIncompleteCodec without dispatching because the Bitmap input has no supported encoding.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: passing either a present Bitmap or an explicit null fails before resolving the method.
 func (p *PackageInstallerProxy) UpdateSessionAppIcon(
 	ctx context.Context,
 	sessionId int32,
@@ -2589,6 +2589,9 @@ func (*PackageInstallerStub) ResolveMethod(
 	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
+// OnTransaction reads the request envelope and dispatches supported calls.
+//
+// Example: reject an unsupported Bitmap input before invoking the implementation.
 func (s *PackageInstallerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,

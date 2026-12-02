@@ -1537,9 +1537,9 @@ func (p *UserManagerProxy) SetUserName(
 	return nil
 }
 
-// SetUserIcon invokes setUserIcon on the Binder endpoint and processes its reply.
+// SetUserIcon returns parcel.ErrIncompleteCodec without dispatching because the Bitmap input has no supported encoding.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: passing either a present Bitmap or an explicit null fails before resolving the method.
 func (p *UserManagerProxy) SetUserIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
@@ -5613,9 +5613,9 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 	return _result, nil
 }
 
-// CreateUserWithAttributes invokes createUserWithAttributes on the Binder endpoint and processes its reply.
+// CreateUserWithAttributes returns parcel.ErrIncompleteCodec without dispatching because the Bitmap input has no supported encoding.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: passing either a present Bitmap or an explicit null fails before resolving the method.
 func (p *UserManagerProxy) CreateUserWithAttributes(
 	ctx context.Context,
 	userName string,
@@ -9086,6 +9086,9 @@ func (*UserManagerStub) ResolveMethod(
 	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
+// OnTransaction reads the request envelope and dispatches supported calls.
+//
+// Example: reject an unsupported Bitmap input before invoking the implementation.
 func (s *UserManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,

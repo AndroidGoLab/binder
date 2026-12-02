@@ -7,6 +7,7 @@ package android_app
 import (
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -30660,58 +30661,84 @@ func newCmdAndroidAppIAssistDataReceiver_OnHandleAssistData() *cobra.Command {
 	return cmd
 }
 
+// newCmdAndroidAppIAssistDataReceiver_OnHandleAssistScreenshot registers the typed-null assist screenshot command.
+//
+// Example: use on-handle-assist-screenshot --screenshot-null to report an absent screenshot.
 func newCmdAndroidAppIAssistDataReceiver_OnHandleAssistScreenshot() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-handle-assist-screenshot",
-		Short: "Call OnHandleAssistScreenshot(screenshot Bitmap)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			{
-				explicitNull, err := cmd.Flags().GetBool("screenshot-null")
-				if err != nil {
-					return err
-				}
-				if !explicitNull {
-					return fmt.Errorf("--screenshot-null is required: %w", parcel.ErrIncompleteCodec)
-				}
-			}
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IAssistDataReceiver")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := app.NewAssistDataReceiverProxy(svc)
-
-			flagScreenshot := graphics.NullBitmap()
-			err = svcProxy.OnHandleAssistScreenshot(ctx, flagScreenshot)
-			if err != nil {
-				return fmt.Errorf("android.app.IAssistDataReceiver.OnHandleAssistScreenshot: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
+		Short: "Report an absent assist screenshot (only explicit null is supported)",
+		RunE:  runCmdAndroidAppIAssistDataReceiver_OnHandleAssistScreenshot,
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("screenshot-null", false, "Explicitly send a null screenshot; present Bitmap values are unsupported")
 
 	return cmd
+}
+
+// runCmdAndroidAppIAssistDataReceiver_OnHandleAssistScreenshot sends only an explicitly absent screenshot and releases its connection.
+//
+// Example: omit --screenshot-null to reject the call before opening Binder.
+func runCmdAndroidAppIAssistDataReceiver_OnHandleAssistScreenshot(
+	cmd *cobra.Command,
+	_ []string,
+) (_err error) {
+	{
+		explicitNull, err := cmd.Flags().GetBool("screenshot-null")
+		if err != nil {
+			return fmt.Errorf("reading flag screenshot-null: %w", err)
+		}
+		if !explicitNull {
+			return fmt.Errorf("--screenshot-null is required: %w", parcel.ErrIncompleteCodec)
+		}
+	}
+
+	serviceName, err := cmd.Flags().GetString("service-name")
+	if err != nil {
+		return fmt.Errorf("reading flag service-name: %w", err)
+	}
+	mode, err := cmd.Root().PersistentFlags().GetString("format")
+	if err != nil {
+		return fmt.Errorf("reading flag format: %w", err)
+	}
+
+	ctx := cmd.Context()
+
+	conn, err := conn.Open(ctx, cmd)
+	if err != nil {
+		return err
+	}
+	// Close the connection and retain any cleanup error alongside a call error.
+	//
+	// Example: a failed close does not replace a failed callback.
+	defer func() {
+		if err := conn.Close(ctx); err != nil {
+			_err = errors.Join(_err, fmt.Errorf("closing Binder connection: %w", err))
+		}
+	}()
+
+	var svc binder.IBinder
+	if serviceName != "" {
+		svc, err = conn.GetService(ctx, serviceName)
+	} else {
+		svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IAssistDataReceiver")
+	}
+	if err != nil {
+		return err
+	}
+
+	svcProxy := app.NewAssistDataReceiverProxy(svc)
+
+	flagScreenshot := graphics.NullBitmap()
+	err = svcProxy.OnHandleAssistScreenshot(ctx, flagScreenshot)
+	if err != nil {
+		return fmt.Errorf("android.app.IAssistDataReceiver.OnHandleAssistScreenshot: %w", err)
+	}
+
+	f := output.NewFormatter(mode, cmd.OutOrStdout())
+	f.Value("status", "ok")
+	return nil
 }
 
 func newCmdAndroidAppIBackupAgent() *cobra.Command {

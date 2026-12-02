@@ -943,9 +943,9 @@ func (p *TunerProxy) CancelAnnouncement(
 	return nil
 }
 
-// GetImage invokes getImage on the Binder endpoint and processes its reply.
+// GetImage invokes the Binder endpoint and processes its status; a successful status is followed by parcel.ErrIncompleteResult at result decode.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: a service error is returned as status rather than mistaken for an undecodable Bitmap.
 func (p *TunerProxy) GetImage(
 	ctx context.Context,
 	id int32,
@@ -1782,6 +1782,9 @@ func (*TunerStub) ResolveMethod(
 	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
+// OnTransaction reads the request envelope and dispatches calls, preserving service errors.
+//
+// Example: return a service failure as status without encoding an unsupported Bitmap result.
 func (s *TunerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
@@ -1968,12 +1971,7 @@ func (s *TunerStub) OnTransaction(
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(0)
+		binder.WriteStatus(_reply, _err)
 		return _reply, nil
 	case TransactionITunerStartBackgroundScan:
 		var _result bool

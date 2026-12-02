@@ -13,11 +13,11 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/android/media/session"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/com/android/onemedia"
 	"github.com/AndroidGoLab/binder/com/android/onemedia/playback"
+	"github.com/AndroidGoLab/binder/parcel"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -314,47 +314,25 @@ func newCmdComAndroidOnemediaIPlayerService_SendRequest() *cobra.Command {
 	return cmd
 }
 
+// newCmdComAndroidOnemediaIPlayerService_SetIcon registers a command that rejects an unencodable Bitmap locally.
+//
+// Example: use set-icon --help to inspect the unsupported operation without Binder.
 func newCmdComAndroidOnemediaIPlayerService_SetIcon() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-icon",
-		Short: "Call SetIcon(icon Bitmap)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.onemedia.IPlayerService")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := onemedia.NewPlayerServiceProxy(svc)
-
-			var flagIcon graphics.Bitmap
-
-			err = svcProxy.SetIcon(ctx, flagIcon)
-			if err != nil {
-				return fmt.Errorf("com.android.onemedia.IPlayerService.SetIcon: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
+		Short: "Unsupported: this command requires a Bitmap body",
+		RunE:  runCmdComAndroidOnemediaIPlayerService_SetIcon,
 	}
 
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-
 	return cmd
+}
+
+// runCmdComAndroidOnemediaIPlayerService_SetIcon rejects the unsupported Bitmap call without opening Binder.
+//
+// Example: set-icon fails locally even when no Binder endpoint is configured.
+func runCmdComAndroidOnemediaIPlayerService_SetIcon(
+	_ *cobra.Command,
+	_ []string,
+) error {
+	return fmt.Errorf("com.android.onemedia.IPlayerService.SetIcon requires a Bitmap body: %w", parcel.ErrIncompleteCodec)
 }

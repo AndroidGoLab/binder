@@ -5546,9 +5546,9 @@ func (p *WindowManagerProxy) SetIgnoreOrientationRequest(
 	return nil
 }
 
-// ScreenshotWallpaper invokes screenshotWallpaper on the Binder endpoint and processes its reply.
+// ScreenshotWallpaper invokes the Binder endpoint and processes its status; a successful status is followed by parcel.ErrIncompleteResult at result decode.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: a service error is returned as status rather than mistaken for an undecodable Bitmap.
 func (p *WindowManagerProxy) ScreenshotWallpaper(
 	ctx context.Context,
 ) (_result graphics.Bitmap, _err error) {
@@ -12037,9 +12037,9 @@ func (p *WindowManagerProxy) UnregisterTaskFpsCallback(
 	return nil
 }
 
-// SnapshotTaskForRecents invokes snapshotTaskForRecents on the Binder endpoint and processes its reply.
+// SnapshotTaskForRecents invokes the Binder endpoint and processes its status; a successful status is followed by parcel.ErrIncompleteResult at result decode.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: a service error is returned as status rather than mistaken for an undecodable Bitmap.
 func (p *WindowManagerProxy) SnapshotTaskForRecents(
 	ctx context.Context,
 	taskId int32,
@@ -14004,6 +14004,9 @@ func (*WindowManagerStub) ResolveMethod(
 	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
+// OnTransaction reads the request envelope and dispatches calls, preserving service errors.
+//
+// Example: return a service failure as status without encoding an unsupported Bitmap result.
 func (s *WindowManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
@@ -15352,12 +15355,7 @@ func (s *WindowManagerStub) OnTransaction(
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(0)
+		binder.WriteStatus(_reply, _err)
 		return _reply, nil
 	case TransactionIWindowManagerMirrorWallpaperSurface:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -17210,12 +17208,7 @@ func (s *WindowManagerStub) OnTransaction(
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(0)
+		binder.WriteStatus(_reply, _err)
 		return _reply, nil
 	case TransactionIWindowManagerSetRecentsAppBehindSystemBars:
 		_arg_behindSystemBars, _err := _data.ReadBool()

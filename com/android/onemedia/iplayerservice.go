@@ -434,88 +434,14 @@ func (p *PlayerServiceProxy) SendRequest(
 	return nil
 }
 
-// SetIcon invokes setIcon on the Binder endpoint and processes its reply.
+// SetIcon returns parcel.ErrIncompleteCodec without dispatching because the Bitmap input has no supported encoding.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: passing either a present Bitmap or an explicit null fails before resolving the method.
 func (p *PlayerServiceProxy) SetIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
 ) (_err error) {
-	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayerService, MethodIPlayerServiceSetIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, _err)
-	}
-	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/graphics/Bitmap;"}, _method.Signature, false)
-	if _err != nil {
-		return fmt.Errorf("%s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, _err)
-	}
-	var _adaptedAPI int
-	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
-		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
-		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
-			return fmt.Errorf("%s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, _err)
-		}
-	}
-	_data := parcel.New()
-	defer // Recycle the owned request parcel when the transaction returns.
-	//
-	// Example: preserve a request cleanup error even if the transaction fails.
-	func() {
-		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
-			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, "request", _cleanupErr)
-		}
-	}()
-	if _adaptedAPI != 0 {
-		_data.SetTargetAPILevel(_adaptedAPI)
-	}
-	_data.WriteInterfaceToken(DescriptorIPlayerService)
-	if _paramMap == nil {
-		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
-			return _err
-		}
-	} else {
-		for _di, _pi := range _paramMap {
-			switch _pi {
-			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, _di, _err)
-				}
-			case 0:
-				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
-					return _err
-				}
-			}
-		}
-	}
-	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
-	_replyOwned := _reply != nil && _reply != _data
-	if _replyOwned {
-		defer // Recycle the owned reply parcel when the transaction returns.
-		//
-		// Example: preserve a reply cleanup error even if the transaction fails.
-		func() {
-			if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
-				binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, "reply", _cleanupErr)
-			}
-		}()
-	}
-	if _err != nil {
-		return _err
-	}
-	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon)
-	}
-
-	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
-	}
-	_decodeScope := _reply.BeginTypedFDDecode()
-	defer _decodeScope.Finish(&_err)
-	_decodeScope.Commit()
-
-	return nil
+	return fmt.Errorf("android.graphics.Bitmap icon: %w", parcel.ErrIncompleteCodec)
 }
 
 // PlayerServiceStub dispatches incoming binder transactions
@@ -712,28 +638,7 @@ func (s *PlayerServiceStub) OnTransaction(
 	case TransactionIPlayerServiceSetIcon:
 		_decodeScope := _data.BeginTypedFDDecode()
 		defer _decodeScope.Finish(&_decodeErr)
-		var _arg_icon graphics.Bitmap
-		{
-			_nullInd, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _nullInd != 0 {
-				if _err = _arg_icon.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
-			}
-		}
-		var _err error
-		_decodeScope.Commit()
-		_err = s.Impl.SetIcon(ctx, _arg_icon)
-		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		return _reply, nil
+		return nil, fmt.Errorf("android.graphics.Bitmap _arg_icon: %w", parcel.ErrIncompleteCodec)
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
 	}

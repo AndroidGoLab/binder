@@ -4477,9 +4477,9 @@ func (p *ActivityTaskManagerProxy) FinishVoiceTask(
 	return nil
 }
 
-// AddAppTask invokes addAppTask on the Binder endpoint and processes its reply.
+// AddAppTask returns parcel.ErrIncompleteCodec without dispatching because the Bitmap input has no supported encoding.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: passing either a present Bitmap or an explicit null fails before resolving the method.
 func (p *ActivityTaskManagerProxy) AddAppTask(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -4643,9 +4643,9 @@ func (p *ActivityTaskManagerProxy) ReleaseSomeActivities(
 	return _err
 }
 
-// GetTaskDescriptionIcon invokes getTaskDescriptionIcon on the Binder endpoint and processes its reply.
+// GetTaskDescriptionIcon invokes the Binder endpoint and decodes a typed null Bitmap; a present body returns parcel.ErrIncompleteResult.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: after success, use IsNull to identify an absent task icon.
 func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 	ctx context.Context,
 	filename string,
@@ -9329,6 +9329,9 @@ func (*ActivityTaskManagerStub) ResolveMethod(
 	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
+// OnTransaction reads the request envelope and dispatches supported calls.
+//
+// Example: reject an unsupported Bitmap input before invoking the implementation.
 func (s *ActivityTaskManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,

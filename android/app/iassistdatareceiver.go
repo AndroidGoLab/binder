@@ -115,9 +115,9 @@ func (p *AssistDataReceiverProxy) OnHandleAssistData(
 	return _err
 }
 
-// OnHandleAssistScreenshot invokes onHandleAssistScreenshot on the Binder endpoint without a service reply.
+// OnHandleAssistScreenshot accepts only an explicit null Bitmap and submits the notification without a service reply.
 //
-// Example: submit the request and handle any submission error without expecting a reply.
+// Example: pass graphics.NullBitmap() to report that no assist screenshot was captured.
 func (p *AssistDataReceiverProxy) OnHandleAssistScreenshot(
 	ctx context.Context,
 	screenshot graphics.Bitmap,

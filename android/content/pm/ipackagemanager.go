@@ -14631,9 +14631,9 @@ func (p *PackageManagerProxy) SetInstantAppCookie(
 	return _result, nil
 }
 
-// GetInstantAppIcon invokes getInstantAppIcon on the Binder endpoint and processes its reply.
+// GetInstantAppIcon invokes the Binder endpoint and processes its status; a successful status is followed by parcel.ErrIncompleteResult at result decode.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: a service error is returned as status rather than mistaken for an undecodable Bitmap.
 func (p *PackageManagerProxy) GetInstantAppIcon(
 	ctx context.Context,
 	packageName string,
@@ -20429,9 +20429,9 @@ func (p *PackageManagerProxy) GetArchivedPackage(
 	return _result, nil
 }
 
-// GetArchivedAppIcon invokes getArchivedAppIcon on the Binder endpoint and processes its reply.
+// GetArchivedAppIcon invokes the Binder endpoint and processes its status; a successful status is followed by parcel.ErrIncompleteResult at result decode.
 //
-// Example: check the returned error before proceeding with work that depends on the reply.
+// Example: a service error is returned as status rather than mistaken for an undecodable Bitmap.
 func (p *PackageManagerProxy) GetArchivedAppIcon(
 	ctx context.Context,
 	packageName string,
@@ -21248,6 +21248,9 @@ func (*PackageManagerStub) ResolveMethod(
 	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
+// OnTransaction reads the request envelope and dispatches calls, preserving service errors.
+//
+// Example: return a service failure as status without encoding an unsupported Bitmap result.
 func (s *PackageManagerStub) OnTransaction(
 	ctx context.Context,
 	code binder.TransactionCode,
@@ -25580,12 +25583,7 @@ func (s *PackageManagerStub) OnTransaction(
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(0)
+		binder.WriteStatus(_reply, _err)
 		return _reply, nil
 	case TransactionIPackageManagerIsInstantApp:
 		_arg_packageName, _err := _data.ReadString16()
@@ -27074,12 +27072,7 @@ func (s *PackageManagerStub) OnTransaction(
 			return nil, fmt.Errorf("android.graphics.Bitmap _result: %w", parcel.ErrIncompleteCodec)
 		}
 		_reply := parcel.New()
-		if _err != nil {
-			binder.WriteStatus(_reply, _err)
-			return _reply, nil
-		}
-		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(0)
+		binder.WriteStatus(_reply, _err)
 		return _reply, nil
 	case TransactionIPackageManagerIsAppArchivable:
 		_decodeScope := _data.BeginTypedFDDecode()
